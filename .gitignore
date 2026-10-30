@@ -4,3 +4,6 @@ dist
 *.log
 .env*
 .codegraph
+.specify/
+CLAUDE.md
+CLAUDE.local.md
