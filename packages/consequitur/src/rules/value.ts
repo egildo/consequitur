@@ -10,6 +10,9 @@ import { canonical } from '../line.ts';
 import type { Json, Payload, RuleBinding, RuleKind, Schema } from '../types.ts';
 import { has, isJson, isObject, keysAre, optionalFlag } from '../util.ts';
 
+/** A value detached from the line or schema it came from, so editing the state derived from it leaves history unchanged (#6). */
+const own = (value: Json): Json => (typeof value === 'object' && value !== null ? structuredClone(value) : value);
+
 const whereOf = (binding: RuleBinding): Payload | undefined => binding.where as Payload | undefined;
 
 const whereFits = (binding: Record<string, unknown>): boolean =>
@@ -67,23 +70,23 @@ export const valueRule: RuleKind = {
     if (!stated || !whereMatches(whereOf(binding), line)) return;
     if ('keyFrom' in binding) {
       const key = has(line.payload, binding.keyFrom as string) ? line.payload[binding.keyFrom as string] : undefined;
-      if (typeof key === 'string' && has(line.payload, binding.from as string)) stated.set(key, { value: line.payload[binding.from as string], line: line.id, collected: false });
+      if (typeof key === 'string' && has(line.payload, binding.from as string)) stated.set(key, { value: own(line.payload[binding.from as string]), line: line.id, collected: false });
       return;
     }
     const key = binding.key as string;
     if ('value' in binding) {
-      stated.set(key, { value: binding.value as Json, line: line.id, collected: false });
+      stated.set(key, { value: own(binding.value as Json), line: line.id, collected: false });
     } else if ('collect' in binding) {
       const from = binding.collect as string;
       if (!has(line.payload, from)) return;
-      const item = line.payload[from];
+      const item = own(line.payload[from]);
       const held = stated.get(key);
       // a key that held one value starts a new list; an equal value adds nothing
       const list = held?.collected ? (held.value as Json[]) : [];
       if (held?.collected && list.some((v) => canonical(v) === canonical(item))) return;
       stated.set(key, { value: [...list, item], line: line.id, collected: true });
     } else if (has(line.payload, binding.from as string)) {
-      stated.set(key, { value: line.payload[binding.from as string], line: line.id, collected: false });
+      stated.set(key, { value: own(line.payload[binding.from as string]), line: line.id, collected: false });
     }
   },
 };
