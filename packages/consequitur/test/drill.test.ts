@@ -556,3 +556,50 @@ describe('a revoke of a goal outcome replays onto the outcome of the same goal',
     expect(reading.revoked).toContain(outcomeOf(lines, goals[1].id).id);
   });
 });
+
+// #2: an answer was checked with every open conflict answered first, so a choice that only reads together with a
+// later one was refused before the later one could be given.
+describe('schema answers that read only together', () => {
+  const sideOf = (name: string, kin: string) =>
+    strict({
+      name,
+      version: 1,
+      opening: 'submit',
+      authority: `${kin}::review`,
+      records: { value: 'value_set', join: 'joined', leave: 'left' },
+      gists: [
+        { gist: 'submit', writers: ['user'], rules: [] },
+        { gist: 'value_set', writers: [kin], rules: [] },
+        { gist: 'joined', writers: [kin], rules: [] },
+        { gist: 'left', writers: [kin], rules: [] },
+      ],
+    });
+  const SYSTEM = sideOf('by-system', 'system');
+  const SERVICE = sideOf('by-service', 'service');
+  const submitted: Step[] = [{ writer: 'user::ed', gist: 'submit', payload: {} }];
+
+  async function drillOf(): Promise<Drill> {
+    const c = consolidate(sourceOf(await finished(submitted, SYSTEM), SYSTEM), sourceOf(await finished(submitted, SERVICE, [], NONCE_SECOND), SERVICE));
+    expect(c.derived.conflicts.map((k) => k.part)).toEqual(['authority', 'gist', 'gist', 'gist']);
+    return startDrill(c, { name: 'merged', nonce: NONCE_DRILL });
+  }
+
+  it('the second authority, then the second writers of the three records: each answer is kept, and the schema reads', async () => {
+    let drill = await drillOf();
+    for (const index of [0, 1, 2, 3]) {
+      expect(stopOf(drill)).toEqual(expect.objectContaining({ at: 'schema', index, problems: [] }));
+      drill = await stepDrill(drill, NOW, { do: 'second' });
+    }
+    expect(schemaOf(drill).authority).toBe('service::review');
+  });
+
+  it('a combination that does not read is refused at its last answer, with the reader\'s problems, and can be answered again', async () => {
+    let drill = await drillOf();
+    for (const answer of ['second', 'second', 'second'] as const) drill = await stepDrill(drill, NOW, { do: answer });
+    const refused = await stepDrill(drill, NOW, { do: 'first' });
+    const stop = stopOf(refused);
+    expect(stop).toMatchObject({ at: 'schema', index: 3 });
+    expect(stop.at === 'schema' && stop.problems.length).toBeGreaterThan(0);
+    expect(schemaOf(await stepDrill(refused, NOW, { do: 'second' })).authority).toBe('service::review');
+  });
+});

@@ -163,7 +163,7 @@ The drill's next state. Without a stop, it plays the next step, with no choice. 
 | a law only one source has | `keep`, `drop`, or `abort` |
 | a step | `again`, `edit` with a whole replacement step, `skip`, or `abort` |
 
-- **A schema answer** is recorded, and the drill stops at the next unanswered conflict. Once every conflict is answered the schema is derived and the new thread begun. An answer whose part does not read is not kept: the drill stops again at the same conflict, with the reader's `problems`.
+- **A schema answer** is recorded, and the drill stops at the next unanswered conflict. Once every conflict is answered the schema is derived and the new thread begun. An answer that cannot read is not kept: the drill stops again at the same conflict, with the reader's `problems`. An answer can read when the schema reads with the conflicts still open all answered `first`, or all `second`, so a choice that reads only together with a later one, such as an authority and the writers of its records, is kept until that one is given. Once none is open, the answers are tried as they are, and the last one is refused when they do not read together.
 - **`again`** plays the step again against the thread as it stands. A host answers the cause by posting a line to `drill.state` itself, and handing the drill back as `{ ...drill, state }`.
 - **`edit`** replaces the step and plays it; the new step keeps the old label when it has none. Its index joins `edited`.
 - **`skip`** leaves the step out and moves on; its index joins `skipped`. A later step that points at it stops at a placeholder that finds no line.

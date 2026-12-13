@@ -116,6 +116,9 @@ function misfit(where: string, choice: Choice | undefined, takes: string): Error
 /** The answer that fits a conflict, for the conflicts a probe fills: `keep` for a law only one source has, `first` for the rest. */
 const fitting = (conflict: SchemaConflict): Answer => (conflict.part === 'one-sided-law' ? 'keep' : 'first');
 
+/** As `fitting`, with `second` for the rest: the other side a probe tries. */
+const fittingSecond = (conflict: SchemaConflict): Answer => (conflict.part === 'one-sided-law' ? 'keep' : 'second');
+
 /**
  * A schema conflict's choice: the part is recorded, and the drill stops at the next conflict, or the schema is
  * derived. A law only one source has takes keep or drop; every other conflict takes first, second or a part by hand.
@@ -135,14 +138,23 @@ function answerSchema(drill: Drill, stop: SchemaStop, choice: Choice | undefined
 
 /**
  * Records the answer to the conflict the drill waits at, and derives the schema once every conflict is answered.
- * An answer that does not read is refused at once: the schema is tried with the conflicts still open answered as
- * they fit, so the conflict that was answered badly is the one asked again, with why.
+ * An answer that cannot read is refused at once, so the conflict answered badly is the one asked again, with why.
+ * It can read when the schema reads with the conflicts still open all answered first, or all second: an answer that
+ * reads only with a later one, such as an authority and the writers of its records (#2), is kept until that one is
+ * given. With none open, the answers are tried as they are, and the last one is refused when they do not read.
  */
 function answered(drill: Drill, stop: SchemaStop, answer: Answer): Drill {
   const answers = [...drill.answers];
   answers[stop.index] = answer;
   const { schemas, derived } = drill.consolidation;
-  const tried = deriveSchema(schemas[0], schemas[1], { answers: answers.map((a, i) => a ?? fitting(derived.conflicts[i])), name: drill.name });
+  const derive = (fill: (conflict: SchemaConflict) => Answer) =>
+    deriveSchema(schemas[0], schemas[1], { answers: answers.map((a, i) => a ?? fill(derived.conflicts[i])), name: drill.name });
+  // ponytail: two completions of the open conflicts, not every mix of them; a by-hand answer that reads only with a mix is refused early
+  let tried = derive(fitting);
+  if (tried.schema === undefined && answers.includes(undefined)) {
+    const other = derive(fittingSecond);
+    if (other.schema !== undefined) tried = other;
+  }
   if (tried.schema === undefined) {
     // a part that does not read is not kept
     answers[stop.index] = undefined;
