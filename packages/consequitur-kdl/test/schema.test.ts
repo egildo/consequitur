@@ -132,6 +132,8 @@ describe('what the reader refuses', () => {
     ['a check with an argument', 'guard g {\n  line memo\n}', 2],
     ['a check with a key it does not have', 'guard g {\n  line gist=memo not=#true\n}', 2],
     ['a payload value tagged as another reference', 'guard g {\n  line gist=memo {\n    payload who=(set)team\n  }\n}', 3],
+    // #4: a child of the payload was dropped, and the check matched more lines than its author wrote
+    ['a payload with a node in its body', 'guard g {\n  line gist=approve {\n    payload version=2 {\n      reviewer bgalli\n    }\n  }\n}', 4],
     ['a law with no kind', 'law strength=refuse', 1],
     ['a binding key written twice', 'gist a user {\n  revoke from=x {\n    from y\n  }\n}', 3],
     ['a comparison whose left is not a reference', 'guard g {\n  before "2026-10-13" (value)a\n}', 2],

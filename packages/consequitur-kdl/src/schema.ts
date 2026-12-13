@@ -136,6 +136,7 @@ function readCheck(sink: Sink, node: Node): Check {
       else problem(sink, 'a payload value is plain, or a reference to the value handle: (value)key', entry);
     }
     for (const entry of child.getArgumentEntries()) problem(sink, '"payload" takes properties, not arguments', entry);
+    for (const inner of child.children?.nodes ?? []) problem(sink, '"payload" takes no body', inner);
     check.payload = payload;
   }
   return check;
