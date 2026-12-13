@@ -106,15 +106,21 @@ const named = (name: unknown, version: unknown): string =>
  * The reading order: the chain. The first line is the one with no `previous`, each
  * next line the one that names the last. The array's own order is never read.
  * A thread that is not one chain is refused, and the sentence names the place: the
- * last line read before the break. Broken is: no first line or two, a fork, a gap,
- * a line the walk never reaches. Given the schema it is read by, a thread whose
- * first line declares another schema is refused the same way, and the sentence names
- * both; absent counts as a value, so a first line that declares no schema is read only
- * by a schema that has no name. Every entry that reads a thread against a schema
+ * last line read before the break. Broken is: an id held twice, no first line or two,
+ * a fork, a gap, a line the walk never reaches. With every id once, the walk cannot
+ * come back to a line it has read, so it ends (#3). Given the schema it is read by, a
+ * thread whose first line declares another schema is refused the same way, and the
+ * sentence names both; absent counts as a value, so a first line that declares no
+ * schema is read only by a schema that has no name. Every entry that reads a thread against a schema
  * comes through here with it.
  */
 export function inOrder(lines: EventLine[], schema?: SchemaHead): EventLine[] {
   if (lines.length === 0) return [];
+  const seen = new Set<LineId>();
+  for (const { id } of lines) {
+    if (seen.has(id)) throw new Error(`The thread holds the id ${id} twice: a line stored twice, or two lines that claim one id.`);
+    seen.add(id);
+  }
   const firsts = lines.filter((l) => l.previous === null);
   if (firsts.length === 0) throw new Error('The thread has no first line: every line names a previous one.');
   if (firsts.length > 1) throw new Error('The thread has two first lines: more than one line has no previous.');
@@ -128,8 +134,7 @@ export function inOrder(lines: EventLine[], schema?: SchemaHead): EventLine[] {
   for (let at = next.get(firsts[0].id); at !== undefined; at = next.get(at.id)) ordered.push(at);
   if (ordered.length < lines.length) {
     const last = ordered[ordered.length - 1].id;
-    const ids = new Set(lines.map((l) => l.id));
-    const gap = lines.some((l) => l.previous !== null && !ids.has(l.previous));
+    const gap = lines.some((l) => l.previous !== null && !seen.has(l.previous));
     throw new Error(`The thread ${gap ? 'has a gap' : 'is cut'} after line ${last}: ${lines.length - ordered.length} line(s) cannot be reached from the first.`);
   }
   // a stored line comes from outside, so its declaration may be any value

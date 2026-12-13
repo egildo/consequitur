@@ -419,6 +419,18 @@ describe('inOrder', () => {
       const stray = { ...b, id: 'x', previous: c.id };
       expect(() => inOrder([a, ring, stray])).toThrow(new RegExp(`cut after line ${a.id}`));
     });
+
+    // #3: a repeated id lets the walk come back to a line it has read, and it never ended
+    it('a line whose id repeats one before it, which would turn the walk into a loop', async () => {
+      const [a, b, c] = await chain();
+      expect(() => inOrder([a, b, { ...c, id: a.id, previous: b.id }])).toThrow(new RegExp(`id ${a.id} twice`));
+      expect(() => inOrder([a, b, { ...c, id: b.id, previous: b.id }])).toThrow(new RegExp(`id ${b.id} twice`));
+    });
+
+    it('the same line stored twice', async () => {
+      const [a, b] = await chain();
+      expect(() => inOrder([a, b, b])).toThrow(new RegExp(`id ${b.id} twice`));
+    });
   });
 });
 
