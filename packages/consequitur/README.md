@@ -6,27 +6,73 @@ A **thread** is an append-only list of **lines**. Each line has a **gist** (what
 
 The reading is pure: no clock, no randomness, no I/O. Two readers of one thread agree.
 
+Install the package with Node.js 20 or later.
+
 ```sh
 npm install consequitur
 ```
 
-```ts
-import { readSchema, BASE_KIT, emptyState, dryRun, post, offers } from 'consequitur';
+Save this as `review.mjs` and run `node review.mjs`. The goal waits for Ana and Bruno to approve the version named on the record. `dryRun` previews Bruno’s approval while the draft is still in review.
 
-const { schema, problems } = readSchema(activitySchema, BASE_KIT); // your schema, as JSON
-if (problems.length > 0) throw new Error(problems.join(' ')); // a schema with a problem reads as the empty one
+```js
+import { BASE_KIT, dryRun, emptyState, post, readSchema } from 'consequitur';
+
+const { schema, problems } = readSchema({
+  name: 'review',
+  version: 1,
+  opening: 'submit',
+  authority: 'system::review',
+  records: { value: 'value_set', join: 'joined', leave: 'left' },
+  gists: [
+    { gist: 'submit', writers: ['user'], rules: [
+      { rule: 'value', key: 'version', from: 'version', required: true },
+      { rule: 'value', key: 'status', value: 'in_review' },
+    ] },
+    { gist: 'set_goal', writers: ['user'], rules: [{ rule: 'goal' }] },
+    { gist: 'approve', writers: ['user'], rules: [] },
+    { gist: 'ready', writers: ['goal'], rules: [{ rule: 'value', key: 'status', value: 'ready' }] },
+    { gist: 'value_set', writers: ['system'], rules: [] },
+    { gist: 'joined', writers: ['system'], rules: [] },
+    { gist: 'left', writers: ['system'], rules: [] },
+  ],
+}, BASE_KIT);
+if (problems.length > 0) throw new Error(problems.join('\n'));
+
+const reviewers = ['user::ana', 'user::bruno'];
+const goal = {
+  name: 'both-reviewers-approved',
+  when: { all: reviewers.map((writer) => ({
+    line: { gist: 'approve', writer, payload: { version: { $value: 'version' } } },
+  })) },
+  then: 'ready',
+};
+
+const now = new Date().toISOString();
 let state = emptyState(schema);
+for (const draft of [
+  { gist: 'submit', writer: 'user::editor', payload: { version: 2 } },
+  { gist: 'set_goal', writer: 'user::editor', payload: goal },
+  { gist: 'approve', writer: 'user::ana', payload: { version: 2 } },
+]) {
+  const result = await post(state, draft, schema, now);
+  if (result.refusal) throw new Error(result.refusal.detail);
+  state = result.state;
+}
 
-const draft = { gist: 'create', writer: 'user::mrossi', payload: { name: 'Review request', assignTo: ['mrossi'] } };
-const now = new Date().toISOString(); // the host's clock: the engine never reads one
+const finalApproval = { gist: 'approve', writer: 'user::bruno', payload: { version: 2 } };
+const preview = await dryRun(state, finalApproval, schema, now);
+if (preview.refusal) throw new Error(preview.refusal.detail);
+console.log(preview.added.map((line) => line.gist).join(' → '));
+// approve → ready → value_set
+console.log(state.handles.value.status); // in_review
 
-const preview = await dryRun(state, draft, schema, now);
-// preview.added: the line, then what reconciliation writes after it
-
-const result = await post(state, draft, schema, now);
-if (!result.refusal) state = result.state;
-offers(state.lines, 'user::mrossi', schema); // what this writer may post on the thread as it stands
+const result = await post(state, finalApproval, schema, now);
+if (result.refusal) throw new Error(result.refusal.detail);
+state = result.state;
+console.log(state.handles.value.status); // ready
 ```
+
+The `gist` names what happened on each line. Here `approve` is Bruno’s action, `ready` is the goal’s outcome, and `value_set` records the change to `status`. `$value` makes the goal match approvals against the current version. The full editorial case also covers revisions, withdrawn approvals, and deadlines. [Editorial review scenarios](https://codeberg.org/egildo/consequitur/src/branch/main/cases/editorial-review/scenarios.json)
 
 ## What is in it
 

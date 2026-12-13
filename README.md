@@ -2,44 +2,95 @@
 
 **A ledger of what was said, and what follows from it.**
 
-A **thread** is an append-only list of **lines**. Each line has a **gist** (what happened), a **writer**, a timestamp and a free JSON payload, and its id is the hash of its content and of the line before it, so a thread is a chain that cannot be changed behind your back. A **schema**, written as JSON, says who may write each gist, when, and what it implies: a value on the record, someone joining or leaving a set, another line taken out of force. consequitur reads the thread, compares what it implies with what the record holds, and answers every difference by writing a line. **Goals** wait for lines and write one when met; **laws** judge what a line would cause; a **dry run** tells you before you send it.
+An editor needs two approvals on the current draft. Before the second reviewer submits, Consequitur can show that their approval will mark the draft ready to publish. When they submit, the approval and the resulting status change both become part of the record.
+
+Consequitur is a TypeScript library for workflows where the history matters. A schema describes who can act, when they can act, and what follows. Each action becomes a line in an append-only, hash-linked thread. Your application authenticates writers, supplies timestamps, and stores the result. [Host integration guide](docs/how-to/be-the-authority.md)
+
+## Quickstart
+
+Install the package with Node.js 20 or later.
 
 ```sh
 npm install consequitur
 ```
 
-```ts
-import { readSchema, BASE_KIT, emptyState, dryRun, post, offers } from 'consequitur';
+Save this as `review.mjs` and run `node review.mjs`. The goal waits for Ana and Bruno to approve the version named on the record. `dryRun` previews Bruno’s approval while the draft is still in review.
 
-const { schema, problems } = readSchema(activitySchema, BASE_KIT); // your schema, as JSON
-if (problems.length > 0) throw new Error(problems.join(' ')); // a schema with a problem reads as the empty one
+```js
+import { BASE_KIT, dryRun, emptyState, post, readSchema } from 'consequitur';
+
+const { schema, problems } = readSchema({
+  name: 'review',
+  version: 1,
+  opening: 'submit',
+  authority: 'system::review',
+  records: { value: 'value_set', join: 'joined', leave: 'left' },
+  gists: [
+    { gist: 'submit', writers: ['user'], rules: [
+      { rule: 'value', key: 'version', from: 'version', required: true },
+      { rule: 'value', key: 'status', value: 'in_review' },
+    ] },
+    { gist: 'set_goal', writers: ['user'], rules: [{ rule: 'goal' }] },
+    { gist: 'approve', writers: ['user'], rules: [] },
+    { gist: 'ready', writers: ['goal'], rules: [{ rule: 'value', key: 'status', value: 'ready' }] },
+    { gist: 'value_set', writers: ['system'], rules: [] },
+    { gist: 'joined', writers: ['system'], rules: [] },
+    { gist: 'left', writers: ['system'], rules: [] },
+  ],
+}, BASE_KIT);
+if (problems.length > 0) throw new Error(problems.join('\n'));
+
+const reviewers = ['user::ana', 'user::bruno'];
+const goal = {
+  name: 'both-reviewers-approved',
+  when: { all: reviewers.map((writer) => ({
+    line: { gist: 'approve', writer, payload: { version: { $value: 'version' } } },
+  })) },
+  then: 'ready',
+};
+
+const now = new Date().toISOString();
 let state = emptyState(schema);
+for (const draft of [
+  { gist: 'submit', writer: 'user::editor', payload: { version: 2 } },
+  { gist: 'set_goal', writer: 'user::editor', payload: goal },
+  { gist: 'approve', writer: 'user::ana', payload: { version: 2 } },
+]) {
+  const result = await post(state, draft, schema, now);
+  if (result.refusal) throw new Error(result.refusal.detail);
+  state = result.state;
+}
 
-const draft = { gist: 'create', writer: 'user::mrossi', payload: { name: 'Review request', assignTo: ['mrossi'] } };
-const now = new Date().toISOString(); // the host's clock: the engine never reads one
+const finalApproval = { gist: 'approve', writer: 'user::bruno', payload: { version: 2 } };
+const preview = await dryRun(state, finalApproval, schema, now);
+if (preview.refusal) throw new Error(preview.refusal.detail);
+console.log(preview.added.map((line) => line.gist).join(' → '));
+// approve → ready → value_set
+console.log(state.handles.value.status); // in_review
 
-const preview = await dryRun(state, draft, schema, now);
-// preview.added: the line, then what reconciliation writes after it
-
-const result = await post(state, draft, schema, now);
-if (!result.refusal) state = result.state;
-offers(state.lines, 'user::mrossi', schema); // what this writer may post on the thread as it stands
+const result = await post(state, finalApproval, schema, now);
+if (result.refusal) throw new Error(result.refusal.detail);
+state = result.state;
+console.log(state.handles.value.status); // ready
 ```
 
-The packages are [`consequitur`](packages/consequitur/README.md) ([reference](docs/reference/README.md)), [`consequitur-kdl`](packages/consequitur-kdl/README.md) (a schema written in KDL; [reference](docs/reference/kdl.md)) and [`consequitur-render`](packages/consequitur-render/README.md) (a reading drawn into the DOM; [reference](docs/reference/render.md)).
+The `gist` names what happened on each line. Here `approve` is Bruno’s action, `ready` is the goal’s outcome, and `value_set` records the change to `status`. `$value` makes the goal match approvals against the current version. The full editorial case also covers revisions, withdrawn approvals, and deadlines. [Editorial review scenarios](cases/editorial-review/scenarios.json)
 
-## The playground
+## Playground
 
-`pnpm install`, then `pnpm dev`, and open http://localhost:5588. It writes a thread line by line, in either domain (a SIBAR activity, an editorial review), shows what each line will cause before it is sent, and shows the schema as code. `pnpm build` builds it into `playground/dist`; it is private and never published.
+From a checkout, run `pnpm install` and `pnpm dev`, then open <http://localhost:5588>. Try the editorial review or SIBAR activity, preview a draft, and inspect its schema as JSON or KDL. `pnpm build` builds the playground into `playground/dist`.
 
-## Documents
+## Packages
 
-Five shelves in [`docs/`](docs/):
+- The workflow engine and its public API. [`consequitur`](packages/consequitur/README.md)
+- Read and write schemas in KDL. [`consequitur-kdl`](packages/consequitur-kdl/README.md)
+- Turn a reading or draft preview into DOM output. [`consequitur-render`](packages/consequitur-render/README.md)
 
-- [Tutorial](docs/tutorial/your-first-thread.md): a lesson, your first thread.
-- [How-to guides](docs/how-to/README.md): directions to one goal each.
-- [Reference](docs/reference/README.md): the machinery as it is, and the glossary of every name.
-- [Explanation](docs/explanation/README.md): the vision, the principles, how it works, and the decisions with their reasons.
-- [Project](docs/project/README.md): the plan, the specs and the misfits; the working documents, kept as an archive.
+## Documentation
 
-MIT.
+- Build a workflow from scratch. [Tutorial](docs/tutorial/your-first-thread.md)
+- Write a schema, integrate the engine, or preview a draft in an app. [How-to guides](docs/how-to/README.md)
+- Look up the API, schema format, and terminology. [Reference](docs/reference/README.md)
+- Read about the design and its tradeoffs. [Explanation](docs/explanation/README.md) · [Project archive](docs/project/README.md)
+
+[MIT license](LICENSE)
