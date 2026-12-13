@@ -2969,6 +2969,7 @@ describe('the package', () => {
       'settle.ts',
       'types.ts',
       'util.ts',
+      'verify.ts',
     ]);
     let seen = 0;
     for (const file of files) {

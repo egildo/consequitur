@@ -1,5 +1,8 @@
 export type * from './types.ts';
 export { canonical, inForce, inOrder, lockedBy, stamp, verify } from './line.ts';
+export type { ChainBreak } from './line.ts';
+export { verifyThread } from './verify.ts';
+export type { Finding, Verification } from './verify.ts';
 export { isValueReference, matches, referencesOf, resolvePayload, validCheck, whereMatches } from './check.ts';
 export { conditionHolds, conditionProblem, evaluateCondition, fromModuleForm, guardsProblems, lostAt, nodes, resolveCheck, toModuleForm } from './condition.ts';
 export type { Names, Scope } from './condition.ts';

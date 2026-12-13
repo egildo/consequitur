@@ -1,6 +1,6 @@
 # The thread
 
-This page covers the [line](glossary.md), its envelope and its [id](glossary.md), the [declaration](glossary.md) on a [thread](glossary.md)'s first line, and the reading order: `canonical`, `stamp`, `verify`, `inOrder`, and the helpers for [writers](glossary.md) and strings. All are exported by `consequitur`.
+This page covers the [line](glossary.md), its envelope and its [id](glossary.md), the [declaration](glossary.md) on a [thread](glossary.md)'s first line, and the reading order: `canonical`, `stamp`, `verify`, `inOrder`, `verifyThread`, and the helpers for [writers](glossary.md) and strings. All are exported by `consequitur`.
 
 ## Types
 
@@ -119,17 +119,63 @@ It throws an `Error` when the thread is not one chain, and the sentence names th
 
 | The thread | The sentence |
 |---|---|
+| holds one id twice | «The thread holds the id X twice: a line stored twice, or two lines that claim one id.» |
 | has no line with no `previous` | «The thread has no first line: every line names a previous one.» |
 | has two such lines | «The thread has two first lines: more than one line has no previous.» |
 | has two lines that name one line | «The thread forks after line X: two lines name it as their previous.» |
 | has a line whose `previous` is no line of the thread | «The thread has a gap after line X: …» |
 | has a line the walk never reaches | «The thread is cut after line X: …» |
 
-X is the last line read before the break.
+X is the repeated id in the first row, and the last line read before the break in the others. With every id once, the walk cannot come back to a line it has read, so it always ends.
 
 Given a schema, it also throws when the first line's declaration does not name that schema: its `schema` and `version` must equal the schema's `name` and `version`. Absent counts as a value, so a first line that declares no schema is read only by a schema with no name, and a first line with no `thread` declares nothing. The sentence names both, for example «The thread is declared for the schema "sibar-activity" version 1, and is read by the schema "other-case" version 1.»
 
 Every function that reads a thread against a schema calls `inOrder` with the schema, so a thread declared for another schema is refused there too: [`expectations`](reading.md#expectations), and so [`consequitur`](reading.md#consequitur), [`offers`](offers.md#offers), [`whenHolds`](offers.md#whenholds), [`settle`](posting.md#settle), [`dryRun`](posting.md#dryrun) and [`post`](posting.md#post); [`admit`](posting.md#admit); [`prune`](scenarios.md#prune) and [`replayed`](scenarios.md#replayed); [`consolidate`](consolidation.md#consolidate); and [`lineFacts`](render.md#linefacts).
+
+## `verifyThread`
+
+```ts
+function verifyThread(lines: unknown[], options?: { checkpoint?: Seal; schema?: Schema; handles?: Handles; policy?: Policy }): Promise<Verification>;
+
+interface Verification {
+  claims: {
+    consistent: boolean;
+    revision: 'matches' | 'extends' | 'differs' | 'unknown';
+    declaration: 'agrees' | 'differs' | 'not-checked';
+    projection: 'agrees' | 'differs' | 'not-checked';
+  };
+  findings: Finding[];
+  owed: Denunciation[];
+}
+
+type Finding =
+  | { at: 'envelope'; index: number; why: string }
+  | { at: 'chain'; broken: ChainBreak }
+  | { at: 'hash'; line: LineId }
+  | { at: 'declaration'; declared: { schema?: unknown; version?: unknown }; schema: { name?: string; version?: number } }
+  | { at: 'checkpoint'; why: 'first-differs' | 'last-not-found' | 'history-missing' }
+  | { at: 'projection'; denunciation: Denunciation };
+
+type ChainBreak =
+  | { kind: 'duplicate-id'; line: LineId }
+  | { kind: 'no-first' } | { kind: 'two-firsts' }
+  | { kind: 'fork' | 'gap' | 'cut'; after: LineId };
+```
+
+What a host can claim of the lines it stored, and the evidence against each claim it cannot make. The lines come from storage, so they are taken as unknown values, and a malformed one is a finding: `verifyThread` never throws. The other options are what the host trusts apart from the lines.
+
+| Evidence | Claim |
+|---|---|
+| Every entry is a line, every id its hash, and the lines are one chain | `consistent`: the lines are internally consistent. Nothing more. |
+| A `checkpoint` kept apart from the lines, whose first and last are the chain's | `revision: 'matches'`: the lines are that revision. |
+| A `checkpoint` whose last is on the chain before its end | `revision: 'extends'`: the lines extend it; the newer tail is not proven. |
+| A `schema` the first line declares, and `handles` the reading under it expects | `projection: 'agrees'`, but for what the `policy` leaves. |
+
+Each claim needs the ones before it. While the lines are not consistent, no other claim is made: `revision` is `unknown`, the others `not-checked`. Without a checkpoint, `revision` is `unknown`: a thread whose tail was cut off reads as a whole shorter thread, and only a checkpoint tells them apart. With one, `revision` is `differs` when its first line is not the thread's (`first-differs`: another thread, since a first line's id carries its nonce), when its last is not on the chain (`last-not-found`: cut, or forked), and when there are no lines at all (`history-missing`). No lines and no checkpoint is a new, empty thread. A checkpoint stored beside the only copy of the lines shares their failure modes: keep it apart.
+
+An envelope finding names the entry by its index in `lines`: an entry that is not an object, a field of the wrong type, a writer that is not `kin::id`, a timestamp that is not an ISO instant, a declaration on a line that is not the first, and a key past the envelope's, which the hash does not cover. A chain finding is what [`inOrder`](#inorder) throws, as data.
+
+The projection is read with [`consequitur`](reading.md#consequitur), and a denunciation the authority would [answer](posting.md#reconcile-and-answer) is a projection finding when it is a handle's, or the opening rule's. A line still owed, by the engine or by a kin, is not a fault: it is in `owed`, work outstanding.
 
 ## Writers and strings
 

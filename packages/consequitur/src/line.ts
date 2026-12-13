@@ -102,6 +102,53 @@ export async function verify(line: EventLine): Promise<boolean> {
 const named = (name: unknown, version: unknown): string =>
   name === undefined && version === undefined ? 'no schema' : `the schema ${JSON.stringify(name) ?? 'with no name'} version ${JSON.stringify(version) ?? 'none'}`;
 
+/** Where a list of lines fails to be one chain, as `chainOf` finds it. */
+export type ChainBreak =
+  | { kind: 'duplicate-id'; line: LineId }
+  | { kind: 'no-first' }
+  | { kind: 'two-firsts' }
+  /** `after`: the line two lines name as their previous. */
+  | { kind: 'fork'; after: LineId }
+  /** `after`: the last line read before the break. */
+  | { kind: 'gap' | 'cut'; after: LineId };
+
+/**
+ * The lines as one chain, or where they fail to be one and the sentence that says so: what `inOrder` throws,
+ * and `verifyThread` reports. With every id once, the walk cannot come back to a line it has read, so it ends (#3).
+ */
+export function chainOf(lines: EventLine[]): { ordered: EventLine[] } | { broken: ChainBreak; why: string } {
+  if (lines.length === 0) return { ordered: [] };
+  const seen = new Set<LineId>();
+  for (const { id } of lines) {
+    if (seen.has(id)) return { broken: { kind: 'duplicate-id', line: id }, why: `The thread holds the id ${id} twice: a line stored twice, or two lines that claim one id.` };
+    seen.add(id);
+  }
+  const firsts = lines.filter((l) => l.previous === null);
+  if (firsts.length === 0) return { broken: { kind: 'no-first' }, why: 'The thread has no first line: every line names a previous one.' };
+  if (firsts.length > 1) return { broken: { kind: 'two-firsts' }, why: 'The thread has two first lines: more than one line has no previous.' };
+  const next = new Map<LineId, EventLine>();
+  for (const line of lines) {
+    if (line.previous === null) continue;
+    if (next.has(line.previous)) return { broken: { kind: 'fork', after: line.previous }, why: `The thread forks after line ${line.previous}: two lines name it as their previous.` };
+    next.set(line.previous, line);
+  }
+  const ordered = [firsts[0]];
+  for (let at = next.get(firsts[0].id); at !== undefined; at = next.get(at.id)) ordered.push(at);
+  if (ordered.length < lines.length) {
+    const after = ordered[ordered.length - 1].id;
+    const kind = lines.some((l) => l.previous !== null && !seen.has(l.previous)) ? 'gap' : 'cut';
+    return { broken: { kind, after }, why: `The thread ${kind === 'gap' ? 'has a gap' : 'is cut'} after line ${after}: ${lines.length - ordered.length} line(s) cannot be reached from the first.` };
+  }
+  return { ordered };
+}
+
+/** Whether a thread's first line declares the schema that reads it: its name and version, absent counting as a value. */
+export function declares(first: EventLine, schema: SchemaHead): boolean {
+  // a stored line comes from outside, so its declaration may be any value
+  const declared: { schema?: unknown; version?: unknown } | undefined = first.thread;
+  return declared?.schema === schema.name && declared?.version === schema.version;
+}
+
 /**
  * The reading order: the chain. The first line is the one with no `previous`, each
  * next line the one that names the last. The array's own order is never read.
@@ -111,35 +158,15 @@ const named = (name: unknown, version: unknown): string =>
  * come back to a line it has read, so it ends (#3). Given the schema it is read by, a
  * thread whose first line declares another schema is refused the same way, and the
  * sentence names both; absent counts as a value, so a first line that declares no
- * schema is read only by a schema that has no name. Every entry that reads a thread against a schema
- * comes through here with it.
+ * schema is read only by a schema that has no name. Every entry that reads a thread
+ * against a schema comes through here with it.
  */
 export function inOrder(lines: EventLine[], schema?: SchemaHead): EventLine[] {
-  if (lines.length === 0) return [];
-  const seen = new Set<LineId>();
-  for (const { id } of lines) {
-    if (seen.has(id)) throw new Error(`The thread holds the id ${id} twice: a line stored twice, or two lines that claim one id.`);
-    seen.add(id);
-  }
-  const firsts = lines.filter((l) => l.previous === null);
-  if (firsts.length === 0) throw new Error('The thread has no first line: every line names a previous one.');
-  if (firsts.length > 1) throw new Error('The thread has two first lines: more than one line has no previous.');
-  const next = new Map<LineId, EventLine>();
-  for (const line of lines) {
-    if (line.previous === null) continue;
-    if (next.has(line.previous)) throw new Error(`The thread forks after line ${line.previous}: two lines name it as their previous.`);
-    next.set(line.previous, line);
-  }
-  const ordered = [firsts[0]];
-  for (let at = next.get(firsts[0].id); at !== undefined; at = next.get(at.id)) ordered.push(at);
-  if (ordered.length < lines.length) {
-    const last = ordered[ordered.length - 1].id;
-    const gap = lines.some((l) => l.previous !== null && !seen.has(l.previous));
-    throw new Error(`The thread ${gap ? 'has a gap' : 'is cut'} after line ${last}: ${lines.length - ordered.length} line(s) cannot be reached from the first.`);
-  }
-  // a stored line comes from outside, so its declaration may be any value
-  const declared: { schema?: unknown; version?: unknown } | undefined = firsts[0].thread;
-  if (schema !== undefined && (declared?.schema !== schema.name || declared?.version !== schema.version)) {
+  const chain = chainOf(lines);
+  if ('broken' in chain) throw new Error(chain.why);
+  const { ordered } = chain;
+  if (schema !== undefined && ordered.length > 0 && !declares(ordered[0], schema)) {
+    const declared: { schema?: unknown; version?: unknown } | undefined = ordered[0].thread;
     throw new Error(`The thread is declared for ${named(declared?.schema, declared?.version)}, and is read by ${named(schema.name, schema.version)}.`);
   }
   return ordered;
