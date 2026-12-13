@@ -169,7 +169,7 @@ The drill's next state. Without a stop, it plays the next step, with no choice. 
 - **`skip`** leaves the step out and moves on; its index joins `skipped`. A later step that points at it stops at a placeholder that finds no line.
 - **`abort`** ends the drill, `aborted`.
 
-A step is played with [`playScenario`](scenarios.md#playscenario) and `post`, at `now`, as its own writer, with the labels so far, the drill's nonce and policy, and the consolidation's seals: the first line posted declares the thread with them. A step refused, or one whose placeholder finds no line, stops the drill at the step with the state and the labels as they were. The drill is `done` once the last step is played or skipped.
+A step is played with [`playScenario`](scenarios.md#playscenario) and `post`, at `now`, as its own writer, with the labels so far, the drill's nonce and policy, and the consolidation's seals: the first line posted declares the thread with them. A step refused, one whose placeholder finds no line, and one whose `$find` matches more than one line, stops the drill at the step with the state and the labels as they were: the drill plays with `unique`, so a target it cannot tell apart is a choice, never a guess. The drill is `done` once the last step is played or skipped.
 
 **The usual step stop is the second source's opening line.** The new thread already holds the first source's opening line in force, so posting the second's would leave two. The post is refused as `unreconcilable`, and the drill stops at that step with the refusal. A drill reaches it whenever both sources begin with the opening gist, and gets past it by a choice:
 

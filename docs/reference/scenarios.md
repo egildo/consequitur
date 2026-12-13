@@ -37,7 +37,7 @@ A line's id is a hash nobody can write down, so a step's payload points at an ea
 |---|---|
 | `{ "$line": label }` | The id of the line the step labelled `label` posted. |
 | `{ "$goal": label }` | `goal::` and that id: the writer of what that goal writes. |
-| `{ "$find": check }` | The id of the first line, in reading order, that the [check](conditions.md#where-a-line-node-looks) matches: for a line no step posted, such as one a goal wrote. |
+| `{ "$find": check }` | The id of the first line, in reading order, that the [check](conditions.md#where-a-line-node-looks) matches: for a line no step posted, such as one a goal wrote. The check's own placeholders are resolved first, so `"writer": { "$goal": label }` finds what that goal wrote. |
 
 A [reference](conditions.md#references), `$value`, `$set`, `$writer` or `$draft`, is not a placeholder: the player leaves it in the line, and the reading resolves it. Any other object with one key that begins with `$`, `$now` included, is an unknown placeholder.
 
@@ -52,11 +52,11 @@ A [reference](conditions.md#references), `$value`, `$set`, `$writer` or `$draft`
 ## `resolve` and `draftOf`
 
 ```ts
-function resolve(value: Json, lines: EventLine[], labels: ReadonlyMap<string, LineId>): Json;
-function draftOf(step: Step, lines: EventLine[], labels: ReadonlyMap<string, LineId>): LineDraft;
+function resolve(value: Json, lines: EventLine[], labels: ReadonlyMap<string, LineId>, options?: { unique?: boolean }): Json;
+function draftOf(step: Step, lines: EventLine[], labels: ReadonlyMap<string, LineId>, options?: { unique?: boolean }): LineDraft;
 ```
 
-`resolve` replaces every placeholder in a value by what it stands for, against the thread as it stands, and leaves references alone. It throws an `Error` that names the placeholder when a `$line` or `$goal` names a label no step has posted, when a `$find` holds no check or no line matches it, and when the placeholder is unknown. `draftOf` is the draft a step posts: its gist, its writer and its payload resolved.
+`resolve` replaces every placeholder in a value by what it stands for, against the thread as it stands, and leaves references alone. It throws an `Error` that names the placeholder when a `$line` or `$goal` names a label no step has posted, when a `$find` holds no check or no line matches it, and when the placeholder is unknown. With `unique`, a `$find` that matches more than one line throws too, and says how many: which one is meant cannot be told. `draftOf` is the draft a step posts: its gist, its writer and its payload resolved.
 
 ## `playScenario`
 
@@ -84,6 +84,7 @@ function playScenario(
     as?: Writer;
     nonce?: string;
     from?: Seal[];
+    unique?: boolean;
   },
 ): Promise<Played>;
 ```
@@ -97,6 +98,7 @@ Plays the steps in order. Each is resolved against the thread `io.lines()` gives
 - `labels` carries the labels of an earlier play on; the map is changed in place.
 - `as` is the writer every step is posted as, in place of its own: an application that plays a scenario for the person who opens it passes that person.
 - `nonce` and `from` are handed to every `send`, for `post`: the first line declares the thread with them, so a scenario played twice with one nonce gives the same ids.
+- `unique` is handed to `resolve`: a `$find` that matches more than one line is an error. A [drill](consolidation.md#the-drill) plays with it.
 
 It throws what `resolve` throws.
 
@@ -154,7 +156,7 @@ function stepsOf(kept: EventLine[], all: EventLine[], prefix?: string): Step[];
 The steps of the lines a person kept, in the reading order of `all`, the whole thread, with every id in a payload made a placeholder:
 
 - the id of an earlier kept line becomes `{ "$line": label }`, and `goal::` and such an id `{ "$goal": label }`;
-- the id of a line of `all` that was not kept becomes `{ "$find": { gist, payload } }` of that line, or `{ "$find": { gist } }` when its payload is empty, since that line will be awaited and not replayed.
+- the id of a line of `all` that was not kept becomes `{ "$find": { gist, payload } }` of that line, or `{ "$find": { gist } }` when its payload is empty, since that line will be awaited and not replayed. When a kept goal wrote the line, the check also holds `"writer": { "$goal": label }`: the line is found by the goal that caused it, and two goals' equal outcomes are never mistaken for each other.
 
 A step is labelled when a later step points at it, by its position among the kept lines from `"1"`, after `prefix`. A [consolidation](consolidation.md) gives each source its own prefix, so the labels of two sources stay apart. A step carries no `confirmed` and no `refused`.
 

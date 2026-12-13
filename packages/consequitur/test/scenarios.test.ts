@@ -56,6 +56,16 @@ describe('the scenario resolver', () => {
     expect(resolve({ target: { $find: { gist: 'memo' } } }, [...lines].reverse(), labels)).toEqual({ target: '1' });
   });
 
+  it('resolves the placeholders of a $find\'s check before it matches: a $goal writer finds what that goal wrote', () => {
+    const goalLines = [line('1', 'set_goal', 'user::mrossi'), line('2', 'memo', 'goal::1'), line('3', 'memo', 'goal::9')];
+    expect(resolve({ $find: { gist: 'memo', writer: { $goal: 'first' } } }, goalLines, labels)).toBe('2');
+  });
+
+  it('with unique, as a drill plays, a $find that matches more than one line is an error that says how many', () => {
+    expect(resolve({ $find: { gist: 'memo', kin: 'goal' } }, lines, labels, { unique: true })).toBe('2');
+    expect(() => resolve({ $find: { gist: 'memo' } }, lines, labels, { unique: true })).toThrow(/^2 lines of the thread match/);
+  });
+
   it('leaves what is not a placeholder alone, an object with more keys than one and a reference included', () => {
     expect(resolve({ a: 1, b: null, c: { $line: 'first', other: 1 } }, lines, labels)).toEqual({ a: 1, b: null, c: { $line: 'first', other: 1 } });
     const references = { v: { $value: 'version' }, s: { $set: 'team' }, w: { $writer: 'id' }, d: { $draft: 'x' } };

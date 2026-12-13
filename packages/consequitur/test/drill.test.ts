@@ -511,3 +511,48 @@ describe('the cross-domain drill', () => {
     expect(first.thread).toEqual({ nonce: NONCE_DRILL, schema: 'both-cases', version: 1, from: c.from });
   });
 });
+
+// #1: two sources whose goals each wrote the same outcome, an empty `ready`; the second revokes its own. The
+// revoke's target was a $find of gist and payload, and it found the first source's outcome.
+describe('a revoke of a goal outcome replays onto the outcome of the same goal', () => {
+  const REVIEW = strict({
+    name: 'review',
+    version: 1,
+    opening: 'submit',
+    authority: 'system::review',
+    records: { value: 'value_set', join: 'joined', leave: 'left' },
+    gists: [
+      { gist: 'submit', writers: ['user'], rules: [] },
+      { gist: 'set_goal', writers: ['user'], rules: [{ rule: 'goal' }] },
+      { gist: 'approve', writers: ['user'], rules: [] },
+      { gist: 'ready', writers: ['goal'], rules: [] },
+      { gist: 'unready', writers: ['user'], rules: [{ rule: 'revoke', from: 'target', gists: ['ready'] }] },
+      { gist: 'value_set', writers: ['system'], rules: [] },
+      { gist: 'joined', writers: ['system'], rules: [] },
+      { gist: 'left', writers: ['system'], rules: [] },
+    ],
+  });
+  const goal = { name: 'approved', when: { line: { gist: 'approve' } }, then: 'ready' };
+  const opened: Step[] = [
+    { writer: 'user::ed', gist: 'submit', payload: {} },
+    { label: 'goal', writer: 'user::ed', gist: 'set_goal', payload: goal },
+    { writer: 'user::ana', gist: 'approve', payload: {} },
+  ];
+  const outcomeOf = (lines: ThreadState['lines'], goalLine: string) => lines.find((l) => l.gist === 'ready' && l.writer === `goal::${goalLine}`)!;
+
+  it('the second source revokes its outcome, and in the new thread the second goal\'s outcome is the one out of force', async () => {
+    const first = await finished(opened, REVIEW);
+    const second = await finished([...opened, { writer: 'user::ed', gist: 'unready', payload: { target: { $find: { gist: 'ready' } } } }], REVIEW, [], NONCE_SECOND);
+    const c = consolidate(sourceOf(first, REVIEW), sourceOf(second, REVIEW));
+    // the second opening is refused, as it always is, and skipped
+    const done = await run(startDrill(c, { nonce: NONCE_DRILL }), { do: 'skip' });
+    expect(done.status).toBe('done');
+
+    const lines = threadOf(done).lines;
+    const goals = inOrder(lines).filter((l) => l.gist === 'set_goal');
+    expect(goals).toHaveLength(2);
+    const reading = consequitur(lines, threadOf(done).handles, REVIEW);
+    expect(reading.inForce).toContain(outcomeOf(lines, goals[0].id).id);
+    expect(reading.revoked).toContain(outcomeOf(lines, goals[1].id).id);
+  });
+});

@@ -7,7 +7,9 @@
 //   { "$line": "<label>" }    the id of the line the step labelled <label> posted
 //   { "$goal": "<label>" }    `goal::` and that id: the writer of what that goal writes
 //   { "$find": <check> }      the id of the first line, in reading order, that the check matches:
-//                             for a line no step posted, such as one a goal wrote
+//                             for a line no step posted, such as one a goal wrote. Played with
+//                             `unique`, as a consolidation's drill plays, a check that matches more
+//                             than one line is an error: which one is meant cannot be told
 //
 // A placeholder is an object with that one key, wherever a value may stand, a check's payload and a
 // check's writer included; a placeholder that finds no line is an error that says which. A reference
@@ -56,8 +58,8 @@ export type Labels = Map<string, LineId>;
 const REFERENCES = ['$value', '$set', '$writer', '$draft'];
 
 /** Replaces every placeholder in a value by what it refers to, and leaves references alone. Throws, naming it, when a placeholder finds nothing. */
-export function resolve(value: Json, lines: EventLine[], labels: ReadonlyMap<string, LineId>): Json {
-  if (Array.isArray(value)) return value.map((item) => resolve(item, lines, labels));
+export function resolve(value: Json, lines: EventLine[], labels: ReadonlyMap<string, LineId>, options: { unique?: boolean } = {}): Json {
+  if (Array.isArray(value)) return value.map((item) => resolve(item, lines, labels, options));
   if (value === null || typeof value !== 'object') return value;
   const keys = Object.keys(value);
   if (keys.length === 1 && keys[0].startsWith('$') && !REFERENCES.includes(keys[0])) {
@@ -69,19 +71,22 @@ export function resolve(value: Json, lines: EventLine[], labels: ReadonlyMap<str
       return key === '$line' ? id : `goal::${id}`;
     }
     if (key === '$find') {
-      if (!validCheck(target)) throw new Error('A "$find" holds a check: a gist, a kin, a writer or a payload.');
-      const found = inOrder(lines).find((line) => matches(target as unknown as Check, line));
-      if (!found) throw new Error(`No line of the thread matches ${JSON.stringify(target)}.`);
-      return found.id;
+      // the check's own placeholders first: a writer `$goal` names the goal that wrote the line
+      const check = resolve(target, lines, labels, options);
+      if (!validCheck(check)) throw new Error('A "$find" holds a check: a gist, a kin, a writer or a payload.');
+      const found = inOrder(lines).filter((line) => matches(check, line));
+      if (found.length === 0) throw new Error(`No line of the thread matches ${JSON.stringify(check)}.`);
+      if (options.unique && found.length > 1) throw new Error(`${found.length} lines of the thread match ${JSON.stringify(check)}: which one is meant cannot be told.`);
+      return found[0].id;
     }
     throw new Error(`The placeholder "${key}" is not one of $line, $goal and $find, nor a reference.`);
   }
-  return Object.fromEntries(keys.map((key) => [key, resolve(value[key], lines, labels)]));
+  return Object.fromEntries(keys.map((key) => [key, resolve(value[key], lines, labels, options)]));
 }
 
 /** The draft a step posts to a thread as it stands. */
-export function draftOf(step: Step, lines: EventLine[], labels: ReadonlyMap<string, LineId>): LineDraft {
-  return { gist: step.gist, writer: step.writer, payload: resolve(step.payload, lines, labels) as Payload };
+export function draftOf(step: Step, lines: EventLine[], labels: ReadonlyMap<string, LineId>, options: { unique?: boolean } = {}): LineDraft {
+  return { gist: step.gist, writer: step.writer, payload: resolve(step.payload, lines, labels, options) as Payload };
 }
 
 /** What a scenario needs of its host: the thread as it stands, and a way to post to it. */
@@ -107,17 +112,17 @@ export interface Played {
  * scenario for the person who opens it; `nonce` is handed to every `send`, so the first line, which
  * declares the thread, and every id after it are the same each time the scenario is played; `from` is
  * the sources a consolidation names, handed to every `send` like the nonce, so `post` writes them on the
- * first line.
+ * first line; `unique` makes a `$find` that matches more than one line an error, as a replay needs.
  */
 export async function playScenario(
   steps: Step[],
   io: Io,
-  options: { after?(done: { index: number; step: Step; labels: Labels; refusal?: Refusal }): void | Promise<void>; labels?: Labels; as?: Writer; nonce?: string; from?: Seal[] } = {},
+  options: { after?(done: { index: number; step: Step; labels: Labels; refusal?: Refusal }): void | Promise<void>; labels?: Labels; as?: Writer; nonce?: string; from?: Seal[]; unique?: boolean } = {},
 ): Promise<Played> {
   const played: Played = { refused: [], labels: options.labels ?? new Map() };
   for (const [index, step] of steps.entries()) {
     const before = io.lines().length;
-    const draft = draftOf(step, io.lines(), played.labels);
+    const draft = draftOf(step, io.lines(), played.labels, { unique: options.unique });
     const refusal = await io.send(options.as === undefined ? draft : { ...draft, writer: options.as }, step.confirmed === true, { nonce: options.nonce, from: options.from });
     if (refusal && step.refused === undefined) {
       played.failed = { index, step, why: `The step was refused: ${refusal.code}.`, refusal };
@@ -206,7 +211,8 @@ export function replayed(lines: EventLine[], schema: Schema): EventLine[] {
  * The steps of the lines a person kept, in reading order, with every id in a payload made a placeholder:
  * the id of an earlier kept line, a `$line` of that step's label, and `goal::` and such an id a `$goal`;
  * the id of a line of `all` that was not kept, a `$find` of the check the line states (its gist and its
- * payload), since that line will be awaited and not replayed. A step is labelled, by its position among
+ * payload), since that line will be awaited and not replayed; when a kept goal wrote it, the check's writer
+ * is that goal's `$goal`, so the line is found by its cause and not mistaken for another goal's. A step is labelled, by its position among
  * the kept lines from "1", when a later step points at it. `prefix` goes in front of every label, so the
  * labels of two sources stay apart when a consolidation plays both. A step carries no `confirmed` and no
  * `refused`: the application adds `confirmed` where its person says so.
@@ -229,7 +235,16 @@ export function stepsOf(kept: EventLine[], all: EventLine[], prefix = ''): Step[
       }
       const line = awaited.get(value);
       if (line === undefined) return value;
-      return { $find: Object.keys(line.payload).length > 0 ? { gist: line.gist, payload: line.payload } : { gist: line.gist } };
+      // a goal's line is found by the goal that wrote it, which a kept step posted: gist and payload alone
+      // cannot tell two goals' outcomes apart (#1)
+      const writer = replace(line.writer);
+      return {
+        $find: {
+          gist: line.gist,
+          ...(typeof writer === 'object' ? { writer } : {}),
+          ...(Object.keys(line.payload).length > 0 ? { payload: line.payload } : {}),
+        },
+      };
     }
     if (Array.isArray(value)) return value.map(replace);
     if (value === null || typeof value !== 'object') return value;

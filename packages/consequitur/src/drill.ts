@@ -194,9 +194,9 @@ async function play(drill: Drill, index: number, step: Step, now: string): Promi
 
   let played: Played;
   try {
-    played = await playScenario([step], io, { labels, nonce: drill.nonce, from: consolidation.from });
+    played = await playScenario([step], io, { labels, nonce: drill.nonce, from: consolidation.from, unique: true });
   } catch (error) {
-    // a placeholder found no line: a step this one points at was skipped, or never posted
+    // a placeholder found no line, or a `$find` more than one: a step this one points at was skipped, or never posted, or the target is ambiguous
     return { ...drill, stop: { at: 'step', index, step, why: error instanceof Error ? error.message : String(error) } };
   }
   if (played.failed) {
