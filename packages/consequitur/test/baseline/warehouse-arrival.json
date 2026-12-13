@@ -1,0 +1,1777 @@
+{
+  "now": "2026-10-03T10:00:00.000Z",
+  "nonce": "0123456789abcdef0123456789abcdef",
+  "scenarios": {
+    "tuesday": {
+      "outcomes": [
+        {
+          "added": [
+            "sha256:44f46542cd50262ef300d4b13af697f4b3ad5cd2061d7fe1098021420be7edad",
+            "sha256:fbadb8c417ddf3c9bea99e879a974f7373ac9d80a2ae2e94c622f113800e0173",
+            "sha256:78bafb41f70d3c0effcc763bf96098e2116ec5707c9f15d72d432ef996cf8f01",
+            "sha256:74f7c6506ca6f6c57a7a8f0c69b5c0986a21c7abc488f92326d6ce37ab3aabd5",
+            "sha256:f03e666d0a779138bbcd88016397fe8f527b311730665477d38dbe8f459501c9",
+            "sha256:799f62b9a1cfd935bd704cb4f146de2312a6bae2932f938339f30a0149830aac"
+          ]
+        },
+        {
+          "added": [
+            "sha256:ee449d1f1160490ce0ec25d31d914f22b6aa98af61cd9a19d68eb68d8333ab01"
+          ]
+        },
+        {
+          "added": [
+            "sha256:82f3b0346140e02b356e77b926d3eb7120972b37e1886e0ff5cbb0465fd586ee"
+          ]
+        },
+        {
+          "added": [
+            "sha256:cd4569a02225f1acaba310bb34d8af3fb69ecc59228902c07e4e1b9ef0316a52"
+          ]
+        },
+        {
+          "added": [
+            "sha256:7058808b75c48b5d00b3a5f3a50bddd893d3d83764b15166292d7d03f512763b"
+          ]
+        },
+        {
+          "added": [
+            "sha256:07ccf31fbc0881e1f706ff4376051dd2cf427ef9f11fd9b9d6b6062761eeb06e"
+          ]
+        },
+        {
+          "added": [
+            "sha256:b74509d72bff51bc3d9a0b0b7082e6b79bfbcab0bae8f133781051c7d4e35dc0"
+          ]
+        },
+        {
+          "added": [
+            "sha256:57263609996ffab72e2723417d884f394c7595f020774e88495d0df994b744dc",
+            "sha256:78ed725401c71ae0e62ad56200f40e8aa76b9ae81a85d5e549e022b8a6c247c3",
+            "sha256:4315328a27f351173eccd19b22a681d6679e6aad1b1bc94278d6b7a2a7a6dc94",
+            "sha256:2cc58bdda3c512b3443abe38a21c5415f3580767ff8fa16b6644e2e03fad9d80"
+          ]
+        },
+        {
+          "added": [
+            "sha256:5b5ce2d9d494f268aaf92888fbb51b735b4db3e098099a0b99c00e1e672a0902"
+          ]
+        },
+        {
+          "added": [
+            "sha256:f4d42a03dd9a18dd4ad74d3bfc72b55a785d956d14427c95e7b4ae1b00715df2",
+            "sha256:80894f01c159313961f64bf82a5373b3cf925ff367ce641c68f1dee659675efd",
+            "sha256:2d0103a1fdac28099018344aa791932fba8d1dc933657d5890186bc74a72b8a4",
+            "sha256:c59ef693ef6be729a5e21e01e1c6f1bfc1baaec8752f61a1b034219ed710bf01"
+          ]
+        },
+        {
+          "added": [
+            "sha256:5596806d415c3e85fdd102084f924f785ce75d941c14db9c39ad69de1cc163f4",
+            "sha256:0407842ec8ccd225221bff78fa271d9ebb124d9cd16ee35e4336fc4d809e928a"
+          ]
+        },
+        {
+          "added": [
+            "sha256:bc6b9026afac229fb4fd50133b99020c36bac572b4b10ee3c23e874ba6461ce2",
+            "sha256:1486eeac08410fc89a9ca6f3bec70e82d07a70f2d4e8469f50d2512172fc8dfe"
+          ]
+        },
+        {
+          "added": [
+            "sha256:d18e2586fd222df1032ad74950caa150549d4a6d7838a6ffe387838f71908fe4",
+            "sha256:ccd2e5f7989ab171fa4643f5ee7afa5be6c0ea808da471f2fd645e617c48ed0f",
+            "sha256:a3245f7a8309766b5a3a7cca8cc19cef3206c27df2e65a608efb566132c2c735",
+            "sha256:ac1dfe9e4a2f000dd3b4408cc5fa995b0c95da04ab1dd2843c04a44edaed8624"
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "id": "sha256:44f46542cd50262ef300d4b13af697f4b3ad5cd2061d7fe1098021420be7edad",
+          "previous": null,
+          "gist": "open",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "name": "Arrivo Ferrari · DDT 4471",
+            "team": [
+              "mrossi",
+              "lbianchi"
+            ],
+            "announced": "2026-10-05",
+            "pallets": 12
+          },
+          "thread": {
+            "nonce": "0123456789abcdef0123456789abcdef",
+            "schema": "warehouse-arrival",
+            "version": 1
+          }
+        },
+        {
+          "id": "sha256:fbadb8c417ddf3c9bea99e879a974f7373ac9d80a2ae2e94c622f113800e0173",
+          "previous": "sha256:44f46542cd50262ef300d4b13af697f4b3ad5cd2061d7fe1098021420be7edad",
+          "gist": "metadata_set",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "announced",
+            "value": "2026-10-05"
+          }
+        },
+        {
+          "id": "sha256:78bafb41f70d3c0effcc763bf96098e2116ec5707c9f15d72d432ef996cf8f01",
+          "previous": "sha256:fbadb8c417ddf3c9bea99e879a974f7373ac9d80a2ae2e94c622f113800e0173",
+          "gist": "metadata_set",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "name",
+            "value": "Arrivo Ferrari · DDT 4471"
+          }
+        },
+        {
+          "id": "sha256:74f7c6506ca6f6c57a7a8f0c69b5c0986a21c7abc488f92326d6ce37ab3aabd5",
+          "previous": "sha256:78bafb41f70d3c0effcc763bf96098e2116ec5707c9f15d72d432ef996cf8f01",
+          "gist": "metadata_set",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "pallets",
+            "value": 12
+          }
+        },
+        {
+          "id": "sha256:f03e666d0a779138bbcd88016397fe8f527b311730665477d38dbe8f459501c9",
+          "previous": "sha256:74f7c6506ca6f6c57a7a8f0c69b5c0986a21c7abc488f92326d6ce37ab3aabd5",
+          "gist": "assigned",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "team",
+            "member": "lbianchi",
+            "line": "sha256:44f46542cd50262ef300d4b13af697f4b3ad5cd2061d7fe1098021420be7edad"
+          }
+        },
+        {
+          "id": "sha256:799f62b9a1cfd935bd704cb4f146de2312a6bae2932f938339f30a0149830aac",
+          "previous": "sha256:f03e666d0a779138bbcd88016397fe8f527b311730665477d38dbe8f459501c9",
+          "gist": "assigned",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "team",
+            "member": "mrossi",
+            "line": "sha256:44f46542cd50262ef300d4b13af697f4b3ad5cd2061d7fe1098021420be7edad"
+          }
+        },
+        {
+          "id": "sha256:ee449d1f1160490ce0ec25d31d914f22b6aa98af61cd9a19d68eb68d8333ab01",
+          "previous": "sha256:799f62b9a1cfd935bd704cb4f146de2312a6bae2932f938339f30a0149830aac",
+          "gist": "memo",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "assignTo": "lbianchi",
+            "text": "Unload at bay B2"
+          }
+        },
+        {
+          "id": "sha256:82f3b0346140e02b356e77b926d3eb7120972b37e1886e0ff5cbb0465fd586ee",
+          "previous": "sha256:ee449d1f1160490ce0ec25d31d914f22b6aa98af61cd9a19d68eb68d8333ab01",
+          "gist": "set_goal",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "name": "registered",
+            "when": {
+              "line": {
+                "gist": "arrival_scanned",
+                "payload": {
+                  "ddt": 4471
+                }
+              }
+            },
+            "then": "notice",
+            "with": {
+              "to": "purchasing",
+              "text": "arrived"
+            }
+          }
+        },
+        {
+          "id": "sha256:cd4569a02225f1acaba310bb34d8af3fb69ecc59228902c07e4e1b9ef0316a52",
+          "previous": "sha256:82f3b0346140e02b356e77b926d3eb7120972b37e1886e0ff5cbb0465fd586ee",
+          "gist": "set_goal",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "name": "to_sort",
+            "when": {
+              "line": {
+                "gist": "done",
+                "payload": {
+                  "step": "unload"
+                }
+              }
+            },
+            "then": "memo",
+            "with": {
+              "assignTo": "gverdi",
+              "text": "Sort by aisle"
+            }
+          }
+        },
+        {
+          "id": "sha256:7058808b75c48b5d00b3a5f3a50bddd893d3d83764b15166292d7d03f512763b",
+          "previous": "sha256:cd4569a02225f1acaba310bb34d8af3fb69ecc59228902c07e4e1b9ef0316a52",
+          "gist": "set_goal",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "name": "complete",
+            "when": {
+              "all": [
+                {
+                  "line": {
+                    "gist": "done",
+                    "payload": {
+                      "step": "shelve"
+                    }
+                  }
+                },
+                {
+                  "line": {
+                    "gist": "notice",
+                    "writer": "goal::sha256:82f3b0346140e02b356e77b926d3eb7120972b37e1886e0ff5cbb0465fd586ee"
+                  }
+                }
+              ]
+            },
+            "then": "closed",
+            "final": true
+          }
+        },
+        {
+          "id": "sha256:07ccf31fbc0881e1f706ff4376051dd2cf427ef9f11fd9b9d6b6062761eeb06e",
+          "previous": "sha256:7058808b75c48b5d00b3a5f3a50bddd893d3d83764b15166292d7d03f512763b",
+          "gist": "set_goal",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "name": "packed",
+            "when": {
+              "line": {
+                "gist": "done",
+                "payload": {
+                  "step": "pack"
+                }
+              }
+            },
+            "then": "notice",
+            "with": {
+              "to": "dock",
+              "text": "packed"
+            }
+          }
+        },
+        {
+          "id": "sha256:b74509d72bff51bc3d9a0b0b7082e6b79bfbcab0bae8f133781051c7d4e35dc0",
+          "previous": "sha256:07ccf31fbc0881e1f706ff4376051dd2cf427ef9f11fd9b9d6b6062761eeb06e",
+          "gist": "set_goal_revoke",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "target": "sha256:07ccf31fbc0881e1f706ff4376051dd2cf427ef9f11fd9b9d6b6062761eeb06e"
+          }
+        },
+        {
+          "id": "sha256:57263609996ffab72e2723417d884f394c7595f020774e88495d0df994b744dc",
+          "previous": "sha256:b74509d72bff51bc3d9a0b0b7082e6b79bfbcab0bae8f133781051c7d4e35dc0",
+          "gist": "arrival_scanned",
+          "writer": "system::dock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "ddt": 4471,
+            "pallets": 12,
+            "date": "2026-10-06"
+          }
+        },
+        {
+          "id": "sha256:78ed725401c71ae0e62ad56200f40e8aa76b9ae81a85d5e549e022b8a6c247c3",
+          "previous": "sha256:57263609996ffab72e2723417d884f394c7595f020774e88495d0df994b744dc",
+          "gist": "notice",
+          "writer": "goal::sha256:82f3b0346140e02b356e77b926d3eb7120972b37e1886e0ff5cbb0465fd586ee",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "to": "purchasing",
+            "text": "arrived"
+          }
+        },
+        {
+          "id": "sha256:4315328a27f351173eccd19b22a681d6679e6aad1b1bc94278d6b7a2a7a6dc94",
+          "previous": "sha256:78ed725401c71ae0e62ad56200f40e8aa76b9ae81a85d5e549e022b8a6c247c3",
+          "gist": "metadata_set",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "arrived",
+            "value": "2026-10-06"
+          }
+        },
+        {
+          "id": "sha256:2cc58bdda3c512b3443abe38a21c5415f3580767ff8fa16b6644e2e03fad9d80",
+          "previous": "sha256:4315328a27f351173eccd19b22a681d6679e6aad1b1bc94278d6b7a2a7a6dc94",
+          "gist": "metadata_set",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "counted",
+            "value": 12
+          }
+        },
+        {
+          "id": "sha256:5b5ce2d9d494f268aaf92888fbb51b735b4db3e098099a0b99c00e1e672a0902",
+          "previous": "sha256:2cc58bdda3c512b3443abe38a21c5415f3580767ff8fa16b6644e2e03fad9d80",
+          "gist": "comment",
+          "writer": "user::lbianchi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "text": "two pallets damaged"
+          }
+        },
+        {
+          "id": "sha256:f4d42a03dd9a18dd4ad74d3bfc72b55a785d956d14427c95e7b4ae1b00715df2",
+          "previous": "sha256:5b5ce2d9d494f268aaf92888fbb51b735b4db3e098099a0b99c00e1e672a0902",
+          "gist": "done",
+          "writer": "user::lbianchi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "step": "unload"
+          }
+        },
+        {
+          "id": "sha256:80894f01c159313961f64bf82a5373b3cf925ff367ce641c68f1dee659675efd",
+          "previous": "sha256:f4d42a03dd9a18dd4ad74d3bfc72b55a785d956d14427c95e7b4ae1b00715df2",
+          "gist": "memo",
+          "writer": "goal::sha256:cd4569a02225f1acaba310bb34d8af3fb69ecc59228902c07e4e1b9ef0316a52",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "assignTo": "gverdi",
+            "text": "Sort by aisle"
+          }
+        },
+        {
+          "id": "sha256:2d0103a1fdac28099018344aa791932fba8d1dc933657d5890186bc74a72b8a4",
+          "previous": "sha256:80894f01c159313961f64bf82a5373b3cf925ff367ce641c68f1dee659675efd",
+          "gist": "metadata_set",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "steps",
+            "value": [
+              "unload"
+            ]
+          }
+        },
+        {
+          "id": "sha256:c59ef693ef6be729a5e21e01e1c6f1bfc1baaec8752f61a1b034219ed710bf01",
+          "previous": "sha256:2d0103a1fdac28099018344aa791932fba8d1dc933657d5890186bc74a72b8a4",
+          "gist": "assigned",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "team",
+            "member": "gverdi",
+            "line": "sha256:80894f01c159313961f64bf82a5373b3cf925ff367ce641c68f1dee659675efd"
+          }
+        },
+        {
+          "id": "sha256:5596806d415c3e85fdd102084f924f785ce75d941c14db9c39ad69de1cc163f4",
+          "previous": "sha256:c59ef693ef6be729a5e21e01e1c6f1bfc1baaec8752f61a1b034219ed710bf01",
+          "gist": "done",
+          "writer": "user::gverdi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "step": "sort"
+          }
+        },
+        {
+          "id": "sha256:0407842ec8ccd225221bff78fa271d9ebb124d9cd16ee35e4336fc4d809e928a",
+          "previous": "sha256:5596806d415c3e85fdd102084f924f785ce75d941c14db9c39ad69de1cc163f4",
+          "gist": "metadata_set",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "steps",
+            "value": [
+              "unload",
+              "sort"
+            ]
+          }
+        },
+        {
+          "id": "sha256:bc6b9026afac229fb4fd50133b99020c36bac572b4b10ee3c23e874ba6461ce2",
+          "previous": "sha256:0407842ec8ccd225221bff78fa271d9ebb124d9cd16ee35e4336fc4d809e928a",
+          "gist": "memo",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "assignTo": "cneri",
+            "text": "Put on shelves, aisle 4"
+          }
+        },
+        {
+          "id": "sha256:1486eeac08410fc89a9ca6f3bec70e82d07a70f2d4e8469f50d2512172fc8dfe",
+          "previous": "sha256:bc6b9026afac229fb4fd50133b99020c36bac572b4b10ee3c23e874ba6461ce2",
+          "gist": "assigned",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "team",
+            "member": "cneri",
+            "line": "sha256:bc6b9026afac229fb4fd50133b99020c36bac572b4b10ee3c23e874ba6461ce2"
+          }
+        },
+        {
+          "id": "sha256:d18e2586fd222df1032ad74950caa150549d4a6d7838a6ffe387838f71908fe4",
+          "previous": "sha256:1486eeac08410fc89a9ca6f3bec70e82d07a70f2d4e8469f50d2512172fc8dfe",
+          "gist": "done",
+          "writer": "user::cneri",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "step": "shelve"
+          }
+        },
+        {
+          "id": "sha256:ccd2e5f7989ab171fa4643f5ee7afa5be6c0ea808da471f2fd645e617c48ed0f",
+          "previous": "sha256:d18e2586fd222df1032ad74950caa150549d4a6d7838a6ffe387838f71908fe4",
+          "gist": "closed",
+          "writer": "goal::sha256:7058808b75c48b5d00b3a5f3a50bddd893d3d83764b15166292d7d03f512763b",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {}
+        },
+        {
+          "id": "sha256:a3245f7a8309766b5a3a7cca8cc19cef3206c27df2e65a608efb566132c2c735",
+          "previous": "sha256:ccd2e5f7989ab171fa4643f5ee7afa5be6c0ea808da471f2fd645e617c48ed0f",
+          "gist": "metadata_set",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "steps",
+            "value": [
+              "unload",
+              "sort",
+              "shelve"
+            ]
+          }
+        },
+        {
+          "id": "sha256:ac1dfe9e4a2f000dd3b4408cc5fa995b0c95da04ab1dd2843c04a44edaed8624",
+          "previous": "sha256:a3245f7a8309766b5a3a7cca8cc19cef3206c27df2e65a608efb566132c2c735",
+          "gist": "metadata_set",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "status",
+            "value": "closed"
+          }
+        }
+      ],
+      "handles": {
+        "value": {
+          "announced": "2026-10-05",
+          "name": "Arrivo Ferrari · DDT 4471",
+          "pallets": 12,
+          "arrived": "2026-10-06",
+          "counted": 12,
+          "steps": [
+            "unload",
+            "sort",
+            "shelve"
+          ],
+          "status": "closed"
+        },
+        "set": {
+          "team": [
+            "cneri",
+            "gverdi",
+            "lbianchi",
+            "mrossi"
+          ]
+        }
+      },
+      "reading": {
+        "inForce": [
+          "sha256:44f46542cd50262ef300d4b13af697f4b3ad5cd2061d7fe1098021420be7edad",
+          "sha256:fbadb8c417ddf3c9bea99e879a974f7373ac9d80a2ae2e94c622f113800e0173",
+          "sha256:78bafb41f70d3c0effcc763bf96098e2116ec5707c9f15d72d432ef996cf8f01",
+          "sha256:74f7c6506ca6f6c57a7a8f0c69b5c0986a21c7abc488f92326d6ce37ab3aabd5",
+          "sha256:f03e666d0a779138bbcd88016397fe8f527b311730665477d38dbe8f459501c9",
+          "sha256:799f62b9a1cfd935bd704cb4f146de2312a6bae2932f938339f30a0149830aac",
+          "sha256:ee449d1f1160490ce0ec25d31d914f22b6aa98af61cd9a19d68eb68d8333ab01",
+          "sha256:82f3b0346140e02b356e77b926d3eb7120972b37e1886e0ff5cbb0465fd586ee",
+          "sha256:cd4569a02225f1acaba310bb34d8af3fb69ecc59228902c07e4e1b9ef0316a52",
+          "sha256:7058808b75c48b5d00b3a5f3a50bddd893d3d83764b15166292d7d03f512763b",
+          "sha256:b74509d72bff51bc3d9a0b0b7082e6b79bfbcab0bae8f133781051c7d4e35dc0",
+          "sha256:57263609996ffab72e2723417d884f394c7595f020774e88495d0df994b744dc",
+          "sha256:78ed725401c71ae0e62ad56200f40e8aa76b9ae81a85d5e549e022b8a6c247c3",
+          "sha256:4315328a27f351173eccd19b22a681d6679e6aad1b1bc94278d6b7a2a7a6dc94",
+          "sha256:2cc58bdda3c512b3443abe38a21c5415f3580767ff8fa16b6644e2e03fad9d80",
+          "sha256:5b5ce2d9d494f268aaf92888fbb51b735b4db3e098099a0b99c00e1e672a0902",
+          "sha256:f4d42a03dd9a18dd4ad74d3bfc72b55a785d956d14427c95e7b4ae1b00715df2",
+          "sha256:80894f01c159313961f64bf82a5373b3cf925ff367ce641c68f1dee659675efd",
+          "sha256:2d0103a1fdac28099018344aa791932fba8d1dc933657d5890186bc74a72b8a4",
+          "sha256:c59ef693ef6be729a5e21e01e1c6f1bfc1baaec8752f61a1b034219ed710bf01",
+          "sha256:5596806d415c3e85fdd102084f924f785ce75d941c14db9c39ad69de1cc163f4",
+          "sha256:0407842ec8ccd225221bff78fa271d9ebb124d9cd16ee35e4336fc4d809e928a",
+          "sha256:bc6b9026afac229fb4fd50133b99020c36bac572b4b10ee3c23e874ba6461ce2",
+          "sha256:1486eeac08410fc89a9ca6f3bec70e82d07a70f2d4e8469f50d2512172fc8dfe",
+          "sha256:d18e2586fd222df1032ad74950caa150549d4a6d7838a6ffe387838f71908fe4",
+          "sha256:ccd2e5f7989ab171fa4643f5ee7afa5be6c0ea808da471f2fd645e617c48ed0f",
+          "sha256:a3245f7a8309766b5a3a7cca8cc19cef3206c27df2e65a608efb566132c2c735",
+          "sha256:ac1dfe9e4a2f000dd3b4408cc5fa995b0c95da04ab1dd2843c04a44edaed8624"
+        ],
+        "revoked": [
+          "sha256:07ccf31fbc0881e1f706ff4376051dd2cf427ef9f11fd9b9d6b6062761eeb06e"
+        ],
+        "expected": {
+          "value": {
+            "announced": "2026-10-05",
+            "arrived": "2026-10-06",
+            "counted": 12,
+            "name": "Arrivo Ferrari · DDT 4471",
+            "pallets": 12,
+            "status": "closed",
+            "steps": [
+              "unload",
+              "sort",
+              "shelve"
+            ]
+          },
+          "set": {
+            "team": [
+              "cneri",
+              "gverdi",
+              "lbianchi",
+              "mrossi"
+            ]
+          }
+        },
+        "holes": [],
+        "goals": [
+          {
+            "line": "sha256:7058808b75c48b5d00b3a5f3a50bddd893d3d83764b15166292d7d03f512763b",
+            "name": "complete",
+            "then": "closed",
+            "trace": {
+              "condition": {
+                "all": [
+                  {
+                    "line": {
+                      "gist": "done",
+                      "payload": {
+                        "step": "shelve"
+                      }
+                    }
+                  },
+                  {
+                    "line": {
+                      "gist": "notice",
+                      "writer": "goal::sha256:82f3b0346140e02b356e77b926d3eb7120972b37e1886e0ff5cbb0465fd586ee"
+                    }
+                  }
+                ]
+              },
+              "holds": true,
+              "children": [
+                {
+                  "condition": {
+                    "line": {
+                      "gist": "done",
+                      "payload": {
+                        "step": "shelve"
+                      }
+                    }
+                  },
+                  "holds": true,
+                  "check": {
+                    "gist": "done",
+                    "payload": {
+                      "step": "shelve"
+                    }
+                  },
+                  "foundIn": "sha256:d18e2586fd222df1032ad74950caa150549d4a6d7838a6ffe387838f71908fe4"
+                },
+                {
+                  "condition": {
+                    "line": {
+                      "gist": "notice",
+                      "writer": "goal::sha256:82f3b0346140e02b356e77b926d3eb7120972b37e1886e0ff5cbb0465fd586ee"
+                    }
+                  },
+                  "holds": true,
+                  "check": {
+                    "gist": "notice",
+                    "writer": "goal::sha256:82f3b0346140e02b356e77b926d3eb7120972b37e1886e0ff5cbb0465fd586ee"
+                  },
+                  "foundIn": "sha256:78ed725401c71ae0e62ad56200f40e8aa76b9ae81a85d5e549e022b8a6c247c3"
+                }
+              ]
+            },
+            "met": true,
+            "final": true,
+            "outcome": "sha256:ccd2e5f7989ab171fa4643f5ee7afa5be6c0ea808da471f2fd645e617c48ed0f"
+          },
+          {
+            "line": "sha256:82f3b0346140e02b356e77b926d3eb7120972b37e1886e0ff5cbb0465fd586ee",
+            "name": "registered",
+            "then": "notice",
+            "trace": {
+              "condition": {
+                "line": {
+                  "gist": "arrival_scanned",
+                  "payload": {
+                    "ddt": 4471
+                  }
+                }
+              },
+              "holds": true,
+              "check": {
+                "gist": "arrival_scanned",
+                "payload": {
+                  "ddt": 4471
+                }
+              },
+              "foundIn": "sha256:57263609996ffab72e2723417d884f394c7595f020774e88495d0df994b744dc"
+            },
+            "met": true,
+            "final": false,
+            "with": {
+              "to": "purchasing",
+              "text": "arrived"
+            },
+            "outcome": "sha256:78ed725401c71ae0e62ad56200f40e8aa76b9ae81a85d5e549e022b8a6c247c3"
+          },
+          {
+            "line": "sha256:cd4569a02225f1acaba310bb34d8af3fb69ecc59228902c07e4e1b9ef0316a52",
+            "name": "to_sort",
+            "then": "memo",
+            "trace": {
+              "condition": {
+                "line": {
+                  "gist": "done",
+                  "payload": {
+                    "step": "unload"
+                  }
+                }
+              },
+              "holds": true,
+              "check": {
+                "gist": "done",
+                "payload": {
+                  "step": "unload"
+                }
+              },
+              "foundIn": "sha256:f4d42a03dd9a18dd4ad74d3bfc72b55a785d956d14427c95e7b4ae1b00715df2"
+            },
+            "met": true,
+            "final": false,
+            "with": {
+              "assignTo": "gverdi",
+              "text": "Sort by aisle"
+            },
+            "outcome": "sha256:80894f01c159313961f64bf82a5373b3cf925ff367ce641c68f1dee659675efd"
+          }
+        ],
+        "denunciations": [],
+        "settled": true
+      }
+    },
+    "saved": {
+      "outcomes": [
+        {
+          "added": [
+            "sha256:f537df04b908539c1c6ec199c1d192a5ba3da60b12c84c49cacc4b8f2d908f3f",
+            "sha256:388c86e2d2c57f79496d74d370a95570fb1216a65af7529cc2dae6a9fe96bdd4",
+            "sha256:c2f8891f23f2bea79eb22d0f9571db3c3dc6cae8db57df8b07c67f9dc4aecb8d",
+            "sha256:b04fea49aad84e594717ef9a36fa8c38e2db3b67e15f99c00b60f5b88409406f",
+            "sha256:38f37e4350658822ea31f942bb8fbe0f987392213a1cb4afc6fd157457397c4a"
+          ]
+        },
+        {
+          "added": [
+            "sha256:80937c4306c6453a38031d09ac80d7f68e6297c6ce896e7cb4ed189e3d7fee4a"
+          ]
+        },
+        {
+          "added": [
+            "sha256:adf1db4bd79285987776e243104edee6cc705a54b4b523afb20c6f35149f26e3"
+          ]
+        },
+        {
+          "added": [
+            "sha256:7fffb4ca9ca2e6d2266cefa25e5c245a38970bf60ac9f46fe88220f78172f8a7"
+          ]
+        },
+        {
+          "added": [
+            "sha256:fcf671a9c662fd4fe185a7b135f3489d2415a054a6ac835adf715a7e6965e600"
+          ]
+        },
+        {
+          "added": [
+            "sha256:737dc9a631f3f40081df4159b2c20c149bdcf283ff71ddc151b7820714c35b46"
+          ]
+        },
+        {
+          "added": [
+            "sha256:af6c951f033002754158401ec32e8d62e30f3d58a3a07c7083af80867e5747a4",
+            "sha256:b2be7c29d7f5a5e21a74616c7b51ddfa940bf9b3a93a6a93e284e94bffd98810"
+          ]
+        },
+        {
+          "added": [
+            "sha256:3493817761f222387428c77204fee0794016d72238fac860fee299cd674d3118",
+            "sha256:3c581d4148a697c10b4e1a1e44ccd776194bef34d8b25df26e5cf1746622168a",
+            "sha256:80db536c742063c2770b414e7cb22e3ab379650b100691daca30532da66b0f31"
+          ]
+        },
+        {
+          "added": [
+            "sha256:515cdf00d60fe6a0642ba5f57c49ea840e0ef840d592a385b233c1bf494f6142",
+            "sha256:d2f6052c859be732b8e2462d371d6eb659896643488aa217fb3138607fc04559"
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "id": "sha256:f537df04b908539c1c6ec199c1d192a5ba3da60b12c84c49cacc4b8f2d908f3f",
+          "previous": null,
+          "gist": "open",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "name": "Arrivo Ferrari · DDT 4471",
+            "team": [
+              "mrossi",
+              {
+                "$value": "unloader"
+              }
+            ],
+            "announced": "2026-10-05",
+            "pallets": 12
+          },
+          "thread": {
+            "nonce": "0123456789abcdef0123456789abcdef",
+            "schema": "warehouse-arrival",
+            "version": 1
+          }
+        },
+        {
+          "id": "sha256:388c86e2d2c57f79496d74d370a95570fb1216a65af7529cc2dae6a9fe96bdd4",
+          "previous": "sha256:f537df04b908539c1c6ec199c1d192a5ba3da60b12c84c49cacc4b8f2d908f3f",
+          "gist": "metadata_set",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "announced",
+            "value": "2026-10-05"
+          }
+        },
+        {
+          "id": "sha256:c2f8891f23f2bea79eb22d0f9571db3c3dc6cae8db57df8b07c67f9dc4aecb8d",
+          "previous": "sha256:388c86e2d2c57f79496d74d370a95570fb1216a65af7529cc2dae6a9fe96bdd4",
+          "gist": "metadata_set",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "name",
+            "value": "Arrivo Ferrari · DDT 4471"
+          }
+        },
+        {
+          "id": "sha256:b04fea49aad84e594717ef9a36fa8c38e2db3b67e15f99c00b60f5b88409406f",
+          "previous": "sha256:c2f8891f23f2bea79eb22d0f9571db3c3dc6cae8db57df8b07c67f9dc4aecb8d",
+          "gist": "metadata_set",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "pallets",
+            "value": 12
+          }
+        },
+        {
+          "id": "sha256:38f37e4350658822ea31f942bb8fbe0f987392213a1cb4afc6fd157457397c4a",
+          "previous": "sha256:b04fea49aad84e594717ef9a36fa8c38e2db3b67e15f99c00b60f5b88409406f",
+          "gist": "assigned",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "team",
+            "member": "mrossi",
+            "line": "sha256:f537df04b908539c1c6ec199c1d192a5ba3da60b12c84c49cacc4b8f2d908f3f"
+          }
+        },
+        {
+          "id": "sha256:80937c4306c6453a38031d09ac80d7f68e6297c6ce896e7cb4ed189e3d7fee4a",
+          "previous": "sha256:38f37e4350658822ea31f942bb8fbe0f987392213a1cb4afc6fd157457397c4a",
+          "gist": "memo",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "assignTo": {
+              "$value": "unloader"
+            },
+            "text": "Unload at bay B2"
+          }
+        },
+        {
+          "id": "sha256:adf1db4bd79285987776e243104edee6cc705a54b4b523afb20c6f35149f26e3",
+          "previous": "sha256:80937c4306c6453a38031d09ac80d7f68e6297c6ce896e7cb4ed189e3d7fee4a",
+          "gist": "set_goal",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "name": "registered",
+            "when": {
+              "line": {
+                "gist": "arrival_scanned",
+                "payload": {
+                  "ddt": {
+                    "$value": "ddt"
+                  }
+                }
+              }
+            },
+            "then": "notice",
+            "with": {
+              "to": "purchasing",
+              "text": "arrived"
+            }
+          }
+        },
+        {
+          "id": "sha256:7fffb4ca9ca2e6d2266cefa25e5c245a38970bf60ac9f46fe88220f78172f8a7",
+          "previous": "sha256:adf1db4bd79285987776e243104edee6cc705a54b4b523afb20c6f35149f26e3",
+          "gist": "set_goal",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "name": "to_sort",
+            "when": {
+              "line": {
+                "gist": "done",
+                "payload": {
+                  "step": "unload"
+                }
+              }
+            },
+            "then": "memo",
+            "with": {
+              "assignTo": {
+                "$value": "sorter"
+              },
+              "text": "Sort by aisle"
+            }
+          }
+        },
+        {
+          "id": "sha256:fcf671a9c662fd4fe185a7b135f3489d2415a054a6ac835adf715a7e6965e600",
+          "previous": "sha256:7fffb4ca9ca2e6d2266cefa25e5c245a38970bf60ac9f46fe88220f78172f8a7",
+          "gist": "set_goal",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "name": "complete",
+            "when": {
+              "all": [
+                {
+                  "line": {
+                    "gist": "done",
+                    "payload": {
+                      "step": "shelve"
+                    }
+                  }
+                },
+                {
+                  "line": {
+                    "gist": "notice",
+                    "writer": "goal::sha256:adf1db4bd79285987776e243104edee6cc705a54b4b523afb20c6f35149f26e3"
+                  }
+                }
+              ]
+            },
+            "then": "closed",
+            "final": true
+          }
+        },
+        {
+          "id": "sha256:737dc9a631f3f40081df4159b2c20c149bdcf283ff71ddc151b7820714c35b46",
+          "previous": "sha256:fcf671a9c662fd4fe185a7b135f3489d2415a054a6ac835adf715a7e6965e600",
+          "gist": "set_goal",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "name": "to_shelves",
+            "when": {
+              "line": {
+                "gist": "done",
+                "payload": {
+                  "step": "sort"
+                }
+              }
+            },
+            "then": "memo",
+            "with": {
+              "assignTo": "cneri",
+              "text": "Put on shelves, aisle 4"
+            }
+          }
+        },
+        {
+          "id": "sha256:af6c951f033002754158401ec32e8d62e30f3d58a3a07c7083af80867e5747a4",
+          "previous": "sha256:737dc9a631f3f40081df4159b2c20c149bdcf283ff71ddc151b7820714c35b46",
+          "gist": "fill",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "ddt",
+            "value": 4471
+          }
+        },
+        {
+          "id": "sha256:b2be7c29d7f5a5e21a74616c7b51ddfa940bf9b3a93a6a93e284e94bffd98810",
+          "previous": "sha256:af6c951f033002754158401ec32e8d62e30f3d58a3a07c7083af80867e5747a4",
+          "gist": "metadata_set",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "ddt",
+            "value": 4471
+          }
+        },
+        {
+          "id": "sha256:3493817761f222387428c77204fee0794016d72238fac860fee299cd674d3118",
+          "previous": "sha256:b2be7c29d7f5a5e21a74616c7b51ddfa940bf9b3a93a6a93e284e94bffd98810",
+          "gist": "fill",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "unloader",
+            "value": "lbianchi"
+          }
+        },
+        {
+          "id": "sha256:3c581d4148a697c10b4e1a1e44ccd776194bef34d8b25df26e5cf1746622168a",
+          "previous": "sha256:3493817761f222387428c77204fee0794016d72238fac860fee299cd674d3118",
+          "gist": "metadata_set",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "unloader",
+            "value": "lbianchi"
+          }
+        },
+        {
+          "id": "sha256:80db536c742063c2770b414e7cb22e3ab379650b100691daca30532da66b0f31",
+          "previous": "sha256:3c581d4148a697c10b4e1a1e44ccd776194bef34d8b25df26e5cf1746622168a",
+          "gist": "assigned",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "team",
+            "member": "lbianchi",
+            "line": "sha256:f537df04b908539c1c6ec199c1d192a5ba3da60b12c84c49cacc4b8f2d908f3f"
+          }
+        },
+        {
+          "id": "sha256:515cdf00d60fe6a0642ba5f57c49ea840e0ef840d592a385b233c1bf494f6142",
+          "previous": "sha256:80db536c742063c2770b414e7cb22e3ab379650b100691daca30532da66b0f31",
+          "gist": "fill",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "sorter",
+            "value": "gverdi"
+          }
+        },
+        {
+          "id": "sha256:d2f6052c859be732b8e2462d371d6eb659896643488aa217fb3138607fc04559",
+          "previous": "sha256:515cdf00d60fe6a0642ba5f57c49ea840e0ef840d592a385b233c1bf494f6142",
+          "gist": "metadata_set",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "sorter",
+            "value": "gverdi"
+          }
+        }
+      ],
+      "handles": {
+        "value": {
+          "announced": "2026-10-05",
+          "name": "Arrivo Ferrari · DDT 4471",
+          "pallets": 12,
+          "ddt": 4471,
+          "unloader": "lbianchi",
+          "sorter": "gverdi"
+        },
+        "set": {
+          "team": [
+            "lbianchi",
+            "mrossi"
+          ]
+        }
+      },
+      "reading": {
+        "inForce": [
+          "sha256:f537df04b908539c1c6ec199c1d192a5ba3da60b12c84c49cacc4b8f2d908f3f",
+          "sha256:388c86e2d2c57f79496d74d370a95570fb1216a65af7529cc2dae6a9fe96bdd4",
+          "sha256:c2f8891f23f2bea79eb22d0f9571db3c3dc6cae8db57df8b07c67f9dc4aecb8d",
+          "sha256:b04fea49aad84e594717ef9a36fa8c38e2db3b67e15f99c00b60f5b88409406f",
+          "sha256:38f37e4350658822ea31f942bb8fbe0f987392213a1cb4afc6fd157457397c4a",
+          "sha256:80937c4306c6453a38031d09ac80d7f68e6297c6ce896e7cb4ed189e3d7fee4a",
+          "sha256:adf1db4bd79285987776e243104edee6cc705a54b4b523afb20c6f35149f26e3",
+          "sha256:7fffb4ca9ca2e6d2266cefa25e5c245a38970bf60ac9f46fe88220f78172f8a7",
+          "sha256:fcf671a9c662fd4fe185a7b135f3489d2415a054a6ac835adf715a7e6965e600",
+          "sha256:737dc9a631f3f40081df4159b2c20c149bdcf283ff71ddc151b7820714c35b46",
+          "sha256:af6c951f033002754158401ec32e8d62e30f3d58a3a07c7083af80867e5747a4",
+          "sha256:b2be7c29d7f5a5e21a74616c7b51ddfa940bf9b3a93a6a93e284e94bffd98810",
+          "sha256:3493817761f222387428c77204fee0794016d72238fac860fee299cd674d3118",
+          "sha256:3c581d4148a697c10b4e1a1e44ccd776194bef34d8b25df26e5cf1746622168a",
+          "sha256:80db536c742063c2770b414e7cb22e3ab379650b100691daca30532da66b0f31",
+          "sha256:515cdf00d60fe6a0642ba5f57c49ea840e0ef840d592a385b233c1bf494f6142",
+          "sha256:d2f6052c859be732b8e2462d371d6eb659896643488aa217fb3138607fc04559"
+        ],
+        "revoked": [],
+        "expected": {
+          "value": {
+            "announced": "2026-10-05",
+            "ddt": 4471,
+            "name": "Arrivo Ferrari · DDT 4471",
+            "pallets": 12,
+            "sorter": "gverdi",
+            "unloader": "lbianchi"
+          },
+          "set": {
+            "team": [
+              "lbianchi",
+              "mrossi"
+            ]
+          }
+        },
+        "holes": [],
+        "goals": [
+          {
+            "line": "sha256:fcf671a9c662fd4fe185a7b135f3489d2415a054a6ac835adf715a7e6965e600",
+            "name": "complete",
+            "then": "closed",
+            "trace": {
+              "condition": {
+                "all": [
+                  {
+                    "line": {
+                      "gist": "done",
+                      "payload": {
+                        "step": "shelve"
+                      }
+                    }
+                  },
+                  {
+                    "line": {
+                      "gist": "notice",
+                      "writer": "goal::sha256:adf1db4bd79285987776e243104edee6cc705a54b4b523afb20c6f35149f26e3"
+                    }
+                  }
+                ]
+              },
+              "holds": false,
+              "children": [
+                {
+                  "condition": {
+                    "line": {
+                      "gist": "done",
+                      "payload": {
+                        "step": "shelve"
+                      }
+                    }
+                  },
+                  "holds": false,
+                  "check": {
+                    "gist": "done",
+                    "payload": {
+                      "step": "shelve"
+                    }
+                  }
+                },
+                {
+                  "condition": {
+                    "line": {
+                      "gist": "notice",
+                      "writer": "goal::sha256:adf1db4bd79285987776e243104edee6cc705a54b4b523afb20c6f35149f26e3"
+                    }
+                  },
+                  "holds": false,
+                  "check": {
+                    "gist": "notice",
+                    "writer": "goal::sha256:adf1db4bd79285987776e243104edee6cc705a54b4b523afb20c6f35149f26e3"
+                  }
+                }
+              ]
+            },
+            "met": false,
+            "final": true
+          },
+          {
+            "line": "sha256:adf1db4bd79285987776e243104edee6cc705a54b4b523afb20c6f35149f26e3",
+            "name": "registered",
+            "then": "notice",
+            "trace": {
+              "condition": {
+                "line": {
+                  "gist": "arrival_scanned",
+                  "payload": {
+                    "ddt": {
+                      "$value": "ddt"
+                    }
+                  }
+                }
+              },
+              "holds": false,
+              "check": {
+                "gist": "arrival_scanned",
+                "payload": {
+                  "ddt": 4471
+                }
+              }
+            },
+            "met": false,
+            "final": false,
+            "with": {
+              "to": "purchasing",
+              "text": "arrived"
+            }
+          },
+          {
+            "line": "sha256:737dc9a631f3f40081df4159b2c20c149bdcf283ff71ddc151b7820714c35b46",
+            "name": "to_shelves",
+            "then": "memo",
+            "trace": {
+              "condition": {
+                "line": {
+                  "gist": "done",
+                  "payload": {
+                    "step": "sort"
+                  }
+                }
+              },
+              "holds": false,
+              "check": {
+                "gist": "done",
+                "payload": {
+                  "step": "sort"
+                }
+              }
+            },
+            "met": false,
+            "final": false,
+            "with": {
+              "assignTo": "cneri",
+              "text": "Put on shelves, aisle 4"
+            }
+          },
+          {
+            "line": "sha256:7fffb4ca9ca2e6d2266cefa25e5c245a38970bf60ac9f46fe88220f78172f8a7",
+            "name": "to_sort",
+            "then": "memo",
+            "trace": {
+              "condition": {
+                "line": {
+                  "gist": "done",
+                  "payload": {
+                    "step": "unload"
+                  }
+                }
+              },
+              "holds": false,
+              "check": {
+                "gist": "done",
+                "payload": {
+                  "step": "unload"
+                }
+              }
+            },
+            "met": false,
+            "final": false,
+            "with": {
+              "assignTo": {
+                "$value": "sorter"
+              },
+              "text": "Sort by aisle"
+            }
+          }
+        ],
+        "denunciations": [],
+        "settled": true
+      }
+    },
+    "second-assignee": {
+      "outcomes": [
+        {
+          "added": [
+            "sha256:6fdb0eb7ac0ea959fcc089e06e861edd69a734802e1a620b2739efdd9334d4da",
+            "sha256:9a671e2d2e79e65d3e253a6b1b90c071101a2a7cdbff38a4ecae0f2ef2a0cfc7",
+            "sha256:ddcb6bc38828f99faf006ed4ff9fc2b46029866bf88ebfd0eda72a0abf39e226"
+          ]
+        },
+        {
+          "added": [
+            "sha256:69d7f526a4617c7c3fb1d79186b9158d0777406bf4d33976026040bf34578c93",
+            "sha256:ca1d4b7b608e4dc58cc6bb56ebd63f06060ba0196d509c885729d7eaf6f7ce26"
+          ]
+        },
+        {
+          "added": [
+            "sha256:098728f45000e7d357d1f39f075db192fa7d936b9154ee43cb559ec885235738"
+          ]
+        },
+        {
+          "added": [
+            "sha256:2cca1761ee00b16185c3e9d4273ab8dd177e0efa7efe03592740027d21ff3266",
+            "sha256:fd1a6464502287bc73f1f1f55e0f53fc712163370117cfd6a069f51eae84a848",
+            "sha256:aad5086ac24e4fa72acdc19e6133d8eaca899cd67812a4373f8480e2ddcc88b8",
+            "sha256:6e7ff881c7d04f297b30c98422150e37a6ae5d47166de790f98a5b61a0458307"
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "id": "sha256:6fdb0eb7ac0ea959fcc089e06e861edd69a734802e1a620b2739efdd9334d4da",
+          "previous": null,
+          "gist": "open",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "name": "Arrivo Bianchi · DDT 5120",
+            "team": [
+              "mrossi"
+            ]
+          },
+          "thread": {
+            "nonce": "0123456789abcdef0123456789abcdef",
+            "schema": "warehouse-arrival",
+            "version": 1
+          }
+        },
+        {
+          "id": "sha256:9a671e2d2e79e65d3e253a6b1b90c071101a2a7cdbff38a4ecae0f2ef2a0cfc7",
+          "previous": "sha256:6fdb0eb7ac0ea959fcc089e06e861edd69a734802e1a620b2739efdd9334d4da",
+          "gist": "metadata_set",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "name",
+            "value": "Arrivo Bianchi · DDT 5120"
+          }
+        },
+        {
+          "id": "sha256:ddcb6bc38828f99faf006ed4ff9fc2b46029866bf88ebfd0eda72a0abf39e226",
+          "previous": "sha256:9a671e2d2e79e65d3e253a6b1b90c071101a2a7cdbff38a4ecae0f2ef2a0cfc7",
+          "gist": "assigned",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "team",
+            "member": "mrossi",
+            "line": "sha256:6fdb0eb7ac0ea959fcc089e06e861edd69a734802e1a620b2739efdd9334d4da"
+          }
+        },
+        {
+          "id": "sha256:69d7f526a4617c7c3fb1d79186b9158d0777406bf4d33976026040bf34578c93",
+          "previous": "sha256:ddcb6bc38828f99faf006ed4ff9fc2b46029866bf88ebfd0eda72a0abf39e226",
+          "gist": "memo",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "assignTo": [
+              "lbianchi",
+              {
+                "$value": "legal"
+              }
+            ],
+            "text": "Check the contract with legal"
+          }
+        },
+        {
+          "id": "sha256:ca1d4b7b608e4dc58cc6bb56ebd63f06060ba0196d509c885729d7eaf6f7ce26",
+          "previous": "sha256:69d7f526a4617c7c3fb1d79186b9158d0777406bf4d33976026040bf34578c93",
+          "gist": "assigned",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "team",
+            "member": "lbianchi",
+            "line": "sha256:69d7f526a4617c7c3fb1d79186b9158d0777406bf4d33976026040bf34578c93"
+          }
+        },
+        {
+          "id": "sha256:098728f45000e7d357d1f39f075db192fa7d936b9154ee43cb559ec885235738",
+          "previous": "sha256:ca1d4b7b608e4dc58cc6bb56ebd63f06060ba0196d509c885729d7eaf6f7ce26",
+          "gist": "set_goal",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "name": "ready",
+            "when": {
+              "has": {
+                "$value": "legal"
+              }
+            },
+            "then": "notice",
+            "with": {
+              "to": "purchasing",
+              "text": "contract checked"
+            }
+          }
+        },
+        {
+          "id": "sha256:2cca1761ee00b16185c3e9d4273ab8dd177e0efa7efe03592740027d21ff3266",
+          "previous": "sha256:098728f45000e7d357d1f39f075db192fa7d936b9154ee43cb559ec885235738",
+          "gist": "fill",
+          "writer": "user::lbianchi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "legal",
+            "value": "cneri"
+          }
+        },
+        {
+          "id": "sha256:fd1a6464502287bc73f1f1f55e0f53fc712163370117cfd6a069f51eae84a848",
+          "previous": "sha256:2cca1761ee00b16185c3e9d4273ab8dd177e0efa7efe03592740027d21ff3266",
+          "gist": "notice",
+          "writer": "goal::sha256:098728f45000e7d357d1f39f075db192fa7d936b9154ee43cb559ec885235738",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "to": "purchasing",
+            "text": "contract checked"
+          }
+        },
+        {
+          "id": "sha256:aad5086ac24e4fa72acdc19e6133d8eaca899cd67812a4373f8480e2ddcc88b8",
+          "previous": "sha256:fd1a6464502287bc73f1f1f55e0f53fc712163370117cfd6a069f51eae84a848",
+          "gist": "metadata_set",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "legal",
+            "value": "cneri"
+          }
+        },
+        {
+          "id": "sha256:6e7ff881c7d04f297b30c98422150e37a6ae5d47166de790f98a5b61a0458307",
+          "previous": "sha256:aad5086ac24e4fa72acdc19e6133d8eaca899cd67812a4373f8480e2ddcc88b8",
+          "gist": "assigned",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "team",
+            "member": "cneri",
+            "line": "sha256:69d7f526a4617c7c3fb1d79186b9158d0777406bf4d33976026040bf34578c93"
+          }
+        }
+      ],
+      "handles": {
+        "value": {
+          "name": "Arrivo Bianchi · DDT 5120",
+          "legal": "cneri"
+        },
+        "set": {
+          "team": [
+            "cneri",
+            "lbianchi",
+            "mrossi"
+          ]
+        }
+      },
+      "reading": {
+        "inForce": [
+          "sha256:6fdb0eb7ac0ea959fcc089e06e861edd69a734802e1a620b2739efdd9334d4da",
+          "sha256:9a671e2d2e79e65d3e253a6b1b90c071101a2a7cdbff38a4ecae0f2ef2a0cfc7",
+          "sha256:ddcb6bc38828f99faf006ed4ff9fc2b46029866bf88ebfd0eda72a0abf39e226",
+          "sha256:69d7f526a4617c7c3fb1d79186b9158d0777406bf4d33976026040bf34578c93",
+          "sha256:ca1d4b7b608e4dc58cc6bb56ebd63f06060ba0196d509c885729d7eaf6f7ce26",
+          "sha256:098728f45000e7d357d1f39f075db192fa7d936b9154ee43cb559ec885235738",
+          "sha256:2cca1761ee00b16185c3e9d4273ab8dd177e0efa7efe03592740027d21ff3266",
+          "sha256:fd1a6464502287bc73f1f1f55e0f53fc712163370117cfd6a069f51eae84a848",
+          "sha256:aad5086ac24e4fa72acdc19e6133d8eaca899cd67812a4373f8480e2ddcc88b8",
+          "sha256:6e7ff881c7d04f297b30c98422150e37a6ae5d47166de790f98a5b61a0458307"
+        ],
+        "revoked": [],
+        "expected": {
+          "value": {
+            "legal": "cneri",
+            "name": "Arrivo Bianchi · DDT 5120"
+          },
+          "set": {
+            "team": [
+              "cneri",
+              "lbianchi",
+              "mrossi"
+            ]
+          }
+        },
+        "holes": [],
+        "goals": [
+          {
+            "line": "sha256:098728f45000e7d357d1f39f075db192fa7d936b9154ee43cb559ec885235738",
+            "name": "ready",
+            "then": "notice",
+            "trace": {
+              "condition": {
+                "has": {
+                  "$value": "legal"
+                }
+              },
+              "holds": true
+            },
+            "met": true,
+            "final": false,
+            "with": {
+              "to": "purchasing",
+              "text": "contract checked"
+            },
+            "outcome": "sha256:fd1a6464502287bc73f1f1f55e0f53fc712163370117cfd6a069f51eae84a848"
+          }
+        ],
+        "denunciations": [],
+        "settled": true
+      }
+    },
+    "late-and-short": {
+      "outcomes": [
+        {
+          "added": [
+            "sha256:95b2411d7aff2a11990155fd7a3dde05b4d0a0453c33d53903e6f8eacb75850f",
+            "sha256:83861f03b632cc77f1bdd31646276ffbd5730e3845e244869212fce35c7b9cbf",
+            "sha256:bb35bf5fa84825fc375df09adf7b59a0ce416ff7217feff00ba48326a5816f7c",
+            "sha256:55efa12a010929b944344ce0f4c1954eb10368b39438e792219582a904642ce6",
+            "sha256:8d5166b7578c94c10e24f80f8ed09306f0e04da7838709bd307d8510205256c3",
+            "sha256:566b95553ff53616b7521bbc25a016e6647315968e2f5bb6879d106e0bc126ab"
+          ]
+        },
+        {
+          "added": [
+            "sha256:304e051608cc8a301f4ff2250e40c4f580338aa270248ddbfcecfc5c05f8d36f"
+          ]
+        },
+        {
+          "added": [
+            "sha256:30f2875eb03f493d2c141039d24e1a0b89605c86dab50f54e8be23f64b6576eb"
+          ]
+        },
+        {
+          "added": [
+            "sha256:daed3955d59f44a59e6aa82234651da100f15ce5a7cb22a6fb0b83ed61199019",
+            "sha256:af07be6153f5761aa03821b28697e93d8bab57022d94a49ae05b59d33e355969",
+            "sha256:fbe5ac2fec2de84a165f49a380260f34f9aedc445ac83da2bb9f69e916fb3011",
+            "sha256:4d0f46dafbf9a874763c7bb8c884d188378c7f4edee8b8d866892ea5e054500c",
+            "sha256:568be5af5db8e90c4fb9a2ef7753f52380f8fa37c38d63b7d3bcd6d793f84206"
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "id": "sha256:95b2411d7aff2a11990155fd7a3dde05b4d0a0453c33d53903e6f8eacb75850f",
+          "previous": null,
+          "gist": "open",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "name": "Arrivo Bianchi · DDT 5302",
+            "team": [
+              "mrossi",
+              "lbianchi"
+            ],
+            "announced": "2026-10-05",
+            "pallets": 12
+          },
+          "thread": {
+            "nonce": "0123456789abcdef0123456789abcdef",
+            "schema": "warehouse-arrival",
+            "version": 1
+          }
+        },
+        {
+          "id": "sha256:83861f03b632cc77f1bdd31646276ffbd5730e3845e244869212fce35c7b9cbf",
+          "previous": "sha256:95b2411d7aff2a11990155fd7a3dde05b4d0a0453c33d53903e6f8eacb75850f",
+          "gist": "metadata_set",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "announced",
+            "value": "2026-10-05"
+          }
+        },
+        {
+          "id": "sha256:bb35bf5fa84825fc375df09adf7b59a0ce416ff7217feff00ba48326a5816f7c",
+          "previous": "sha256:83861f03b632cc77f1bdd31646276ffbd5730e3845e244869212fce35c7b9cbf",
+          "gist": "metadata_set",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "name",
+            "value": "Arrivo Bianchi · DDT 5302"
+          }
+        },
+        {
+          "id": "sha256:55efa12a010929b944344ce0f4c1954eb10368b39438e792219582a904642ce6",
+          "previous": "sha256:bb35bf5fa84825fc375df09adf7b59a0ce416ff7217feff00ba48326a5816f7c",
+          "gist": "metadata_set",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "pallets",
+            "value": 12
+          }
+        },
+        {
+          "id": "sha256:8d5166b7578c94c10e24f80f8ed09306f0e04da7838709bd307d8510205256c3",
+          "previous": "sha256:55efa12a010929b944344ce0f4c1954eb10368b39438e792219582a904642ce6",
+          "gist": "assigned",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "team",
+            "member": "lbianchi",
+            "line": "sha256:95b2411d7aff2a11990155fd7a3dde05b4d0a0453c33d53903e6f8eacb75850f"
+          }
+        },
+        {
+          "id": "sha256:566b95553ff53616b7521bbc25a016e6647315968e2f5bb6879d106e0bc126ab",
+          "previous": "sha256:8d5166b7578c94c10e24f80f8ed09306f0e04da7838709bd307d8510205256c3",
+          "gist": "assigned",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "team",
+            "member": "mrossi",
+            "line": "sha256:95b2411d7aff2a11990155fd7a3dde05b4d0a0453c33d53903e6f8eacb75850f"
+          }
+        },
+        {
+          "id": "sha256:304e051608cc8a301f4ff2250e40c4f580338aa270248ddbfcecfc5c05f8d36f",
+          "previous": "sha256:566b95553ff53616b7521bbc25a016e6647315968e2f5bb6879d106e0bc126ab",
+          "gist": "set_goal",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "name": "late",
+            "when": {
+              "guard": "late"
+            },
+            "then": "notice",
+            "with": {
+              "to": "purchasing",
+              "text": "arrived late"
+            }
+          }
+        },
+        {
+          "id": "sha256:30f2875eb03f493d2c141039d24e1a0b89605c86dab50f54e8be23f64b6576eb",
+          "previous": "sha256:304e051608cc8a301f4ff2250e40c4f580338aa270248ddbfcecfc5c05f8d36f",
+          "gist": "set_goal",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "name": "short",
+            "when": {
+              "guard": "short"
+            },
+            "then": "memo",
+            "with": {
+              "assignTo": "lbianchi",
+              "text": "Count the pallets again"
+            }
+          }
+        },
+        {
+          "id": "sha256:daed3955d59f44a59e6aa82234651da100f15ce5a7cb22a6fb0b83ed61199019",
+          "previous": "sha256:30f2875eb03f493d2c141039d24e1a0b89605c86dab50f54e8be23f64b6576eb",
+          "gist": "arrival_scanned",
+          "writer": "system::dock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "ddt": 5302,
+            "pallets": 10,
+            "date": "2026-10-08"
+          }
+        },
+        {
+          "id": "sha256:af07be6153f5761aa03821b28697e93d8bab57022d94a49ae05b59d33e355969",
+          "previous": "sha256:daed3955d59f44a59e6aa82234651da100f15ce5a7cb22a6fb0b83ed61199019",
+          "gist": "notice",
+          "writer": "goal::sha256:304e051608cc8a301f4ff2250e40c4f580338aa270248ddbfcecfc5c05f8d36f",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "to": "purchasing",
+            "text": "arrived late"
+          }
+        },
+        {
+          "id": "sha256:fbe5ac2fec2de84a165f49a380260f34f9aedc445ac83da2bb9f69e916fb3011",
+          "previous": "sha256:af07be6153f5761aa03821b28697e93d8bab57022d94a49ae05b59d33e355969",
+          "gist": "metadata_set",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "arrived",
+            "value": "2026-10-08"
+          }
+        },
+        {
+          "id": "sha256:4d0f46dafbf9a874763c7bb8c884d188378c7f4edee8b8d866892ea5e054500c",
+          "previous": "sha256:fbe5ac2fec2de84a165f49a380260f34f9aedc445ac83da2bb9f69e916fb3011",
+          "gist": "metadata_set",
+          "writer": "system::warehouse",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "counted",
+            "value": 10
+          }
+        },
+        {
+          "id": "sha256:568be5af5db8e90c4fb9a2ef7753f52380f8fa37c38d63b7d3bcd6d793f84206",
+          "previous": "sha256:4d0f46dafbf9a874763c7bb8c884d188378c7f4edee8b8d866892ea5e054500c",
+          "gist": "memo",
+          "writer": "goal::sha256:30f2875eb03f493d2c141039d24e1a0b89605c86dab50f54e8be23f64b6576eb",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "assignTo": "lbianchi",
+            "text": "Count the pallets again"
+          }
+        }
+      ],
+      "handles": {
+        "value": {
+          "announced": "2026-10-05",
+          "name": "Arrivo Bianchi · DDT 5302",
+          "pallets": 12,
+          "arrived": "2026-10-08",
+          "counted": 10
+        },
+        "set": {
+          "team": [
+            "lbianchi",
+            "mrossi"
+          ]
+        }
+      },
+      "reading": {
+        "inForce": [
+          "sha256:95b2411d7aff2a11990155fd7a3dde05b4d0a0453c33d53903e6f8eacb75850f",
+          "sha256:83861f03b632cc77f1bdd31646276ffbd5730e3845e244869212fce35c7b9cbf",
+          "sha256:bb35bf5fa84825fc375df09adf7b59a0ce416ff7217feff00ba48326a5816f7c",
+          "sha256:55efa12a010929b944344ce0f4c1954eb10368b39438e792219582a904642ce6",
+          "sha256:8d5166b7578c94c10e24f80f8ed09306f0e04da7838709bd307d8510205256c3",
+          "sha256:566b95553ff53616b7521bbc25a016e6647315968e2f5bb6879d106e0bc126ab",
+          "sha256:304e051608cc8a301f4ff2250e40c4f580338aa270248ddbfcecfc5c05f8d36f",
+          "sha256:30f2875eb03f493d2c141039d24e1a0b89605c86dab50f54e8be23f64b6576eb",
+          "sha256:daed3955d59f44a59e6aa82234651da100f15ce5a7cb22a6fb0b83ed61199019",
+          "sha256:af07be6153f5761aa03821b28697e93d8bab57022d94a49ae05b59d33e355969",
+          "sha256:fbe5ac2fec2de84a165f49a380260f34f9aedc445ac83da2bb9f69e916fb3011",
+          "sha256:4d0f46dafbf9a874763c7bb8c884d188378c7f4edee8b8d866892ea5e054500c",
+          "sha256:568be5af5db8e90c4fb9a2ef7753f52380f8fa37c38d63b7d3bcd6d793f84206"
+        ],
+        "revoked": [],
+        "expected": {
+          "value": {
+            "announced": "2026-10-05",
+            "arrived": "2026-10-08",
+            "counted": 10,
+            "name": "Arrivo Bianchi · DDT 5302",
+            "pallets": 12
+          },
+          "set": {
+            "team": [
+              "lbianchi",
+              "mrossi"
+            ]
+          }
+        },
+        "holes": [],
+        "goals": [
+          {
+            "line": "sha256:304e051608cc8a301f4ff2250e40c4f580338aa270248ddbfcecfc5c05f8d36f",
+            "name": "late",
+            "then": "notice",
+            "trace": {
+              "condition": {
+                "guard": "late"
+              },
+              "holds": true,
+              "children": [
+                {
+                  "condition": {
+                    "after": [
+                      {
+                        "$value": "arrived"
+                      },
+                      {
+                        "$value": "announced"
+                      }
+                    ],
+                    "days": 2
+                  },
+                  "holds": true
+                }
+              ]
+            },
+            "met": true,
+            "final": false,
+            "with": {
+              "to": "purchasing",
+              "text": "arrived late"
+            },
+            "outcome": "sha256:af07be6153f5761aa03821b28697e93d8bab57022d94a49ae05b59d33e355969"
+          },
+          {
+            "line": "sha256:30f2875eb03f493d2c141039d24e1a0b89605c86dab50f54e8be23f64b6576eb",
+            "name": "short",
+            "then": "memo",
+            "trace": {
+              "condition": {
+                "guard": "short"
+              },
+              "holds": true,
+              "children": [
+                {
+                  "condition": {
+                    "less": [
+                      {
+                        "$value": "counted"
+                      },
+                      {
+                        "$value": "pallets"
+                      }
+                    ]
+                  },
+                  "holds": true
+                }
+              ]
+            },
+            "met": true,
+            "final": false,
+            "with": {
+              "assignTo": "lbianchi",
+              "text": "Count the pallets again"
+            },
+            "outcome": "sha256:568be5af5db8e90c4fb9a2ef7753f52380f8fa37c38d63b7d3bcd6d793f84206"
+          }
+        ],
+        "denunciations": [],
+        "settled": true
+      }
+    }
+  }
+}

@@ -1,0 +1,1251 @@
+{
+  "now": "2026-10-03T10:00:00.000Z",
+  "nonce": "0123456789abcdef0123456789abcdef",
+  "scenarios": {
+    "first": {
+      "outcomes": [
+        {
+          "added": [
+            "sha256:a714d424fd9cffafffb78461cf6e5fd672bed648190cc53870d7faa91291ac5f",
+            "sha256:96829c98f693228f00f87f6e3901b541740893b5fc96cf10c78ae482f96e9759",
+            "sha256:65aceddbfc375d898dd456336dd871e8ddcb6dfebda4d2c223a227353ad34426",
+            "sha256:5e6818cea5c8f172285f137941ce836698018ddd32ed831f995674c10e380e00"
+          ]
+        },
+        {
+          "added": [
+            "sha256:2173ea30a00ce15f0d639b12149aa212e332524eda669ee91c18429b32319396",
+            "sha256:0fff95141e6b31712179f9af8673e2a22e4cc51d550095ec2fbe5ddc856d2191"
+          ]
+        },
+        {
+          "added": [
+            "sha256:a8eac8396fd0a9454dfdbb0f3611de2b3c373d6139af73472449a93dbfd53537",
+            "sha256:814b2fa735770be6187c51d68a9086a788a867d1f7cddc7359dd8b09663f24f3",
+            "sha256:e4ee5a0257ae8fee8e93db9a8fcb11182996da0309db802dbe6c66e1edd66593"
+          ]
+        },
+        {
+          "added": [
+            "sha256:d88558d729680ff1a45bf4282246c3e908a9d99c7fe295f3117875a8a0c58efe"
+          ]
+        },
+        {
+          "added": [
+            "sha256:9482024ddf240f2ee8533a3b9000f73b8b2701160043292df51d7f8cf90ea7b6",
+            "sha256:e8723250370a7ecaaa13f63f0d11c5f5f2cca53df85dd0e9b9c58fd1784251e4"
+          ]
+        },
+        {
+          "added": [
+            "sha256:c645a18d43a5c1421142bfb04560160d52eca1e0b444c2d3814ef9a3108e2d81",
+            "sha256:12017d0c5f0520234e7b615e51b4c7c795f5289797a8dfbbdf28182c27611a38"
+          ]
+        },
+        {
+          "added": [
+            "sha256:71918e0a69d17b4e5956d0ed726abf895993d394079d5f8549872e8045000383",
+            "sha256:67c78781712a4a2054c256fef8c90c43de3dafbd7df56a08ab5d1934f06ce26e"
+          ]
+        },
+        {
+          "added": [
+            "sha256:876b77171285d6e46d0f90f01981e0a08e2dd6e10c1e171ee7cdb010004ba72b",
+            "sha256:e1b2d74f7be41c009437f47cf5aabafd27da1f5dd4908ac65a7699790ff01da1",
+            "sha256:eca3f061aec48c3474c97d77dfc44678192b6cbab4a2a50d2a4ecb792cd506a2"
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "id": "sha256:a714d424fd9cffafffb78461cf6e5fd672bed648190cc53870d7faa91291ac5f",
+          "previous": null,
+          "gist": "create",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "name": "Richiesta parere",
+            "assignTo": [
+              "mrossi"
+            ]
+          },
+          "thread": {
+            "nonce": "0123456789abcdef0123456789abcdef",
+            "schema": "sibar-activity",
+            "version": 1
+          }
+        },
+        {
+          "id": "sha256:96829c98f693228f00f87f6e3901b541740893b5fc96cf10c78ae482f96e9759",
+          "previous": "sha256:a714d424fd9cffafffb78461cf6e5fd672bed648190cc53870d7faa91291ac5f",
+          "gist": "metadata_set",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "name",
+            "value": "Richiesta parere"
+          }
+        },
+        {
+          "id": "sha256:65aceddbfc375d898dd456336dd871e8ddcb6dfebda4d2c223a227353ad34426",
+          "previous": "sha256:96829c98f693228f00f87f6e3901b541740893b5fc96cf10c78ae482f96e9759",
+          "gist": "metadata_set",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "status",
+            "value": "open"
+          }
+        },
+        {
+          "id": "sha256:5e6818cea5c8f172285f137941ce836698018ddd32ed831f995674c10e380e00",
+          "previous": "sha256:65aceddbfc375d898dd456336dd871e8ddcb6dfebda4d2c223a227353ad34426",
+          "gist": "assigned",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "assignees",
+            "member": "mrossi",
+            "line": "sha256:a714d424fd9cffafffb78461cf6e5fd672bed648190cc53870d7faa91291ac5f"
+          }
+        },
+        {
+          "id": "sha256:2173ea30a00ce15f0d639b12149aa212e332524eda669ee91c18429b32319396",
+          "previous": "sha256:5e6818cea5c8f172285f137941ce836698018ddd32ed831f995674c10e380e00",
+          "gist": "memo",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "text": "Serve un parere",
+            "assignTo": [
+              "lbianchi"
+            ]
+          }
+        },
+        {
+          "id": "sha256:0fff95141e6b31712179f9af8673e2a22e4cc51d550095ec2fbe5ddc856d2191",
+          "previous": "sha256:2173ea30a00ce15f0d639b12149aa212e332524eda669ee91c18429b32319396",
+          "gist": "assigned",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "assignees",
+            "member": "lbianchi",
+            "line": "sha256:2173ea30a00ce15f0d639b12149aa212e332524eda669ee91c18429b32319396"
+          }
+        },
+        {
+          "id": "sha256:a8eac8396fd0a9454dfdbb0f3611de2b3c373d6139af73472449a93dbfd53537",
+          "previous": "sha256:0fff95141e6b31712179f9af8673e2a22e4cc51d550095ec2fbe5ddc856d2191",
+          "gist": "doc_ref",
+          "writer": "user::lbianchi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "document": "34132412",
+            "direction": "outbound",
+            "about": "sha256:2173ea30a00ce15f0d639b12149aa212e332524eda669ee91c18429b32319396"
+          }
+        },
+        {
+          "id": "sha256:814b2fa735770be6187c51d68a9086a788a867d1f7cddc7359dd8b09663f24f3",
+          "previous": "sha256:a8eac8396fd0a9454dfdbb0f3611de2b3c373d6139af73472449a93dbfd53537",
+          "gist": "metadata_set",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "documents",
+            "value": [
+              "34132412"
+            ]
+          }
+        },
+        {
+          "id": "sha256:e4ee5a0257ae8fee8e93db9a8fcb11182996da0309db802dbe6c66e1edd66593",
+          "previous": "sha256:814b2fa735770be6187c51d68a9086a788a867d1f7cddc7359dd8b09663f24f3",
+          "gist": "metadata_set",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "documents_out",
+            "value": [
+              "34132412"
+            ]
+          }
+        },
+        {
+          "id": "sha256:d88558d729680ff1a45bf4282246c3e908a9d99c7fe295f3117875a8a0c58efe",
+          "previous": "sha256:e4ee5a0257ae8fee8e93db9a8fcb11182996da0309db802dbe6c66e1edd66593",
+          "gist": "set_goal",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "name": "done",
+            "then": "closed",
+            "when": {
+              "all": [
+                {
+                  "line": {
+                    "gist": "got_it",
+                    "writer": "user::lbianchi",
+                    "payload": {
+                      "about": "sha256:2173ea30a00ce15f0d639b12149aa212e332524eda669ee91c18429b32319396"
+                    }
+                  }
+                },
+                {
+                  "line": {
+                    "gist": "doc_signed",
+                    "kin": "system",
+                    "payload": {
+                      "document": "34132412"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "sha256:9482024ddf240f2ee8533a3b9000f73b8b2701160043292df51d7f8cf90ea7b6",
+          "previous": "sha256:d88558d729680ff1a45bf4282246c3e908a9d99c7fe295f3117875a8a0c58efe",
+          "gist": "got_it",
+          "writer": "user::lbianchi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "about": "sha256:2173ea30a00ce15f0d639b12149aa212e332524eda669ee91c18429b32319396"
+          }
+        },
+        {
+          "id": "sha256:e8723250370a7ecaaa13f63f0d11c5f5f2cca53df85dd0e9b9c58fd1784251e4",
+          "previous": "sha256:9482024ddf240f2ee8533a3b9000f73b8b2701160043292df51d7f8cf90ea7b6",
+          "gist": "metadata_set",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "acknowledged",
+            "value": "sha256:2173ea30a00ce15f0d639b12149aa212e332524eda669ee91c18429b32319396"
+          }
+        },
+        {
+          "id": "sha256:c645a18d43a5c1421142bfb04560160d52eca1e0b444c2d3814ef9a3108e2d81",
+          "previous": "sha256:e8723250370a7ecaaa13f63f0d11c5f5f2cca53df85dd0e9b9c58fd1784251e4",
+          "gist": "quit",
+          "writer": "user::lbianchi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {}
+        },
+        {
+          "id": "sha256:12017d0c5f0520234e7b615e51b4c7c795f5289797a8dfbbdf28182c27611a38",
+          "previous": "sha256:c645a18d43a5c1421142bfb04560160d52eca1e0b444c2d3814ef9a3108e2d81",
+          "gist": "unassigned",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "assignees",
+            "member": "lbianchi"
+          }
+        },
+        {
+          "id": "sha256:71918e0a69d17b4e5956d0ed726abf895993d394079d5f8549872e8045000383",
+          "previous": "sha256:12017d0c5f0520234e7b615e51b4c7c795f5289797a8dfbbdf28182c27611a38",
+          "gist": "memo",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "text": "Ancora una cosa",
+            "assignTo": [
+              "lbianchi"
+            ]
+          }
+        },
+        {
+          "id": "sha256:67c78781712a4a2054c256fef8c90c43de3dafbd7df56a08ab5d1934f06ce26e",
+          "previous": "sha256:71918e0a69d17b4e5956d0ed726abf895993d394079d5f8549872e8045000383",
+          "gist": "assigned",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "assignees",
+            "member": "lbianchi",
+            "line": "sha256:71918e0a69d17b4e5956d0ed726abf895993d394079d5f8549872e8045000383"
+          }
+        },
+        {
+          "id": "sha256:876b77171285d6e46d0f90f01981e0a08e2dd6e10c1e171ee7cdb010004ba72b",
+          "previous": "sha256:67c78781712a4a2054c256fef8c90c43de3dafbd7df56a08ab5d1934f06ce26e",
+          "gist": "doc_signed",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "document": "34132412",
+            "signedAt": "2026-09-30"
+          }
+        },
+        {
+          "id": "sha256:e1b2d74f7be41c009437f47cf5aabafd27da1f5dd4908ac65a7699790ff01da1",
+          "previous": "sha256:876b77171285d6e46d0f90f01981e0a08e2dd6e10c1e171ee7cdb010004ba72b",
+          "gist": "closed",
+          "writer": "goal::sha256:d88558d729680ff1a45bf4282246c3e908a9d99c7fe295f3117875a8a0c58efe",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {}
+        },
+        {
+          "id": "sha256:eca3f061aec48c3474c97d77dfc44678192b6cbab4a2a50d2a4ecb792cd506a2",
+          "previous": "sha256:e1b2d74f7be41c009437f47cf5aabafd27da1f5dd4908ac65a7699790ff01da1",
+          "gist": "metadata_set",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "status",
+            "value": "closed"
+          }
+        }
+      ],
+      "handles": {
+        "value": {
+          "name": "Richiesta parere",
+          "status": "closed",
+          "documents": [
+            "34132412"
+          ],
+          "documents_out": [
+            "34132412"
+          ],
+          "acknowledged": "sha256:2173ea30a00ce15f0d639b12149aa212e332524eda669ee91c18429b32319396"
+        },
+        "set": {
+          "assignees": [
+            "lbianchi",
+            "mrossi"
+          ]
+        }
+      },
+      "reading": {
+        "inForce": [
+          "sha256:a714d424fd9cffafffb78461cf6e5fd672bed648190cc53870d7faa91291ac5f",
+          "sha256:96829c98f693228f00f87f6e3901b541740893b5fc96cf10c78ae482f96e9759",
+          "sha256:65aceddbfc375d898dd456336dd871e8ddcb6dfebda4d2c223a227353ad34426",
+          "sha256:5e6818cea5c8f172285f137941ce836698018ddd32ed831f995674c10e380e00",
+          "sha256:2173ea30a00ce15f0d639b12149aa212e332524eda669ee91c18429b32319396",
+          "sha256:0fff95141e6b31712179f9af8673e2a22e4cc51d550095ec2fbe5ddc856d2191",
+          "sha256:a8eac8396fd0a9454dfdbb0f3611de2b3c373d6139af73472449a93dbfd53537",
+          "sha256:814b2fa735770be6187c51d68a9086a788a867d1f7cddc7359dd8b09663f24f3",
+          "sha256:e4ee5a0257ae8fee8e93db9a8fcb11182996da0309db802dbe6c66e1edd66593",
+          "sha256:d88558d729680ff1a45bf4282246c3e908a9d99c7fe295f3117875a8a0c58efe",
+          "sha256:9482024ddf240f2ee8533a3b9000f73b8b2701160043292df51d7f8cf90ea7b6",
+          "sha256:e8723250370a7ecaaa13f63f0d11c5f5f2cca53df85dd0e9b9c58fd1784251e4",
+          "sha256:c645a18d43a5c1421142bfb04560160d52eca1e0b444c2d3814ef9a3108e2d81",
+          "sha256:12017d0c5f0520234e7b615e51b4c7c795f5289797a8dfbbdf28182c27611a38",
+          "sha256:71918e0a69d17b4e5956d0ed726abf895993d394079d5f8549872e8045000383",
+          "sha256:67c78781712a4a2054c256fef8c90c43de3dafbd7df56a08ab5d1934f06ce26e",
+          "sha256:876b77171285d6e46d0f90f01981e0a08e2dd6e10c1e171ee7cdb010004ba72b",
+          "sha256:e1b2d74f7be41c009437f47cf5aabafd27da1f5dd4908ac65a7699790ff01da1",
+          "sha256:eca3f061aec48c3474c97d77dfc44678192b6cbab4a2a50d2a4ecb792cd506a2"
+        ],
+        "revoked": [],
+        "expected": {
+          "value": {
+            "acknowledged": "sha256:2173ea30a00ce15f0d639b12149aa212e332524eda669ee91c18429b32319396",
+            "documents": [
+              "34132412"
+            ],
+            "documents_out": [
+              "34132412"
+            ],
+            "name": "Richiesta parere",
+            "status": "closed"
+          },
+          "set": {
+            "assignees": [
+              "lbianchi",
+              "mrossi"
+            ]
+          }
+        },
+        "holes": [],
+        "goals": [
+          {
+            "line": "sha256:d88558d729680ff1a45bf4282246c3e908a9d99c7fe295f3117875a8a0c58efe",
+            "name": "done",
+            "then": "closed",
+            "trace": {
+              "condition": {
+                "all": [
+                  {
+                    "line": {
+                      "gist": "got_it",
+                      "writer": "user::lbianchi",
+                      "payload": {
+                        "about": "sha256:2173ea30a00ce15f0d639b12149aa212e332524eda669ee91c18429b32319396"
+                      }
+                    }
+                  },
+                  {
+                    "line": {
+                      "gist": "doc_signed",
+                      "kin": "system",
+                      "payload": {
+                        "document": "34132412"
+                      }
+                    }
+                  }
+                ]
+              },
+              "holds": true,
+              "children": [
+                {
+                  "condition": {
+                    "line": {
+                      "gist": "got_it",
+                      "writer": "user::lbianchi",
+                      "payload": {
+                        "about": "sha256:2173ea30a00ce15f0d639b12149aa212e332524eda669ee91c18429b32319396"
+                      }
+                    }
+                  },
+                  "holds": true,
+                  "check": {
+                    "gist": "got_it",
+                    "writer": "user::lbianchi",
+                    "payload": {
+                      "about": "sha256:2173ea30a00ce15f0d639b12149aa212e332524eda669ee91c18429b32319396"
+                    }
+                  },
+                  "foundIn": "sha256:9482024ddf240f2ee8533a3b9000f73b8b2701160043292df51d7f8cf90ea7b6"
+                },
+                {
+                  "condition": {
+                    "line": {
+                      "gist": "doc_signed",
+                      "kin": "system",
+                      "payload": {
+                        "document": "34132412"
+                      }
+                    }
+                  },
+                  "holds": true,
+                  "check": {
+                    "gist": "doc_signed",
+                    "kin": "system",
+                    "payload": {
+                      "document": "34132412"
+                    }
+                  },
+                  "foundIn": "sha256:876b77171285d6e46d0f90f01981e0a08e2dd6e10c1e171ee7cdb010004ba72b"
+                }
+              ]
+            },
+            "met": true,
+            "final": false,
+            "outcome": "sha256:e1b2d74f7be41c009437f47cf5aabafd27da1f5dd4908ac65a7699790ff01da1"
+          }
+        ],
+        "denunciations": [],
+        "settled": true
+      }
+    },
+    "opinion": {
+      "outcomes": [
+        {
+          "added": [
+            "sha256:ce6d98259cb6b5724dbaf7558a238fa14032e2fda0106ad20c77b00569f9a614",
+            "sha256:4798bc2f4641a563d203b0d3c29cee3af41658b4dbfd55024f91b5fd04dbce94",
+            "sha256:32477af4877b1beeee134eab47b4a5a9f3b327763355d2839f98b1b14801ee5c",
+            "sha256:ae62b2661daea8daaea3d98d22dde626d85c70e660eec6209975c24a444fe4f5"
+          ]
+        },
+        {
+          "added": [
+            "sha256:71dbb27b2f0cf5ce9b6fff19af5964b9a39fce12531d69a94ab27c2effbb22f1",
+            "sha256:5758deea38cc3bd0b8ac36b65c0c18c3cd1090c521c8a96f88ff698be0c56d23"
+          ]
+        },
+        {
+          "added": [
+            "sha256:2cc405bb3ef030293ef597e22e932a55858fc31966b5d2d46e853ab25ffc6563",
+            "sha256:ede18c6dfc40b0711c5c1940c1f5cda39f634554e2b025adf03f65ee91507aa4",
+            "sha256:706bebfa3d39bf1b083fe2abd8449c9ee180d6b1422b988ebb8b50873ad069c9"
+          ]
+        },
+        {
+          "added": [
+            "sha256:7460b35db16b8e93e918851a30456001b4e129616775bdabe88a7da56d5496ba"
+          ]
+        },
+        {
+          "added": [
+            "sha256:3ef9a25ff4e4bda8e4e5162950d6890b93f0fc06c24609c9de11421557bbb5b4",
+            "sha256:81804aafb92b2d8b7bbe05b92cba8e052072d770136486c04eb9cdbb2ad984d8",
+            "sha256:22cf5817448b4f576f5f4b3a46f45e440ddcc1b3441b85de36005751ec1c57c4"
+          ]
+        },
+        {
+          "added": [
+            "sha256:61ff277c2ebc3aed4824dfba8c752bca9643d121b0f6a75aea9d008540e8674e"
+          ]
+        },
+        {
+          "added": [
+            "sha256:75866b94641193f6dec2463f87ae7fda7b126ded501db37f1b5cd282e19ddc7a",
+            "sha256:5f67fce1a745b1be7af36620f1103a3813f2644b9cd696e166a45b87cccd6e42",
+            "sha256:e6c27e78a429f6f6c538ad4d52371dd67111ce3400023caf51d9ef7d433b5d13"
+          ]
+        },
+        {
+          "added": [
+            "sha256:f64d84165f95614305e15839a4ba989a1c6b6460311c3afc85606b307b4124f1"
+          ]
+        },
+        {
+          "added": [
+            "sha256:f6f5139fd143deaca709e908affe51d270e1fe431944106aad0960816044b8a4",
+            "sha256:252d8cf9b5249c467f8c9a765761e3a50e5f7538c5946f486f9391e96f7c91f4",
+            "sha256:06a30db400d9921b54af51d10dd7e3454b51904e3301a97eb45d9430ff00d6aa",
+            "sha256:1361be73318ae13963dee7659c065ca8366441d629a36d24fd93adeac9455335"
+          ]
+        },
+        {
+          "added": [
+            "sha256:f580e9e0e11cd684f28a3be190c385086ff5976d00dc03ac89cad0e9fee59f91"
+          ]
+        },
+        {
+          "added": [
+            "sha256:aaf36f822369b3cf8dcba28f902b634edda44c594fe5afa1344253decd4ff106"
+          ]
+        },
+        {
+          "added": [
+            "sha256:2a7cd17504939a9c97fc674f157fadb9320afd7b9ffbfadbec6780d2baddbb0e"
+          ]
+        },
+        {
+          "added": [
+            "sha256:db525ba71144a8f1fc333e9a2553e81b5fc3a33888c0bdde47160c92c908dec0",
+            "sha256:25a5e0aed72e94e46bd8a9b88d7278e8f09a116b050a34617736187b123bd788",
+            "sha256:a253fb375800424154646c4fd21c7579b44742f0eed17dd4e0faab715e7aa88c"
+          ]
+        },
+        {
+          "added": [
+            "sha256:8c7af3f514cfc77ff6a7c41f5800efdda92a3fb32aced071e91b1214d566e838",
+            "sha256:64030a3da341d800e82a900ed555828dc5caaeb2d187237f14747988e142e922",
+            "sha256:4f4c234b132c18ed407167bf40a2e3cefe3ab03da35a8ac0679090262752c536",
+            "sha256:84fab9816910ad698f5e09026c70d357b0b7e0de43cc0b4b9c9cce4b59545bbe"
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "id": "sha256:ce6d98259cb6b5724dbaf7558a238fa14032e2fda0106ad20c77b00569f9a614",
+          "previous": null,
+          "gist": "create",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "name": "Parere sul contratto arredi",
+            "assignTo": [
+              "mrossi"
+            ]
+          },
+          "thread": {
+            "nonce": "0123456789abcdef0123456789abcdef",
+            "schema": "sibar-activity",
+            "version": 1
+          }
+        },
+        {
+          "id": "sha256:4798bc2f4641a563d203b0d3c29cee3af41658b4dbfd55024f91b5fd04dbce94",
+          "previous": "sha256:ce6d98259cb6b5724dbaf7558a238fa14032e2fda0106ad20c77b00569f9a614",
+          "gist": "metadata_set",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "name",
+            "value": "Parere sul contratto arredi"
+          }
+        },
+        {
+          "id": "sha256:32477af4877b1beeee134eab47b4a5a9f3b327763355d2839f98b1b14801ee5c",
+          "previous": "sha256:4798bc2f4641a563d203b0d3c29cee3af41658b4dbfd55024f91b5fd04dbce94",
+          "gist": "metadata_set",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "status",
+            "value": "open"
+          }
+        },
+        {
+          "id": "sha256:ae62b2661daea8daaea3d98d22dde626d85c70e660eec6209975c24a444fe4f5",
+          "previous": "sha256:32477af4877b1beeee134eab47b4a5a9f3b327763355d2839f98b1b14801ee5c",
+          "gist": "assigned",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "assignees",
+            "member": "mrossi",
+            "line": "sha256:ce6d98259cb6b5724dbaf7558a238fa14032e2fda0106ad20c77b00569f9a614"
+          }
+        },
+        {
+          "id": "sha256:71dbb27b2f0cf5ce9b6fff19af5964b9a39fce12531d69a94ab27c2effbb22f1",
+          "previous": "sha256:ae62b2661daea8daaea3d98d22dde626d85c70e660eec6209975c24a444fe4f5",
+          "gist": "memo",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "text": "Puoi preparare il parere sul contratto?",
+            "assignTo": [
+              "lbianchi"
+            ]
+          }
+        },
+        {
+          "id": "sha256:5758deea38cc3bd0b8ac36b65c0c18c3cd1090c521c8a96f88ff698be0c56d23",
+          "previous": "sha256:71dbb27b2f0cf5ce9b6fff19af5964b9a39fce12531d69a94ab27c2effbb22f1",
+          "gist": "assigned",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "assignees",
+            "member": "lbianchi",
+            "line": "sha256:71dbb27b2f0cf5ce9b6fff19af5964b9a39fce12531d69a94ab27c2effbb22f1"
+          }
+        },
+        {
+          "id": "sha256:2cc405bb3ef030293ef597e22e932a55858fc31966b5d2d46e853ab25ffc6563",
+          "previous": "sha256:5758deea38cc3bd0b8ac36b65c0c18c3cd1090c521c8a96f88ff698be0c56d23",
+          "gist": "doc_ref",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "document": "34132412",
+            "direction": "inbound",
+            "about": "sha256:71dbb27b2f0cf5ce9b6fff19af5964b9a39fce12531d69a94ab27c2effbb22f1",
+            "note": "Il contratto da esaminare."
+          }
+        },
+        {
+          "id": "sha256:ede18c6dfc40b0711c5c1940c1f5cda39f634554e2b025adf03f65ee91507aa4",
+          "previous": "sha256:2cc405bb3ef030293ef597e22e932a55858fc31966b5d2d46e853ab25ffc6563",
+          "gist": "metadata_set",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "documents",
+            "value": [
+              "34132412"
+            ]
+          }
+        },
+        {
+          "id": "sha256:706bebfa3d39bf1b083fe2abd8449c9ee180d6b1422b988ebb8b50873ad069c9",
+          "previous": "sha256:ede18c6dfc40b0711c5c1940c1f5cda39f634554e2b025adf03f65ee91507aa4",
+          "gist": "metadata_set",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "documents_in",
+            "value": [
+              "34132412"
+            ]
+          }
+        },
+        {
+          "id": "sha256:7460b35db16b8e93e918851a30456001b4e129616775bdabe88a7da56d5496ba",
+          "previous": "sha256:706bebfa3d39bf1b083fe2abd8449c9ee180d6b1422b988ebb8b50873ad069c9",
+          "gist": "doc_created",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "document": "34133265",
+            "subject": "Parere legale sul contratto arredi"
+          }
+        },
+        {
+          "id": "sha256:3ef9a25ff4e4bda8e4e5162950d6890b93f0fc06c24609c9de11421557bbb5b4",
+          "previous": "sha256:7460b35db16b8e93e918851a30456001b4e129616775bdabe88a7da56d5496ba",
+          "gist": "doc_ref",
+          "writer": "user::lbianchi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "document": "34133265",
+            "direction": "outbound",
+            "about": "sha256:71dbb27b2f0cf5ce9b6fff19af5964b9a39fce12531d69a94ab27c2effbb22f1"
+          }
+        },
+        {
+          "id": "sha256:81804aafb92b2d8b7bbe05b92cba8e052072d770136486c04eb9cdbb2ad984d8",
+          "previous": "sha256:3ef9a25ff4e4bda8e4e5162950d6890b93f0fc06c24609c9de11421557bbb5b4",
+          "gist": "metadata_set",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "documents",
+            "value": [
+              "34132412",
+              "34133265"
+            ]
+          }
+        },
+        {
+          "id": "sha256:22cf5817448b4f576f5f4b3a46f45e440ddcc1b3441b85de36005751ec1c57c4",
+          "previous": "sha256:81804aafb92b2d8b7bbe05b92cba8e052072d770136486c04eb9cdbb2ad984d8",
+          "gist": "metadata_set",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "documents_out",
+            "value": [
+              "34133265"
+            ]
+          }
+        },
+        {
+          "id": "sha256:61ff277c2ebc3aed4824dfba8c752bca9643d121b0f6a75aea9d008540e8674e",
+          "previous": "sha256:22cf5817448b4f576f5f4b3a46f45e440ddcc1b3441b85de36005751ec1c57c4",
+          "gist": "set_goal",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "name": "Firme",
+            "when": {
+              "all": [
+                {
+                  "line": {
+                    "gist": "doc_signed",
+                    "kin": "system",
+                    "payload": {
+                      "document": "34133265",
+                      "by": "lbianchi"
+                    }
+                  }
+                },
+                {
+                  "line": {
+                    "gist": "doc_signed",
+                    "kin": "system",
+                    "payload": {
+                      "document": "34133265",
+                      "by": "mrossi"
+                    }
+                  }
+                }
+              ]
+            },
+            "then": "memo",
+            "with": {
+              "text": "Protocolla e invia il parere.",
+              "assignTo": [
+                "gverdi"
+              ]
+            }
+          }
+        },
+        {
+          "id": "sha256:75866b94641193f6dec2463f87ae7fda7b126ded501db37f1b5cd282e19ddc7a",
+          "previous": "sha256:61ff277c2ebc3aed4824dfba8c752bca9643d121b0f6a75aea9d008540e8674e",
+          "gist": "doc_ref",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "document": "34133019",
+            "direction": "inbound"
+          }
+        },
+        {
+          "id": "sha256:5f67fce1a745b1be7af36620f1103a3813f2644b9cd696e166a45b87cccd6e42",
+          "previous": "sha256:75866b94641193f6dec2463f87ae7fda7b126ded501db37f1b5cd282e19ddc7a",
+          "gist": "metadata_set",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "documents",
+            "value": [
+              "34132412",
+              "34133265",
+              "34133019"
+            ]
+          }
+        },
+        {
+          "id": "sha256:e6c27e78a429f6f6c538ad4d52371dd67111ce3400023caf51d9ef7d433b5d13",
+          "previous": "sha256:5f67fce1a745b1be7af36620f1103a3813f2644b9cd696e166a45b87cccd6e42",
+          "gist": "metadata_set",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "documents_in",
+            "value": [
+              "34132412",
+              "34133019"
+            ]
+          }
+        },
+        {
+          "id": "sha256:f64d84165f95614305e15839a4ba989a1c6b6460311c3afc85606b307b4124f1",
+          "previous": "sha256:e6c27e78a429f6f6c538ad4d52371dd67111ce3400023caf51d9ef7d433b5d13",
+          "gist": "set_goal",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "name": "Verbale",
+            "when": {
+              "line": {
+                "gist": "doc_signed",
+                "kin": "system",
+                "payload": {
+                  "document": "34133019"
+                }
+              }
+            },
+            "then": "stage",
+            "with": {
+              "stage": "firma"
+            }
+          }
+        },
+        {
+          "id": "sha256:f6f5139fd143deaca709e908affe51d270e1fe431944106aad0960816044b8a4",
+          "previous": "sha256:f64d84165f95614305e15839a4ba989a1c6b6460311c3afc85606b307b4124f1",
+          "gist": "doc_ref_revoke",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "target": "sha256:75866b94641193f6dec2463f87ae7fda7b126ded501db37f1b5cd282e19ddc7a"
+          }
+        },
+        {
+          "id": "sha256:252d8cf9b5249c467f8c9a765761e3a50e5f7538c5946f486f9391e96f7c91f4",
+          "previous": "sha256:f6f5139fd143deaca709e908affe51d270e1fe431944106aad0960816044b8a4",
+          "gist": "goal_warning",
+          "writer": "goal::sha256:f64d84165f95614305e15839a4ba989a1c6b6460311c3afc85606b307b4124f1",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "path": ""
+          }
+        },
+        {
+          "id": "sha256:06a30db400d9921b54af51d10dd7e3454b51904e3301a97eb45d9430ff00d6aa",
+          "previous": "sha256:252d8cf9b5249c467f8c9a765761e3a50e5f7538c5946f486f9391e96f7c91f4",
+          "gist": "metadata_set",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "documents",
+            "value": [
+              "34132412",
+              "34133265"
+            ]
+          }
+        },
+        {
+          "id": "sha256:1361be73318ae13963dee7659c065ca8366441d629a36d24fd93adeac9455335",
+          "previous": "sha256:06a30db400d9921b54af51d10dd7e3454b51904e3301a97eb45d9430ff00d6aa",
+          "gist": "metadata_set",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "documents_in",
+            "value": [
+              "34132412"
+            ]
+          }
+        },
+        {
+          "id": "sha256:f580e9e0e11cd684f28a3be190c385086ff5976d00dc03ac89cad0e9fee59f91",
+          "previous": "sha256:1361be73318ae13963dee7659c065ca8366441d629a36d24fd93adeac9455335",
+          "gist": "set_goal",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "name": "Completamento",
+            "role": "completion",
+            "when": {
+              "all": [
+                {
+                  "line": {
+                    "gist": "memo",
+                    "writer": "goal::sha256:61ff277c2ebc3aed4824dfba8c752bca9643d121b0f6a75aea9d008540e8674e"
+                  }
+                },
+                {
+                  "line": {
+                    "gist": "got_it",
+                    "writer": "user::gverdi"
+                  }
+                }
+              ]
+            },
+            "then": "closed",
+            "final": true
+          }
+        },
+        {
+          "id": "sha256:aaf36f822369b3cf8dcba28f902b634edda44c594fe5afa1344253decd4ff106",
+          "previous": "sha256:f580e9e0e11cd684f28a3be190c385086ff5976d00dc03ac89cad0e9fee59f91",
+          "gist": "comment",
+          "writer": "user::lbianchi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "text": "Bozza pronta, la firmo oggi."
+          }
+        },
+        {
+          "id": "sha256:2a7cd17504939a9c97fc674f157fadb9320afd7b9ffbfadbec6780d2baddbb0e",
+          "previous": "sha256:aaf36f822369b3cf8dcba28f902b634edda44c594fe5afa1344253decd4ff106",
+          "gist": "doc_signed",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "document": "34133265",
+            "by": "lbianchi"
+          }
+        },
+        {
+          "id": "sha256:db525ba71144a8f1fc333e9a2553e81b5fc3a33888c0bdde47160c92c908dec0",
+          "previous": "sha256:2a7cd17504939a9c97fc674f157fadb9320afd7b9ffbfadbec6780d2baddbb0e",
+          "gist": "doc_signed",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "document": "34133265",
+            "by": "mrossi"
+          }
+        },
+        {
+          "id": "sha256:25a5e0aed72e94e46bd8a9b88d7278e8f09a116b050a34617736187b123bd788",
+          "previous": "sha256:db525ba71144a8f1fc333e9a2553e81b5fc3a33888c0bdde47160c92c908dec0",
+          "gist": "memo",
+          "writer": "goal::sha256:61ff277c2ebc3aed4824dfba8c752bca9643d121b0f6a75aea9d008540e8674e",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "text": "Protocolla e invia il parere.",
+            "assignTo": [
+              "gverdi"
+            ]
+          }
+        },
+        {
+          "id": "sha256:a253fb375800424154646c4fd21c7579b44742f0eed17dd4e0faab715e7aa88c",
+          "previous": "sha256:25a5e0aed72e94e46bd8a9b88d7278e8f09a116b050a34617736187b123bd788",
+          "gist": "assigned",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "assignees",
+            "member": "gverdi",
+            "line": "sha256:25a5e0aed72e94e46bd8a9b88d7278e8f09a116b050a34617736187b123bd788"
+          }
+        },
+        {
+          "id": "sha256:8c7af3f514cfc77ff6a7c41f5800efdda92a3fb32aced071e91b1214d566e838",
+          "previous": "sha256:a253fb375800424154646c4fd21c7579b44742f0eed17dd4e0faab715e7aa88c",
+          "gist": "got_it",
+          "writer": "user::gverdi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "about": "sha256:25a5e0aed72e94e46bd8a9b88d7278e8f09a116b050a34617736187b123bd788",
+            "note": "Protocollato e inviato."
+          }
+        },
+        {
+          "id": "sha256:64030a3da341d800e82a900ed555828dc5caaeb2d187237f14747988e142e922",
+          "previous": "sha256:8c7af3f514cfc77ff6a7c41f5800efdda92a3fb32aced071e91b1214d566e838",
+          "gist": "closed",
+          "writer": "goal::sha256:f580e9e0e11cd684f28a3be190c385086ff5976d00dc03ac89cad0e9fee59f91",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {}
+        },
+        {
+          "id": "sha256:4f4c234b132c18ed407167bf40a2e3cefe3ab03da35a8ac0679090262752c536",
+          "previous": "sha256:64030a3da341d800e82a900ed555828dc5caaeb2d187237f14747988e142e922",
+          "gist": "metadata_set",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "acknowledged",
+            "value": "sha256:25a5e0aed72e94e46bd8a9b88d7278e8f09a116b050a34617736187b123bd788"
+          }
+        },
+        {
+          "id": "sha256:84fab9816910ad698f5e09026c70d357b0b7e0de43cc0b4b9c9cce4b59545bbe",
+          "previous": "sha256:4f4c234b132c18ed407167bf40a2e3cefe3ab03da35a8ac0679090262752c536",
+          "gist": "metadata_set",
+          "writer": "system::sibardoc",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "status",
+            "value": "closed"
+          }
+        }
+      ],
+      "handles": {
+        "value": {
+          "name": "Parere sul contratto arredi",
+          "status": "closed",
+          "documents": [
+            "34132412",
+            "34133265"
+          ],
+          "documents_in": [
+            "34132412"
+          ],
+          "documents_out": [
+            "34133265"
+          ],
+          "acknowledged": "sha256:25a5e0aed72e94e46bd8a9b88d7278e8f09a116b050a34617736187b123bd788"
+        },
+        "set": {
+          "assignees": [
+            "gverdi",
+            "lbianchi",
+            "mrossi"
+          ]
+        }
+      },
+      "reading": {
+        "inForce": [
+          "sha256:ce6d98259cb6b5724dbaf7558a238fa14032e2fda0106ad20c77b00569f9a614",
+          "sha256:4798bc2f4641a563d203b0d3c29cee3af41658b4dbfd55024f91b5fd04dbce94",
+          "sha256:32477af4877b1beeee134eab47b4a5a9f3b327763355d2839f98b1b14801ee5c",
+          "sha256:ae62b2661daea8daaea3d98d22dde626d85c70e660eec6209975c24a444fe4f5",
+          "sha256:71dbb27b2f0cf5ce9b6fff19af5964b9a39fce12531d69a94ab27c2effbb22f1",
+          "sha256:5758deea38cc3bd0b8ac36b65c0c18c3cd1090c521c8a96f88ff698be0c56d23",
+          "sha256:2cc405bb3ef030293ef597e22e932a55858fc31966b5d2d46e853ab25ffc6563",
+          "sha256:ede18c6dfc40b0711c5c1940c1f5cda39f634554e2b025adf03f65ee91507aa4",
+          "sha256:706bebfa3d39bf1b083fe2abd8449c9ee180d6b1422b988ebb8b50873ad069c9",
+          "sha256:7460b35db16b8e93e918851a30456001b4e129616775bdabe88a7da56d5496ba",
+          "sha256:3ef9a25ff4e4bda8e4e5162950d6890b93f0fc06c24609c9de11421557bbb5b4",
+          "sha256:81804aafb92b2d8b7bbe05b92cba8e052072d770136486c04eb9cdbb2ad984d8",
+          "sha256:22cf5817448b4f576f5f4b3a46f45e440ddcc1b3441b85de36005751ec1c57c4",
+          "sha256:61ff277c2ebc3aed4824dfba8c752bca9643d121b0f6a75aea9d008540e8674e",
+          "sha256:5f67fce1a745b1be7af36620f1103a3813f2644b9cd696e166a45b87cccd6e42",
+          "sha256:e6c27e78a429f6f6c538ad4d52371dd67111ce3400023caf51d9ef7d433b5d13",
+          "sha256:f64d84165f95614305e15839a4ba989a1c6b6460311c3afc85606b307b4124f1",
+          "sha256:f6f5139fd143deaca709e908affe51d270e1fe431944106aad0960816044b8a4",
+          "sha256:252d8cf9b5249c467f8c9a765761e3a50e5f7538c5946f486f9391e96f7c91f4",
+          "sha256:06a30db400d9921b54af51d10dd7e3454b51904e3301a97eb45d9430ff00d6aa",
+          "sha256:1361be73318ae13963dee7659c065ca8366441d629a36d24fd93adeac9455335",
+          "sha256:f580e9e0e11cd684f28a3be190c385086ff5976d00dc03ac89cad0e9fee59f91",
+          "sha256:aaf36f822369b3cf8dcba28f902b634edda44c594fe5afa1344253decd4ff106",
+          "sha256:2a7cd17504939a9c97fc674f157fadb9320afd7b9ffbfadbec6780d2baddbb0e",
+          "sha256:db525ba71144a8f1fc333e9a2553e81b5fc3a33888c0bdde47160c92c908dec0",
+          "sha256:25a5e0aed72e94e46bd8a9b88d7278e8f09a116b050a34617736187b123bd788",
+          "sha256:a253fb375800424154646c4fd21c7579b44742f0eed17dd4e0faab715e7aa88c",
+          "sha256:8c7af3f514cfc77ff6a7c41f5800efdda92a3fb32aced071e91b1214d566e838",
+          "sha256:64030a3da341d800e82a900ed555828dc5caaeb2d187237f14747988e142e922",
+          "sha256:4f4c234b132c18ed407167bf40a2e3cefe3ab03da35a8ac0679090262752c536",
+          "sha256:84fab9816910ad698f5e09026c70d357b0b7e0de43cc0b4b9c9cce4b59545bbe"
+        ],
+        "revoked": [
+          "sha256:75866b94641193f6dec2463f87ae7fda7b126ded501db37f1b5cd282e19ddc7a"
+        ],
+        "expected": {
+          "value": {
+            "acknowledged": "sha256:25a5e0aed72e94e46bd8a9b88d7278e8f09a116b050a34617736187b123bd788",
+            "documents": [
+              "34132412",
+              "34133265"
+            ],
+            "documents_in": [
+              "34132412"
+            ],
+            "documents_out": [
+              "34133265"
+            ],
+            "name": "Parere sul contratto arredi",
+            "status": "closed"
+          },
+          "set": {
+            "assignees": [
+              "gverdi",
+              "lbianchi",
+              "mrossi"
+            ]
+          }
+        },
+        "holes": [],
+        "goals": [
+          {
+            "line": "sha256:f580e9e0e11cd684f28a3be190c385086ff5976d00dc03ac89cad0e9fee59f91",
+            "name": "Completamento",
+            "then": "closed",
+            "trace": {
+              "condition": {
+                "all": [
+                  {
+                    "line": {
+                      "gist": "memo",
+                      "writer": "goal::sha256:61ff277c2ebc3aed4824dfba8c752bca9643d121b0f6a75aea9d008540e8674e"
+                    }
+                  },
+                  {
+                    "line": {
+                      "gist": "got_it",
+                      "writer": "user::gverdi"
+                    }
+                  }
+                ]
+              },
+              "holds": true,
+              "children": [
+                {
+                  "condition": {
+                    "line": {
+                      "gist": "memo",
+                      "writer": "goal::sha256:61ff277c2ebc3aed4824dfba8c752bca9643d121b0f6a75aea9d008540e8674e"
+                    }
+                  },
+                  "holds": true,
+                  "check": {
+                    "gist": "memo",
+                    "writer": "goal::sha256:61ff277c2ebc3aed4824dfba8c752bca9643d121b0f6a75aea9d008540e8674e"
+                  },
+                  "foundIn": "sha256:25a5e0aed72e94e46bd8a9b88d7278e8f09a116b050a34617736187b123bd788"
+                },
+                {
+                  "condition": {
+                    "line": {
+                      "gist": "got_it",
+                      "writer": "user::gverdi"
+                    }
+                  },
+                  "holds": true,
+                  "check": {
+                    "gist": "got_it",
+                    "writer": "user::gverdi"
+                  },
+                  "foundIn": "sha256:8c7af3f514cfc77ff6a7c41f5800efdda92a3fb32aced071e91b1214d566e838"
+                }
+              ]
+            },
+            "met": true,
+            "final": true,
+            "outcome": "sha256:64030a3da341d800e82a900ed555828dc5caaeb2d187237f14747988e142e922"
+          },
+          {
+            "line": "sha256:61ff277c2ebc3aed4824dfba8c752bca9643d121b0f6a75aea9d008540e8674e",
+            "name": "Firme",
+            "then": "memo",
+            "trace": {
+              "condition": {
+                "all": [
+                  {
+                    "line": {
+                      "gist": "doc_signed",
+                      "kin": "system",
+                      "payload": {
+                        "document": "34133265",
+                        "by": "lbianchi"
+                      }
+                    }
+                  },
+                  {
+                    "line": {
+                      "gist": "doc_signed",
+                      "kin": "system",
+                      "payload": {
+                        "document": "34133265",
+                        "by": "mrossi"
+                      }
+                    }
+                  }
+                ]
+              },
+              "holds": true,
+              "children": [
+                {
+                  "condition": {
+                    "line": {
+                      "gist": "doc_signed",
+                      "kin": "system",
+                      "payload": {
+                        "document": "34133265",
+                        "by": "lbianchi"
+                      }
+                    }
+                  },
+                  "holds": true,
+                  "check": {
+                    "gist": "doc_signed",
+                    "kin": "system",
+                    "payload": {
+                      "document": "34133265",
+                      "by": "lbianchi"
+                    }
+                  },
+                  "foundIn": "sha256:2a7cd17504939a9c97fc674f157fadb9320afd7b9ffbfadbec6780d2baddbb0e"
+                },
+                {
+                  "condition": {
+                    "line": {
+                      "gist": "doc_signed",
+                      "kin": "system",
+                      "payload": {
+                        "document": "34133265",
+                        "by": "mrossi"
+                      }
+                    }
+                  },
+                  "holds": true,
+                  "check": {
+                    "gist": "doc_signed",
+                    "kin": "system",
+                    "payload": {
+                      "document": "34133265",
+                      "by": "mrossi"
+                    }
+                  },
+                  "foundIn": "sha256:db525ba71144a8f1fc333e9a2553e81b5fc3a33888c0bdde47160c92c908dec0"
+                }
+              ]
+            },
+            "met": true,
+            "final": false,
+            "with": {
+              "text": "Protocolla e invia il parere.",
+              "assignTo": [
+                "gverdi"
+              ]
+            },
+            "outcome": "sha256:25a5e0aed72e94e46bd8a9b88d7278e8f09a116b050a34617736187b123bd788"
+          },
+          {
+            "line": "sha256:f64d84165f95614305e15839a4ba989a1c6b6460311c3afc85606b307b4124f1",
+            "name": "Verbale",
+            "then": "stage",
+            "trace": {
+              "condition": {
+                "line": {
+                  "gist": "doc_signed",
+                  "kin": "system",
+                  "payload": {
+                    "document": "34133019"
+                  }
+                }
+              },
+              "holds": false,
+              "check": {
+                "gist": "doc_signed",
+                "kin": "system",
+                "payload": {
+                  "document": "34133019"
+                }
+              },
+              "lost": true
+            },
+            "met": false,
+            "final": false,
+            "with": {
+              "stage": "firma"
+            }
+          }
+        ],
+        "denunciations": [],
+        "settled": true
+      }
+    }
+  }
+}

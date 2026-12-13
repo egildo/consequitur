@@ -1,0 +1,37 @@
+// The 0.3.2 baseline of #6: every scenario of every case, as 0.3.2 played it (`test/baseline/`, written by
+// `scripts/baseline.mjs` from the v0.3.2 tag). Stored lines must still verify and read the same, and playing
+// the scenarios again must make the same lines. A difference is a change to history: make it on purpose,
+// say so in the changelog, and only then write the fixtures again.
+
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+// @ts-expect-error: a plain script, without types
+import { baselineOf } from '../../../scripts/baseline.mjs';
+import * as c from '../src/index.ts';
+import { strict } from './helpers.ts';
+
+const fixtures = join(import.meta.dirname, 'baseline');
+const cases = join(import.meta.dirname, '..', '..', '..', 'cases');
+const json = (value: unknown) => JSON.parse(JSON.stringify(value));
+
+for (const file of readdirSync(fixtures).sort()) {
+  const name = file.replace(/\.json$/, '');
+  const fixture = JSON.parse(readFileSync(join(fixtures, file), 'utf8'));
+  const schema = strict(JSON.parse(readFileSync(join(cases, name, 'schema.json'), 'utf8')));
+
+  describe(`the 0.3.2 baseline of ${name}`, () => {
+    for (const [id, stored] of Object.entries<any>(fixture.scenarios)) {
+      it(`${id}: the stored lines verify and read as they did`, async () => {
+        for (const line of stored.lines) expect(await c.verify(line), line.id).toBe(true);
+        expect(json(c.consequitur(stored.lines, stored.handles, schema))).toEqual(stored.reading);
+      });
+    }
+
+    it('plays every scenario to the same lines, handles and reading', async () => {
+      const played = json(await baselineOf(c, join(cases, name)));
+      for (const id of Object.keys(fixture.scenarios)) expect(played.scenarios[id], id).toEqual(fixture.scenarios[id]);
+      expect(Object.keys(played.scenarios)).toEqual(Object.keys(fixture.scenarios));
+    });
+  });
+}

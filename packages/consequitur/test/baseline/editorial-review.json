@@ -1,0 +1,1680 @@
+{
+  "now": "2026-10-03T10:00:00.000Z",
+  "nonce": "0123456789abcdef0123456789abcdef",
+  "scenarios": {
+    "published": {
+      "outcomes": [
+        {
+          "added": [
+            "sha256:38a067aa5224486811662a75a811790662bbaaf4ee54daed73ef2ba61dba84c0",
+            "sha256:5b93ea0695da5f01fe3b1004e2f4686e93f24839aec3e69537836ac5ecf0370f",
+            "sha256:eed1f035007116d0c63390bcb7531f3645a05a6570607aaa70e37d333da08ab7",
+            "sha256:5cf7753eb3a3898b2cfedefd006062cce67462242167c9fa0d4133eddf100a97",
+            "sha256:f1bccb1634f813233f5989354d42ccc3bb93b34c2588abfad184ba6c6275ed0a",
+            "sha256:42d7a2db5fb7b75cf7306a1ac01b69a216e810eb326dbaf12b87457282825f63"
+          ]
+        },
+        {
+          "added": [
+            "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a",
+            "sha256:a54dac8a515c32daee4c13ea7c1fcaecd22ef2888511f9a29512b1a48d10221f",
+            "sha256:4ac71be314a93998480c4d947ec71344ca1bfdea44201093eede042f4cdcc0f1",
+            "sha256:40eab7cb79949951773574072153c247fe94bcb7a45e9f289e4ded1d5ddd7035",
+            "sha256:7e3cc073fa478def1332ee23a4a431e09d052b1e2277db8ae6553c296e8b548d",
+            "sha256:33deb19feb8808485d6bb4809c2a6efedba5b81c5b44ffbbfa1bff61e441c972"
+          ]
+        },
+        {
+          "added": [
+            "sha256:ff016e954bf382068f7652f9932d83e4f6f656c037e6255d4b9112609c721595"
+          ]
+        },
+        {
+          "added": [
+            "sha256:57cd2d6448ddf03c396e6afbfa68811a3059580855e5c092be6ca8b80a87f211",
+            "sha256:3e9348dd187874f1011be112fa2a2911727b8394493bfeb9b728a322c2cf6bae"
+          ]
+        },
+        {
+          "added": [
+            "sha256:eb58d0d47b205cae8d4f82bc96f7fe13182f14547ccc0366857eceb50749b15b",
+            "sha256:31020781d7a0571b43afe7fe3a484568fd6a4e89f1027fb6ce8b5f89218355ba"
+          ]
+        },
+        {
+          "added": [
+            "sha256:06c777c029ff0d82bb1d13eaeff230ddeb514511d5912f69276bf96d4b1b8247",
+            "sha256:e724c927084d3459577190ea4fbbebb21e375a54e24db65d576079299e113891",
+            "sha256:bc1288eeef3a78ccf37397c8409029efa055d321e923957cb4c8255e0a05018a"
+          ]
+        },
+        {
+          "added": [
+            "sha256:b4b2544ac699390a1796ad58d921db84c7845773cba69e3820bde75eb93e92ec"
+          ]
+        },
+        {
+          "added": [
+            "sha256:3cf32af33bc24cea3ddaee60ed9291b6363277c2d7a22f48840b7e5a5cf11e97",
+            "sha256:7dbed7293fee0f8e4bd6cd68d73b284390b946101c19e43faa2a9affde323cd1",
+            "sha256:9ee71512e1f44fcbd7a3542882ab71f8e369fd9734cc8b4b6c26bec65e2abb69",
+            "sha256:b411b23243db36a99e2315b20372f78fdf4b391e7f00e0901c55d7fb73a380ef"
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "id": "sha256:38a067aa5224486811662a75a811790662bbaaf4ee54daed73ef2ba61dba84c0",
+          "previous": null,
+          "gist": "submit",
+          "writer": "user::aconti",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "title": "Le biblioteche civiche nel 2030",
+            "version": "v1",
+            "authors": [
+              "aconti"
+            ],
+            "editor": "drusso"
+          },
+          "thread": {
+            "nonce": "0123456789abcdef0123456789abcdef",
+            "schema": "editorial-review",
+            "version": 1
+          }
+        },
+        {
+          "id": "sha256:5b93ea0695da5f01fe3b1004e2f4686e93f24839aec3e69537836ac5ecf0370f",
+          "previous": "sha256:38a067aa5224486811662a75a811790662bbaaf4ee54daed73ef2ba61dba84c0",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "status",
+            "value": "draft"
+          }
+        },
+        {
+          "id": "sha256:eed1f035007116d0c63390bcb7531f3645a05a6570607aaa70e37d333da08ab7",
+          "previous": "sha256:5b93ea0695da5f01fe3b1004e2f4686e93f24839aec3e69537836ac5ecf0370f",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "title",
+            "value": "Le biblioteche civiche nel 2030"
+          }
+        },
+        {
+          "id": "sha256:5cf7753eb3a3898b2cfedefd006062cce67462242167c9fa0d4133eddf100a97",
+          "previous": "sha256:eed1f035007116d0c63390bcb7531f3645a05a6570607aaa70e37d333da08ab7",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "version",
+            "value": "v1"
+          }
+        },
+        {
+          "id": "sha256:f1bccb1634f813233f5989354d42ccc3bb93b34c2588abfad184ba6c6275ed0a",
+          "previous": "sha256:5cf7753eb3a3898b2cfedefd006062cce67462242167c9fa0d4133eddf100a97",
+          "gist": "joined",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "editors",
+            "member": "drusso",
+            "line": "sha256:38a067aa5224486811662a75a811790662bbaaf4ee54daed73ef2ba61dba84c0"
+          }
+        },
+        {
+          "id": "sha256:42d7a2db5fb7b75cf7306a1ac01b69a216e810eb326dbaf12b87457282825f63",
+          "previous": "sha256:f1bccb1634f813233f5989354d42ccc3bb93b34c2588abfad184ba6c6275ed0a",
+          "gist": "joined",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "team",
+            "member": "aconti",
+            "line": "sha256:38a067aa5224486811662a75a811790662bbaaf4ee54daed73ef2ba61dba84c0"
+          }
+        },
+        {
+          "id": "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a",
+          "previous": "sha256:42d7a2db5fb7b75cf7306a1ac01b69a216e810eb326dbaf12b87457282825f63",
+          "gist": "request_review",
+          "writer": "user::aconti",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "reviewers": [
+              "bgalli",
+              "cneri"
+            ]
+          }
+        },
+        {
+          "id": "sha256:a54dac8a515c32daee4c13ea7c1fcaecd22ef2888511f9a29512b1a48d10221f",
+          "previous": "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "status",
+            "value": "in_review"
+          }
+        },
+        {
+          "id": "sha256:4ac71be314a93998480c4d947ec71344ca1bfdea44201093eede042f4cdcc0f1",
+          "previous": "sha256:a54dac8a515c32daee4c13ea7c1fcaecd22ef2888511f9a29512b1a48d10221f",
+          "gist": "joined",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "reviewers",
+            "member": "bgalli",
+            "line": "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a"
+          }
+        },
+        {
+          "id": "sha256:40eab7cb79949951773574072153c247fe94bcb7a45e9f289e4ded1d5ddd7035",
+          "previous": "sha256:4ac71be314a93998480c4d947ec71344ca1bfdea44201093eede042f4cdcc0f1",
+          "gist": "joined",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "reviewers",
+            "member": "cneri",
+            "line": "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a"
+          }
+        },
+        {
+          "id": "sha256:7e3cc073fa478def1332ee23a4a431e09d052b1e2277db8ae6553c296e8b548d",
+          "previous": "sha256:40eab7cb79949951773574072153c247fe94bcb7a45e9f289e4ded1d5ddd7035",
+          "gist": "joined",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "team",
+            "member": "bgalli",
+            "line": "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a"
+          }
+        },
+        {
+          "id": "sha256:33deb19feb8808485d6bb4809c2a6efedba5b81c5b44ffbbfa1bff61e441c972",
+          "previous": "sha256:7e3cc073fa478def1332ee23a4a431e09d052b1e2277db8ae6553c296e8b548d",
+          "gist": "joined",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "team",
+            "member": "cneri",
+            "line": "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a"
+          }
+        },
+        {
+          "id": "sha256:ff016e954bf382068f7652f9932d83e4f6f656c037e6255d4b9112609c721595",
+          "previous": "sha256:33deb19feb8808485d6bb4809c2a6efedba5b81c5b44ffbbfa1bff61e441c972",
+          "gist": "set_goal",
+          "writer": "user::drusso",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "name": "Pubblicazione",
+            "then": "publish",
+            "when": {
+              "all": [
+                {
+                  "line": {
+                    "gist": "approve",
+                    "writer": "user::bgalli",
+                    "payload": {
+                      "version": {
+                        "$value": "version"
+                      }
+                    }
+                  }
+                },
+                {
+                  "line": {
+                    "gist": "approve",
+                    "writer": "user::cneri",
+                    "payload": {
+                      "version": {
+                        "$value": "version"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "final": true
+          }
+        },
+        {
+          "id": "sha256:57cd2d6448ddf03c396e6afbfa68811a3059580855e5c092be6ca8b80a87f211",
+          "previous": "sha256:ff016e954bf382068f7652f9932d83e4f6f656c037e6255d4b9112609c721595",
+          "gist": "approve",
+          "writer": "user::bgalli",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "version": "v1"
+          }
+        },
+        {
+          "id": "sha256:3e9348dd187874f1011be112fa2a2911727b8394493bfeb9b728a322c2cf6bae",
+          "previous": "sha256:57cd2d6448ddf03c396e6afbfa68811a3059580855e5c092be6ca8b80a87f211",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "approvals",
+            "value": [
+              "bgalli"
+            ]
+          }
+        },
+        {
+          "id": "sha256:eb58d0d47b205cae8d4f82bc96f7fe13182f14547ccc0366857eceb50749b15b",
+          "previous": "sha256:3e9348dd187874f1011be112fa2a2911727b8394493bfeb9b728a322c2cf6bae",
+          "gist": "request_changes",
+          "writer": "user::cneri",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {}
+        },
+        {
+          "id": "sha256:31020781d7a0571b43afe7fe3a484568fd6a4e89f1027fb6ce8b5f89218355ba",
+          "previous": "sha256:eb58d0d47b205cae8d4f82bc96f7fe13182f14547ccc0366857eceb50749b15b",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "status",
+            "value": "changes_requested"
+          }
+        },
+        {
+          "id": "sha256:06c777c029ff0d82bb1d13eaeff230ddeb514511d5912f69276bf96d4b1b8247",
+          "previous": "sha256:31020781d7a0571b43afe7fe3a484568fd6a4e89f1027fb6ce8b5f89218355ba",
+          "gist": "revision",
+          "writer": "user::aconti",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "version": "v2"
+          }
+        },
+        {
+          "id": "sha256:e724c927084d3459577190ea4fbbebb21e375a54e24db65d576079299e113891",
+          "previous": "sha256:06c777c029ff0d82bb1d13eaeff230ddeb514511d5912f69276bf96d4b1b8247",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "status",
+            "value": "in_review"
+          }
+        },
+        {
+          "id": "sha256:bc1288eeef3a78ccf37397c8409029efa055d321e923957cb4c8255e0a05018a",
+          "previous": "sha256:e724c927084d3459577190ea4fbbebb21e375a54e24db65d576079299e113891",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "version",
+            "value": "v2"
+          }
+        },
+        {
+          "id": "sha256:b4b2544ac699390a1796ad58d921db84c7845773cba69e3820bde75eb93e92ec",
+          "previous": "sha256:bc1288eeef3a78ccf37397c8409029efa055d321e923957cb4c8255e0a05018a",
+          "gist": "approve",
+          "writer": "user::bgalli",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "version": "v2"
+          }
+        },
+        {
+          "id": "sha256:3cf32af33bc24cea3ddaee60ed9291b6363277c2d7a22f48840b7e5a5cf11e97",
+          "previous": "sha256:b4b2544ac699390a1796ad58d921db84c7845773cba69e3820bde75eb93e92ec",
+          "gist": "approve",
+          "writer": "user::cneri",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "version": "v2"
+          }
+        },
+        {
+          "id": "sha256:7dbed7293fee0f8e4bd6cd68d73b284390b946101c19e43faa2a9affde323cd1",
+          "previous": "sha256:3cf32af33bc24cea3ddaee60ed9291b6363277c2d7a22f48840b7e5a5cf11e97",
+          "gist": "publish",
+          "writer": "goal::sha256:ff016e954bf382068f7652f9932d83e4f6f656c037e6255d4b9112609c721595",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {}
+        },
+        {
+          "id": "sha256:9ee71512e1f44fcbd7a3542882ab71f8e369fd9734cc8b4b6c26bec65e2abb69",
+          "previous": "sha256:7dbed7293fee0f8e4bd6cd68d73b284390b946101c19e43faa2a9affde323cd1",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "approvals",
+            "value": [
+              "bgalli",
+              "cneri"
+            ]
+          }
+        },
+        {
+          "id": "sha256:b411b23243db36a99e2315b20372f78fdf4b391e7f00e0901c55d7fb73a380ef",
+          "previous": "sha256:9ee71512e1f44fcbd7a3542882ab71f8e369fd9734cc8b4b6c26bec65e2abb69",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "status",
+            "value": "published"
+          }
+        }
+      ],
+      "handles": {
+        "value": {
+          "status": "published",
+          "title": "Le biblioteche civiche nel 2030",
+          "version": "v2",
+          "approvals": [
+            "bgalli",
+            "cneri"
+          ]
+        },
+        "set": {
+          "team": [
+            "aconti",
+            "bgalli",
+            "cneri"
+          ],
+          "reviewers": [
+            "bgalli",
+            "cneri"
+          ],
+          "editors": [
+            "drusso"
+          ]
+        }
+      },
+      "reading": {
+        "inForce": [
+          "sha256:38a067aa5224486811662a75a811790662bbaaf4ee54daed73ef2ba61dba84c0",
+          "sha256:5b93ea0695da5f01fe3b1004e2f4686e93f24839aec3e69537836ac5ecf0370f",
+          "sha256:eed1f035007116d0c63390bcb7531f3645a05a6570607aaa70e37d333da08ab7",
+          "sha256:5cf7753eb3a3898b2cfedefd006062cce67462242167c9fa0d4133eddf100a97",
+          "sha256:f1bccb1634f813233f5989354d42ccc3bb93b34c2588abfad184ba6c6275ed0a",
+          "sha256:42d7a2db5fb7b75cf7306a1ac01b69a216e810eb326dbaf12b87457282825f63",
+          "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a",
+          "sha256:a54dac8a515c32daee4c13ea7c1fcaecd22ef2888511f9a29512b1a48d10221f",
+          "sha256:4ac71be314a93998480c4d947ec71344ca1bfdea44201093eede042f4cdcc0f1",
+          "sha256:40eab7cb79949951773574072153c247fe94bcb7a45e9f289e4ded1d5ddd7035",
+          "sha256:7e3cc073fa478def1332ee23a4a431e09d052b1e2277db8ae6553c296e8b548d",
+          "sha256:33deb19feb8808485d6bb4809c2a6efedba5b81c5b44ffbbfa1bff61e441c972",
+          "sha256:ff016e954bf382068f7652f9932d83e4f6f656c037e6255d4b9112609c721595",
+          "sha256:57cd2d6448ddf03c396e6afbfa68811a3059580855e5c092be6ca8b80a87f211",
+          "sha256:3e9348dd187874f1011be112fa2a2911727b8394493bfeb9b728a322c2cf6bae",
+          "sha256:eb58d0d47b205cae8d4f82bc96f7fe13182f14547ccc0366857eceb50749b15b",
+          "sha256:31020781d7a0571b43afe7fe3a484568fd6a4e89f1027fb6ce8b5f89218355ba",
+          "sha256:06c777c029ff0d82bb1d13eaeff230ddeb514511d5912f69276bf96d4b1b8247",
+          "sha256:e724c927084d3459577190ea4fbbebb21e375a54e24db65d576079299e113891",
+          "sha256:bc1288eeef3a78ccf37397c8409029efa055d321e923957cb4c8255e0a05018a",
+          "sha256:b4b2544ac699390a1796ad58d921db84c7845773cba69e3820bde75eb93e92ec",
+          "sha256:3cf32af33bc24cea3ddaee60ed9291b6363277c2d7a22f48840b7e5a5cf11e97",
+          "sha256:7dbed7293fee0f8e4bd6cd68d73b284390b946101c19e43faa2a9affde323cd1",
+          "sha256:9ee71512e1f44fcbd7a3542882ab71f8e369fd9734cc8b4b6c26bec65e2abb69",
+          "sha256:b411b23243db36a99e2315b20372f78fdf4b391e7f00e0901c55d7fb73a380ef"
+        ],
+        "revoked": [],
+        "expected": {
+          "value": {
+            "approvals": [
+              "bgalli",
+              "cneri"
+            ],
+            "status": "published",
+            "title": "Le biblioteche civiche nel 2030",
+            "version": "v2"
+          },
+          "set": {
+            "editors": [
+              "drusso"
+            ],
+            "reviewers": [
+              "bgalli",
+              "cneri"
+            ],
+            "team": [
+              "aconti",
+              "bgalli",
+              "cneri"
+            ]
+          }
+        },
+        "holes": [],
+        "goals": [
+          {
+            "line": "sha256:ff016e954bf382068f7652f9932d83e4f6f656c037e6255d4b9112609c721595",
+            "name": "Pubblicazione",
+            "then": "publish",
+            "trace": {
+              "condition": {
+                "all": [
+                  {
+                    "line": {
+                      "gist": "approve",
+                      "writer": "user::bgalli",
+                      "payload": {
+                        "version": {
+                          "$value": "version"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "line": {
+                      "gist": "approve",
+                      "writer": "user::cneri",
+                      "payload": {
+                        "version": {
+                          "$value": "version"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "holds": true,
+              "children": [
+                {
+                  "condition": {
+                    "line": {
+                      "gist": "approve",
+                      "writer": "user::bgalli",
+                      "payload": {
+                        "version": {
+                          "$value": "version"
+                        }
+                      }
+                    }
+                  },
+                  "holds": true,
+                  "check": {
+                    "gist": "approve",
+                    "writer": "user::bgalli",
+                    "payload": {
+                      "version": "v2"
+                    }
+                  },
+                  "foundIn": "sha256:b4b2544ac699390a1796ad58d921db84c7845773cba69e3820bde75eb93e92ec"
+                },
+                {
+                  "condition": {
+                    "line": {
+                      "gist": "approve",
+                      "writer": "user::cneri",
+                      "payload": {
+                        "version": {
+                          "$value": "version"
+                        }
+                      }
+                    }
+                  },
+                  "holds": true,
+                  "check": {
+                    "gist": "approve",
+                    "writer": "user::cneri",
+                    "payload": {
+                      "version": "v2"
+                    }
+                  },
+                  "foundIn": "sha256:3cf32af33bc24cea3ddaee60ed9291b6363277c2d7a22f48840b7e5a5cf11e97"
+                }
+              ]
+            },
+            "met": true,
+            "final": true,
+            "outcome": "sha256:7dbed7293fee0f8e4bd6cd68d73b284390b946101c19e43faa2a9affde323cd1"
+          }
+        ],
+        "denunciations": [],
+        "settled": true
+      }
+    },
+    "late": {
+      "outcomes": [
+        {
+          "added": [
+            "sha256:38a067aa5224486811662a75a811790662bbaaf4ee54daed73ef2ba61dba84c0",
+            "sha256:5b93ea0695da5f01fe3b1004e2f4686e93f24839aec3e69537836ac5ecf0370f",
+            "sha256:eed1f035007116d0c63390bcb7531f3645a05a6570607aaa70e37d333da08ab7",
+            "sha256:5cf7753eb3a3898b2cfedefd006062cce67462242167c9fa0d4133eddf100a97",
+            "sha256:f1bccb1634f813233f5989354d42ccc3bb93b34c2588abfad184ba6c6275ed0a",
+            "sha256:42d7a2db5fb7b75cf7306a1ac01b69a216e810eb326dbaf12b87457282825f63"
+          ]
+        },
+        {
+          "added": [
+            "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a",
+            "sha256:a54dac8a515c32daee4c13ea7c1fcaecd22ef2888511f9a29512b1a48d10221f",
+            "sha256:4ac71be314a93998480c4d947ec71344ca1bfdea44201093eede042f4cdcc0f1",
+            "sha256:40eab7cb79949951773574072153c247fe94bcb7a45e9f289e4ded1d5ddd7035",
+            "sha256:7e3cc073fa478def1332ee23a4a431e09d052b1e2277db8ae6553c296e8b548d",
+            "sha256:33deb19feb8808485d6bb4809c2a6efedba5b81c5b44ffbbfa1bff61e441c972"
+          ]
+        },
+        {
+          "added": [
+            "sha256:ff016e954bf382068f7652f9932d83e4f6f656c037e6255d4b9112609c721595"
+          ]
+        },
+        {
+          "added": [
+            "sha256:57cd2d6448ddf03c396e6afbfa68811a3059580855e5c092be6ca8b80a87f211",
+            "sha256:3e9348dd187874f1011be112fa2a2911727b8394493bfeb9b728a322c2cf6bae"
+          ]
+        },
+        {
+          "added": [
+            "sha256:eb58d0d47b205cae8d4f82bc96f7fe13182f14547ccc0366857eceb50749b15b",
+            "sha256:31020781d7a0571b43afe7fe3a484568fd6a4e89f1027fb6ce8b5f89218355ba"
+          ]
+        },
+        {
+          "added": [
+            "sha256:994ff0d0054876003911c98334388c2ed1d0326821cf1e0adf87650a33579416",
+            "sha256:4d28c27f0127ead96e4d5104ca677082b9ef92a6a0452fd498c4188e324741db"
+          ]
+        },
+        {
+          "added": [
+            "sha256:25b6f8a3b164bdc2c9adfaa1d1f5ffce1704fb5293e846f42af0e54409e4fa0d",
+            "sha256:ce347dcb3b2fa898bee67bdf4ae98e623431dbccca54a2469493894b1d70dfa6"
+          ]
+        },
+        {
+          "refusal": {
+            "code": "not-now",
+            "detail": "The gist \"revision\" may not be written by \"user::aconti\" on the thread as it stands."
+          }
+        }
+      ],
+      "lines": [
+        {
+          "id": "sha256:38a067aa5224486811662a75a811790662bbaaf4ee54daed73ef2ba61dba84c0",
+          "previous": null,
+          "gist": "submit",
+          "writer": "user::aconti",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "title": "Le biblioteche civiche nel 2030",
+            "version": "v1",
+            "authors": [
+              "aconti"
+            ],
+            "editor": "drusso"
+          },
+          "thread": {
+            "nonce": "0123456789abcdef0123456789abcdef",
+            "schema": "editorial-review",
+            "version": 1
+          }
+        },
+        {
+          "id": "sha256:5b93ea0695da5f01fe3b1004e2f4686e93f24839aec3e69537836ac5ecf0370f",
+          "previous": "sha256:38a067aa5224486811662a75a811790662bbaaf4ee54daed73ef2ba61dba84c0",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "status",
+            "value": "draft"
+          }
+        },
+        {
+          "id": "sha256:eed1f035007116d0c63390bcb7531f3645a05a6570607aaa70e37d333da08ab7",
+          "previous": "sha256:5b93ea0695da5f01fe3b1004e2f4686e93f24839aec3e69537836ac5ecf0370f",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "title",
+            "value": "Le biblioteche civiche nel 2030"
+          }
+        },
+        {
+          "id": "sha256:5cf7753eb3a3898b2cfedefd006062cce67462242167c9fa0d4133eddf100a97",
+          "previous": "sha256:eed1f035007116d0c63390bcb7531f3645a05a6570607aaa70e37d333da08ab7",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "version",
+            "value": "v1"
+          }
+        },
+        {
+          "id": "sha256:f1bccb1634f813233f5989354d42ccc3bb93b34c2588abfad184ba6c6275ed0a",
+          "previous": "sha256:5cf7753eb3a3898b2cfedefd006062cce67462242167c9fa0d4133eddf100a97",
+          "gist": "joined",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "editors",
+            "member": "drusso",
+            "line": "sha256:38a067aa5224486811662a75a811790662bbaaf4ee54daed73ef2ba61dba84c0"
+          }
+        },
+        {
+          "id": "sha256:42d7a2db5fb7b75cf7306a1ac01b69a216e810eb326dbaf12b87457282825f63",
+          "previous": "sha256:f1bccb1634f813233f5989354d42ccc3bb93b34c2588abfad184ba6c6275ed0a",
+          "gist": "joined",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "team",
+            "member": "aconti",
+            "line": "sha256:38a067aa5224486811662a75a811790662bbaaf4ee54daed73ef2ba61dba84c0"
+          }
+        },
+        {
+          "id": "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a",
+          "previous": "sha256:42d7a2db5fb7b75cf7306a1ac01b69a216e810eb326dbaf12b87457282825f63",
+          "gist": "request_review",
+          "writer": "user::aconti",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "reviewers": [
+              "bgalli",
+              "cneri"
+            ]
+          }
+        },
+        {
+          "id": "sha256:a54dac8a515c32daee4c13ea7c1fcaecd22ef2888511f9a29512b1a48d10221f",
+          "previous": "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "status",
+            "value": "in_review"
+          }
+        },
+        {
+          "id": "sha256:4ac71be314a93998480c4d947ec71344ca1bfdea44201093eede042f4cdcc0f1",
+          "previous": "sha256:a54dac8a515c32daee4c13ea7c1fcaecd22ef2888511f9a29512b1a48d10221f",
+          "gist": "joined",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "reviewers",
+            "member": "bgalli",
+            "line": "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a"
+          }
+        },
+        {
+          "id": "sha256:40eab7cb79949951773574072153c247fe94bcb7a45e9f289e4ded1d5ddd7035",
+          "previous": "sha256:4ac71be314a93998480c4d947ec71344ca1bfdea44201093eede042f4cdcc0f1",
+          "gist": "joined",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "reviewers",
+            "member": "cneri",
+            "line": "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a"
+          }
+        },
+        {
+          "id": "sha256:7e3cc073fa478def1332ee23a4a431e09d052b1e2277db8ae6553c296e8b548d",
+          "previous": "sha256:40eab7cb79949951773574072153c247fe94bcb7a45e9f289e4ded1d5ddd7035",
+          "gist": "joined",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "team",
+            "member": "bgalli",
+            "line": "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a"
+          }
+        },
+        {
+          "id": "sha256:33deb19feb8808485d6bb4809c2a6efedba5b81c5b44ffbbfa1bff61e441c972",
+          "previous": "sha256:7e3cc073fa478def1332ee23a4a431e09d052b1e2277db8ae6553c296e8b548d",
+          "gist": "joined",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "team",
+            "member": "cneri",
+            "line": "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a"
+          }
+        },
+        {
+          "id": "sha256:ff016e954bf382068f7652f9932d83e4f6f656c037e6255d4b9112609c721595",
+          "previous": "sha256:33deb19feb8808485d6bb4809c2a6efedba5b81c5b44ffbbfa1bff61e441c972",
+          "gist": "set_goal",
+          "writer": "user::drusso",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "name": "Pubblicazione",
+            "then": "publish",
+            "when": {
+              "all": [
+                {
+                  "line": {
+                    "gist": "approve",
+                    "writer": "user::bgalli",
+                    "payload": {
+                      "version": {
+                        "$value": "version"
+                      }
+                    }
+                  }
+                },
+                {
+                  "line": {
+                    "gist": "approve",
+                    "writer": "user::cneri",
+                    "payload": {
+                      "version": {
+                        "$value": "version"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "final": true
+          }
+        },
+        {
+          "id": "sha256:57cd2d6448ddf03c396e6afbfa68811a3059580855e5c092be6ca8b80a87f211",
+          "previous": "sha256:ff016e954bf382068f7652f9932d83e4f6f656c037e6255d4b9112609c721595",
+          "gist": "approve",
+          "writer": "user::bgalli",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "version": "v1"
+          }
+        },
+        {
+          "id": "sha256:3e9348dd187874f1011be112fa2a2911727b8394493bfeb9b728a322c2cf6bae",
+          "previous": "sha256:57cd2d6448ddf03c396e6afbfa68811a3059580855e5c092be6ca8b80a87f211",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "approvals",
+            "value": [
+              "bgalli"
+            ]
+          }
+        },
+        {
+          "id": "sha256:eb58d0d47b205cae8d4f82bc96f7fe13182f14547ccc0366857eceb50749b15b",
+          "previous": "sha256:3e9348dd187874f1011be112fa2a2911727b8394493bfeb9b728a322c2cf6bae",
+          "gist": "request_changes",
+          "writer": "user::cneri",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {}
+        },
+        {
+          "id": "sha256:31020781d7a0571b43afe7fe3a484568fd6a4e89f1027fb6ce8b5f89218355ba",
+          "previous": "sha256:eb58d0d47b205cae8d4f82bc96f7fe13182f14547ccc0366857eceb50749b15b",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "status",
+            "value": "changes_requested"
+          }
+        },
+        {
+          "id": "sha256:994ff0d0054876003911c98334388c2ed1d0326821cf1e0adf87650a33579416",
+          "previous": "sha256:31020781d7a0571b43afe7fe3a484568fd6a4e89f1027fb6ce8b5f89218355ba",
+          "gist": "deadline",
+          "writer": "user::drusso",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "date": "2026-10-02T17:00:00+02:00"
+          }
+        },
+        {
+          "id": "sha256:4d28c27f0127ead96e4d5104ca677082b9ef92a6a0452fd498c4188e324741db",
+          "previous": "sha256:994ff0d0054876003911c98334388c2ed1d0326821cf1e0adf87650a33579416",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "deadline",
+            "value": "2026-10-02T17:00:00+02:00"
+          }
+        },
+        {
+          "id": "sha256:25b6f8a3b164bdc2c9adfaa1d1f5ffce1704fb5293e846f42af0e54409e4fa0d",
+          "previous": "sha256:4d28c27f0127ead96e4d5104ca677082b9ef92a6a0452fd498c4188e324741db",
+          "gist": "deadline_passed",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {}
+        },
+        {
+          "id": "sha256:ce347dcb3b2fa898bee67bdf4ae98e623431dbccca54a2469493894b1d70dfa6",
+          "previous": "sha256:25b6f8a3b164bdc2c9adfaa1d1f5ffce1704fb5293e846f42af0e54409e4fa0d",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "late",
+            "value": true
+          }
+        }
+      ],
+      "handles": {
+        "value": {
+          "status": "changes_requested",
+          "title": "Le biblioteche civiche nel 2030",
+          "version": "v1",
+          "approvals": [
+            "bgalli"
+          ],
+          "deadline": "2026-10-02T17:00:00+02:00",
+          "late": true
+        },
+        "set": {
+          "team": [
+            "aconti",
+            "bgalli",
+            "cneri"
+          ],
+          "reviewers": [
+            "bgalli",
+            "cneri"
+          ],
+          "editors": [
+            "drusso"
+          ]
+        }
+      },
+      "reading": {
+        "inForce": [
+          "sha256:38a067aa5224486811662a75a811790662bbaaf4ee54daed73ef2ba61dba84c0",
+          "sha256:5b93ea0695da5f01fe3b1004e2f4686e93f24839aec3e69537836ac5ecf0370f",
+          "sha256:eed1f035007116d0c63390bcb7531f3645a05a6570607aaa70e37d333da08ab7",
+          "sha256:5cf7753eb3a3898b2cfedefd006062cce67462242167c9fa0d4133eddf100a97",
+          "sha256:f1bccb1634f813233f5989354d42ccc3bb93b34c2588abfad184ba6c6275ed0a",
+          "sha256:42d7a2db5fb7b75cf7306a1ac01b69a216e810eb326dbaf12b87457282825f63",
+          "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a",
+          "sha256:a54dac8a515c32daee4c13ea7c1fcaecd22ef2888511f9a29512b1a48d10221f",
+          "sha256:4ac71be314a93998480c4d947ec71344ca1bfdea44201093eede042f4cdcc0f1",
+          "sha256:40eab7cb79949951773574072153c247fe94bcb7a45e9f289e4ded1d5ddd7035",
+          "sha256:7e3cc073fa478def1332ee23a4a431e09d052b1e2277db8ae6553c296e8b548d",
+          "sha256:33deb19feb8808485d6bb4809c2a6efedba5b81c5b44ffbbfa1bff61e441c972",
+          "sha256:ff016e954bf382068f7652f9932d83e4f6f656c037e6255d4b9112609c721595",
+          "sha256:57cd2d6448ddf03c396e6afbfa68811a3059580855e5c092be6ca8b80a87f211",
+          "sha256:3e9348dd187874f1011be112fa2a2911727b8394493bfeb9b728a322c2cf6bae",
+          "sha256:eb58d0d47b205cae8d4f82bc96f7fe13182f14547ccc0366857eceb50749b15b",
+          "sha256:31020781d7a0571b43afe7fe3a484568fd6a4e89f1027fb6ce8b5f89218355ba",
+          "sha256:994ff0d0054876003911c98334388c2ed1d0326821cf1e0adf87650a33579416",
+          "sha256:4d28c27f0127ead96e4d5104ca677082b9ef92a6a0452fd498c4188e324741db",
+          "sha256:25b6f8a3b164bdc2c9adfaa1d1f5ffce1704fb5293e846f42af0e54409e4fa0d",
+          "sha256:ce347dcb3b2fa898bee67bdf4ae98e623431dbccca54a2469493894b1d70dfa6"
+        ],
+        "revoked": [],
+        "expected": {
+          "value": {
+            "approvals": [
+              "bgalli"
+            ],
+            "deadline": "2026-10-02T17:00:00+02:00",
+            "late": true,
+            "status": "changes_requested",
+            "title": "Le biblioteche civiche nel 2030",
+            "version": "v1"
+          },
+          "set": {
+            "editors": [
+              "drusso"
+            ],
+            "reviewers": [
+              "bgalli",
+              "cneri"
+            ],
+            "team": [
+              "aconti",
+              "bgalli",
+              "cneri"
+            ]
+          }
+        },
+        "holes": [],
+        "goals": [
+          {
+            "line": "sha256:ff016e954bf382068f7652f9932d83e4f6f656c037e6255d4b9112609c721595",
+            "name": "Pubblicazione",
+            "then": "publish",
+            "trace": {
+              "condition": {
+                "all": [
+                  {
+                    "line": {
+                      "gist": "approve",
+                      "writer": "user::bgalli",
+                      "payload": {
+                        "version": {
+                          "$value": "version"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "line": {
+                      "gist": "approve",
+                      "writer": "user::cneri",
+                      "payload": {
+                        "version": {
+                          "$value": "version"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "holds": false,
+              "children": [
+                {
+                  "condition": {
+                    "line": {
+                      "gist": "approve",
+                      "writer": "user::bgalli",
+                      "payload": {
+                        "version": {
+                          "$value": "version"
+                        }
+                      }
+                    }
+                  },
+                  "holds": true,
+                  "check": {
+                    "gist": "approve",
+                    "writer": "user::bgalli",
+                    "payload": {
+                      "version": "v1"
+                    }
+                  },
+                  "foundIn": "sha256:57cd2d6448ddf03c396e6afbfa68811a3059580855e5c092be6ca8b80a87f211"
+                },
+                {
+                  "condition": {
+                    "line": {
+                      "gist": "approve",
+                      "writer": "user::cneri",
+                      "payload": {
+                        "version": {
+                          "$value": "version"
+                        }
+                      }
+                    }
+                  },
+                  "holds": false,
+                  "check": {
+                    "gist": "approve",
+                    "writer": "user::cneri",
+                    "payload": {
+                      "version": "v1"
+                    }
+                  }
+                }
+              ]
+            },
+            "met": false,
+            "final": true
+          }
+        ],
+        "denunciations": [],
+        "settled": true
+      }
+    },
+    "left-alone": {
+      "outcomes": [
+        {
+          "added": [
+            "sha256:38a067aa5224486811662a75a811790662bbaaf4ee54daed73ef2ba61dba84c0",
+            "sha256:5b93ea0695da5f01fe3b1004e2f4686e93f24839aec3e69537836ac5ecf0370f",
+            "sha256:eed1f035007116d0c63390bcb7531f3645a05a6570607aaa70e37d333da08ab7",
+            "sha256:5cf7753eb3a3898b2cfedefd006062cce67462242167c9fa0d4133eddf100a97",
+            "sha256:f1bccb1634f813233f5989354d42ccc3bb93b34c2588abfad184ba6c6275ed0a",
+            "sha256:42d7a2db5fb7b75cf7306a1ac01b69a216e810eb326dbaf12b87457282825f63"
+          ]
+        },
+        {
+          "added": [
+            "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a",
+            "sha256:a54dac8a515c32daee4c13ea7c1fcaecd22ef2888511f9a29512b1a48d10221f",
+            "sha256:4ac71be314a93998480c4d947ec71344ca1bfdea44201093eede042f4cdcc0f1",
+            "sha256:40eab7cb79949951773574072153c247fe94bcb7a45e9f289e4ded1d5ddd7035",
+            "sha256:7e3cc073fa478def1332ee23a4a431e09d052b1e2277db8ae6553c296e8b548d",
+            "sha256:33deb19feb8808485d6bb4809c2a6efedba5b81c5b44ffbbfa1bff61e441c972"
+          ]
+        },
+        {
+          "added": [
+            "sha256:d924393b0c0b9d2feb6f950b9702d1d3b98f2ed73af5d8e41a66d36dec2e0661",
+            "sha256:92fc03c4560c54a05407be02e456f282dac714c4f730db82b9d6c0cf35fdf939",
+            "sha256:f959a0172e9c47a85eccfbfe5e28930eab6fa6d51fb627aada1cdaa1d8eb8bcd"
+          ]
+        },
+        {
+          "refusal": {
+            "code": "law",
+            "detail": "The line would break: keeps-set.",
+            "verdicts": [
+              {
+                "law": "keeps-set",
+                "strength": "refuse",
+                "set": "reviewers",
+                "detail": "The set \"reviewers\" would be empty while its condition holds."
+              }
+            ]
+          }
+        }
+      ],
+      "lines": [
+        {
+          "id": "sha256:38a067aa5224486811662a75a811790662bbaaf4ee54daed73ef2ba61dba84c0",
+          "previous": null,
+          "gist": "submit",
+          "writer": "user::aconti",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "title": "Le biblioteche civiche nel 2030",
+            "version": "v1",
+            "authors": [
+              "aconti"
+            ],
+            "editor": "drusso"
+          },
+          "thread": {
+            "nonce": "0123456789abcdef0123456789abcdef",
+            "schema": "editorial-review",
+            "version": 1
+          }
+        },
+        {
+          "id": "sha256:5b93ea0695da5f01fe3b1004e2f4686e93f24839aec3e69537836ac5ecf0370f",
+          "previous": "sha256:38a067aa5224486811662a75a811790662bbaaf4ee54daed73ef2ba61dba84c0",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "status",
+            "value": "draft"
+          }
+        },
+        {
+          "id": "sha256:eed1f035007116d0c63390bcb7531f3645a05a6570607aaa70e37d333da08ab7",
+          "previous": "sha256:5b93ea0695da5f01fe3b1004e2f4686e93f24839aec3e69537836ac5ecf0370f",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "title",
+            "value": "Le biblioteche civiche nel 2030"
+          }
+        },
+        {
+          "id": "sha256:5cf7753eb3a3898b2cfedefd006062cce67462242167c9fa0d4133eddf100a97",
+          "previous": "sha256:eed1f035007116d0c63390bcb7531f3645a05a6570607aaa70e37d333da08ab7",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "version",
+            "value": "v1"
+          }
+        },
+        {
+          "id": "sha256:f1bccb1634f813233f5989354d42ccc3bb93b34c2588abfad184ba6c6275ed0a",
+          "previous": "sha256:5cf7753eb3a3898b2cfedefd006062cce67462242167c9fa0d4133eddf100a97",
+          "gist": "joined",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "editors",
+            "member": "drusso",
+            "line": "sha256:38a067aa5224486811662a75a811790662bbaaf4ee54daed73ef2ba61dba84c0"
+          }
+        },
+        {
+          "id": "sha256:42d7a2db5fb7b75cf7306a1ac01b69a216e810eb326dbaf12b87457282825f63",
+          "previous": "sha256:f1bccb1634f813233f5989354d42ccc3bb93b34c2588abfad184ba6c6275ed0a",
+          "gist": "joined",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "team",
+            "member": "aconti",
+            "line": "sha256:38a067aa5224486811662a75a811790662bbaaf4ee54daed73ef2ba61dba84c0"
+          }
+        },
+        {
+          "id": "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a",
+          "previous": "sha256:42d7a2db5fb7b75cf7306a1ac01b69a216e810eb326dbaf12b87457282825f63",
+          "gist": "request_review",
+          "writer": "user::aconti",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "reviewers": [
+              "bgalli",
+              "cneri"
+            ]
+          }
+        },
+        {
+          "id": "sha256:a54dac8a515c32daee4c13ea7c1fcaecd22ef2888511f9a29512b1a48d10221f",
+          "previous": "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "status",
+            "value": "in_review"
+          }
+        },
+        {
+          "id": "sha256:4ac71be314a93998480c4d947ec71344ca1bfdea44201093eede042f4cdcc0f1",
+          "previous": "sha256:a54dac8a515c32daee4c13ea7c1fcaecd22ef2888511f9a29512b1a48d10221f",
+          "gist": "joined",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "reviewers",
+            "member": "bgalli",
+            "line": "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a"
+          }
+        },
+        {
+          "id": "sha256:40eab7cb79949951773574072153c247fe94bcb7a45e9f289e4ded1d5ddd7035",
+          "previous": "sha256:4ac71be314a93998480c4d947ec71344ca1bfdea44201093eede042f4cdcc0f1",
+          "gist": "joined",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "reviewers",
+            "member": "cneri",
+            "line": "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a"
+          }
+        },
+        {
+          "id": "sha256:7e3cc073fa478def1332ee23a4a431e09d052b1e2277db8ae6553c296e8b548d",
+          "previous": "sha256:40eab7cb79949951773574072153c247fe94bcb7a45e9f289e4ded1d5ddd7035",
+          "gist": "joined",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "team",
+            "member": "bgalli",
+            "line": "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a"
+          }
+        },
+        {
+          "id": "sha256:33deb19feb8808485d6bb4809c2a6efedba5b81c5b44ffbbfa1bff61e441c972",
+          "previous": "sha256:7e3cc073fa478def1332ee23a4a431e09d052b1e2277db8ae6553c296e8b548d",
+          "gist": "joined",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "team",
+            "member": "cneri",
+            "line": "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a"
+          }
+        },
+        {
+          "id": "sha256:d924393b0c0b9d2feb6f950b9702d1d3b98f2ed73af5d8e41a66d36dec2e0661",
+          "previous": "sha256:33deb19feb8808485d6bb4809c2a6efedba5b81c5b44ffbbfa1bff61e441c972",
+          "gist": "leave_team",
+          "writer": "user::bgalli",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {}
+        },
+        {
+          "id": "sha256:92fc03c4560c54a05407be02e456f282dac714c4f730db82b9d6c0cf35fdf939",
+          "previous": "sha256:d924393b0c0b9d2feb6f950b9702d1d3b98f2ed73af5d8e41a66d36dec2e0661",
+          "gist": "left",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "reviewers",
+            "member": "bgalli"
+          }
+        },
+        {
+          "id": "sha256:f959a0172e9c47a85eccfbfe5e28930eab6fa6d51fb627aada1cdaa1d8eb8bcd",
+          "previous": "sha256:92fc03c4560c54a05407be02e456f282dac714c4f730db82b9d6c0cf35fdf939",
+          "gist": "left",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "team",
+            "member": "bgalli"
+          }
+        }
+      ],
+      "handles": {
+        "value": {
+          "status": "in_review",
+          "title": "Le biblioteche civiche nel 2030",
+          "version": "v1"
+        },
+        "set": {
+          "team": [
+            "aconti",
+            "cneri"
+          ],
+          "reviewers": [
+            "cneri"
+          ],
+          "editors": [
+            "drusso"
+          ]
+        }
+      },
+      "reading": {
+        "inForce": [
+          "sha256:38a067aa5224486811662a75a811790662bbaaf4ee54daed73ef2ba61dba84c0",
+          "sha256:5b93ea0695da5f01fe3b1004e2f4686e93f24839aec3e69537836ac5ecf0370f",
+          "sha256:eed1f035007116d0c63390bcb7531f3645a05a6570607aaa70e37d333da08ab7",
+          "sha256:5cf7753eb3a3898b2cfedefd006062cce67462242167c9fa0d4133eddf100a97",
+          "sha256:f1bccb1634f813233f5989354d42ccc3bb93b34c2588abfad184ba6c6275ed0a",
+          "sha256:42d7a2db5fb7b75cf7306a1ac01b69a216e810eb326dbaf12b87457282825f63",
+          "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a",
+          "sha256:a54dac8a515c32daee4c13ea7c1fcaecd22ef2888511f9a29512b1a48d10221f",
+          "sha256:4ac71be314a93998480c4d947ec71344ca1bfdea44201093eede042f4cdcc0f1",
+          "sha256:40eab7cb79949951773574072153c247fe94bcb7a45e9f289e4ded1d5ddd7035",
+          "sha256:7e3cc073fa478def1332ee23a4a431e09d052b1e2277db8ae6553c296e8b548d",
+          "sha256:33deb19feb8808485d6bb4809c2a6efedba5b81c5b44ffbbfa1bff61e441c972",
+          "sha256:d924393b0c0b9d2feb6f950b9702d1d3b98f2ed73af5d8e41a66d36dec2e0661",
+          "sha256:92fc03c4560c54a05407be02e456f282dac714c4f730db82b9d6c0cf35fdf939",
+          "sha256:f959a0172e9c47a85eccfbfe5e28930eab6fa6d51fb627aada1cdaa1d8eb8bcd"
+        ],
+        "revoked": [],
+        "expected": {
+          "value": {
+            "status": "in_review",
+            "title": "Le biblioteche civiche nel 2030",
+            "version": "v1"
+          },
+          "set": {
+            "editors": [
+              "drusso"
+            ],
+            "reviewers": [
+              "cneri"
+            ],
+            "team": [
+              "aconti",
+              "cneri"
+            ]
+          }
+        },
+        "holes": [],
+        "goals": [],
+        "denunciations": [
+          {
+            "sort": "line",
+            "gist": "approve",
+            "kin": "user"
+          }
+        ],
+        "settled": true
+      }
+    },
+    "approval-revoked": {
+      "outcomes": [
+        {
+          "added": [
+            "sha256:38a067aa5224486811662a75a811790662bbaaf4ee54daed73ef2ba61dba84c0",
+            "sha256:5b93ea0695da5f01fe3b1004e2f4686e93f24839aec3e69537836ac5ecf0370f",
+            "sha256:eed1f035007116d0c63390bcb7531f3645a05a6570607aaa70e37d333da08ab7",
+            "sha256:5cf7753eb3a3898b2cfedefd006062cce67462242167c9fa0d4133eddf100a97",
+            "sha256:f1bccb1634f813233f5989354d42ccc3bb93b34c2588abfad184ba6c6275ed0a",
+            "sha256:42d7a2db5fb7b75cf7306a1ac01b69a216e810eb326dbaf12b87457282825f63"
+          ]
+        },
+        {
+          "added": [
+            "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a",
+            "sha256:a54dac8a515c32daee4c13ea7c1fcaecd22ef2888511f9a29512b1a48d10221f",
+            "sha256:4ac71be314a93998480c4d947ec71344ca1bfdea44201093eede042f4cdcc0f1",
+            "sha256:40eab7cb79949951773574072153c247fe94bcb7a45e9f289e4ded1d5ddd7035",
+            "sha256:7e3cc073fa478def1332ee23a4a431e09d052b1e2277db8ae6553c296e8b548d",
+            "sha256:33deb19feb8808485d6bb4809c2a6efedba5b81c5b44ffbbfa1bff61e441c972"
+          ]
+        },
+        {
+          "added": [
+            "sha256:0a0a252dd4dced7190b9db33a764595b6e88e6d44d49c51d51a1d6a26e6a0797",
+            "sha256:77ce9807cc7c69ff1a64860c0c9c578f2a779d91ca236d3ebd7ab5f5257c9865"
+          ]
+        },
+        {
+          "added": [
+            "sha256:c6535eb9808de33168e5fdecb4721298f8db1b8c383bb0e913eb0549e47c23d1",
+            "sha256:2947994493f96a75d02a6a0b205515907034c900a9362c9efdb3e9e74ab63661"
+          ]
+        },
+        {
+          "refusal": {
+            "code": "not-now",
+            "detail": "The gist \"approve\" may not be written by \"user::aconti\" on the thread as it stands."
+          }
+        },
+        {
+          "added": [
+            "sha256:374b0c9dbb8f24cac773e5637a9b8602b966fe38873995ecff6f097d3ece6e80",
+            "sha256:83f66ab21f2c7798dc3cd69864c93dd7df84bd890d0e0f6aa7277538a141f303"
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "id": "sha256:38a067aa5224486811662a75a811790662bbaaf4ee54daed73ef2ba61dba84c0",
+          "previous": null,
+          "gist": "submit",
+          "writer": "user::aconti",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "title": "Le biblioteche civiche nel 2030",
+            "version": "v1",
+            "authors": [
+              "aconti"
+            ],
+            "editor": "drusso"
+          },
+          "thread": {
+            "nonce": "0123456789abcdef0123456789abcdef",
+            "schema": "editorial-review",
+            "version": 1
+          }
+        },
+        {
+          "id": "sha256:5b93ea0695da5f01fe3b1004e2f4686e93f24839aec3e69537836ac5ecf0370f",
+          "previous": "sha256:38a067aa5224486811662a75a811790662bbaaf4ee54daed73ef2ba61dba84c0",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "status",
+            "value": "draft"
+          }
+        },
+        {
+          "id": "sha256:eed1f035007116d0c63390bcb7531f3645a05a6570607aaa70e37d333da08ab7",
+          "previous": "sha256:5b93ea0695da5f01fe3b1004e2f4686e93f24839aec3e69537836ac5ecf0370f",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "title",
+            "value": "Le biblioteche civiche nel 2030"
+          }
+        },
+        {
+          "id": "sha256:5cf7753eb3a3898b2cfedefd006062cce67462242167c9fa0d4133eddf100a97",
+          "previous": "sha256:eed1f035007116d0c63390bcb7531f3645a05a6570607aaa70e37d333da08ab7",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "version",
+            "value": "v1"
+          }
+        },
+        {
+          "id": "sha256:f1bccb1634f813233f5989354d42ccc3bb93b34c2588abfad184ba6c6275ed0a",
+          "previous": "sha256:5cf7753eb3a3898b2cfedefd006062cce67462242167c9fa0d4133eddf100a97",
+          "gist": "joined",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "editors",
+            "member": "drusso",
+            "line": "sha256:38a067aa5224486811662a75a811790662bbaaf4ee54daed73ef2ba61dba84c0"
+          }
+        },
+        {
+          "id": "sha256:42d7a2db5fb7b75cf7306a1ac01b69a216e810eb326dbaf12b87457282825f63",
+          "previous": "sha256:f1bccb1634f813233f5989354d42ccc3bb93b34c2588abfad184ba6c6275ed0a",
+          "gist": "joined",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "team",
+            "member": "aconti",
+            "line": "sha256:38a067aa5224486811662a75a811790662bbaaf4ee54daed73ef2ba61dba84c0"
+          }
+        },
+        {
+          "id": "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a",
+          "previous": "sha256:42d7a2db5fb7b75cf7306a1ac01b69a216e810eb326dbaf12b87457282825f63",
+          "gist": "request_review",
+          "writer": "user::aconti",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "reviewers": [
+              "bgalli",
+              "cneri"
+            ]
+          }
+        },
+        {
+          "id": "sha256:a54dac8a515c32daee4c13ea7c1fcaecd22ef2888511f9a29512b1a48d10221f",
+          "previous": "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "status",
+            "value": "in_review"
+          }
+        },
+        {
+          "id": "sha256:4ac71be314a93998480c4d947ec71344ca1bfdea44201093eede042f4cdcc0f1",
+          "previous": "sha256:a54dac8a515c32daee4c13ea7c1fcaecd22ef2888511f9a29512b1a48d10221f",
+          "gist": "joined",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "reviewers",
+            "member": "bgalli",
+            "line": "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a"
+          }
+        },
+        {
+          "id": "sha256:40eab7cb79949951773574072153c247fe94bcb7a45e9f289e4ded1d5ddd7035",
+          "previous": "sha256:4ac71be314a93998480c4d947ec71344ca1bfdea44201093eede042f4cdcc0f1",
+          "gist": "joined",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "reviewers",
+            "member": "cneri",
+            "line": "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a"
+          }
+        },
+        {
+          "id": "sha256:7e3cc073fa478def1332ee23a4a431e09d052b1e2277db8ae6553c296e8b548d",
+          "previous": "sha256:40eab7cb79949951773574072153c247fe94bcb7a45e9f289e4ded1d5ddd7035",
+          "gist": "joined",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "team",
+            "member": "bgalli",
+            "line": "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a"
+          }
+        },
+        {
+          "id": "sha256:33deb19feb8808485d6bb4809c2a6efedba5b81c5b44ffbbfa1bff61e441c972",
+          "previous": "sha256:7e3cc073fa478def1332ee23a4a431e09d052b1e2277db8ae6553c296e8b548d",
+          "gist": "joined",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "team",
+            "member": "cneri",
+            "line": "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a"
+          }
+        },
+        {
+          "id": "sha256:0a0a252dd4dced7190b9db33a764595b6e88e6d44d49c51d51a1d6a26e6a0797",
+          "previous": "sha256:33deb19feb8808485d6bb4809c2a6efedba5b81c5b44ffbbfa1bff61e441c972",
+          "gist": "approve",
+          "writer": "user::bgalli",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "version": "v1"
+          }
+        },
+        {
+          "id": "sha256:77ce9807cc7c69ff1a64860c0c9c578f2a779d91ca236d3ebd7ab5f5257c9865",
+          "previous": "sha256:0a0a252dd4dced7190b9db33a764595b6e88e6d44d49c51d51a1d6a26e6a0797",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "approvals",
+            "value": [
+              "bgalli"
+            ]
+          }
+        },
+        {
+          "id": "sha256:c6535eb9808de33168e5fdecb4721298f8db1b8c383bb0e913eb0549e47c23d1",
+          "previous": "sha256:77ce9807cc7c69ff1a64860c0c9c578f2a779d91ca236d3ebd7ab5f5257c9865",
+          "gist": "approve_revoke",
+          "writer": "user::bgalli",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "target": "sha256:0a0a252dd4dced7190b9db33a764595b6e88e6d44d49c51d51a1d6a26e6a0797"
+          }
+        },
+        {
+          "id": "sha256:2947994493f96a75d02a6a0b205515907034c900a9362c9efdb3e9e74ab63661",
+          "previous": "sha256:c6535eb9808de33168e5fdecb4721298f8db1b8c383bb0e913eb0549e47c23d1",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "approvals"
+          }
+        },
+        {
+          "id": "sha256:374b0c9dbb8f24cac773e5637a9b8602b966fe38873995ecff6f097d3ece6e80",
+          "previous": "sha256:2947994493f96a75d02a6a0b205515907034c900a9362c9efdb3e9e74ab63661",
+          "gist": "approve",
+          "writer": "user::cneri",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "version": "v1"
+          }
+        },
+        {
+          "id": "sha256:83f66ab21f2c7798dc3cd69864c93dd7df84bd890d0e0f6aa7277538a141f303",
+          "previous": "sha256:374b0c9dbb8f24cac773e5637a9b8602b966fe38873995ecff6f097d3ece6e80",
+          "gist": "value_set",
+          "writer": "system::clock",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "approvals",
+            "value": [
+              "cneri"
+            ]
+          }
+        }
+      ],
+      "handles": {
+        "value": {
+          "status": "in_review",
+          "title": "Le biblioteche civiche nel 2030",
+          "version": "v1",
+          "approvals": [
+            "cneri"
+          ]
+        },
+        "set": {
+          "team": [
+            "aconti",
+            "bgalli",
+            "cneri"
+          ],
+          "reviewers": [
+            "bgalli",
+            "cneri"
+          ],
+          "editors": [
+            "drusso"
+          ]
+        }
+      },
+      "reading": {
+        "inForce": [
+          "sha256:38a067aa5224486811662a75a811790662bbaaf4ee54daed73ef2ba61dba84c0",
+          "sha256:5b93ea0695da5f01fe3b1004e2f4686e93f24839aec3e69537836ac5ecf0370f",
+          "sha256:eed1f035007116d0c63390bcb7531f3645a05a6570607aaa70e37d333da08ab7",
+          "sha256:5cf7753eb3a3898b2cfedefd006062cce67462242167c9fa0d4133eddf100a97",
+          "sha256:f1bccb1634f813233f5989354d42ccc3bb93b34c2588abfad184ba6c6275ed0a",
+          "sha256:42d7a2db5fb7b75cf7306a1ac01b69a216e810eb326dbaf12b87457282825f63",
+          "sha256:14bc07c0ecefc3025b1d346abb7de5bc213b9fe8f478cf27cc226372504a8a0a",
+          "sha256:a54dac8a515c32daee4c13ea7c1fcaecd22ef2888511f9a29512b1a48d10221f",
+          "sha256:4ac71be314a93998480c4d947ec71344ca1bfdea44201093eede042f4cdcc0f1",
+          "sha256:40eab7cb79949951773574072153c247fe94bcb7a45e9f289e4ded1d5ddd7035",
+          "sha256:7e3cc073fa478def1332ee23a4a431e09d052b1e2277db8ae6553c296e8b548d",
+          "sha256:33deb19feb8808485d6bb4809c2a6efedba5b81c5b44ffbbfa1bff61e441c972",
+          "sha256:77ce9807cc7c69ff1a64860c0c9c578f2a779d91ca236d3ebd7ab5f5257c9865",
+          "sha256:c6535eb9808de33168e5fdecb4721298f8db1b8c383bb0e913eb0549e47c23d1",
+          "sha256:2947994493f96a75d02a6a0b205515907034c900a9362c9efdb3e9e74ab63661",
+          "sha256:374b0c9dbb8f24cac773e5637a9b8602b966fe38873995ecff6f097d3ece6e80",
+          "sha256:83f66ab21f2c7798dc3cd69864c93dd7df84bd890d0e0f6aa7277538a141f303"
+        ],
+        "revoked": [
+          "sha256:0a0a252dd4dced7190b9db33a764595b6e88e6d44d49c51d51a1d6a26e6a0797"
+        ],
+        "expected": {
+          "value": {
+            "approvals": [
+              "cneri"
+            ],
+            "status": "in_review",
+            "title": "Le biblioteche civiche nel 2030",
+            "version": "v1"
+          },
+          "set": {
+            "editors": [
+              "drusso"
+            ],
+            "reviewers": [
+              "bgalli",
+              "cneri"
+            ],
+            "team": [
+              "aconti",
+              "bgalli",
+              "cneri"
+            ]
+          }
+        },
+        "holes": [],
+        "goals": [],
+        "denunciations": [],
+        "settled": true
+      }
+    }
+  }
+}

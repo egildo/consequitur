@@ -1,0 +1,1315 @@
+{
+  "now": "2026-10-03T10:00:00.000Z",
+  "nonce": "0123456789abcdef0123456789abcdef",
+  "scenarios": {
+    "two-releases": {
+      "outcomes": [
+        {
+          "added": [
+            "sha256:b48e6aa50534c793300d9528096ae7c6bc8c3d9c7c332b9300880fc706b98f4e",
+            "sha256:57008d282c0b6f41704ae68ffc0d35b5b8e59cff2c75ada3627fa16e0bf74862",
+            "sha256:c747cf2bd8fa38d2c1c7bee14952ee9878e567d85a907dc3e5978fc513315bc4"
+          ]
+        },
+        {
+          "added": [
+            "sha256:71dd3ea52ebf34f79393a1b42510d5bc9324e22f87ddf50f90ebf8764cccdeb3",
+            "sha256:a6bafa9b5f465da1190d5f2ad5873e9babb7e9a0e182674c7f220a538423be38"
+          ]
+        },
+        {
+          "added": [
+            "sha256:1b9e412195e408ccc5c8cf84c04dd032d0b1596e29c1f3770af391cd700d7566",
+            "sha256:a40a7e2c71f5c7940afff6cd7ce1bf6e7606d101b4b74b9baa886c8389971fbc"
+          ]
+        },
+        {
+          "added": [
+            "sha256:a397669ce1b2dcf252eb2d1ea4cbfb2b467f1b09d61df58f8c3d177e9079dedc",
+            "sha256:5b8237285ebfe0a49fd60213d6fd748f89c8d3b8b8caa5f0ff4c4004d4a6f59d"
+          ]
+        },
+        {
+          "added": [
+            "sha256:e10e719ceec6ffb85b1da97cf29b32877993d8d2fb941a454d871341db684a53",
+            "sha256:cfdb8189da2dee008359d73acb97272fa89c887a93d366d1f411632ea796abe9",
+            "sha256:bb0f849fa3ad485bdabb81bfb5ce70954f6281a55cc916368184ef249b44da01"
+          ]
+        },
+        {
+          "added": [
+            "sha256:f32dbfe364583b75013ec7f0aa00bcd8aad70de7b490c16eba4d084056909a89",
+            "sha256:5765490b711946ae752d8caa6eef2dc3662d80f210e0fd44d5a66eb43906aef3"
+          ]
+        },
+        {
+          "added": [
+            "sha256:467941f23e5957d95709ebe6c22ee2db7596dbe98951d547351d7ae0a3d87e3d",
+            "sha256:034afdfc3efb8aa69b7718fb65454e7210b67680b0591500318ab3415a9fae6b"
+          ]
+        },
+        {
+          "added": [
+            "sha256:4465b64ffa35eb016ae539ebf0bceba0d0b083fbc3dfd3b312f33b306e04b485",
+            "sha256:0571b61b3615b3fe0e804787e8f105f7ad3b9703529592d7c13e3c453c54aea8"
+          ]
+        },
+        {
+          "added": [
+            "sha256:b380fc6332b3afc05c68e5c163750c5c74321b72cb385432f43130cc239fd6a5",
+            "sha256:a23ce37dd9ee7abd1a26fdca4466a7019428e217cb3ef1d56935518f909ba52c",
+            "sha256:02f5816454781f6b006f27bede19a0e98f4c0dcc264204ed576141034b797c55"
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "id": "sha256:b48e6aa50534c793300d9528096ae7c6bc8c3d9c7c332b9300880fc706b98f4e",
+          "previous": null,
+          "gist": "opened",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "package": "consequitur",
+            "approvers": [
+              "mrossi",
+              "lbianchi"
+            ]
+          },
+          "thread": {
+            "nonce": "0123456789abcdef0123456789abcdef",
+            "schema": "release",
+            "version": 1
+          }
+        },
+        {
+          "id": "sha256:57008d282c0b6f41704ae68ffc0d35b5b8e59cff2c75ada3627fa16e0bf74862",
+          "previous": "sha256:b48e6aa50534c793300d9528096ae7c6bc8c3d9c7c332b9300880fc706b98f4e",
+          "gist": "joined",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "approvers",
+            "member": "lbianchi",
+            "line": "sha256:b48e6aa50534c793300d9528096ae7c6bc8c3d9c7c332b9300880fc706b98f4e"
+          }
+        },
+        {
+          "id": "sha256:c747cf2bd8fa38d2c1c7bee14952ee9878e567d85a907dc3e5978fc513315bc4",
+          "previous": "sha256:57008d282c0b6f41704ae68ffc0d35b5b8e59cff2c75ada3627fa16e0bf74862",
+          "gist": "joined",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "approvers",
+            "member": "mrossi",
+            "line": "sha256:b48e6aa50534c793300d9528096ae7c6bc8c3d9c7c332b9300880fc706b98f4e"
+          }
+        },
+        {
+          "id": "sha256:71dd3ea52ebf34f79393a1b42510d5bc9324e22f87ddf50f90ebf8764cccdeb3",
+          "previous": "sha256:c747cf2bd8fa38d2c1c7bee14952ee9878e567d85a907dc3e5978fc513315bc4",
+          "gist": "tagged",
+          "writer": "system::git",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:a6bafa9b5f465da1190d5f2ad5873e9babb7e9a0e182674c7f220a538423be38",
+          "previous": "sha256:71dd3ea52ebf34f79393a1b42510d5bc9324e22f87ddf50f90ebf8764cccdeb3",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "tag",
+            "value": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:1b9e412195e408ccc5c8cf84c04dd032d0b1596e29c1f3770af391cd700d7566",
+          "previous": "sha256:a6bafa9b5f465da1190d5f2ad5873e9babb7e9a0e182674c7f220a538423be38",
+          "gist": "built",
+          "writer": "system::mac",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R1.0",
+            "outputs": {
+              "consequitur-1.0.0.tgz": "sha256:4f1c0a"
+            }
+          }
+        },
+        {
+          "id": "sha256:a40a7e2c71f5c7940afff6cd7ce1bf6e7606d101b4b74b9baa886c8389971fbc",
+          "previous": "sha256:1b9e412195e408ccc5c8cf84c04dd032d0b1596e29c1f3770af391cd700d7566",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "built",
+            "value": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:a397669ce1b2dcf252eb2d1ea4cbfb2b467f1b09d61df58f8c3d177e9079dedc",
+          "previous": "sha256:a40a7e2c71f5c7940afff6cd7ce1bf6e7606d101b4b74b9baa886c8389971fbc",
+          "gist": "approved",
+          "writer": "user::lbianchi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:5b8237285ebfe0a49fd60213d6fd748f89c8d3b8b8caa5f0ff4c4004d4a6f59d",
+          "previous": "sha256:a397669ce1b2dcf252eb2d1ea4cbfb2b467f1b09d61df58f8c3d177e9079dedc",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "approved",
+            "value": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:e10e719ceec6ffb85b1da97cf29b32877993d8d2fb941a454d871341db684a53",
+          "previous": "sha256:5b8237285ebfe0a49fd60213d6fd748f89c8d3b8b8caa5f0ff4c4004d4a6f59d",
+          "gist": "published",
+          "writer": "system::tabularium",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:cfdb8189da2dee008359d73acb97272fa89c887a93d366d1f411632ea796abe9",
+          "previous": "sha256:e10e719ceec6ffb85b1da97cf29b32877993d8d2fb941a454d871341db684a53",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "history",
+            "value": [
+              "R1.0"
+            ]
+          }
+        },
+        {
+          "id": "sha256:bb0f849fa3ad485bdabb81bfb5ce70954f6281a55cc916368184ef249b44da01",
+          "previous": "sha256:cfdb8189da2dee008359d73acb97272fa89c887a93d366d1f411632ea796abe9",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "published",
+            "value": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:f32dbfe364583b75013ec7f0aa00bcd8aad70de7b490c16eba4d084056909a89",
+          "previous": "sha256:bb0f849fa3ad485bdabb81bfb5ce70954f6281a55cc916368184ef249b44da01",
+          "gist": "tagged",
+          "writer": "system::git",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R2.0"
+          }
+        },
+        {
+          "id": "sha256:5765490b711946ae752d8caa6eef2dc3662d80f210e0fd44d5a66eb43906aef3",
+          "previous": "sha256:f32dbfe364583b75013ec7f0aa00bcd8aad70de7b490c16eba4d084056909a89",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "tag",
+            "value": "R2.0"
+          }
+        },
+        {
+          "id": "sha256:467941f23e5957d95709ebe6c22ee2db7596dbe98951d547351d7ae0a3d87e3d",
+          "previous": "sha256:5765490b711946ae752d8caa6eef2dc3662d80f210e0fd44d5a66eb43906aef3",
+          "gist": "built",
+          "writer": "system::gitlab",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R2.0",
+            "outputs": {
+              "consequitur-2.0.0.tgz": "sha256:9b7e21"
+            }
+          }
+        },
+        {
+          "id": "sha256:034afdfc3efb8aa69b7718fb65454e7210b67680b0591500318ab3415a9fae6b",
+          "previous": "sha256:467941f23e5957d95709ebe6c22ee2db7596dbe98951d547351d7ae0a3d87e3d",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "built",
+            "value": "R2.0"
+          }
+        },
+        {
+          "id": "sha256:4465b64ffa35eb016ae539ebf0bceba0d0b083fbc3dfd3b312f33b306e04b485",
+          "previous": "sha256:034afdfc3efb8aa69b7718fb65454e7210b67680b0591500318ab3415a9fae6b",
+          "gist": "approved",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R2.0"
+          }
+        },
+        {
+          "id": "sha256:0571b61b3615b3fe0e804787e8f105f7ad3b9703529592d7c13e3c453c54aea8",
+          "previous": "sha256:4465b64ffa35eb016ae539ebf0bceba0d0b083fbc3dfd3b312f33b306e04b485",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "approved",
+            "value": "R2.0"
+          }
+        },
+        {
+          "id": "sha256:b380fc6332b3afc05c68e5c163750c5c74321b72cb385432f43130cc239fd6a5",
+          "previous": "sha256:0571b61b3615b3fe0e804787e8f105f7ad3b9703529592d7c13e3c453c54aea8",
+          "gist": "published",
+          "writer": "system::tabularium",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R2.0"
+          }
+        },
+        {
+          "id": "sha256:a23ce37dd9ee7abd1a26fdca4466a7019428e217cb3ef1d56935518f909ba52c",
+          "previous": "sha256:b380fc6332b3afc05c68e5c163750c5c74321b72cb385432f43130cc239fd6a5",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "history",
+            "value": [
+              "R1.0",
+              "R2.0"
+            ]
+          }
+        },
+        {
+          "id": "sha256:02f5816454781f6b006f27bede19a0e98f4c0dcc264204ed576141034b797c55",
+          "previous": "sha256:a23ce37dd9ee7abd1a26fdca4466a7019428e217cb3ef1d56935518f909ba52c",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "published",
+            "value": "R2.0"
+          }
+        }
+      ],
+      "handles": {
+        "value": {
+          "tag": "R2.0",
+          "built": "R2.0",
+          "approved": "R2.0",
+          "history": [
+            "R1.0",
+            "R2.0"
+          ],
+          "published": "R2.0"
+        },
+        "set": {
+          "approvers": [
+            "lbianchi",
+            "mrossi"
+          ]
+        }
+      },
+      "reading": {
+        "inForce": [
+          "sha256:b48e6aa50534c793300d9528096ae7c6bc8c3d9c7c332b9300880fc706b98f4e",
+          "sha256:57008d282c0b6f41704ae68ffc0d35b5b8e59cff2c75ada3627fa16e0bf74862",
+          "sha256:c747cf2bd8fa38d2c1c7bee14952ee9878e567d85a907dc3e5978fc513315bc4",
+          "sha256:71dd3ea52ebf34f79393a1b42510d5bc9324e22f87ddf50f90ebf8764cccdeb3",
+          "sha256:a6bafa9b5f465da1190d5f2ad5873e9babb7e9a0e182674c7f220a538423be38",
+          "sha256:1b9e412195e408ccc5c8cf84c04dd032d0b1596e29c1f3770af391cd700d7566",
+          "sha256:a40a7e2c71f5c7940afff6cd7ce1bf6e7606d101b4b74b9baa886c8389971fbc",
+          "sha256:a397669ce1b2dcf252eb2d1ea4cbfb2b467f1b09d61df58f8c3d177e9079dedc",
+          "sha256:5b8237285ebfe0a49fd60213d6fd748f89c8d3b8b8caa5f0ff4c4004d4a6f59d",
+          "sha256:e10e719ceec6ffb85b1da97cf29b32877993d8d2fb941a454d871341db684a53",
+          "sha256:cfdb8189da2dee008359d73acb97272fa89c887a93d366d1f411632ea796abe9",
+          "sha256:bb0f849fa3ad485bdabb81bfb5ce70954f6281a55cc916368184ef249b44da01",
+          "sha256:f32dbfe364583b75013ec7f0aa00bcd8aad70de7b490c16eba4d084056909a89",
+          "sha256:5765490b711946ae752d8caa6eef2dc3662d80f210e0fd44d5a66eb43906aef3",
+          "sha256:467941f23e5957d95709ebe6c22ee2db7596dbe98951d547351d7ae0a3d87e3d",
+          "sha256:034afdfc3efb8aa69b7718fb65454e7210b67680b0591500318ab3415a9fae6b",
+          "sha256:4465b64ffa35eb016ae539ebf0bceba0d0b083fbc3dfd3b312f33b306e04b485",
+          "sha256:0571b61b3615b3fe0e804787e8f105f7ad3b9703529592d7c13e3c453c54aea8",
+          "sha256:b380fc6332b3afc05c68e5c163750c5c74321b72cb385432f43130cc239fd6a5",
+          "sha256:a23ce37dd9ee7abd1a26fdca4466a7019428e217cb3ef1d56935518f909ba52c",
+          "sha256:02f5816454781f6b006f27bede19a0e98f4c0dcc264204ed576141034b797c55"
+        ],
+        "revoked": [],
+        "expected": {
+          "value": {
+            "approved": "R2.0",
+            "built": "R2.0",
+            "history": [
+              "R1.0",
+              "R2.0"
+            ],
+            "published": "R2.0",
+            "tag": "R2.0"
+          },
+          "set": {
+            "approvers": [
+              "lbianchi",
+              "mrossi"
+            ]
+          }
+        },
+        "holes": [],
+        "goals": [],
+        "denunciations": [],
+        "settled": true
+      }
+    },
+    "failed-and-retried": {
+      "outcomes": [
+        {
+          "added": [
+            "sha256:b48e6aa50534c793300d9528096ae7c6bc8c3d9c7c332b9300880fc706b98f4e",
+            "sha256:57008d282c0b6f41704ae68ffc0d35b5b8e59cff2c75ada3627fa16e0bf74862",
+            "sha256:c747cf2bd8fa38d2c1c7bee14952ee9878e567d85a907dc3e5978fc513315bc4"
+          ]
+        },
+        {
+          "added": [
+            "sha256:71dd3ea52ebf34f79393a1b42510d5bc9324e22f87ddf50f90ebf8764cccdeb3",
+            "sha256:a6bafa9b5f465da1190d5f2ad5873e9babb7e9a0e182674c7f220a538423be38"
+          ]
+        },
+        {
+          "added": [
+            "sha256:1b9e412195e408ccc5c8cf84c04dd032d0b1596e29c1f3770af391cd700d7566",
+            "sha256:a40a7e2c71f5c7940afff6cd7ce1bf6e7606d101b4b74b9baa886c8389971fbc"
+          ]
+        },
+        {
+          "added": [
+            "sha256:a397669ce1b2dcf252eb2d1ea4cbfb2b467f1b09d61df58f8c3d177e9079dedc",
+            "sha256:5b8237285ebfe0a49fd60213d6fd748f89c8d3b8b8caa5f0ff4c4004d4a6f59d"
+          ]
+        },
+        {
+          "added": [
+            "sha256:34a06ee799a4a8a2c0a948e21ebc552b82dcb88810e81177949f98c68cbbf71c"
+          ]
+        },
+        {
+          "added": [
+            "sha256:0e0925b62a4106f9bd9d5a26b8f5c263b379593993cb056b1f4e095f891d3e0c",
+            "sha256:12901819f72dc695d339ff2539423f2bbd411b60f8500ac4c0a237ba6b477110",
+            "sha256:4de27fa4011cf54c25badb7db6efaa23e793b08cacefcf50cd991ef02b4550a8"
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "id": "sha256:b48e6aa50534c793300d9528096ae7c6bc8c3d9c7c332b9300880fc706b98f4e",
+          "previous": null,
+          "gist": "opened",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "package": "consequitur",
+            "approvers": [
+              "mrossi",
+              "lbianchi"
+            ]
+          },
+          "thread": {
+            "nonce": "0123456789abcdef0123456789abcdef",
+            "schema": "release",
+            "version": 1
+          }
+        },
+        {
+          "id": "sha256:57008d282c0b6f41704ae68ffc0d35b5b8e59cff2c75ada3627fa16e0bf74862",
+          "previous": "sha256:b48e6aa50534c793300d9528096ae7c6bc8c3d9c7c332b9300880fc706b98f4e",
+          "gist": "joined",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "approvers",
+            "member": "lbianchi",
+            "line": "sha256:b48e6aa50534c793300d9528096ae7c6bc8c3d9c7c332b9300880fc706b98f4e"
+          }
+        },
+        {
+          "id": "sha256:c747cf2bd8fa38d2c1c7bee14952ee9878e567d85a907dc3e5978fc513315bc4",
+          "previous": "sha256:57008d282c0b6f41704ae68ffc0d35b5b8e59cff2c75ada3627fa16e0bf74862",
+          "gist": "joined",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "approvers",
+            "member": "mrossi",
+            "line": "sha256:b48e6aa50534c793300d9528096ae7c6bc8c3d9c7c332b9300880fc706b98f4e"
+          }
+        },
+        {
+          "id": "sha256:71dd3ea52ebf34f79393a1b42510d5bc9324e22f87ddf50f90ebf8764cccdeb3",
+          "previous": "sha256:c747cf2bd8fa38d2c1c7bee14952ee9878e567d85a907dc3e5978fc513315bc4",
+          "gist": "tagged",
+          "writer": "system::git",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:a6bafa9b5f465da1190d5f2ad5873e9babb7e9a0e182674c7f220a538423be38",
+          "previous": "sha256:71dd3ea52ebf34f79393a1b42510d5bc9324e22f87ddf50f90ebf8764cccdeb3",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "tag",
+            "value": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:1b9e412195e408ccc5c8cf84c04dd032d0b1596e29c1f3770af391cd700d7566",
+          "previous": "sha256:a6bafa9b5f465da1190d5f2ad5873e9babb7e9a0e182674c7f220a538423be38",
+          "gist": "built",
+          "writer": "system::mac",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R1.0",
+            "outputs": {
+              "consequitur-1.0.0.tgz": "sha256:4f1c0a"
+            }
+          }
+        },
+        {
+          "id": "sha256:a40a7e2c71f5c7940afff6cd7ce1bf6e7606d101b4b74b9baa886c8389971fbc",
+          "previous": "sha256:1b9e412195e408ccc5c8cf84c04dd032d0b1596e29c1f3770af391cd700d7566",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "built",
+            "value": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:a397669ce1b2dcf252eb2d1ea4cbfb2b467f1b09d61df58f8c3d177e9079dedc",
+          "previous": "sha256:a40a7e2c71f5c7940afff6cd7ce1bf6e7606d101b4b74b9baa886c8389971fbc",
+          "gist": "approved",
+          "writer": "user::lbianchi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:5b8237285ebfe0a49fd60213d6fd748f89c8d3b8b8caa5f0ff4c4004d4a6f59d",
+          "previous": "sha256:a397669ce1b2dcf252eb2d1ea4cbfb2b467f1b09d61df58f8c3d177e9079dedc",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "approved",
+            "value": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:34a06ee799a4a8a2c0a948e21ebc552b82dcb88810e81177949f98c68cbbf71c",
+          "previous": "sha256:5b8237285ebfe0a49fd60213d6fd748f89c8d3b8b8caa5f0ff4c4004d4a6f59d",
+          "gist": "publish_failed",
+          "writer": "system::tabularium",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R1.0",
+            "why": "the registry did not answer"
+          }
+        },
+        {
+          "id": "sha256:0e0925b62a4106f9bd9d5a26b8f5c263b379593993cb056b1f4e095f891d3e0c",
+          "previous": "sha256:34a06ee799a4a8a2c0a948e21ebc552b82dcb88810e81177949f98c68cbbf71c",
+          "gist": "published",
+          "writer": "system::tabularium",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:12901819f72dc695d339ff2539423f2bbd411b60f8500ac4c0a237ba6b477110",
+          "previous": "sha256:0e0925b62a4106f9bd9d5a26b8f5c263b379593993cb056b1f4e095f891d3e0c",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "history",
+            "value": [
+              "R1.0"
+            ]
+          }
+        },
+        {
+          "id": "sha256:4de27fa4011cf54c25badb7db6efaa23e793b08cacefcf50cd991ef02b4550a8",
+          "previous": "sha256:12901819f72dc695d339ff2539423f2bbd411b60f8500ac4c0a237ba6b477110",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "published",
+            "value": "R1.0"
+          }
+        }
+      ],
+      "handles": {
+        "value": {
+          "tag": "R1.0",
+          "built": "R1.0",
+          "approved": "R1.0",
+          "history": [
+            "R1.0"
+          ],
+          "published": "R1.0"
+        },
+        "set": {
+          "approvers": [
+            "lbianchi",
+            "mrossi"
+          ]
+        }
+      },
+      "reading": {
+        "inForce": [
+          "sha256:b48e6aa50534c793300d9528096ae7c6bc8c3d9c7c332b9300880fc706b98f4e",
+          "sha256:57008d282c0b6f41704ae68ffc0d35b5b8e59cff2c75ada3627fa16e0bf74862",
+          "sha256:c747cf2bd8fa38d2c1c7bee14952ee9878e567d85a907dc3e5978fc513315bc4",
+          "sha256:71dd3ea52ebf34f79393a1b42510d5bc9324e22f87ddf50f90ebf8764cccdeb3",
+          "sha256:a6bafa9b5f465da1190d5f2ad5873e9babb7e9a0e182674c7f220a538423be38",
+          "sha256:1b9e412195e408ccc5c8cf84c04dd032d0b1596e29c1f3770af391cd700d7566",
+          "sha256:a40a7e2c71f5c7940afff6cd7ce1bf6e7606d101b4b74b9baa886c8389971fbc",
+          "sha256:a397669ce1b2dcf252eb2d1ea4cbfb2b467f1b09d61df58f8c3d177e9079dedc",
+          "sha256:5b8237285ebfe0a49fd60213d6fd748f89c8d3b8b8caa5f0ff4c4004d4a6f59d",
+          "sha256:34a06ee799a4a8a2c0a948e21ebc552b82dcb88810e81177949f98c68cbbf71c",
+          "sha256:0e0925b62a4106f9bd9d5a26b8f5c263b379593993cb056b1f4e095f891d3e0c",
+          "sha256:12901819f72dc695d339ff2539423f2bbd411b60f8500ac4c0a237ba6b477110",
+          "sha256:4de27fa4011cf54c25badb7db6efaa23e793b08cacefcf50cd991ef02b4550a8"
+        ],
+        "revoked": [],
+        "expected": {
+          "value": {
+            "approved": "R1.0",
+            "built": "R1.0",
+            "history": [
+              "R1.0"
+            ],
+            "published": "R1.0",
+            "tag": "R1.0"
+          },
+          "set": {
+            "approvers": [
+              "lbianchi",
+              "mrossi"
+            ]
+          }
+        },
+        "holes": [],
+        "goals": [],
+        "denunciations": [],
+        "settled": true
+      }
+    },
+    "retracted": {
+      "outcomes": [
+        {
+          "added": [
+            "sha256:b48e6aa50534c793300d9528096ae7c6bc8c3d9c7c332b9300880fc706b98f4e",
+            "sha256:57008d282c0b6f41704ae68ffc0d35b5b8e59cff2c75ada3627fa16e0bf74862",
+            "sha256:c747cf2bd8fa38d2c1c7bee14952ee9878e567d85a907dc3e5978fc513315bc4"
+          ]
+        },
+        {
+          "added": [
+            "sha256:71dd3ea52ebf34f79393a1b42510d5bc9324e22f87ddf50f90ebf8764cccdeb3",
+            "sha256:a6bafa9b5f465da1190d5f2ad5873e9babb7e9a0e182674c7f220a538423be38"
+          ]
+        },
+        {
+          "added": [
+            "sha256:1b9e412195e408ccc5c8cf84c04dd032d0b1596e29c1f3770af391cd700d7566",
+            "sha256:a40a7e2c71f5c7940afff6cd7ce1bf6e7606d101b4b74b9baa886c8389971fbc"
+          ]
+        },
+        {
+          "added": [
+            "sha256:a397669ce1b2dcf252eb2d1ea4cbfb2b467f1b09d61df58f8c3d177e9079dedc",
+            "sha256:5b8237285ebfe0a49fd60213d6fd748f89c8d3b8b8caa5f0ff4c4004d4a6f59d"
+          ]
+        },
+        {
+          "added": [
+            "sha256:e10e719ceec6ffb85b1da97cf29b32877993d8d2fb941a454d871341db684a53",
+            "sha256:cfdb8189da2dee008359d73acb97272fa89c887a93d366d1f411632ea796abe9",
+            "sha256:bb0f849fa3ad485bdabb81bfb5ce70954f6281a55cc916368184ef249b44da01"
+          ]
+        },
+        {
+          "added": [
+            "sha256:f32dbfe364583b75013ec7f0aa00bcd8aad70de7b490c16eba4d084056909a89",
+            "sha256:5765490b711946ae752d8caa6eef2dc3662d80f210e0fd44d5a66eb43906aef3"
+          ]
+        },
+        {
+          "added": [
+            "sha256:467941f23e5957d95709ebe6c22ee2db7596dbe98951d547351d7ae0a3d87e3d",
+            "sha256:034afdfc3efb8aa69b7718fb65454e7210b67680b0591500318ab3415a9fae6b"
+          ]
+        },
+        {
+          "added": [
+            "sha256:4465b64ffa35eb016ae539ebf0bceba0d0b083fbc3dfd3b312f33b306e04b485",
+            "sha256:0571b61b3615b3fe0e804787e8f105f7ad3b9703529592d7c13e3c453c54aea8"
+          ]
+        },
+        {
+          "added": [
+            "sha256:b380fc6332b3afc05c68e5c163750c5c74321b72cb385432f43130cc239fd6a5",
+            "sha256:a23ce37dd9ee7abd1a26fdca4466a7019428e217cb3ef1d56935518f909ba52c",
+            "sha256:02f5816454781f6b006f27bede19a0e98f4c0dcc264204ed576141034b797c55"
+          ]
+        },
+        {
+          "added": [
+            "sha256:fe702538390a143283a19733b108256718eefc06ce37f3d6125d048b48c35877",
+            "sha256:dd59394a563e8fa19ca0b4d095313927e5fbfc816fb2ba3b5b7783fa5f420a26",
+            "sha256:4890ceec8057a83fcab5d3a91eca557c098160788c3e5142abb9ab58b3822d92"
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "id": "sha256:b48e6aa50534c793300d9528096ae7c6bc8c3d9c7c332b9300880fc706b98f4e",
+          "previous": null,
+          "gist": "opened",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "package": "consequitur",
+            "approvers": [
+              "mrossi",
+              "lbianchi"
+            ]
+          },
+          "thread": {
+            "nonce": "0123456789abcdef0123456789abcdef",
+            "schema": "release",
+            "version": 1
+          }
+        },
+        {
+          "id": "sha256:57008d282c0b6f41704ae68ffc0d35b5b8e59cff2c75ada3627fa16e0bf74862",
+          "previous": "sha256:b48e6aa50534c793300d9528096ae7c6bc8c3d9c7c332b9300880fc706b98f4e",
+          "gist": "joined",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "approvers",
+            "member": "lbianchi",
+            "line": "sha256:b48e6aa50534c793300d9528096ae7c6bc8c3d9c7c332b9300880fc706b98f4e"
+          }
+        },
+        {
+          "id": "sha256:c747cf2bd8fa38d2c1c7bee14952ee9878e567d85a907dc3e5978fc513315bc4",
+          "previous": "sha256:57008d282c0b6f41704ae68ffc0d35b5b8e59cff2c75ada3627fa16e0bf74862",
+          "gist": "joined",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "approvers",
+            "member": "mrossi",
+            "line": "sha256:b48e6aa50534c793300d9528096ae7c6bc8c3d9c7c332b9300880fc706b98f4e"
+          }
+        },
+        {
+          "id": "sha256:71dd3ea52ebf34f79393a1b42510d5bc9324e22f87ddf50f90ebf8764cccdeb3",
+          "previous": "sha256:c747cf2bd8fa38d2c1c7bee14952ee9878e567d85a907dc3e5978fc513315bc4",
+          "gist": "tagged",
+          "writer": "system::git",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:a6bafa9b5f465da1190d5f2ad5873e9babb7e9a0e182674c7f220a538423be38",
+          "previous": "sha256:71dd3ea52ebf34f79393a1b42510d5bc9324e22f87ddf50f90ebf8764cccdeb3",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "tag",
+            "value": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:1b9e412195e408ccc5c8cf84c04dd032d0b1596e29c1f3770af391cd700d7566",
+          "previous": "sha256:a6bafa9b5f465da1190d5f2ad5873e9babb7e9a0e182674c7f220a538423be38",
+          "gist": "built",
+          "writer": "system::mac",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R1.0",
+            "outputs": {
+              "consequitur-1.0.0.tgz": "sha256:4f1c0a"
+            }
+          }
+        },
+        {
+          "id": "sha256:a40a7e2c71f5c7940afff6cd7ce1bf6e7606d101b4b74b9baa886c8389971fbc",
+          "previous": "sha256:1b9e412195e408ccc5c8cf84c04dd032d0b1596e29c1f3770af391cd700d7566",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "built",
+            "value": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:a397669ce1b2dcf252eb2d1ea4cbfb2b467f1b09d61df58f8c3d177e9079dedc",
+          "previous": "sha256:a40a7e2c71f5c7940afff6cd7ce1bf6e7606d101b4b74b9baa886c8389971fbc",
+          "gist": "approved",
+          "writer": "user::lbianchi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:5b8237285ebfe0a49fd60213d6fd748f89c8d3b8b8caa5f0ff4c4004d4a6f59d",
+          "previous": "sha256:a397669ce1b2dcf252eb2d1ea4cbfb2b467f1b09d61df58f8c3d177e9079dedc",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "approved",
+            "value": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:e10e719ceec6ffb85b1da97cf29b32877993d8d2fb941a454d871341db684a53",
+          "previous": "sha256:5b8237285ebfe0a49fd60213d6fd748f89c8d3b8b8caa5f0ff4c4004d4a6f59d",
+          "gist": "published",
+          "writer": "system::tabularium",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:cfdb8189da2dee008359d73acb97272fa89c887a93d366d1f411632ea796abe9",
+          "previous": "sha256:e10e719ceec6ffb85b1da97cf29b32877993d8d2fb941a454d871341db684a53",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "history",
+            "value": [
+              "R1.0"
+            ]
+          }
+        },
+        {
+          "id": "sha256:bb0f849fa3ad485bdabb81bfb5ce70954f6281a55cc916368184ef249b44da01",
+          "previous": "sha256:cfdb8189da2dee008359d73acb97272fa89c887a93d366d1f411632ea796abe9",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "published",
+            "value": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:f32dbfe364583b75013ec7f0aa00bcd8aad70de7b490c16eba4d084056909a89",
+          "previous": "sha256:bb0f849fa3ad485bdabb81bfb5ce70954f6281a55cc916368184ef249b44da01",
+          "gist": "tagged",
+          "writer": "system::git",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R2.0"
+          }
+        },
+        {
+          "id": "sha256:5765490b711946ae752d8caa6eef2dc3662d80f210e0fd44d5a66eb43906aef3",
+          "previous": "sha256:f32dbfe364583b75013ec7f0aa00bcd8aad70de7b490c16eba4d084056909a89",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "tag",
+            "value": "R2.0"
+          }
+        },
+        {
+          "id": "sha256:467941f23e5957d95709ebe6c22ee2db7596dbe98951d547351d7ae0a3d87e3d",
+          "previous": "sha256:5765490b711946ae752d8caa6eef2dc3662d80f210e0fd44d5a66eb43906aef3",
+          "gist": "built",
+          "writer": "system::gitlab",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R2.0",
+            "outputs": {
+              "consequitur-2.0.0.tgz": "sha256:9b7e21"
+            }
+          }
+        },
+        {
+          "id": "sha256:034afdfc3efb8aa69b7718fb65454e7210b67680b0591500318ab3415a9fae6b",
+          "previous": "sha256:467941f23e5957d95709ebe6c22ee2db7596dbe98951d547351d7ae0a3d87e3d",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "built",
+            "value": "R2.0"
+          }
+        },
+        {
+          "id": "sha256:4465b64ffa35eb016ae539ebf0bceba0d0b083fbc3dfd3b312f33b306e04b485",
+          "previous": "sha256:034afdfc3efb8aa69b7718fb65454e7210b67680b0591500318ab3415a9fae6b",
+          "gist": "approved",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R2.0"
+          }
+        },
+        {
+          "id": "sha256:0571b61b3615b3fe0e804787e8f105f7ad3b9703529592d7c13e3c453c54aea8",
+          "previous": "sha256:4465b64ffa35eb016ae539ebf0bceba0d0b083fbc3dfd3b312f33b306e04b485",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "approved",
+            "value": "R2.0"
+          }
+        },
+        {
+          "id": "sha256:b380fc6332b3afc05c68e5c163750c5c74321b72cb385432f43130cc239fd6a5",
+          "previous": "sha256:0571b61b3615b3fe0e804787e8f105f7ad3b9703529592d7c13e3c453c54aea8",
+          "gist": "published",
+          "writer": "system::tabularium",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R2.0"
+          }
+        },
+        {
+          "id": "sha256:a23ce37dd9ee7abd1a26fdca4466a7019428e217cb3ef1d56935518f909ba52c",
+          "previous": "sha256:b380fc6332b3afc05c68e5c163750c5c74321b72cb385432f43130cc239fd6a5",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "history",
+            "value": [
+              "R1.0",
+              "R2.0"
+            ]
+          }
+        },
+        {
+          "id": "sha256:02f5816454781f6b006f27bede19a0e98f4c0dcc264204ed576141034b797c55",
+          "previous": "sha256:a23ce37dd9ee7abd1a26fdca4466a7019428e217cb3ef1d56935518f909ba52c",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "published",
+            "value": "R2.0"
+          }
+        },
+        {
+          "id": "sha256:fe702538390a143283a19733b108256718eefc06ce37f3d6125d048b48c35877",
+          "previous": "sha256:02f5816454781f6b006f27bede19a0e98f4c0dcc264204ed576141034b797c55",
+          "gist": "retracted",
+          "writer": "user::lbianchi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R2.0",
+            "target": "sha256:b380fc6332b3afc05c68e5c163750c5c74321b72cb385432f43130cc239fd6a5"
+          }
+        },
+        {
+          "id": "sha256:dd59394a563e8fa19ca0b4d095313927e5fbfc816fb2ba3b5b7783fa5f420a26",
+          "previous": "sha256:fe702538390a143283a19733b108256718eefc06ce37f3d6125d048b48c35877",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "history",
+            "value": [
+              "R1.0"
+            ]
+          }
+        },
+        {
+          "id": "sha256:4890ceec8057a83fcab5d3a91eca557c098160788c3e5142abb9ab58b3822d92",
+          "previous": "sha256:dd59394a563e8fa19ca0b4d095313927e5fbfc816fb2ba3b5b7783fa5f420a26",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "published",
+            "value": "R1.0"
+          }
+        }
+      ],
+      "handles": {
+        "value": {
+          "tag": "R2.0",
+          "built": "R2.0",
+          "approved": "R2.0",
+          "history": [
+            "R1.0"
+          ],
+          "published": "R1.0"
+        },
+        "set": {
+          "approvers": [
+            "lbianchi",
+            "mrossi"
+          ]
+        }
+      },
+      "reading": {
+        "inForce": [
+          "sha256:b48e6aa50534c793300d9528096ae7c6bc8c3d9c7c332b9300880fc706b98f4e",
+          "sha256:57008d282c0b6f41704ae68ffc0d35b5b8e59cff2c75ada3627fa16e0bf74862",
+          "sha256:c747cf2bd8fa38d2c1c7bee14952ee9878e567d85a907dc3e5978fc513315bc4",
+          "sha256:71dd3ea52ebf34f79393a1b42510d5bc9324e22f87ddf50f90ebf8764cccdeb3",
+          "sha256:a6bafa9b5f465da1190d5f2ad5873e9babb7e9a0e182674c7f220a538423be38",
+          "sha256:1b9e412195e408ccc5c8cf84c04dd032d0b1596e29c1f3770af391cd700d7566",
+          "sha256:a40a7e2c71f5c7940afff6cd7ce1bf6e7606d101b4b74b9baa886c8389971fbc",
+          "sha256:a397669ce1b2dcf252eb2d1ea4cbfb2b467f1b09d61df58f8c3d177e9079dedc",
+          "sha256:5b8237285ebfe0a49fd60213d6fd748f89c8d3b8b8caa5f0ff4c4004d4a6f59d",
+          "sha256:e10e719ceec6ffb85b1da97cf29b32877993d8d2fb941a454d871341db684a53",
+          "sha256:cfdb8189da2dee008359d73acb97272fa89c887a93d366d1f411632ea796abe9",
+          "sha256:bb0f849fa3ad485bdabb81bfb5ce70954f6281a55cc916368184ef249b44da01",
+          "sha256:f32dbfe364583b75013ec7f0aa00bcd8aad70de7b490c16eba4d084056909a89",
+          "sha256:5765490b711946ae752d8caa6eef2dc3662d80f210e0fd44d5a66eb43906aef3",
+          "sha256:467941f23e5957d95709ebe6c22ee2db7596dbe98951d547351d7ae0a3d87e3d",
+          "sha256:034afdfc3efb8aa69b7718fb65454e7210b67680b0591500318ab3415a9fae6b",
+          "sha256:4465b64ffa35eb016ae539ebf0bceba0d0b083fbc3dfd3b312f33b306e04b485",
+          "sha256:0571b61b3615b3fe0e804787e8f105f7ad3b9703529592d7c13e3c453c54aea8",
+          "sha256:a23ce37dd9ee7abd1a26fdca4466a7019428e217cb3ef1d56935518f909ba52c",
+          "sha256:02f5816454781f6b006f27bede19a0e98f4c0dcc264204ed576141034b797c55",
+          "sha256:fe702538390a143283a19733b108256718eefc06ce37f3d6125d048b48c35877",
+          "sha256:dd59394a563e8fa19ca0b4d095313927e5fbfc816fb2ba3b5b7783fa5f420a26",
+          "sha256:4890ceec8057a83fcab5d3a91eca557c098160788c3e5142abb9ab58b3822d92"
+        ],
+        "revoked": [
+          "sha256:b380fc6332b3afc05c68e5c163750c5c74321b72cb385432f43130cc239fd6a5"
+        ],
+        "expected": {
+          "value": {
+            "approved": "R2.0",
+            "built": "R2.0",
+            "history": [
+              "R1.0"
+            ],
+            "published": "R1.0",
+            "tag": "R2.0"
+          },
+          "set": {
+            "approvers": [
+              "lbianchi",
+              "mrossi"
+            ]
+          }
+        },
+        "holes": [],
+        "goals": [],
+        "denunciations": [],
+        "settled": true
+      }
+    },
+    "refused": {
+      "outcomes": [
+        {
+          "added": [
+            "sha256:b48e6aa50534c793300d9528096ae7c6bc8c3d9c7c332b9300880fc706b98f4e",
+            "sha256:57008d282c0b6f41704ae68ffc0d35b5b8e59cff2c75ada3627fa16e0bf74862",
+            "sha256:c747cf2bd8fa38d2c1c7bee14952ee9878e567d85a907dc3e5978fc513315bc4"
+          ]
+        },
+        {
+          "added": [
+            "sha256:71dd3ea52ebf34f79393a1b42510d5bc9324e22f87ddf50f90ebf8764cccdeb3",
+            "sha256:a6bafa9b5f465da1190d5f2ad5873e9babb7e9a0e182674c7f220a538423be38"
+          ]
+        },
+        {
+          "refusal": {
+            "code": "not-now",
+            "detail": "The gist \"approved\" may not be written by \"user::lbianchi\" on the thread as it stands."
+          }
+        },
+        {
+          "added": [
+            "sha256:1b9e412195e408ccc5c8cf84c04dd032d0b1596e29c1f3770af391cd700d7566",
+            "sha256:a40a7e2c71f5c7940afff6cd7ce1bf6e7606d101b4b74b9baa886c8389971fbc"
+          ]
+        },
+        {
+          "refusal": {
+            "code": "not-now",
+            "detail": "The gist \"published\" may not be written by \"system::tabularium\" on the thread as it stands."
+          }
+        },
+        {
+          "refusal": {
+            "code": "not-now",
+            "detail": "The gist \"approved\" may not be written by \"user::cneri\" on the thread as it stands."
+          }
+        },
+        {
+          "added": [
+            "sha256:a397669ce1b2dcf252eb2d1ea4cbfb2b467f1b09d61df58f8c3d177e9079dedc",
+            "sha256:5b8237285ebfe0a49fd60213d6fd748f89c8d3b8b8caa5f0ff4c4004d4a6f59d"
+          ]
+        },
+        {
+          "refusal": {
+            "code": "not-now",
+            "detail": "The gist \"published\" may not be written by \"system::git\" on the thread as it stands."
+          }
+        },
+        {
+          "added": [
+            "sha256:e10e719ceec6ffb85b1da97cf29b32877993d8d2fb941a454d871341db684a53",
+            "sha256:cfdb8189da2dee008359d73acb97272fa89c887a93d366d1f411632ea796abe9",
+            "sha256:bb0f849fa3ad485bdabb81bfb5ce70954f6281a55cc916368184ef249b44da01"
+          ]
+        },
+        {
+          "refusal": {
+            "code": "not-now",
+            "detail": "The gist \"retracted\" may not be written by \"user::lbianchi\" on the thread as it stands."
+          }
+        }
+      ],
+      "lines": [
+        {
+          "id": "sha256:b48e6aa50534c793300d9528096ae7c6bc8c3d9c7c332b9300880fc706b98f4e",
+          "previous": null,
+          "gist": "opened",
+          "writer": "user::mrossi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "package": "consequitur",
+            "approvers": [
+              "mrossi",
+              "lbianchi"
+            ]
+          },
+          "thread": {
+            "nonce": "0123456789abcdef0123456789abcdef",
+            "schema": "release",
+            "version": 1
+          }
+        },
+        {
+          "id": "sha256:57008d282c0b6f41704ae68ffc0d35b5b8e59cff2c75ada3627fa16e0bf74862",
+          "previous": "sha256:b48e6aa50534c793300d9528096ae7c6bc8c3d9c7c332b9300880fc706b98f4e",
+          "gist": "joined",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "approvers",
+            "member": "lbianchi",
+            "line": "sha256:b48e6aa50534c793300d9528096ae7c6bc8c3d9c7c332b9300880fc706b98f4e"
+          }
+        },
+        {
+          "id": "sha256:c747cf2bd8fa38d2c1c7bee14952ee9878e567d85a907dc3e5978fc513315bc4",
+          "previous": "sha256:57008d282c0b6f41704ae68ffc0d35b5b8e59cff2c75ada3627fa16e0bf74862",
+          "gist": "joined",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "set": "approvers",
+            "member": "mrossi",
+            "line": "sha256:b48e6aa50534c793300d9528096ae7c6bc8c3d9c7c332b9300880fc706b98f4e"
+          }
+        },
+        {
+          "id": "sha256:71dd3ea52ebf34f79393a1b42510d5bc9324e22f87ddf50f90ebf8764cccdeb3",
+          "previous": "sha256:c747cf2bd8fa38d2c1c7bee14952ee9878e567d85a907dc3e5978fc513315bc4",
+          "gist": "tagged",
+          "writer": "system::git",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:a6bafa9b5f465da1190d5f2ad5873e9babb7e9a0e182674c7f220a538423be38",
+          "previous": "sha256:71dd3ea52ebf34f79393a1b42510d5bc9324e22f87ddf50f90ebf8764cccdeb3",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "tag",
+            "value": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:1b9e412195e408ccc5c8cf84c04dd032d0b1596e29c1f3770af391cd700d7566",
+          "previous": "sha256:a6bafa9b5f465da1190d5f2ad5873e9babb7e9a0e182674c7f220a538423be38",
+          "gist": "built",
+          "writer": "system::mac",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R1.0",
+            "outputs": {
+              "consequitur-1.0.0.tgz": "sha256:4f1c0a"
+            }
+          }
+        },
+        {
+          "id": "sha256:a40a7e2c71f5c7940afff6cd7ce1bf6e7606d101b4b74b9baa886c8389971fbc",
+          "previous": "sha256:1b9e412195e408ccc5c8cf84c04dd032d0b1596e29c1f3770af391cd700d7566",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "built",
+            "value": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:a397669ce1b2dcf252eb2d1ea4cbfb2b467f1b09d61df58f8c3d177e9079dedc",
+          "previous": "sha256:a40a7e2c71f5c7940afff6cd7ce1bf6e7606d101b4b74b9baa886c8389971fbc",
+          "gist": "approved",
+          "writer": "user::lbianchi",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:5b8237285ebfe0a49fd60213d6fd748f89c8d3b8b8caa5f0ff4c4004d4a6f59d",
+          "previous": "sha256:a397669ce1b2dcf252eb2d1ea4cbfb2b467f1b09d61df58f8c3d177e9079dedc",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "approved",
+            "value": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:e10e719ceec6ffb85b1da97cf29b32877993d8d2fb941a454d871341db684a53",
+          "previous": "sha256:5b8237285ebfe0a49fd60213d6fd748f89c8d3b8b8caa5f0ff4c4004d4a6f59d",
+          "gist": "published",
+          "writer": "system::tabularium",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "tag": "R1.0"
+          }
+        },
+        {
+          "id": "sha256:cfdb8189da2dee008359d73acb97272fa89c887a93d366d1f411632ea796abe9",
+          "previous": "sha256:e10e719ceec6ffb85b1da97cf29b32877993d8d2fb941a454d871341db684a53",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "history",
+            "value": [
+              "R1.0"
+            ]
+          }
+        },
+        {
+          "id": "sha256:bb0f849fa3ad485bdabb81bfb5ce70954f6281a55cc916368184ef249b44da01",
+          "previous": "sha256:cfdb8189da2dee008359d73acb97272fa89c887a93d366d1f411632ea796abe9",
+          "gist": "value_set",
+          "writer": "system::release",
+          "timestamp": "2026-10-03T10:00:00.000Z",
+          "payload": {
+            "key": "published",
+            "value": "R1.0"
+          }
+        }
+      ],
+      "handles": {
+        "value": {
+          "tag": "R1.0",
+          "built": "R1.0",
+          "approved": "R1.0",
+          "history": [
+            "R1.0"
+          ],
+          "published": "R1.0"
+        },
+        "set": {
+          "approvers": [
+            "lbianchi",
+            "mrossi"
+          ]
+        }
+      },
+      "reading": {
+        "inForce": [
+          "sha256:b48e6aa50534c793300d9528096ae7c6bc8c3d9c7c332b9300880fc706b98f4e",
+          "sha256:57008d282c0b6f41704ae68ffc0d35b5b8e59cff2c75ada3627fa16e0bf74862",
+          "sha256:c747cf2bd8fa38d2c1c7bee14952ee9878e567d85a907dc3e5978fc513315bc4",
+          "sha256:71dd3ea52ebf34f79393a1b42510d5bc9324e22f87ddf50f90ebf8764cccdeb3",
+          "sha256:a6bafa9b5f465da1190d5f2ad5873e9babb7e9a0e182674c7f220a538423be38",
+          "sha256:1b9e412195e408ccc5c8cf84c04dd032d0b1596e29c1f3770af391cd700d7566",
+          "sha256:a40a7e2c71f5c7940afff6cd7ce1bf6e7606d101b4b74b9baa886c8389971fbc",
+          "sha256:a397669ce1b2dcf252eb2d1ea4cbfb2b467f1b09d61df58f8c3d177e9079dedc",
+          "sha256:5b8237285ebfe0a49fd60213d6fd748f89c8d3b8b8caa5f0ff4c4004d4a6f59d",
+          "sha256:e10e719ceec6ffb85b1da97cf29b32877993d8d2fb941a454d871341db684a53",
+          "sha256:cfdb8189da2dee008359d73acb97272fa89c887a93d366d1f411632ea796abe9",
+          "sha256:bb0f849fa3ad485bdabb81bfb5ce70954f6281a55cc916368184ef249b44da01"
+        ],
+        "revoked": [],
+        "expected": {
+          "value": {
+            "approved": "R1.0",
+            "built": "R1.0",
+            "history": [
+              "R1.0"
+            ],
+            "published": "R1.0",
+            "tag": "R1.0"
+          },
+          "set": {
+            "approvers": [
+              "lbianchi",
+              "mrossi"
+            ]
+          }
+        },
+        "holes": [],
+        "goals": [],
+        "denunciations": [],
+        "settled": true
+      }
+    }
+  }
+}
