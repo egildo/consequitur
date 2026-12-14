@@ -20,6 +20,11 @@ jobs:
       - uses: pnpm/action-setup@v6
         with:
           version: 10
+      # the oldest Node the packages' engines allow, kept for the consumer check below
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+      - run: echo "NODE20=$(which node)" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -29,6 +34,8 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm build:packages
       - run: pnpm test
+      - name: Install the packed packages into an empty folder and run the quickstart, on Node 20 and 24
+        run: node scripts/consumer.mjs "$NODE20" "$(which node)"
       - name: Publish the packages not yet on npm
         run: |
           pnpm -r --filter "./packages/*" --workspace-concurrency=1 exec sh -c '
