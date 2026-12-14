@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { BASE_KIT, readSchema, type Condition, type Json } from 'consequitur';
+import { BASE_KIT, canonical, readSchema, type Condition, type Json } from 'consequitur';
 import { fromKdl, toKdl } from '../src/index.ts';
 
 const casePath = (domain: string, file: string) => join(import.meta.dirname, '..', '..', '..', 'cases', domain, file);
@@ -91,6 +91,24 @@ describe('conditions', () => {
       ].join('\n'),
     );
     expect(fromKdl(text)).toEqual({ json: { guards: { probe: order }, gists: [] }, problems: [] });
+  });
+
+  it('come back as they went with any value JSON reads, in every place a value stands', () => {
+    // strings a KDL reader could take for something else, and numbers at the edges of a double
+    const strings = ['', 'true', '#true', 'null', '#null', '#inf', '#nan', '123', '-5', '1e3', 'a "q"', 'with space', 'x=y', '(value)x', '{', '}', '/-', '//c', '\\', 'line\nbreak', 'ünï', '\u200b', '😀', '2026-10-13'];
+    const numbers = [0, -0, -1, 1.5, 0.1, 1e-7, 1e21, 1e300, 5e-324, 2 ** 53, 2 ** 53 + 2];
+    const conditions: Condition[] = [...strings, ...numbers, true, false, null].flatMap((v) => [
+      { is: { $value: 'k' }, values: [v] },
+      { line: { gist: 'g', payload: { k: v, ...(typeof v === 'string' ? { [v]: 1 } : {}) } } },
+      ...(typeof v === 'string' && v !== '' ? [{ line: { gist: v } }, { has: { $value: v } }, { before: [{ $value: 'd' }, v] }] as Condition[] : []),
+      ...(typeof v === 'number' ? [{ less: [{ $value: 'n' }, v] }] as Condition[] : []),
+    ]);
+    for (const condition of conditions) {
+      const back = roundTrip(condition);
+      expect(back.problems, JSON.stringify(condition)).toEqual([]);
+      // by canonical form, as a condition compares values: key order means nothing, and -0 is 0, in JSON text too
+      expect(canonical((back.json.guards as Record<string, Json>).probe!), JSON.stringify(condition)).toBe(canonical(condition as unknown as Json));
+    }
   });
 
   it('read several conditions in one body as all of them', () => {

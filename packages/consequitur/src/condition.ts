@@ -36,6 +36,8 @@ function operandProblem(value: unknown, names: Names, inWhen: boolean): string |
   }
   const [key] = keys;
   const field = value[key] as string;
+  // kdlet-guards reads no empty field, so a condition that names one could not be written in KDL and read back
+  if (field === '') return `${key} names its field with text, not "".`;
   if (key === '$set' && !names.sets.includes(field)) return `the reference names the set "${field}", which the schema does not declare.`;
   if (key === '$writer' && field !== 'id' && field !== 'kin') return '$writer reads id or kin.';
   if (key === '$now' && field !== 'instant') return '$now reads instant.';

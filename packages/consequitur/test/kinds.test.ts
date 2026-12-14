@@ -291,6 +291,7 @@ describe('readSchema', () => {
     ['a guard that names a guard the head lacks', { guards: { ...SIBAR_JSON.guards, odd: { guard: 'nobody' } } }, /guard "odd"/],
     ['two guards that depend on each other', { guards: { a: { guard: 'b' }, b: { not: { guard: 'a' } } } }, /depends on itself/],
     ['a guard that reads a set the head does not declare', { guards: { odd: { has: { $set: 'owners' } } } }, /owners/],
+    ['a guard whose reference names an empty field, which KDL could not read back', { guards: { odd: { has: { $value: '' } } } }, /names its field with text/],
   ];
 
   it.each(brokenHeads)('a head with %s gives an empty schema, and says why', (_, change, why) => {

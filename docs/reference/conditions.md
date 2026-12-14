@@ -185,7 +185,7 @@ The first thing wrong with a condition, as an English sentence, or `undefined`. 
 - `all`, `any` and `atLeast`'s `of` hold a list of conditions, not empty;
 - `atLeast` is a whole number from 1 to the count of its children;
 - a comparison holds two operands, neither a `$set` nor a `$writer`; `days` stands only on `before` and `after`, and is a whole number; a plain operand is of a kind the comparison reads;
-- an operand is a string, a finite number, a boolean, `null` or a reference; `$set` names a set of `names`, `$writer` reads `id` or `kin`, `$now` reads `instant`;
+- an operand is a string, a finite number, a boolean, `null` or a reference; a reference names its field with text, not `""`, which KDL could not read back; `$set` names a set of `names`, `$writer` reads `id` or `kin`, `$now` reads `instant`;
 - `$writer`, `$draft` and `$now` stand only where `inWhen` is true, and, where it is false, not in a guard the condition uses either;
 - `line` holds a check;
 - `guard` names a guard of `names`.
