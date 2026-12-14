@@ -232,6 +232,7 @@ export const sibar = defineDomain({
       unreconcilable: "Un'attività comincia con «Nuova attività», una volta sola.",
       law: "Questa riga lascerebbe l'attività in uno stato non ammesso.",
       unconfirmed: 'Questa riga ha delle conseguenze: confermale per inviarla.',
+      'stale-review': 'Nel frattempo le conseguenze sono cambiate: rivedile prima di inviare.',
     },
   },
   people: PEOPLE,

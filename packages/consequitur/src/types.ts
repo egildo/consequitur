@@ -221,11 +221,36 @@ export interface Refusal {
     /** A `refuse` verdict: the line would leave the thread in a state a law does not allow. */
     | 'law'
     /** A `confirm` verdict the writer did not confirm. */
-    | 'unconfirmed';
+    | 'unconfirmed'
+    /** A post given a `reviewed` review whose decision is no longer the one a dry run gives now. */
+    | 'stale-review';
   /** For developers, in English: which gist, key or id. */
   detail: string;
   /** Present on `law` and `unconfirmed`: every law the dry run found broken. */
   verdicts?: Verdict[];
+  /** Present on `stale-review`: the review as it stands now, to show the writer instead. */
+  review?: Review;
+}
+
+/**
+ * What a writer is shown before a post, and confirms by handing it back: the decision a dry run made, in a form
+ * that two dry runs of one decision give alike. An id of a line the batch writes is `{ "$batch": n }`, its place in
+ * the batch, and a writer `goal::` and such an id is `{ "$goal": n }`; stamping times and the nonce are left out.
+ * Ids of lines already in the thread, and every time a payload states, stay as they are.
+ */
+export interface Review {
+  v: 1;
+  /** The thread's last line when the dry run was made, or null on an empty thread. */
+  head: LineId | null;
+  schema: { name?: string; version?: number };
+  /** The lines the batch writes, in order: the draft first. The first line of a thread keeps its declaration without its nonce. */
+  actions: Json[];
+  /** What the handles would become, as `diff` says it. */
+  changes: Json[];
+  /** The laws the line would break, without their `detail`. */
+  verdicts: Json[];
+  /** The lines owed once the batch is written that were not owed before it: by the engine, beyond its bound, or by a kin. */
+  owed: Json[];
 }
 
 /** A law as the schema binds it: its kind's name, its strength, and the keys the kind reads. */
@@ -260,6 +285,8 @@ export interface DryRun {
   /** The denunciations each round of reconciliation answered, round by round. */
   rounds: Denunciation[][];
   verdicts: Verdict[];
+  /** What to show the writer and keep for the post; absent on a refusal. */
+  review?: Review;
 }
 
 export interface PostResult {

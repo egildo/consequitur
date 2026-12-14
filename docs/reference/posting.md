@@ -18,11 +18,24 @@ type LineDraft = Pick<EventLine, 'gist' | 'writer' | 'payload'>;
 
 interface Refusal {
   code: 'unknown-gist' | 'writer-not-allowed' | 'not-now' | 'invalid-payload' | 'unknown-line'
-      | 'not-revocable' | 'unreconcilable' | 'law' | 'unconfirmed';
+      | 'not-revocable' | 'unreconcilable' | 'law' | 'unconfirmed' | 'stale-review';
   /** For developers, in English: which gist, key or id. */
   detail: string;
   /** Present on `law` and `unconfirmed`: every law the dry run found broken. */
   verdicts?: Verdict[];
+  /** Present on `stale-review`: the review as it stands now, to show the writer instead. */
+  review?: Review;
+}
+
+/** What a writer is shown before a post, and confirms by handing it back. See the reviewed post. */
+interface Review {
+  v: 1;
+  head: LineId | null;
+  schema: { name?: string; version?: number };
+  actions: Json[];
+  changes: Json[];
+  verdicts: Json[];
+  owed: Json[];
 }
 
 /** What a post would do, kept and not applied. */
@@ -36,6 +49,8 @@ interface DryRun {
   /** The denunciations each round of reconciliation answered, round by round. */
   rounds: Denunciation[][];
   verdicts: Verdict[];
+  /** What to show the writer and keep for the post; absent on a refusal. */
+  review?: Review;
 }
 
 interface PostResult {
@@ -132,7 +147,7 @@ What a post would do, kept and not applied. It changes nothing it is given.
 4. **Settle** with [`settle`](#settle) and `options.policy`.
 5. **Judge** the laws, when the draft's writer is of a kin the head's `judged` lists. See [laws and verdicts](#laws-and-verdicts).
 
-A refusal returns the state given, its reading, the refusal, and nothing added. Otherwise `state` is the state settled, `added` the draft's line and then every line reconciliation wrote, and `verdicts` every law broken, whatever its strength: a dry run refuses nothing for a verdict. The reading's denunciations that name a `kin` are the lines the thread would then expect: a screen can say, before the line is sent, that an approval makes a publication expected.
+A refusal returns the state given, its reading, the refusal, and nothing added. Otherwise `state` is the state settled, `added` the draft's line and then every line reconciliation wrote, and `verdicts` every law broken, whatever its strength: a dry run refuses nothing for a verdict. `review` is the decision as the writer is shown it: see [the reviewed post](#the-reviewed-post). The reading's denunciations that name a `kin` are the lines the thread would then expect: a screen can say, before the line is sent, that an approval makes a publication expected.
 
 ## `post`
 
@@ -142,7 +157,7 @@ function post(
   draft: LineDraft,
   schema: Schema,
   now: string,
-  options?: { confirmed?: boolean; policy?: Policy; nonce?: string; from?: Seal[] },
+  options?: { confirmed?: boolean; reviewed?: Review; policy?: Policy; nonce?: string; from?: Seal[] },
 ): Promise<PostResult>;
 ```
 
@@ -150,7 +165,8 @@ A dry run, and then the decision:
 
 - a refusal of the dry run is the post's;
 - a `refuse` verdict refuses the line as `law`, with every verdict found;
-- otherwise a verdict refuses the line as `unconfirmed`, with every verdict, unless `options.confirmed` is true;
+- given `options.reviewed`, a review that is not the one the dry run gives now refuses the line as `stale-review`, with the review as it stands; when it is, its verdicts are the ones confirmed;
+- otherwise, without `options.reviewed`, a verdict refuses the line as `unconfirmed`, with every verdict, unless `options.confirmed` is true;
 - otherwise the dry run's state, reading, `added` and `rounds` are the result.
 
 A refusal returns the state given and its reading, and nothing added. `post` changes nothing it is given: the host keeps `result.state`.
@@ -171,6 +187,33 @@ One post can add several lines, in this order, which `added` holds:
    2. then the [records](glossary.md), one for each difference between what the thread expects and the handles: the value handle's keys in sorted order, then the set handle's sets in sorted order, each with its members in sorted order.
 
 A goal's outcome is written in the round that finds its `when` met, before that round's records. What the outcome changes is recorded in the next round. In the tutorial's last vote, `added` is the vote, the goal's `close_vote`, the record for `voters` (round 1), and the record for `status` (round 2). `rounds` holds the denunciations each round answered, in this order.
+
+### The reviewed post
+
+`confirmed: true` says the writer agreed, not to what. A review says to what: the dry run gives it, the host keeps it, the writer is shown it, and the post hands it back as `reviewed`. The post makes the dry run again, at its own `now`, and goes on only when the review it gives is the one handed back, in canonical form. So the writer agreed to the consequences that are recorded, or nothing is recorded.
+
+A review holds what the writer is shown and nothing that changes with the stamping:
+
+- `head`: the thread's last line when the dry run was made, or null. Any line written since makes the review stale, even one that changes nothing else.
+- `schema`: its name and version.
+- `actions`: each line the batch writes, its gist, writer and payload, the draft's first. The first line of a thread keeps its declaration without its nonce.
+- `changes`: what the handles would become, as [`diff`](#diff) says it.
+- `verdicts`: the laws broken, without their `detail`.
+- `owed`: the line denunciations once the batch is written that were not there before it: lines a kin is now expected to write, or a goal's beyond the bound.
+
+The id of a line the batch writes is `{ "$batch": n }`, its place in the batch, and a writer `goal::` and such an id is `{ "$goal": n }`. Stamping times and the nonce are left out; ids of lines already in the thread, and every time a payload states, stay. Two dry runs of one decision give one review, whenever they stamp; a deadline that passed in between changes the decision, or refuses the line.
+
+The order holds: a refusal the dry run finds now, by `admit`, the opening rule or a `refuse` verdict, comes before `stale-review`. `confirmed` is not read when `reviewed` is given; a host that binds confirmations its own way keeps using it.
+
+The engine keeps no review: it has no storage, keys or clock. The host does the rest, and the protocol holds only with it:
+
+1. Authenticate the writer, and load the thread. On an empty thread, reserve the nonce the opening line will declare, and hand it to the dry run and the post.
+2. Keep the review server-side, with the writer, the thread and the policy and kit revisions it was made under, and give the client an opaque reference to it, not the review to send back.
+3. On submit, find the review by its reference for that writer and thread, and post with it at the authority's `now`. A `stale-review` carries the review to show instead.
+4. Write the batch, and the handles, at once, and only on the head the post read: a write that landed since is a conflict, and the review must be made again.
+5. Use a reference once. A resubmit after a lost response finds it gone, and nothing is written twice.
+
+`test/review.test.ts` keeps such a host in memory and puts another client's write in each gap.
 
 ## `settle`
 
@@ -277,3 +320,4 @@ diff(state.handles, result.state.handles, schema.kit);
 | `unreconcilable` | `dryRun`, `post` | The line would break the opening rule. |
 | `law` | `post` | A `refuse` verdict: the line would leave the thread in a state a law does not allow. |
 | `unconfirmed` | `post` | A `confirm` verdict the writer did not confirm. |
+| `stale-review` | `post` | The review handed back as `reviewed` is not the one the dry run gives now. `review` holds the one it gives. |

@@ -114,6 +114,7 @@ export const editorial = defineDomain({
       unreconcilable: "Un articolo comincia con «Proposta articolo», una volta sola.",
       law: "Questa riga lascerebbe l'articolo in uno stato non ammesso.",
       unconfirmed: 'Questa riga ha delle conseguenze: confermale per inviarla.',
+      'stale-review': 'Nel frattempo le conseguenze sono cambiate: rivedile prima di inviare.',
     },
   },
   people: [

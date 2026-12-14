@@ -1981,6 +1981,16 @@ describe('posting to a thread', () => {
           expect(gistNamed(out.added, 'goal_warning')[0].payload).toEqual({ path: '1' });
         });
 
+        it('a review handed back confirms the verdicts it shows, and no others', async () => {
+          const state = await afterGoal();
+          const { review } = await dryRun(state, revoke(state), SIBAR, NOW);
+          expect(review!.verdicts).toEqual([{ law: 'keeps-goals', strength: 'confirm', goal: goalLine(state).id, path: '1' }]);
+          expect((await post(state, revoke(state), SIBAR, NOW, { reviewed: { ...review!, verdicts: [] } })).refusal?.code).toBe('stale-review');
+          const out = await post(state, revoke(state), SIBAR, NOW, { reviewed: review });
+          expect(out.refusal).toBeUndefined();
+          expect(gistNamed(out.added, 'goal_warning')).toHaveLength(1);
+        });
+
         it('gives no verdict for a goal that was already lost', async () => {
           const state = await afterGoal();
           const orphaned = await post(state, revoke(state), PLAIN, NOW);

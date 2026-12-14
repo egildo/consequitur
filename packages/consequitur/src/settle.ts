@@ -20,8 +20,10 @@ import type {
   Payload,
   Policy,
   PostResult,
+  Json,
   Reading,
   Refusal,
+  Review,
   Schema,
   Seal,
   ThreadState,
@@ -302,22 +304,60 @@ export async function dryRun(state: ThreadState, draft: LineDraft, schema: Schem
   const settled = await settle({ lines, handles: state.handles }, schema, now, policy);
   const kin = kinOf(draft.writer);
   const verdicts = kin !== undefined && schema.judged.includes(kin) ? judge(schema, { reading: before, handles: state.handles, lines: state.lines }, { reading: settled.reading, handles: settled.state.handles, lines: settled.state.lines }) : [];
-  return { state: settled.state, reading: settled.reading, added: settled.state.lines.slice(state.lines.length), rounds: settled.rounds, verdicts };
+  const added = settled.state.lines.slice(state.lines.length);
+  const review = reviewOf(state, before, { added, state: settled.state, reading: settled.reading, verdicts }, schema);
+  return { state: settled.state, reading: settled.reading, added, rounds: settled.rounds, verdicts, review };
+}
+
+/**
+ * The decision a dry run made, as `Review` says it: the same for two dry runs of one decision, whenever they
+ * stamped, and different when anything the writer would be shown differs. `before` is the reading of `state`.
+ */
+function reviewOf(state: ThreadState, before: Reading, after: { added: EventLine[]; state: ThreadState; reading: Reading; verdicts: Verdict[] }, schema: Schema): Review {
+  const batch = new Map(after.added.map((line, i) => [line.id, i] as const));
+  // ids of the batch by their place in it, and no undefined anywhere, so the canonical form is the comparison
+  const relative = (value: unknown): Json => {
+    if (typeof value === 'string') {
+      if (batch.has(value)) return { $batch: batch.get(value)! };
+      if (value.startsWith('goal::') && batch.has(value.slice('goal::'.length))) return { $goal: batch.get(value.slice('goal::'.length))! };
+      return value;
+    }
+    if (Array.isArray(value)) return value.map(relative);
+    if (value === null || typeof value !== 'object') return value as Json;
+    return Object.fromEntries(Object.entries(value).flatMap(([key, item]) => (item === undefined ? [] : [[key, relative(item)]])));
+  };
+  const owedBefore = new Set(before.denunciations.filter((d) => d.sort === 'line').map((d) => canonical(relative(d))));
+  return {
+    v: 1,
+    head: inOrder(state.lines).at(-1)?.id ?? null,
+    schema: relative({ name: schema.name, version: schema.version }) as Review['schema'],
+    actions: after.added.map(({ gist, writer, payload, thread }) => {
+      const declared = thread === undefined ? undefined : (({ nonce: _nonce, ...rest }) => rest)(thread);
+      return relative({ gist, writer, payload, thread: declared });
+    }),
+    changes: diff(state.handles, after.state.handles, schema.kit).map(relative),
+    verdicts: after.verdicts.map(({ detail: _detail, ...verdict }) => relative(verdict)),
+    owed: after.reading.denunciations.filter((d) => d.sort === 'line').map(relative).filter((d) => !owedBefore.has(canonical(d))),
+  };
 }
 
 /**
  * Posts a draft: a dry run, then the decision. A `refuse` verdict refuses the line
  * as `law`; a `confirm` verdict refuses it as `unconfirmed` unless `confirmed` is
- * true; both carry every verdict found. Otherwise the dry run's state is the
- * result. A refusal returns the state as it was, read but not settled. `nonce` and
- * `from` are the dry run's: `from` is written on an empty thread's first line, as the nonce is.
+ * true; both carry every verdict found. Given `reviewed`, the review a dry run gave
+ * the writer, the line is posted only when the dry run made now gives the same one,
+ * and its verdicts are the ones confirmed; otherwise it is refused as `stale-review`,
+ * with the review as it stands now. A refusal the dry run finds now comes first.
+ * Otherwise the dry run's state is the result. A refusal returns the state as it was,
+ * read but not settled. `nonce` and `from` are the dry run's: `from` is written on an
+ * empty thread's first line, as the nonce is.
  */
 export async function post(
   state: ThreadState,
   draft: LineDraft,
   schema: Schema,
   now: string,
-  options: { confirmed?: boolean; policy?: Policy; nonce?: string; from?: Seal[] } = {},
+  options: { confirmed?: boolean; reviewed?: Review; policy?: Policy; nonce?: string; from?: Seal[] } = {},
 ): Promise<PostResult> {
   const run = await dryRun(state, draft, schema, now, options);
   // a refusal leaves the state as it was, so it reads that state, not the one the dry run settled
@@ -334,7 +374,12 @@ export async function post(
   if (run.verdicts.some((v) => v.strength === 'refuse')) {
     return refused({ code: 'law', detail: `The line would break: ${names('refuse')}.`, verdicts: run.verdicts });
   }
-  if (run.verdicts.length > 0 && options.confirmed !== true) {
+  if (options.reviewed !== undefined) {
+    // the review came back from the writer, by way of the host: any value, compared as it is
+    if (canonical(run.review as unknown as Json) !== canonical(options.reviewed as unknown as Json)) {
+      return refused({ code: 'stale-review', detail: 'What the line would do is no longer what the writer reviewed: show the review again.', review: run.review });
+    }
+  } else if (run.verdicts.length > 0 && options.confirmed !== true) {
     return refused({ code: 'unconfirmed', detail: `The line has consequences the writer has not confirmed: ${names('confirm')}.`, verdicts: run.verdicts });
   }
   return { state: run.state, reading: run.reading, added: run.added, rounds: run.rounds };
