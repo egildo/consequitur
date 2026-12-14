@@ -335,7 +335,26 @@ export interface Schema extends SchemaHead {
   gists: GistSchema[];
   laws: LawBinding[];
   kit: Kit;
+  /** The payload contracts, by gist, that the host attached with `withContracts`: code, so never in the schema's JSON or KDL. */
+  contracts?: Record<string, Contract>;
 }
+
+/**
+ * A payload contract: a validator of the shape Standard Schema v1 states (standardschema.dev), which Zod, Valibot
+ * and ArkType implement. It is handed the payload as it will be stored, references as written, and only judges it.
+ */
+export interface Contract {
+  readonly '~standard': {
+    readonly version: 1;
+    readonly vendor: string;
+    readonly validate: (value: unknown) => ContractResult | Promise<ContractResult>;
+  };
+}
+
+/** What a contract answers: the value, or the issues found. */
+export type ContractResult =
+  | { readonly value: unknown; readonly issues?: undefined }
+  | { readonly issues: ReadonlyArray<{ readonly message: string; readonly path?: ReadonlyArray<PropertyKey | { readonly key: PropertyKey }> }> };
 
 /**
  * The code behind one sort of handle: its empty form, how the expectations the

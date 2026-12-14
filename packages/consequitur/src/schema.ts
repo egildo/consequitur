@@ -11,7 +11,7 @@
 // their lists alone, and there one bad element does not stop the others.
 
 import { conditionProblem, guardsProblems } from './condition.ts';
-import type { Condition, GistSchema, Json, Kit, LawBinding, Policy, Schema, SchemaHead, Writer } from './types.ts';
+import type { Condition, Contract, GistSchema, Json, Kit, LawBinding, Policy, Schema, SchemaHead, Writer } from './types.ts';
 import { idOf, isJson, isObject, isStrings, keysAre, kinOf } from './util.ts';
 import { canonical } from './line.ts';
 
@@ -209,6 +209,21 @@ function fitProblems(head: SchemaHead, gists: GistSchema[]): string[] {
  * there or does not fit. A rule or a law that names a kind the kit lacks is a
  * problem.
  */
+/**
+ * The schema with payload contracts attached, by gist, beside any it had. A contract for a gist the schema lacks, for a
+ * record, which the engine writes, or that is not a Standard Schema is the caller's mistake: a `TypeError` is thrown,
+ * so a misspelt name cannot leave a gist unguarded.
+ */
+export function withContracts(schema: Schema, contracts: Record<string, Contract>): Schema {
+  const records = Object.values(schema.records);
+  for (const [gist, contract] of Object.entries(contracts)) {
+    if (!schema.gists.some((g) => g.gist === gist)) throw new TypeError(`The gist "${gist}" has no schema, so it takes no contract.`);
+    if (records.includes(gist)) throw new TypeError(`The gist "${gist}" is a record, which the engine writes: it takes no contract.`);
+    if (typeof contract?.['~standard']?.validate !== 'function') throw new TypeError(`The contract for "${gist}" is not a Standard Schema.`);
+  }
+  return { ...schema, contracts: { ...schema.contracts, ...contracts } };
+}
+
 export function readSchema(json: unknown, kit: Kit): { schema: Schema; problems: string[] } {
   if (!isObject(json)) return { schema: emptySchema(kit), problems: ['The schema must be an object.'] };
   const faults = headProblems(json, kit);

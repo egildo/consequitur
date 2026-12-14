@@ -22,6 +22,8 @@ interface Schema extends SchemaHead {
   gists: GistSchema[];
   laws: LawBinding[];
   kit: Kit;
+  /** The payload contracts the host attached, by gist. See payload contracts. */
+  contracts?: Record<string, Contract>;
 }
 
 interface GistSchema {
@@ -216,7 +218,41 @@ Read one list alone. Each element that passes is kept and each that fails is nam
 function schemaJson(schema: Schema): { [key: string]: Json };
 ```
 
-The inverse of `readSchema`: the schema as JSON, the form a host keeps, without its kit, since the kit is code. `name` and `version` are there when the schema has them; `sets`, `judged`, `guards` and `laws` are always there, empty when the schema has none. `readSchema(schemaJson(schema), schema.kit)` reads the same schema.
+The inverse of `readSchema`: the schema as JSON, the form a host keeps, without its kit or its contracts, since they are code. `name` and `version` are there when the schema has them; `sets`, `judged`, `guards` and `laws` are always there, empty when the schema has none. `readSchema(schemaJson(schema), schema.kit)` reads the same schema.
+
+## Payload contracts
+
+```ts
+function withContracts(schema: Schema, contracts: Record<string, Contract>): Schema;
+
+/** Standard Schema v1, as Zod, Valibot and ArkType give it. */
+interface Contract {
+  readonly '~standard': {
+    readonly version: 1;
+    readonly vendor: string;
+    readonly validate: (value: unknown) => ContractResult | Promise<ContractResult>;
+  };
+}
+```
+
+A gist's rule bindings say what its payload means to the handles. A contract says what else its payload must be: a version that is `v` and a positive integer, a note that is a string. It is opt-in, by gist, and it is code: the host attaches it to the schema it read, with the validation library it already uses. The interface is [Standard Schema](https://standardschema.dev), whose types are copied here, so no library is a dependency. A schema without contracts is judged as before.
+
+`withContracts` gives the schema with the contracts beside any it had, and changes nothing it is given. It throws a `TypeError` for a gist the schema lacks, for a record gist, which the engine writes, and for a value that is not a Standard Schema: a misspelt name cannot leave a gist unguarded.
+
+[`admit`](posting.md#admit) asks the contract of the draft's gist once the gist's rule bindings admit the payload, and the contract of the gist a goal's `then` names of the goal's `with`. `dryRun` and `post` admit through `admit`, and the engine writes a goal's outcome with its `with` as it is, so a preview, a post and a goal's outcome are judged alike. A contract's issues, each with its path, refuse the line as `invalid-payload`.
+
+- **References as written.** A contract is handed the payload as it will be stored: a `{ "$value": key }` reference is handed as itself, whether or not the thread states the key. What a stored line means can change with the values; whether it was fit must not, or a replay would refuse what was admitted. A field that may hold a reference says so in its contract.
+- **It only judges.** What a contract hands back as the value is not read: the line is stored as it was written.
+- **At once.** Admission is synchronous: a contract that answers with a promise throws a `TypeError`.
+- Contracts are not in `schemaJson` or the KDL, and [`verifyThread`](thread.md#verifythread) does not ask them of stored lines.
+
+Three things are easily taken for one another. On the editorial case, in `test/contracts.test.ts`:
+
+| What | Whose | On the editorial case |
+|---|---|---|
+| A payload constraint | A contract: it sees the payload alone. | An approval of `v0` is refused as `invalid-payload`. |
+| A workflow condition | The gist's `when`: it reads the thread. | Approving `v1` when `v2` is on the table is no contract's to see; a `when` comparing `$draft` `version` with `$value` `version` refuses it as `not-now`. |
+| A domain decision | The schema's rules and guards. | Any reviewer may withdraw any approval, a reviewer's own or another's, because the `revoke` binding lists `approve` and the `when` asks only that the writer be reviewing. A check cannot name the draft's writer, so no condition today can narrow that to one's own. |
 
 ## The kit
 

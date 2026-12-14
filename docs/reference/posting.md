@@ -103,6 +103,7 @@ Why a draft cannot join the thread, or nothing. It reads the thread's [expectati
 | `not-now` | The gist's `when` is not true, read with the writer, the payload as it will be stored, and `now`. Without `now`, a `when` that reads `$now` is unknown, and the draft is refused. |
 | `invalid-payload` | The payload is not a plain object, or JSON cannot write it. |
 | `invalid-payload` | A rule binding's `admit` refuses it, in the order of the bindings; for a revoke, the key `from` does not hold a string. |
+| `invalid-payload` | The [contract](schema.md#payload-contracts) the host attached to the gist refuses it. |
 | `invalid-payload` | A goal's payload does not fit: see below. |
 | `unknown-line` | A revoke names an id no line of the thread has. |
 | `not-revocable` | A revoke names a line of a gist its binding does not list, one a final goal wrote, or one already out of force. |
@@ -115,7 +116,7 @@ A draft of a gist with a `goal` binding is refused as `invalid-payload` unless i
 - `when`, a condition a goal may hold: one that reads no `$writer`, `$draft` or `$now`, through a guard either;
 - `with`, when present, an object, and `final`, when present, a boolean;
 - `then`, the name of a gist with a gist schema, which lists the kin `goal` among its writers, is not the `warning` record gist, and has no `revoke` or `goal` binding;
-- a `with` the gist `then` names can carry, by its rule bindings. Its `when` is not asked: the engine writes the outcome.
+- a `with` the gist `then` names can carry, by its rule bindings and its [contract](schema.md#payload-contracts), when it has one. Its `when` is not asked: the engine writes the outcome.
 
 The lines the engine writes, a goal's and the records, never come through `admit`.
 
@@ -314,7 +315,7 @@ diff(state.handles, result.state.handles, schema.kit);
 | `unknown-gist` | `admit` | The gist has no gist schema. |
 | `writer-not-allowed` | `admit` | The writer may not write the gist: not a string, of kin `goal`, a record gist, or a kin the gist does not list. |
 | `not-now` | `admit` | The gist's `when` is not true for this writer, payload and instant. |
-| `invalid-payload` | `admit` | The payload does not fit the gist's rule bindings, or a goal's payload does not fit. |
+| `invalid-payload` | `admit` | The payload does not fit the gist's rule bindings or its contract, or a goal's payload does not fit. |
 | `unknown-line` | `admit` | A revoke names a line the thread does not have. |
 | `not-revocable` | `admit` | A revoke names a line it may not take out of force. |
 | `unreconcilable` | `dryRun`, `post` | The line would break the opening rule. |

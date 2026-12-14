@@ -66,6 +66,22 @@ export function payloadProblem(schema: Schema, gist: GistSchema, payload: Payloa
 }
 
 /**
+ * Why a payload breaks the contract the host attached to its gist, or undefined: the issues, each with its path.
+ * A contract that answers with a promise is the caller's mistake, since admission is synchronous: a `TypeError` is thrown.
+ */
+function contractProblem(schema: Schema, gist: string, payload: Payload): string | undefined {
+  const contract = schema.contracts?.[gist];
+  if (contract === undefined) return undefined;
+  const result = contract['~standard'].validate(payload);
+  if (typeof (result as { then?: unknown }).then === 'function') throw new TypeError(`The contract for "${gist}" answered with a promise; a contract must answer at once.`);
+  const { issues } = result as Awaited<typeof result>;
+  if (!issues) return undefined;
+  const at = (path: ReadonlyArray<PropertyKey | { readonly key: PropertyKey }> | undefined) =>
+    path && path.length > 0 ? `${path.map((p) => String(typeof p === 'object' ? p.key : p)).join('.')}: ` : '';
+  return issues.map((issue) => `${at(issue.path)}${issue.message}`).join('; ');
+}
+
+/**
  * Why a draft cannot join the thread, or undefined. It looks only at what the
  * gist's rules read: every other key of the payload is free. The payload is judged
  * as it will be stored, after a JSON round trip, so a key that holds `undefined`
@@ -119,6 +135,8 @@ export function admit(lines: EventLine[], draft: LineDraft, schema: Schema, now?
   const values = expected.values;
   const problem = payloadProblem(schema, gist, payload, values);
   if (problem !== undefined) return refuse('invalid-payload', problem);
+  const broken = contractProblem(schema, gist.gist, payload);
+  if (broken !== undefined) return invalid(`The payload breaks its contract (${broken})`);
 
   if (gist.rules.some((r) => r.rule === 'goal')) {
     const { name, when, then } = payload;
@@ -138,6 +156,8 @@ export function admit(lines: EventLine[], draft: LineDraft, schema: Schema, now?
     // the outcome's `when` is not asked: the authority's own lines skip admission
     const wrong = payloadProblem(schema, outcome, (payload.with ?? {}) as Payload, values);
     if (wrong !== undefined) return invalid(`The key "with" does not fit the gist "${outcome.gist}" named by "then" (${wrong.slice(0, -1)})`);
+    const unkept = contractProblem(schema, outcome.gist, (payload.with ?? {}) as Payload);
+    if (unkept !== undefined) return invalid(`The key "with" breaks the contract of the gist "${outcome.gist}" named by "then" (${unkept})`);
   }
 
   const revoking = revokeOf(gist);

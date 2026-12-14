@@ -9,7 +9,7 @@ export type { Names, Scope } from './condition.ts';
 export { compare, idOf, isJson, keysAre, kinOf, optionalFlag } from './util.ts';
 export { expectations, goalWriter, holds, consequitur, whenHolds } from './reading.ts';
 export type { Expectations } from './reading.ts';
-export { readGists, readLaws, readPolicy, readSchema, schemaJson } from './schema.ts';
+export { readGists, readLaws, readPolicy, readSchema, schemaJson, withContracts } from './schema.ts';
 export { admit, answer, diff, dryRun, emptyState, payloadProblem, post, reconcile, settle } from './settle.ts';
 export { offers } from './offers.ts';
 export { draftOf, holed, playScenario, prune, readScenarios, replayed, resolve, stepsOf } from './scenario.ts';
