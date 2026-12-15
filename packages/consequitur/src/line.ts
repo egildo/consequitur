@@ -114,30 +114,39 @@ export type ChainBreak =
 
 /**
  * The lines as one chain, or where they fail to be one and the sentence that says so: what `inOrder` throws,
- * and `verifyThread` reports. With every id once, the walk cannot come back to a line it has read, so it ends (#3).
+ * and `verifyThread` reports. An id held twice is the first thing said wrong (#3). It is looked for only once
+ * something else is: a walk that ends by itself, having read every line, read no id twice, since a line read
+ * twice would send it round again; and the walk is bounded by the count of lines, so it always ends.
  */
 export function chainOf(lines: EventLine[]): { ordered: EventLine[] } | { broken: ChainBreak; why: string } {
   if (lines.length === 0) return { ordered: [] };
-  const seen = new Set<LineId>();
-  for (const { id } of lines) {
-    if (seen.has(id)) return { broken: { kind: 'duplicate-id', line: id }, why: `The thread holds the id ${id} twice: a line stored twice, or two lines that claim one id.` };
-    seen.add(id);
-  }
+  const broken = (kind: ChainBreak, why: string): { broken: ChainBreak; why: string } => {
+    const seen = new Set<LineId>();
+    for (const { id } of lines) {
+      if (seen.has(id)) return { broken: { kind: 'duplicate-id', line: id }, why: `The thread holds the id ${id} twice: a line stored twice, or two lines that claim one id.` };
+      seen.add(id);
+    }
+    return { broken: kind, why };
+  };
   const firsts = lines.filter((l) => l.previous === null);
-  if (firsts.length === 0) return { broken: { kind: 'no-first' }, why: 'The thread has no first line: every line names a previous one.' };
-  if (firsts.length > 1) return { broken: { kind: 'two-firsts' }, why: 'The thread has two first lines: more than one line has no previous.' };
+  if (firsts.length === 0) return broken({ kind: 'no-first' }, 'The thread has no first line: every line names a previous one.');
+  if (firsts.length > 1) return broken({ kind: 'two-firsts' }, 'The thread has two first lines: more than one line has no previous.');
   const next = new Map<LineId, EventLine>();
   for (const line of lines) {
     if (line.previous === null) continue;
-    if (next.has(line.previous)) return { broken: { kind: 'fork', after: line.previous }, why: `The thread forks after line ${line.previous}: two lines name it as their previous.` };
+    if (next.has(line.previous)) return broken({ kind: 'fork', after: line.previous }, `The thread forks after line ${line.previous}: two lines name it as their previous.`);
     next.set(line.previous, line);
   }
   const ordered = [firsts[0]];
-  for (let at = next.get(firsts[0].id); at !== undefined; at = next.get(at.id)) ordered.push(at);
+  let at = next.get(firsts[0].id);
+  for (; at !== undefined && ordered.length < lines.length; at = next.get(at.id)) ordered.push(at);
+  // a walk that would go on past the count of lines comes back to a line it has read: only an id held twice does that
+  if (at !== undefined) return broken({ kind: 'cut', after: ordered[ordered.length - 1].id }, 'The thread comes back to a line it has read.');
   if (ordered.length < lines.length) {
     const after = ordered[ordered.length - 1].id;
-    const kind = lines.some((l) => l.previous !== null && !seen.has(l.previous)) ? 'gap' : 'cut';
-    return { broken: { kind, after }, why: `The thread ${kind === 'gap' ? 'has a gap' : 'is cut'} after line ${after}: ${lines.length - ordered.length} line(s) cannot be reached from the first.` };
+    const ids = new Set(lines.map((l) => l.id));
+    const kind = lines.some((l) => l.previous !== null && !ids.has(l.previous)) ? 'gap' : 'cut';
+    return broken({ kind, after }, `The thread ${kind === 'gap' ? 'has a gap' : 'is cut'} after line ${after}: ${lines.length - ordered.length} line(s) cannot be reached from the first.`);
   }
   return { ordered };
 }
