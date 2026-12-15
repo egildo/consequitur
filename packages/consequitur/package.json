@@ -51,5 +51,8 @@
     },
     "main": "./dist/index.js",
     "types": "./dist/index.d.ts"
+  },
+  "devDependencies": {
+    "fast-check": "^4.11.0"
   }
 }
