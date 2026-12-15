@@ -4,6 +4,37 @@ All notable changes to consequitur are written here, in the form of [Keep a Chan
 
 ## [Unreleased]
 
+The decision a writer previews is the one that commits, and a stored thread says what it proves. Threads, ids and schemas written for 0.3.2 read and replay as before: every scenario of every case gives the same lines, the same reading and the same owed work (`test/baseline`).
+
+### Added
+
+- [The reviewed post](docs/reference/posting.md#the-reviewed-post): `dryRun` returns a `review`, the decision as the writer sees it (the head, the batch's lines, the changes, the verdicts, the work newly owed), alike for two dry runs of one decision. `post(…, { reviewed })` commits only if a dry run now gives the same review; otherwise it refuses as `stale-review`, with the review as it stands, and appends nothing. A refusal of now still wins. `confirmed: true` works as before.
+- [`verifyThread`](docs/reference/thread.md#verifythread): four claims about stored lines, each with its evidence: consistent (envelopes, hashes, one chain), the revision a checkpoint kept apart names or extends, the schema the first line declares, and handles that agree with the reading. It never throws. `ChainBreak`, `Finding` and `Verification` are exported.
+- [Payload contracts](docs/reference/schema.md#payload-contracts): `withContracts(schema, { gist: validator })` attaches Standard Schema validators (Zod, Valibot, ArkType, or one by hand). `admit` asks them of a draft and of a goal's `with`, so previews, posts and goal outcomes agree.
+- [How to commit a reviewed decision](docs/how-to/commit-a-reviewed-decision.md): a runnable host that stops at each boundary, and what is lost without the conditional write or the checkpoint.
+- [What the thread proves, and what you do](docs/how-to/be-the-authority.md#what-the-thread-proves-and-what-you-do), in the authority guide.
+- `pnpm consumer` installs the packed packages into an empty folder and runs the quickstart; the publish workflow runs it on Node 20 and 24. [A cost report](docs/project/cost.md) times preview, post and verification at 100, 1,000 and 10,000 lines against 0.3.2.
+
+### Fixed
+
+- A thread that holds an id twice is refused by `inOrder`, with a sentence naming the id; it used to walk until the array overflowed (#3).
+- A value handle keeps its own copy of an object or list; editing it used to rewrite the stamped line and break its hash.
+- A replayed revoke of a goal's line lands on the line of the same goal, not on an equal outcome of another goal (#1).
+- The schema drill keeps an answer that reads only with a later one, instead of refusing it (#2).
+- `fromKdl` reports a child node in the body of a line check's payload; it used to drop it, so the check matched more lines than written (#4).
+- A condition read from JSON comes back from KDL with the same canonical form.
+
+### Upgrading from 0.3.2
+
+Nothing to do for a host that does not use the new options. What may need a change:
+
+- **`Refusal['code']` has a new member, `stale-review`.** A `switch` without a default, or a `Record<Refusal['code'], …>`, needs the case. `post` returns it only when given `reviewed`. `Refusal` has an optional `review`, and the result of `dryRun` an optional `review`.
+- **A reference to an empty field is a problem of the schema**, for example `{ "$value": "" }`. 0.3.2 read it from JSON, but its KDL could not be read back. Name the field.
+- **A KDL line check with a child node in its payload's body is a problem**, at the child. Write the payload's keys as properties.
+- **`Schema` has an optional `contracts`.** They are code: `schemaJson` and `toKdl` leave them out, so attach them again after reading a schema.
+- **Steps made by `stepsOf`**, as a consolidation makes them, may hold a `$goal` inside a `$find`, which 0.3.2 cannot play. `draftOf`, `resolve` and `playScenario` take an optional `unique`.
+- **`inOrder` throws a sentence on a repeated id.** It used to run until the array overflowed; catch it where you load lines you do not control, or use `verifyThread`, which reports it as a finding.
+
 ## [0.3.2] — 2026-10-26
 
 ### Changed

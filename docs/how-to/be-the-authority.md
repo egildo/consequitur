@@ -1,6 +1,6 @@
 # How to be the authority of a thread
 
-This guide gets you the host's side of a thread: you state who writes, post lines with your own clock, store what is added, read a refusal, check a stored thread, and answer the lines the thread expects of you.
+This guide gets you the host's side of a thread: you state who writes, post lines with your own clock, store what is added, read a refusal, check a stored thread, and answer the lines the thread expects of you. It also says what the thread proves by itself, and what rests on you.
 
 The host is the [authority](../reference/glossary.md): the engine trusts the writer, the instant and the nonce you give it, and reads no clock and no database of its own.
 
@@ -72,20 +72,34 @@ You need a schema that reads without a problem (see [How to write a schema](writ
 
    A policy with a problem reads as the empty policy. The entries are on the [posting](../reference/posting.md#the-policy) page.
 
-7. **Verify a stored thread.** Check each line against its hash, then the chain, then the reading. Do it when you load lines from a place you do not control, or on a schedule.
+7. **Verify a stored thread, against a checkpoint you keep apart.** After each commit, keep the thread's first and last line ids somewhere the store's writers cannot reach. When you load lines from a place you do not control, or on a schedule, hand them to `verifyThread` with that checkpoint, the schema and the handles.
 
    ```ts
-   import { consequitur, inOrder, verify } from 'consequitur';
+   import { inOrder, verifyThread, type Seal } from 'consequitur';
 
+   // after step 5: kept apart from the store
+   const committed = inOrder(result.state.lines);
+   const checkpoint: Seal = { first: committed[0].id, last: committed.at(-1)!.id };
+
+   // later
    const { lines, handles } = await store.load(threadId);
-   const sound = await Promise.all(lines.map((line) => verify(line)));
-   if (sound.includes(false)) throw new Error('A line does not match its hash.');
-   const ordered = inOrder(lines, schema); // throws a sentence naming the break
-   const reading = consequitur(ordered, handles, schema);
-   console.log(reading.settled, reading.denunciations);
+   const { claims, findings, owed } = await verifyThread(lines, { checkpoint, schema, handles, policy });
+   // claims: { consistent: true, revision: 'matches', declaration: 'agrees', projection: 'agrees' }
    ```
 
-   `verify` is false for a line whose stored fields changed. `inOrder` throws when the thread has no first line, two, a fork, a gap or a cut, and when its first line declares another schema. The reading is `settled` when the handles you hold agree with the thread; a denunciation says where they do not.
+   `verifyThread` never throws: each claim it cannot make has a finding. `owed` is work outstanding, not a fault. The claims and findings are on the [thread](../reference/thread.md#verifythread) page. `verify` and `inOrder` still check one line and the order.
+
+## What the thread proves, and what you do
+
+The hashes prove less than they seem to. Three claims are different, and each rests on something else.
+
+| Claim | Rests on | Without it |
+| --- | --- | --- |
+| **Internal consistency**: every line is its hash, and the lines are one chain. | The lines alone. `verifyThread` says `consistent`. | — |
+| **Independently witnessed history**: these are the lines of the revision you expect, or a later one. | A checkpoint kept where the store's writers cannot reach: another store, a witness, a note the writer keeps. `verifyThread` says `matches` or `extends`. | A thread cut short, rolled back or rewritten whole is still consistent. `revision` is `unknown`. |
+| **Host-enforced authorization**: the writer is who they say, the instant is now, and the batch stored is the one judged. | You: the writer from the authenticated session, your clock, one post at a time per thread, a write conditional on the head the post read. | The engine admits whatever writer and instant you pass, and judges the head you gave it, not the one you write on. |
+
+A seal stored beside the only copy of the lines fails with them. An older checkpoint proves the lines up to it; the tail after it is unproven. [How to commit a reviewed decision](commit-a-reviewed-decision.md) runs each case, and shows what is lost without the conditional write or the checkpoint.
 
 ## Give a nonce when two runs must agree
 

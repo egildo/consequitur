@@ -4,7 +4,7 @@
 
 An editor needs two approvals on the current draft. Before the second reviewer submits, Consequitur can show that their approval will mark the draft ready to publish. When they submit, the approval and the resulting status change both become part of the record.
 
-Consequitur is a TypeScript library for workflows where the history matters. A schema describes who can act, when they can act, and what follows. Each action becomes a line in an append-only, hash-linked thread. Your application authenticates writers, supplies timestamps, and stores the result. [Host integration guide](docs/how-to/be-the-authority.md)
+Consequitur is a TypeScript library for workflows where the history matters. A schema describes who can act, when they can act, and what follows. Each action becomes a line in an append-only, hash-linked thread. Your application authenticates writers, supplies timestamps, and stores the result. The hashes show that the stored lines agree with one another; that they are the latest takes a checkpoint you keep apart. [Host integration guide](docs/how-to/be-the-authority.md)
 
 ## Quickstart
 
