@@ -202,7 +202,7 @@ A review holds what the writer is shown and nothing that changes with the stampi
 - `verdicts`: the laws broken, without their `detail`.
 - `owed`: the line denunciations once the batch is written that were not there before it: lines a kin is now expected to write, or a goal's beyond the bound.
 
-The id of a line the batch writes is `{ "$batch": n }`, its place in the batch, and a writer `goal::` and such an id is `{ "$goal": n }`. Stamping times and the nonce are left out; ids of lines already in the thread, and every time a payload states, stay. Two dry runs of one decision give one review, whenever they stamp; a deadline that passed in between changes the decision, or refuses the line.
+The id of a line the batch writes is `{ "$batch": n }`, its place in the batch, and a writer `goal::` and such an id is `{ "$goal": n }`. Stamping times and the nonce are left out; ids of lines already in the thread, and every time a payload states, stay. Two dry runs of one decision give one review, whenever they stamp; a deadline that passed in between changes the decision, or refuses the line. A policy changed in between makes the review stale when it changes what the batch writes, and not otherwise: the review holds the decision, not the policy that made it.
 
 The order holds: a refusal the dry run finds now, by `admit`, the opening rule or a `refuse` verdict, comes before `stale-review`. `confirmed` is not read when `reviewed` is given; a host that binds confirmations its own way keeps using it.
 

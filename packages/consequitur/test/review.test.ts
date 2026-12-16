@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { dryRun, emptyState, inOrder, playScenario, post, readScenarios, type EventLine, type LineDraft, type Refusal, type Review, type Step, type ThreadState } from '../src/index.ts';
+import { dryRun, emptyState, inOrder, playScenario, post, readPolicy, readScenarios, type EventLine, type LineDraft, type Refusal, type Review, type Step, type ThreadState } from '../src/index.ts';
 import { strict } from './helpers.ts';
 
 const casePath = (file: string) => join(import.meta.dirname, '..', '..', '..', 'cases', 'editorial-review', file);
@@ -167,5 +167,38 @@ describe('the reviewed post', () => {
     const out = await post(state, final, SCHEMA, T0, { reviewed: { ...review, actions: review.actions.slice(0, 1) } });
     expect(out.refusal?.code).toBe('stale-review');
     expect(out.state).toBe(state);
+  });
+});
+
+describe('a policy changed between preview and submit', () => {
+  const final = draft('cneri', 'approve', { version: 'v2' });
+  const policyOf = (json: unknown) => {
+    const { policy, problems } = readPolicy(json, SCHEMA);
+    if (problems.length > 0) throw new Error(problems.join(' '));
+    return policy;
+  };
+
+  it('that changes the batch makes the review stale, and nothing is appended', async () => {
+    const state = await playedTo('published', 'bgalli-v2');
+    const { review } = await dryRun(state, final, SCHEMA, T0);
+    // the authority stops enforcing the status: the batch would no longer write it
+    const policy = policyOf([{ leave: { kind: 'value', key: 'status' } }]);
+    const out = await post(state, final, SCHEMA, T0, { reviewed: review, policy });
+    expect(out.refusal).toMatchObject({ code: 'stale-review' });
+    expect(out.state).toBe(state);
+    const shown = out.refusal!.review!.actions.map((a) => (a as { gist: string }).gist);
+    expect(shown.length).toBeLessThan(review!.actions.length);
+    // posted with the review it now shows, the batch is that one
+    const again = await post(state, final, SCHEMA, T0, { reviewed: out.refusal!.review, policy });
+    expect(again.added.map((l) => l.gist)).toEqual(shown);
+  });
+
+  it('that leaves the batch as it was commits the review: the decision is the same', async () => {
+    const state = await playedTo('published', 'bgalli-v2');
+    const { review } = await dryRun(state, final, SCHEMA, T0);
+    const policy = policyOf([{ leave: { kind: 'set', key: 'team' } }]);
+    const out = await post(state, final, SCHEMA, T0, { reviewed: review, policy });
+    expect(out.refusal).toBeUndefined();
+    expect(out.added.map((l) => l.gist)).toEqual(review!.actions.map((a) => (a as { gist: string }).gist));
   });
 });
