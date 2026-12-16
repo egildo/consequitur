@@ -2957,6 +2957,7 @@ describe('the package', () => {
     expect(files).toEqual([
       'check.ts',
       'condition.ts',
+      'conformance.ts',
       'consolidate.ts',
       'derive.ts',
       'drill.ts',

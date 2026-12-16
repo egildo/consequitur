@@ -361,6 +361,28 @@ interface LawKind {
 - `read` receives the whole binding, `strength` among its keys: `readSchema` has checked that it is `refuse` or `confirm`, and asks `read` after. A kind lists `strength` as a required key (`keysAre(binding, ['set', 'strength'])`), since a key it does not list is a problem, and returns the binding with `strength` in it, since the engine takes the strength from there.
 - `judge` gives one entry for each breach, each with a `detail` in English; the engine adds the law's name and strength to make a [verdict](posting.md#laws-and-verdicts).
 
+### What a kind owes the engine
+
+The engine trusts its kinds with what it hands them. Every handle, rule and law kind keeps three obligations:
+
+1. **It shares no object with a line.** An object or list taken from a payload is copied before it is kept: in an accumulator, a handle, or a record line's payload. A host edits its handles; a handle that shares an object with a stamped line would change the line, and its id would no longer be its hash.
+2. **It changes nothing it is handed**: the binding, the payload, the line, the handles, the readings and the schema.
+3. **It reads nothing but its arguments**: no clock, no randomness, no I/O and no state kept between calls. Two readers of one thread then agree, and a preview gives what the post does.
+
+### `checkKit`
+
+```ts
+function checkKit(schema: Schema, steps: Step[], now: string, options?: { policy?: Policy }): Promise<string[]>;
+```
+
+Plays the [steps](scenarios.md) on a new thread under the schema, twice, and says in English where a kind of the schema's kit breaks an obligation. At each step it previews and posts the draft. It then compares what it handed in before and after, edits every handle, reading, change and preview it got back and checks every line against its hash, and compares the preview with the post. It also compares the two plays. A step that does not play as written is a problem too, since the check then covers less than the steps say. An empty list when none was seen. It never throws: a kind that throws is a problem.
+
+```ts
+expect(await checkKit(schema, scenario.steps, '2026-10-19T09:00:00.000Z')).toEqual([]);
+```
+
+The check sees only what the steps make the kinds do: give it steps that reach every binding, revocations and goals included. It cannot prove a kind pure, only find where one is not.
+
 ### `keysAre` and `optionalFlag`
 
 ```ts

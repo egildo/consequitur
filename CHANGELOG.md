@@ -13,6 +13,7 @@ The decision a writer previews is the one that commits, and a stored thread says
 - [Payload contracts](docs/reference/schema.md#payload-contracts): `withContracts(schema, { gist: validator })` attaches Standard Schema validators (Zod, Valibot, ArkType, or one by hand). `admit` asks them of a draft and of a goal's `with`, so previews, posts and goal outcomes agree.
 - [How to commit a reviewed decision](docs/how-to/commit-a-reviewed-decision.md): a runnable host that stops at each boundary, and what is lost without the conditional write or the checkpoint.
 - [What the thread proves, and what you do](docs/how-to/be-the-authority.md#what-the-thread-proves-and-what-you-do), in the authority guide.
+- [What a kind owes the engine](docs/reference/schema.md#what-a-kind-owes-the-engine), and [`checkKit`](docs/reference/schema.md#checkkit), which plays steps through a schema and says where a kind of its kit shares an object with a line, changes what it is handed, or reads something besides its arguments.
 - `pnpm consumer` installs the packed packages into an empty folder and runs the quickstart; the publish workflow runs it on Node 20 and 24. [A cost report](docs/project/cost.md) times preview, post and verification at 100, 1,000 and 10,000 lines against 0.3.2.
 
 ### Fixed

@@ -14,6 +14,7 @@ export { admit, answer, diff, dryRun, emptyState, payloadProblem, post, reconcil
 export { offers } from './offers.ts';
 export { draftOf, holed, playScenario, prune, readScenarios, replayed, resolve, stepsOf } from './scenario.ts';
 export type { Io, Labels, Played, Pruned, Scenario, Step } from './scenario.ts';
+export { checkKit } from './conformance.ts';
 export { deriveSchema } from './derive.ts';
 export type { Answer, DerivedSchema, SchemaConflict } from './derive.ts';
 export { consolidate } from './consolidate.ts';

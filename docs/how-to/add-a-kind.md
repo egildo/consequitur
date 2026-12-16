@@ -72,6 +72,21 @@ You need `consequitur` and a schema that reads without a problem: see [How to wr
 
    The schema keeps the kit it was read against, so reading, admission and the laws use `stampedRule` with no further step.
 
+6. **Check what the kind owes the engine.** A kind shares no object with a line, changes nothing it is handed, and reads nothing but its arguments ([the obligations](../reference/schema.md#what-a-kind-owes-the-engine)). `checkKit` plays steps through the schema and says where a kind breaks one. Put it in your tests, with steps that reach every binding of your kind:
+
+   ```ts
+   import { checkKit, type Step } from 'consequitur';
+
+   const steps: Step[] = [
+     { writer: 'user::mrossi', gist: 'create', payload: { name: 'Review' } },
+     { writer: 'user::bgalli', gist: 'approve', payload: {} },
+   ];
+   console.log(await checkKit(schema, steps, '2026-10-19T09:00:00.000Z'));
+   // []
+   ```
+
+   `stampedRule` keeps a string, so it has nothing to copy. A rule that keeps an object or a list from a payload copies it first, with `structuredClone`.
+
 ## Variations
 
 - **A rule that refuses a payload.** Return a sentence from `admit(binding, payload, written, schema)`. It becomes an `invalid-payload` refusal with the gist added. `payload` has each reference that resolves replaced; a reference that does not resolve counts as present.
