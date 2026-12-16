@@ -173,19 +173,20 @@ export function expectations(lines: EventLine[], schema: Schema): Expectations {
   for (const name of [...goals.keys()].sort(compare)) {
     const goal = goals.get(name)!;
     // the goal never meets its own `line` node
-    const trace = evaluateCondition(goal.when, { handles, lines: resolved, guards: schema.guards, self: goal.line.id });
+    // the reading's own copy: its nodes carry parts of the goal's line and of the schema's guards, which a host may edit
+    const trace = structuredClone(evaluateCondition(goal.when, { handles, lines: resolved, guards: schema.guards, self: goal.line.id }));
     const met = trace.holds;
     const writer = goalWriter(goal.line.id);
     // once: the goal's line anywhere in the thread, revoked or not, is its outcome
     const outcome = ordered.find((l) => l.gist === goal.then && l.writer === writer);
     const reading: GoalReading = { line: goal.line.id, name, then: goal.then, trace, met, final: goal.final };
-    if (goal.with) reading.with = goal.with;
+    if (goal.with) reading.with = structuredClone(goal.with);
     if (outcome) {
       reading.outcome = outcome.id;
       if (revokedIds.has(outcome.id)) reading.outcomeRevoked = true;
     }
     goalReadings.push(reading);
-    if (met && !outcome) missing.push({ sort: 'line', gist: goal.then, writer, line: goal.line.id, payload: goal.with ?? {} });
+    if (met && !outcome) missing.push({ sort: 'line', gist: goal.then, writer, line: goal.line.id, payload: structuredClone(goal.with ?? {}) });
     if (warning === undefined || !warns) continue;
     // a `line` node is lost when the check it resolved to names what the thread lost; one whose reference
     // names a key the thread does not hold is awaited, not lost

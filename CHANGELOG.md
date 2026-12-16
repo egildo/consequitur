@@ -18,6 +18,7 @@ The decision a writer previews is the one that commits, and a stored thread says
 ### Fixed
 
 - A thread that holds an id twice is refused by `inOrder`, with a sentence naming the id; it used to walk until the array overflowed (#3).
+- A goal's reading keeps its own copy of its trace and its `with`, and the outcome it owes its own payload; editing them used to change the goal's line, and sometimes the schema's guards.
 - A value handle keeps its own copy of an object or list; editing it used to rewrite the stamped line and break its hash.
 - A replayed revoke of a goal's line lands on the line of the same goal, not on an equal outcome of another goal (#1).
 - The schema drill keeps an answer that reads only with a later one, instead of refusing it (#2).
