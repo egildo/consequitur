@@ -4,6 +4,8 @@ All notable changes to consequitur are written here, in the form of [Keep a Chan
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-12-16
+
 The decision a writer previews is the one that commits, and a stored thread says what it proves. Threads, ids and schemas written for 0.3.2 read and replay as before: every scenario of every case gives the same lines, the same reading and the same owed work (`test/baseline`).
 
 ### Added
@@ -103,7 +105,8 @@ The first release.
 - `consequitur-render`: [`lineFacts`, `changes`, `keyed`, `previewer` and `band`](docs/reference/render.md) turn a reading into DOM, with no markup and no style of their own.
 - ESM packages for Node 20 and later, with their types.
 
-[Unreleased]: https://codeberg.org/egildo/consequitur/compare/v0.3.2...main
+[Unreleased]: https://codeberg.org/egildo/consequitur/compare/v0.4.0...main
+[0.4.0]: https://codeberg.org/egildo/consequitur/releases/tag/v0.4.0
 [0.3.2]: https://codeberg.org/egildo/consequitur/releases/tag/v0.3.2
 [0.3.1]: https://codeberg.org/egildo/consequitur/releases/tag/v0.3.1
 [0.3.0]: https://codeberg.org/egildo/consequitur/releases/tag/v0.3.0
