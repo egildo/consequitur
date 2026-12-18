@@ -80,6 +80,8 @@ The authority's envelope for a draft: the line as it is stored. It does not judg
 
 `stamp` is the one place the package draws randomness, and only for a nonce it is not handed.
 
+The hash is Web Crypto's, `crypto.subtle`. Node has it, and a browser gives it only to a page served over HTTPS or from localhost.
+
 It throws:
 
 - a `RangeError` when `now` is not a date;

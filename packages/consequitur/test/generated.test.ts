@@ -115,6 +115,10 @@ async function holds([intents, seed]: [Intent[], number]): Promise<void> {
       const reviewed = await post(state, draft, SCHEMA, now, { nonce, reviewed: run.review });
       expect(reviewed.refusal).toBeUndefined();
       expect(reviewed.added).toEqual(out.added);
+      // and the order the lines are stored in does not change it
+      const elsewhere = await post({ lines: shuffled(state.lines, seed), handles: state.handles }, draft, SCHEMA, now, { nonce, confirmed: true });
+      expect(elsewhere.added).toEqual(out.added);
+      expect(elsewhere.reading).toEqual(out.reading);
       state = out.state;
       posted++;
     }

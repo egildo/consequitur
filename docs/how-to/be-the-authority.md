@@ -59,7 +59,9 @@ You need a schema that reads without a problem (see [How to write a schema](writ
    await store.append(threadId, result.added, changes);
    ```
 
-   Run one post at a time for each thread. A second post made against the same state would write a line with the same `previous`, and `inOrder` refuses a thread that forks.
+   Run one post at a time for each thread, or write only if the thread's last line is still `result.added[0].previous`, which is `null` for an opening. A second post made against the same state would write a line with the same `previous`, and `inOrder` refuses a thread that forks.
+
+   That line covers the lines alone. The post was also judged on the handles, the schema with its kit and contracts, and the policy. If anything but a post can change them while one is running, give them a version and check it in the same step.
 
 6. **Use a policy for what you do not enforce.** The [policy](../reference/glossary.md) is your configuration, outside the thread: it lists denunciations the authority leaves unanswered. Read it once against the schema, and pass it to every `post` and `dryRun`.
 
@@ -100,6 +102,44 @@ The hashes prove less than they seem to. Three claims are different, and each re
 | **Host-enforced authorization**: the writer is who they say, the instant is now, and the batch stored is the one judged. | You: the writer from the authenticated session, your clock, one post at a time per thread, a write conditional on the head the post read. | The engine admits whatever writer and instant you pass, and judges the head you gave it, not the one you write on. |
 
 A seal stored beside the only copy of the lines fails with them. An older checkpoint proves the lines up to it; the tail after it is unproven. [How to commit a reviewed decision](commit-a-reviewed-decision.md) runs each case, and shows what is lost without the conditional write or the checkpoint.
+
+## When the handles fall behind the lines
+
+If the lines were stored and the handles were not, `verifyThread` says `projection: 'differs'`. Look before you post: the next post answers the difference, as it answers any other, and writes on the thread a second record of changes it already holds. They cannot be taken off again.
+
+Rebuild the handles from the lines. This writes nothing:
+
+```ts
+import { answer, consequitur, emptyState, reconcile, type EventLine, type Handles } from 'consequitur';
+
+function rebuilt(lines: EventLine[]): Handles {
+  const { handles } = emptyState(schema);
+  const reading = consequitur(lines, handles, schema);
+  const denunciations = answer(reading, handles, policy).filter((d) => d.sort === 'handle');
+  return reconcile({ ...reading, denunciations }, handles, schema).handles;
+}
+```
+
+| To rebuild | You need | Because |
+| --- | --- | --- |
+| What the thread governs | The lines, checked against a checkpoint, and the schema and kit that read them | The handles follow from them. |
+| What your policy leaves | Your own copy of those values | The thread expects one value and you keep another. The lines do not say which: `rebuilt` leaves the key out, and you put yours back. |
+| Who sent which request, and the reviews not yet submitted | Your own record of them | They were never on the thread. |
+
+Without the policy, `rebuilt` gives the values the thread expects in place of yours, and nothing says so.
+
+## What you may claim
+
+Claim only what you can show. The first three are needed for the thread to be one coherent history; the others are promises you may make or not.
+
+| Claim | Needed | Show it with |
+| --- | --- | --- |
+| A reader finds a decision whole or not at all, and no accepted decision is lost | Yes | The `publication` checks, on [your own host](commit-a-reviewed-decision.md#check-your-own-host) |
+| A case has one opening | Yes | The same checks |
+| The handles agree with the lines | Yes | `projection: 'agrees'` before each post, or both written in one transaction |
+| These are the lines of the revision expected | No | `verifyThread` with a checkpoint kept apart |
+| A request sent again gets its first answer | No | The `retry` checks, and how long you keep the answers |
+| The work a line stands for was done | No | What the world answers, [asked by name](#answer-the-lines-the-thread-expects-of-you) |
 
 ## Give a nonce when two runs must agree
 
