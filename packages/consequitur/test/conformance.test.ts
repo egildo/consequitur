@@ -22,6 +22,13 @@ describe('the base kit', () => {
   });
 });
 
+it('a confirmation the steps expect to be refused is no problem: the preview finds the verdict, the post asks for it', async () => {
+  const { schema, steps } = SCENARIOS.find((s) => s.name === 'sibar-activity opinion')!;
+  const at = steps.findIndex((s) => s.confirmed);
+  const { confirmed: _, ...step } = steps[at];
+  expect(await checkKit(schema, [...steps.slice(0, at), { ...step, refused: 'unconfirmed' }], NOW)).toEqual([]);
+});
+
 // --- kinds planted to break one obligation each, on the editorial case ------------------------------------------
 
 const EDITORIAL = JSON.parse(readFileSync(join(cases, 'editorial-review', 'schema.json'), 'utf8')) as { gists: Array<{ gist: string; rules: Json[] }>; laws: Json[] };
@@ -68,6 +75,13 @@ describe('a kind that breaks an obligation', () => {
   it('reads something besides its arguments: it keeps a count of its own between calls', async () => {
     let calls = 0;
     const fickle: LawKind = { law: 'fickle', read: () => ({ law: 'fickle', strength: 'refuse' }), judge: () => (++calls % 2 === 1 ? [{ detail: 'Odd.' }] : []) };
+    const problems = await checkKit(planted({ law: fickle }), PUBLISHED, NOW);
+    expect(problems).toContain('At "submit" by user::aconti, the preview and the post differ: a kind reads something besides its arguments.');
+  });
+
+  it('reads something besides its arguments: a law that asks for confirmation only every other time', async () => {
+    let calls = 0;
+    const fickle: LawKind = { law: 'fickle', read: () => ({ law: 'fickle', strength: 'confirm' }), judge: () => (++calls % 2 === 1 ? [{ detail: 'Odd.' }] : []) };
     const problems = await checkKit(planted({ law: fickle }), PUBLISHED, NOW);
     expect(problems).toContain('At "submit" by user::aconti, the preview and the post differ: a kind reads something besides its arguments.');
   });

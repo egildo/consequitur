@@ -40,13 +40,11 @@ async function play(schema: Schema, steps: Step[], now: string, policy: Policy |
         if (canonical({ state, draft } as unknown as Json) !== given) problems.push(`${at}, the thread, its handles or the draft changed: a kind changed what it was handed.`);
         if (canonical(schemaJson(schema)) !== shape) problems.push(`${at}, the schema changed: a kind changed a binding or the schema it was handed.`);
 
-        // a preview and a post agree: the same refusal, or the post refuses for a law exactly when the preview found one broken
+        // a preview and a post agree: the post refuses as the preview did, or as the verdicts it found call for, or writes the same lines
         const broken = run.verdicts.some((v) => v.strength === 'refuse');
-        const agree = run.refusal
-          ? out.refusal?.code === run.refusal.code
-          : out.refusal
-            ? out.refusal.code === 'law' && broken
-            : !broken && canonical(out.added as unknown as Json) === canonical(run.added as unknown as Json);
+        const asks = run.verdicts.length > 0 && confirmed !== true;
+        const expected = run.refusal?.code ?? (broken ? 'law' : asks ? 'unconfirmed' : undefined);
+        const agree = out.refusal?.code === expected && canonical(out.added as unknown as Json) === canonical(expected ? [] : (run.added as unknown as Json));
         if (!agree) problems.push(`${at}, the preview and the post differ: a kind reads something besides its arguments.`);
         if (out.refusal) return out.refusal;
 
