@@ -20,7 +20,7 @@ The example is [packages/consequitur/examples/host.ts](../../packages/consequitu
 1. **Preview, and give the writer a reference, not the review.** `dryRun` returns the review: the head it was made on, the lines the batch would write, the changes, the verdicts and the work newly owed. Show it, keep it on the server, and hand back an opaque reference. A writer who could send the review back could send another one.
 
    ```ts
-   const run = await dryRun(disk.state, draft, schema, now);
+   const run = await dryRun(seen(disk), draft, schema, now);
    const ref = `review-${++disk.made}`;
    disk.reviews.set(ref, { draft, review: run.review! });
    ```
@@ -35,23 +35,26 @@ The example is [packages/consequitur/examples/host.ts](../../packages/consequitu
 3. **Post with the review and your clock now.** The engine judges the thread as it stands. A refusal of now wins: a deadline passed or a changed status refuses with its own code. Otherwise, if the batch differs from the review in any way, the post refuses with `stale-review` and the review as it stands: show it, and ask again.
 
    ```ts
-   const read = disk.state;
+   const read = seen(disk);
    const out = await post(read, kept.draft, schema, now, { reviewed: kept.review });
    if (out.refusal) return { refused: out.refusal.code, detail: out.refusal.detail };
    ```
 
-4. **Write the batch only on the head the post read.** This is the conditional write, as HTTP's `If-Match` or a database's compare-and-set: in one transaction, check that the thread's last line is still the one `read` ended with, then append every line of `out.added` and the new handles. If the head moved, append nothing; the writer reviews again.
+4. **Show the batch all at once, and only on the head the post read.** A batch is several lines, and any part of it is still a valid chain, so nothing in the lines says that a part is missing. In a database, one transaction is enough: check that the thread's last line is still the one `read` ended with, then append every line of `out.added` and the new handles. Where you cannot write several things at once, write the lines first and move the thread's head last, as git writes its objects before it moves the branch. Readers start from the head, so a line it does not reach does no harm.
 
    ```ts
-   if (head(disk.state) !== head(read)) return { conflict: true };
+   for (const line of out.added) disk.rows.set(line.id, line);
+   if (disk.head !== head(read)) return { conflict: true };
    ```
 
-5. **Record the answer to the request in that same write.** The writer's client names each request, and sends again under the same name when no response comes. This is the idempotency key of payment services. Keep what the writer was told under the writer and that name, and under the thread when the host has more than one, together with the reference it was for. If the lines and the answer are written apart, a stop between the two loses one of them.
+   The check on the head is the conditional write, as HTTP's `If-Match` or a database's compare-and-set; make it and move the head in one step. If the head moved, show nothing; the writer reviews again.
+
+5. **Record the answer to the request in the step that shows the batch.** The writer's client names each request, and sends again under the same name when no response comes. This is the idempotency key of payment services. Keep what the writer was told under the writer and that name, and under the thread when the host has more than one, together with the reference it was for. If the batch and the answer are written apart, a stop between the two loses one of them.
 
    ```ts
    const told = { committed: out.added.map((l) => l.gist), head: head(out.state)! };
    const answers = new Map(disk.answers).set(key, { ref, told });
-   disk = { ...disk, state: out.state, checkpoint: sealOf(out.state), reviews, answers };
+   disk = { ...disk, head: head(out.state), handles: out.state.handles, checkpoint: sealOf(out.state), reviews, answers };
    ```
 
    Keep the name out of the lines. A line's id cannot stand in for it, since the same request stamped later has another id, and two requests may carry the same payload.
@@ -76,7 +79,7 @@ The example is [packages/consequitur/examples/host.ts](../../packages/consequitu
 
 ## What the example prints
 
-Each run stops at one boundary: 2 is between preview and submit, 3 between the engine's check and the host's write, 4 after the commit. The last three runs take one guarantee away.
+Each run stops at one boundary: 2 is between preview and submit, 3 between the engine's check and the host's write, 4 after the commit. The last four runs take one guarantee away.
 
 <!-- host-example-output -->
 ```text
@@ -104,6 +107,22 @@ race: Boundary 3: aconti's comment lands after the engine's check and before the
   between   aconti comments
   submit    conflict: the head moved, nothing appended
   why       the engine judged a head that is no longer the last; the conditional write refuses, and cneri must review again
+
+stopped: Boundary 3: the host stops while it writes, after each write in turn, and cneri sends again
+  preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
+  stop 0    a reader finds the thread as it was; unseen lines 0; consistent true, revision unknown, projection agrees
+  again     committed: approve, publish, value_set, value_set; head f4af02a3
+  stop 1    a reader finds the thread as it was; unseen lines 1; consistent true, revision unknown, projection agrees
+  again     committed: approve, publish, value_set, value_set; head f4af02a3
+  stop 2    a reader finds the thread as it was; unseen lines 2; consistent true, revision unknown, projection agrees
+  again     committed: approve, publish, value_set, value_set; head f4af02a3
+  stop 3    a reader finds the thread as it was; unseen lines 3; consistent true, revision unknown, projection agrees
+  again     committed: approve, publish, value_set, value_set; head f4af02a3
+  stop 4    a reader finds the thread as it was; unseen lines 4; consistent true, revision unknown, projection agrees
+  again     committed: approve, publish, value_set, value_set; head f4af02a3
+  stop 5    a reader finds the whole approval; unseen lines 0; consistent true, revision unknown, projection agrees
+  again     already committed: approve, publish, value_set, value_set; head ac0d1041; the thread is now at ac0d1041
+  why       the lines are written first and the head moves last, so a reader finds the approval whole or not at all, and the request is judged again or answered
 
 lost: Boundary 4: the response is lost after the commit, the host restarts, the thread goes on, and cneri sends again
   preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
@@ -147,6 +166,22 @@ no-conditional-write: Without the conditional write: the race again, and the hos
   checked   consistent true, revision differs (last-not-found), projection agrees
   why       the batch was written on the old head, over aconti's comment: the lines alone are consistent and say nothing; only a checkpoint taken after the comment shows it gone
 
+no-head-last: Without moving the head last: each line is shown as it is written, and the host stops again
+  preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
+  stop 0    a reader finds the thread as it was; unseen lines 0; consistent true, revision unknown, projection agrees
+  again     committed: approve, publish, value_set, value_set; head f4af02a3
+  stop 1    a reader finds part of it: approve; unseen lines 0; consistent true, revision unknown, projection differs
+  again     refused, stale-review: What the line would do is no longer what the writer reviewed: show the review again.
+  stop 2    a reader finds part of it: approve, publish; unseen lines 0; consistent true, revision unknown, projection differs
+  again     refused, not-now: The gist "approve" may not be written by "user::cneri" on the thread as it stands.
+  stop 3    a reader finds part of it: approve, publish, value_set; unseen lines 0; consistent true, revision unknown, projection differs
+  again     refused, not-now: The gist "approve" may not be written by "user::cneri" on the thread as it stands.
+  stop 4    a reader finds the whole approval; unseen lines 0; consistent true, revision unknown, projection differs
+  again     refused, not-now: The gist "approve" may not be written by "user::cneri" on the thread as it stands.
+  stop 5    a reader finds the whole approval; unseen lines 0; consistent true, revision unknown, projection agrees
+  again     already committed: approve, publish, value_set, value_set; head ac0d1041; the thread is now at ac0d1041
+  why       the lines are one chain at every stop, so alone they hide it; only the handles, left behind, show it, and from the first line on cneri is refused an approval that is already on the thread
+
 no-record: Without the record of requests, or after it expires: the lost response again
   preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
   submit    committed: approve, publish, value_set, value_set; head ac0d1041 (cneri never hears)
@@ -171,6 +206,7 @@ no-checkpoint: Without a trusted checkpoint: the store is rolled back to before 
 | Nothing | The batch stored is the one the writer reviewed, on the head it was reviewed on; a cut or rollback is found against the checkpoint. | — |
 | The reference (it sends the review to the client) | The engine still refuses a review that does not match. | Nothing stops a client from sending back a review it made itself, for a decision it was never shown. |
 | The conditional write | The engine's check, at the instant it ran. | A line written in the gap is overwritten, and the lines alone stay consistent: nothing in them shows the loss. |
+| The head moved last (each line shows as it is written) | The lines are one chain at every stop. | A reader can find part of a decision, and a writer who sends again is refused an approval that is already there. Only handles left behind show it. |
 | The checkpoint | The lines agree with one another and with the handles. | Whether they are the latest: a rollback or a cut tail reads as a whole thread. An older checkpoint proves only the part up to it. |
 | The record of requests | Nothing is written twice, since a reference is used once. | The writer cannot tell whether a request whose response was lost went through. |
 | The second look | Nothing is written twice. | Of two copies sent at once, one is told of a conflict with itself. |

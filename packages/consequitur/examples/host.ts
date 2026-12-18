@@ -1,14 +1,14 @@
 // The host example (#6, #7). One thread of the editorial case, kept in memory by the smallest host that keeps the
-// protocol: the review held server-side behind a reference, the writer checked on submit, the batch written only
-// on the head the post read, the answer to each request recorded in that same write, and a checkpoint kept apart
-// from the lines. cneri's final approval goes through it with something happening at each boundary; the last three
-// runs take one of the host's guarantees away.
+// protocol: the review held server-side behind a reference, the writer checked on submit, the batch shown only on
+// the head the post read and all at once, the answer to each request recorded in that same step, and a checkpoint
+// kept apart from the lines. cneri's final approval goes through it with something happening at each boundary; the
+// last four runs take one of the host's guarantees away.
 //
 //   node packages/consequitur/examples/host.ts          every run
 //   node packages/consequitur/examples/host.ts gap      one run, by name
 
 import { readFileSync } from 'node:fs';
-import { BASE_KIT, inOrder, playScenario, post, dryRun, readSchema, readScenarios, verifyThread, emptyState, type LineDraft, type Review, type Seal, type ThreadState, type Verification } from 'consequitur';
+import { BASE_KIT, inOrder, playScenario, post, dryRun, readSchema, readScenarios, verifyThread, emptyState, type LineDraft, type Review, type EventLine, type Seal, type ThreadState, type Verification } from 'consequitur';
 
 const CASE = new URL('../../../cases/editorial-review/', import.meta.url);
 const { schema } = readSchema(JSON.parse(readFileSync(new URL('schema.json', CASE), 'utf8')), BASE_KIT);
@@ -27,29 +27,67 @@ type Outcome = Committed | { before: Committed; now: string } | { refused: strin
 
 /** What outlives the host's process: data only. A real host keeps it in its database, the checkpoint apart from the rest. */
 interface Disk {
-  state: ThreadState;
+  /** Every line written, by id: a line no reader reaches from the head does no harm. */
+  rows: Map<string, EventLine>;
+  /** The last line of the thread as readers see it. Moving it is what shows a batch, as moving a branch does in git. */
+  head: string | null;
+  handles: ThreadState['handles'];
   checkpoint: Seal | undefined;
   reviews: Map<string, { draft: LineDraft; review: Review }>;
   made: number;
   /** What each request that committed was told, by its writer and the name the writer's client gave it. */
   answers: Map<string, { ref: string; told: Committed }>;
 }
-const fresh = (state: ThreadState): Disk => ({ state, checkpoint: sealOf(state), reviews: new Map(), made: 0, answers: new Map() });
+const fresh = (state: ThreadState): Disk => ({ rows: new Map(state.lines.map((l) => [l.id, l])), head: head(state), handles: state.handles, checkpoint: sealOf(state), reviews: new Map(), made: 0, answers: new Map() });
+
+/** The thread a reader sees: from the head back to the first line. */
+function seen(disk: Disk): ThreadState {
+  const lines: EventLine[] = [];
+  for (let id = disk.head; id !== null; id = lines[0].previous) lines.unshift(disk.rows.get(id)!);
+  return { lines, handles: disk.handles };
+}
+
+/** The host's process stops here: what is on disk stays, and nobody gets a response. */
+class Stopped extends Error {}
 
 /** One thread and what the authority keeps beside it. */
-function host(disk: Disk, { conditionalWrite = true, record = true } = {}) {
+function host(disk: Disk, { conditionalWrite = true, record = true, headLast = true } = {}) {
+  /**
+   * Writes a batch made on `read`, one line at a time, then shows it: false when the head moved meanwhile. `stop` is
+   * the number of writes after which the process stops.
+   */
+  const commit = (read: ThreadState, out: { state: ThreadState; added: EventLine[] }, also: Partial<Disk> = {}, stop = Infinity): boolean => {
+    let basis = head(read);
+    for (const [i, line] of out.added.entries()) {
+      if (i === stop) throw new Stopped();
+      disk.rows.set(line.id, line);
+      // without the guarantee, each line is shown as it is written
+      if (!headLast) disk.head = basis = line.id;
+    }
+    if (stop === out.added.length) throw new Stopped();
+    // the conditional write: the head moves only from the line the post read, as If-Match does
+    if (conditionalWrite && disk.head !== basis) return false;
+    // one step: the head, the handles and the answer all change, or none does
+    disk = { ...disk, head: head(out.state), handles: out.state.handles, checkpoint: sealOf(out.state), ...also };
+    if (stop === out.added.length + 1) throw new Stopped();
+    return true;
+  };
   return {
     get stored() {
-      return disk.state;
+      return seen(disk);
+    },
+    /** The lines on disk that no reader reaches. */
+    get unseen() {
+      return disk.rows.size - seen(disk).lines.length;
     },
     get checkpoint() {
       return disk.checkpoint;
     },
     /** The process stops and another starts: nothing is left but a copy of the data. */
-    restarted: () => host(structuredClone(disk), { conditionalWrite, record }),
+    restarted: () => host(structuredClone(disk), { conditionalWrite, record, headLast }),
     /** Boundary 1: the writer sees the review and keeps only a reference to it. */
     async preview(draft: LineDraft, now: string) {
-      const run = await dryRun(disk.state, draft, schema, now);
+      const run = await dryRun(seen(disk), draft, schema, now);
       if (run.refusal) return { refusal: run.refusal };
       const ref = `review-${++disk.made}`;
       disk.reviews.set(ref, { draft, review: run.review! });
@@ -58,32 +96,29 @@ function host(disk: Disk, { conditionalWrite = true, record = true } = {}) {
     /**
      * `request` is the name the writer's client gave this send; it sends again under the same name. `writer` is the one
      * authenticated now, not one the request states. Boundary 2 is before this call; `gap` is boundary 3, after the
-     * engine's check and before the write.
+     * engine's check and before the write; `stop` stops the host while it writes.
      */
-    async submit(request: string, ref: string, writer: string, now: string, gap?: () => Promise<void>): Promise<Outcome> {
+    async submit(request: string, ref: string, writer: string, now: string, { gap, stop }: { gap?: () => Promise<void>; stop?: number } = {}): Promise<Outcome> {
       const key = JSON.stringify([writer, request]);
       const answered = (): Outcome | undefined => {
         const kept = disk.answers.get(key);
         if (kept === undefined) return undefined;
         if (kept.ref !== ref) return { refused: 'request-reused', detail: `The request "${request}" was for another review.` };
-        return { before: kept.told, now: head(disk.state)! };
+        return { before: kept.told, now: disk.head! };
       };
       const attempt = async (): Promise<Outcome> => {
         const kept = disk.reviews.get(ref);
         // a reference is used once, by the writer it was given to
         if (kept === undefined || kept.draft.writer !== writer) return { unknown: true };
-        const read = disk.state;
+        const read = seen(disk);
         const out = await post(read, kept.draft, schema, now, { reviewed: kept.review });
         if (out.refusal) return { refused: out.refusal.code, detail: out.refusal.detail };
         await gap?.();
-        // the conditional write: the batch lands only on the head the post read, as If-Match does
-        if (conditionalWrite && head(disk.state) !== head(read)) return { conflict: true };
         const told = { committed: out.added.map((l) => l.gist), head: head(out.state)! };
-        // one write: the lines, the handles and the answer are all kept, or none is
         const reviews = new Map(disk.reviews);
         reviews.delete(ref);
         const answers = record ? new Map(disk.answers).set(key, { ref, told }) : disk.answers;
-        disk = { ...disk, state: out.state, checkpoint: sealOf(out.state), reviews, answers };
+        if (!commit(read, out, { reviews, answers }, stop)) return { conflict: true };
         return told;
       };
       const before = answered();
@@ -94,13 +129,14 @@ function host(disk: Disk, { conditionalWrite = true, record = true } = {}) {
     },
     /** Another client's plain post, outside the review. */
     async write(draft: LineDraft, now: string) {
-      const out = await post(disk.state, draft, schema, now, { nonce: disk.state.lines.length === 0 ? NONCE : undefined });
+      const read = seen(disk);
+      const out = await post(read, draft, schema, now, { nonce: read.lines.length === 0 ? NONCE : undefined });
       if (out.refusal) throw new Error(out.refusal.detail);
-      disk = { ...disk, state: out.state, checkpoint: sealOf(out.state) };
+      if (!commit(read, out)) throw new Error('The head moved.');
     },
     /** What someone with write access to the store can do behind the host's back. */
     tamper(next: ThreadState) {
-      disk = { ...disk, state: next };
+      disk = { ...disk, head: head(next), handles: next.handles };
     },
   };
 }
@@ -135,6 +171,24 @@ async function previewed(h: Host, minute: number, draft = APPROVE) {
   if ('refusal' in p) throw new Error(p.refusal!.detail);
   say('preview', `cneri sees ${gists(p.review)} on head ${short(p.review.head)}`);
   return p;
+}
+
+/** Stops the host after each write of the approval, restarts it, and says what a reader finds and what cneri is told on sending again. */
+async function stops(options: Parameters<typeof host>[1]) {
+  const before = await opened();
+  const whole = (await previewed(host(fresh(before)), 20)).review.actions.length;
+  for (let stop = 0; stop <= whole + 1; stop++) {
+    let h = host(fresh(before), options);
+    const p = await h.preview(APPROVE, at(20));
+    await h.submit('request-1', p.ref!, 'user::cneri', at(21), { stop }).catch((e: unknown) => {
+      if (!(e instanceof Stopped)) throw e;
+    });
+    h = h.restarted();
+    const added = inOrder(h.stored.lines).slice(before.lines.length).map((l) => l.gist);
+    const read = added.length === 0 ? 'the thread as it was' : added.length === whole ? 'the whole approval' : `part of it: ${added.join(', ')}`;
+    say(`stop ${stop}`, `a reader finds ${read}; unseen lines ${h.unseen}; ${claims(await verifyThread(h.stored.lines, { schema, handles: h.stored.handles }))}`);
+    say('again', told(await h.submit('request-1', p.ref!, 'user::cneri', at(22))));
+  }
 }
 
 const RUNS: Record<string, { title: string; run: () => Promise<void> }> = {
@@ -176,10 +230,17 @@ const RUNS: Record<string, { title: string; run: () => Promise<void> }> = {
     async run() {
       const h = host(fresh(await opened()));
       const { ref } = await previewed(h, 20);
-      const out = await h.submit('request-1', ref, 'user::cneri', at(21), () => h.write({ gist: 'comment', writer: 'user::aconti', payload: { text: 'Nel mezzo.' } }, at(21)));
+      const out = await h.submit('request-1', ref, 'user::cneri', at(21), { gap: () => h.write({ gist: 'comment', writer: 'user::aconti', payload: { text: 'Nel mezzo.' } }, at(21)) });
       say('between', 'aconti comments');
       say('submit', told(out));
       say('why', 'the engine judged a head that is no longer the last; the conditional write refuses, and cneri must review again');
+    },
+  },
+  stopped: {
+    title: 'Boundary 3: the host stops while it writes, after each write in turn, and cneri sends again',
+    async run() {
+      await stops({});
+      say('why', 'the lines are written first and the head moves last, so a reader finds the approval whole or not at all, and the request is judged again or answered');
     },
   },
   lost: {
@@ -240,9 +301,11 @@ const RUNS: Record<string, { title: string; run: () => Promise<void> }> = {
       const h = host(fresh(await opened()), { conditionalWrite: false });
       const { ref } = await previewed(h, 20);
       let kept: Seal | undefined;
-      const out = await h.submit('request-1', ref, 'user::cneri', at(21), async () => {
-        await h.write({ gist: 'comment', writer: 'user::aconti', payload: { text: 'Nel mezzo.' } }, at(21));
-        kept = h.checkpoint;
+      const out = await h.submit('request-1', ref, 'user::cneri', at(21), {
+        async gap() {
+          await h.write({ gist: 'comment', writer: 'user::aconti', payload: { text: 'Nel mezzo.' } }, at(21));
+          kept = h.checkpoint;
+        },
       });
       say('between', "aconti comments, and the host's checkpoint records it");
       say('submit', told(out));
@@ -250,6 +313,13 @@ const RUNS: Record<string, { title: string; run: () => Promise<void> }> = {
       say('alone', claims(await verifyThread(h.stored.lines, { schema, handles: h.stored.handles })));
       say('checked', claims(await verifyThread(h.stored.lines, { schema, handles: h.stored.handles, checkpoint: kept })));
       say('why', "the batch was written on the old head, over aconti's comment: the lines alone are consistent and say nothing; only a checkpoint taken after the comment shows it gone");
+    },
+  },
+  'no-head-last': {
+    title: 'Without moving the head last: each line is shown as it is written, and the host stops again',
+    async run() {
+      await stops({ headLast: false });
+      say('why', 'the lines are one chain at every stop, so alone they hide it; only the handles, left behind, show it, and from the first line on cneri is refused an approval that is already on the thread');
     },
   },
   'no-record': {

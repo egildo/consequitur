@@ -6,7 +6,7 @@ All notable changes to consequitur are written here, in the form of [Keep a Chan
 
 ### Added
 
-- [How to commit a reviewed decision](docs/how-to/commit-a-reviewed-decision.md) shows a host that answers a request sent again with what the first one did: after a restart, with the thread gone on, and for two copies at once. The engine is unchanged (#7).
+- [How to commit a reviewed decision](docs/how-to/commit-a-reviewed-decision.md) shows a host that answers a request sent again with what the first one did: after a restart, with the thread gone on, and for two copies at once. It also stops the host after each write of a batch, and shows that a reader finds the decision whole or not at all when the head moves last. The engine is unchanged (#7).
 
 ### Fixed
 
