@@ -316,13 +316,15 @@ export async function dryRun(state: ThreadState, draft: LineDraft, schema: Schem
   const refusal = admit(state.lines, draft, schema, now);
   if (refusal) return refused(refusal);
 
-  const lines = [...state.lines, await stamp(draft, state.lines, now, { schema, nonce: options.nonce, from: options.from })];
+  // from here on the line speaks for the draft, which is the caller's and may change while this waits
+  const line = await stamp(draft, state.lines, now, { schema, nonce: options.nonce, from: options.from });
+  const lines = [...state.lines, line];
   const broken = consequitur(lines, state.handles, schema).denunciations.find((d) => d.sort === 'thread');
   if (broken?.sort === 'thread') {
     return refused(refuse('unreconcilable', `The thread would hold ${broken.found} "${schema.opening}" lines in force; it must hold exactly one.`));
   }
   const settled = await settle({ lines, handles: state.handles }, schema, now, policy);
-  const kin = kinOf(draft.writer);
+  const kin = kinOf(line.writer);
   const verdicts = kin !== undefined && schema.judged.includes(kin) ? judge(schema, { reading: before, handles: state.handles, lines: state.lines }, { reading: settled.reading, handles: settled.state.handles, lines: settled.state.lines }) : [];
   const added = settled.state.lines.slice(state.lines.length);
   const review = reviewOf(state, before, { added, state: settled.state, reading: settled.reading, verdicts }, schema);

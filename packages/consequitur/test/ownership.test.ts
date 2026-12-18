@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
-import { consequitur, emptyState, playScenario, post, readScenarios, schemaJson, verify, type Json } from '../src/index.ts';
+import { consequitur, emptyState, playScenario, post, readScenarios, schemaJson, verify, type Json, type LineDraft } from '../src/index.ts';
 import { strict, valuesOf } from './helpers.ts';
 
 const SCHEMA = strict(JSON.parse(readFileSync(join(import.meta.dirname, '..', '..', '..', 'cases', 'editorial-review', 'schema.json'), 'utf8')));
@@ -45,4 +45,37 @@ it("editing a goal's reading leaves the goal's line and the schema unchanged", a
 
   for (const line of state.lines) expect(await verify(line)).toBe(true);
   expect(JSON.stringify(schemaJson(SCHEMA))).toBe(schema);
+});
+
+it("changing the caller's draft while a post is pending changes neither the line nor who is judged", async () => {
+  // in 0.4.0 the laws read the writer from the caller's draft after the line was stamped, so a writer of a kin
+  // the schema does not judge, put there in between, skipped them (#7)
+  const dir = join(import.meta.dirname, '..', '..', '..', 'cases', 'sibar-activity');
+  const schema = strict(JSON.parse(readFileSync(join(dir, 'schema.json'), 'utf8')));
+  const steps = readScenarios(readFileSync(join(dir, 'scenarios.json'), 'utf8')).find((s) => s.id === 'opinion')!.steps;
+  const NOW = '2026-10-03T10:00:00.000Z';
+  let state = emptyState(schema);
+  let revoke: LineDraft | undefined;
+  await playScenario(steps.slice(0, steps.findIndex((s) => s.confirmed) + 1), {
+    lines: () => state.lines,
+    async send(draft, confirmed) {
+      // the revocation that needs confirmation is kept, not posted
+      if (confirmed) return void (revoke = draft);
+      const out = await post(state, draft, schema, NOW);
+      state = out.state;
+      return out.refusal;
+    },
+  });
+  const pending = post(state, revoke!, schema, NOW);
+  revoke!.writer = 'system::sibardoc';
+  expect((await pending).refusal?.code).toBe('unconfirmed');
+
+  revoke!.writer = 'user::mrossi';
+  const confirmed = post(state, revoke!, schema, NOW, { confirmed: true });
+  revoke!.writer = 'system::sibardoc';
+  revoke!.payload.target = 'edited';
+  const line = (await confirmed).added[0];
+  expect(line.writer).toBe('user::mrossi');
+  expect(line.payload.target).not.toBe('edited');
+  expect(await verify(line)).toBe(true);
 });

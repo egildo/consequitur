@@ -4,6 +4,10 @@ All notable changes to consequitur are written here, in the form of [Keep a Chan
 
 ## [Unreleased]
 
+### Fixed
+
+- `dryRun` and `post` judge the writer on the stamped line. They read it again from the caller's draft after an await, so a host that changed the draft's writer while the post was pending could skip the laws, with the original writer on the line (#7).
+
 ## [0.4.0] — 2026-12-16
 
 The decision a writer previews is the one that commits, and a stored thread says what it proves. Threads, ids and schemas written for 0.3.2 read and replay as before: every scenario of every case gives the same lines, the same reading and the same owed work (`test/baseline`).
