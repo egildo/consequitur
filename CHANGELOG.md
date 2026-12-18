@@ -8,6 +8,7 @@ All notable changes to consequitur are written here, in the form of [Keep a Chan
 
 - [How to commit a reviewed decision](docs/how-to/commit-a-reviewed-decision.md) shows a host that answers a request sent again with what the first one did: after a restart, with the thread gone on, and for two copies at once. It also stops the host after each write of a batch, and shows that a reader finds the decision whole or not at all when the head moves last. The engine is unchanged (#7).
 - [Check your own host](docs/how-to/commit-a-reviewed-decision.md#check-your-own-host): twelve checks of what an authority promises, run through its own entry points and whatever its storage. A second example host, which takes one request at a time, keeps them all as the first does. They are examples to copy, not exports of the package (#7).
+- [The worker, stopped at each point](docs/how-to/be-the-authority.md#the-worker-stopped-at-each-point): a runnable worker for the release case, which tells a publication still owed from one done and not recorded, and from one nobody can tell about (#7).
 
 ### Fixed
 

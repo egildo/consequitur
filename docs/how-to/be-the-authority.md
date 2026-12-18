@@ -138,13 +138,106 @@ A gist whose schema has an [`expect`](../reference/schema.md#expected-lines) is 
 
    The denunciation names the gist, not its payload. Take what the work needs from `reading.expected`, as the condition read it.
 
-3. **Do the work so that twice is once.** The worker may stop after the work and before the line is posted; the next reading denounces the same line, and the work runs again. Make it idempotent: key it by what it acts on, a tag for a publication, read from `reading.expected`.
+3. **Ask the world before you do the work, and again before you write what came of it.** The worker may stop after the work and before the line is posted. The next reading denounces the same line, and cannot say whether the work was done. So name the work by what it acts on, a tag and what was built for a publication, and ask for it by that name where it is done:
+
+   | The world answers | So | The worker |
+   | --- | --- | --- |
+   | It is not there | The work is owed | does it, then asks again |
+   | It is there, as approved | The work is done | posts the line, and does nothing else |
+   | Something else is there | It is not this work | posts nothing, and tells a person |
+   | Nothing: no answer | Nobody knows | posts nothing, and tells a person or tries later |
+
+   An error from the work itself is not a failure until the world says it is not there: the response may be what was lost. If the world cannot be asked, as with a message sent, do the work again only if twice does no harm; otherwise a person decides.
 
 4. **Post the line, as your kin, through steps 3 to 5 above.** Give it the writer of your kin that does the work, `system::tabularium` for example, and store what the post adds. The line is admitted as any line is, so its gist's `when` must hold: a refusal here means the schema expects a line it does not allow, which is the schema's fault, not the worker's.
 
-5. **Post a failure, if the schema has a gist for it.** The line is still expected after a failure, so a retry needs nothing new: the next reading finds it. A line such as `publish_failed` keeps on the thread that the work was tried and why it failed.
+5. **Post a failure, if the schema has a gist for it** and the world says the work is not done. The line is still expected after a failure, so a retry needs nothing new: the next reading finds it. A line such as `publish_failed` keeps on the thread that the work was tried and why it failed.
+
+6. **Look for work the thread has left behind.** A schema may stop expecting a line before it is posted. In the release case, approving R2.0 ends the wait for R1.0: if R1.0 went out and was not recorded, nothing on the thread asks for it any more, and it can no longer be posted. Compare the approvals with the publications, ask the world about those left without an answer, and tell a person.
 
 How long a line has been expected, the engine does not say, since it reads no clock: keep the instant you first saw the denunciation, and lateness is yours to judge.
+
+### The worker, stopped at each point
+
+[release-worker.ts](../../packages/consequitur/examples/release-worker.ts) runs these steps on the release case, with a registry that takes each tag once, as npm does. The last two runs leave something out: one never asks, the other posts the line before it does the work.
+
+```sh
+node packages/consequitur/examples/release-worker.ts            # every run
+node packages/consequitur/examples/release-worker.ts after      # one run, by name
+```
+
+<!-- worker-example-output -->
+```text
+quiet: Nothing happens: the worker publishes, and records it
+  worker    published R1.0
+  worker    recorded published R1.0
+  then      the registry has R1.0; the thread has published R1.0; nothing is owed
+  worker    nothing is owed
+  then      the registry has R1.0; the thread has published R1.0; nothing is owed
+
+before: Owed: the worker stops before it publishes
+  worker    the worker stops just before publishing
+  then      the registry has nothing; the thread has nothing; the publication is owed
+  worker    published R1.0
+  worker    recorded published R1.0
+  then      the registry has R1.0; the thread has published R1.0; nothing is owed
+  why       the registry does not have it, so the work is still to do
+
+after: Known: the worker publishes, and stops before it records
+  worker    the worker stops just after publishing
+  then      the registry has R1.0; the thread has nothing; the publication is owed
+  worker    found R1.0 in the registry, as approved
+  worker    recorded published R1.0
+  then      the registry has R1.0; the thread has published R1.0; nothing is owed
+  why       the thread reads as it did in the run before; the registry is what tells the two apart
+
+lost-reply: Known: the registry takes the publication, and its response is lost
+  worker    tried to publish R1.0: the registry did not answer
+  worker    recorded published R1.0
+  then      the registry has R1.0; the thread has published R1.0; nothing is owed
+  why       an error from the registry is not a failure until the registry says the tag is not there
+
+unknown: Unknown: after the stop, the registry does not answer; later it does
+  worker    the worker stops just after publishing
+  then      the registry has R1.0; the thread has nothing; the publication is owed
+  worker    a person must look, or a later pass: whether R1.0 is out is unknown, and nothing is recorded
+  then      the registry has R1.0; the thread has nothing; the publication is owed
+  worker    found R1.0 in the registry, as approved
+  worker    recorded published R1.0
+  then      the registry has R1.0; the thread has published R1.0; nothing is owed
+  why       no answer is neither a success nor a failure, so neither line is written
+
+another: Not ours: what is in the registry is a later build, which nobody approved
+  worker    a person must look: the registry has something else under R1.0, and nothing is recorded
+  then      the registry has R1.0; the thread has nothing; the publication is owed
+  why       a tag in the registry is this publication only if it holds what was approved
+
+overtaken: The thread goes on: R1.0 is published and not recorded, and R2.0 is approved meanwhile
+  worker    the worker stops just after publishing
+  then      the registry has R1.0; the thread has nothing; the publication is owed
+  worker    a person must look: R1.0 is in the registry, and the thread went on without recording it
+  worker    published R2.0
+  worker    recorded published R2.0
+  then      the registry has R1.0, R2.0; the thread has published R2.0; nothing is owed
+  why       this schema expects the last tag approved and no other, so R1.0 can no longer be recorded; only the approval left without an answer gives it away
+
+no-question: Without asking: the worker trusts the reading, and stops after it publishes
+  worker    the worker stops just after publishing
+  then      the registry has R1.0; the thread has nothing; the publication is owed
+  worker    tried to publish R1.0: R1.0 is already in the registry
+  worker    recorded publish_failed R1.0
+  then      the registry has R1.0; the thread has publish_failed R1.0; the publication is owed
+  why       the thread says the publication failed, and it is out; a registry that took a tag twice would have it twice
+
+record-first: Recording first: the worker writes the line, and stops before it publishes
+  worker    the worker stops just before publishing
+  then      the registry has nothing; the thread has published R1.0; nothing is owed
+  worker    nothing is owed
+  then      the registry has nothing; the thread has published R1.0; nothing is owed
+  why       a thread that owes nothing says the line was written, not that the work was done
+```
+
+A thread that owes nothing says that every line expected was written. It does not say that the work behind them was done: that rests on your worker.
 
 ## Variations
 

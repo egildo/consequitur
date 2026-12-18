@@ -1,4 +1,4 @@
-// The host example (#6) prints what its how-to page says it prints.
+// The examples (#6, #7) print what their how-to pages say they print.
 
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -7,9 +7,12 @@ import { expect, it } from 'vitest';
 
 const root = join(import.meta.dirname, '..', '..', '..');
 
-it('the host example prints what its how-to page shows', () => {
-  const page = readFileSync(join(root, 'docs', 'how-to', 'commit-a-reviewed-decision.md'), 'utf8');
-  const shown = page.split('<!-- host-example-output -->\n```text\n')[1].split('```')[0];
-  const printed = execFileSync(process.execPath, [join(root, 'packages', 'consequitur', 'examples', 'host.ts')], { encoding: 'utf8' });
+it.each([
+  ['host', 'commit-a-reviewed-decision.md', 'host.ts'],
+  ['worker', 'be-the-authority.md', 'release-worker.ts'],
+])('the %s example prints what its how-to page shows', (name, guide, example) => {
+  const page = readFileSync(join(root, 'docs', 'how-to', guide), 'utf8');
+  const shown = page.split(`<!-- ${name}-example-output -->\n\`\`\`text\n`)[1].split('```')[0];
+  const printed = execFileSync(process.execPath, [join(root, 'packages', 'consequitur', 'examples', example)], { encoding: 'utf8' });
   expect(printed.trimEnd()).toBe(shown.trimEnd());
 });
