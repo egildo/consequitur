@@ -8,10 +8,11 @@
 //   node packages/consequitur/examples/host.ts gap      one run, by name
 
 import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { BASE_KIT, inOrder, playScenario, post, dryRun, readSchema, readScenarios, verifyThread, emptyState, type LineDraft, type Review, type EventLine, type Seal, type ThreadState, type Verification } from 'consequitur';
 
 const CASE = new URL('../../../cases/editorial-review/', import.meta.url);
-const { schema } = readSchema(JSON.parse(readFileSync(new URL('schema.json', CASE), 'utf8')), BASE_KIT);
+export const { schema } = readSchema(JSON.parse(readFileSync(new URL('schema.json', CASE), 'utf8')), BASE_KIT);
 const SCENARIO = readScenarios(readFileSync(new URL('scenarios.json', CASE), 'utf8')).find((s) => s.id === 'published')!;
 // ponytail: a fixed nonce and clock, so every run prints the same; a real host draws the nonce and reads its clock
 const NONCE = 'ab'.repeat(16);
@@ -38,7 +39,7 @@ interface Disk {
   /** What each request that committed was told, by its writer and the name the writer's client gave it. */
   answers: Map<string, { ref: string; told: Committed }>;
 }
-const fresh = (state: ThreadState): Disk => ({ rows: new Map(state.lines.map((l) => [l.id, l])), head: head(state), handles: state.handles, checkpoint: sealOf(state), reviews: new Map(), made: 0, answers: new Map() });
+export const fresh = (state: ThreadState): Disk => ({ rows: new Map(state.lines.map((l) => [l.id, l])), head: head(state), handles: state.handles, checkpoint: sealOf(state), reviews: new Map(), made: 0, answers: new Map() });
 
 /** The thread a reader sees: from the head back to the first line. */
 function seen(disk: Disk): ThreadState {
@@ -51,7 +52,7 @@ function seen(disk: Disk): ThreadState {
 class Stopped extends Error {}
 
 /** One thread and what the authority keeps beside it. */
-function host(disk: Disk, { conditionalWrite = true, record = true, headLast = true } = {}) {
+export function host(disk: Disk, { conditionalWrite = true, record = true, headLast = true } = {}) {
   /**
    * Writes a batch made on `read`, one line at a time, then shows it: false when the head moved meanwhile. `stop` is
    * the number of writes after which the process stops.
@@ -143,7 +144,7 @@ function host(disk: Disk, { conditionalWrite = true, record = true, headLast = t
 type Host = ReturnType<typeof host>;
 
 /** The thread as the scenario leaves it before cneri approves v2: bgalli has approved v2, the goal is set. */
-async function opened() {
+export async function opened() {
   const h = host(fresh(emptyState(schema)));
   const steps = SCENARIO.steps.slice(0, SCENARIO.steps.findIndex((s) => s.label === 'cneri-v2'));
   let minute = 0;
@@ -151,8 +152,8 @@ async function opened() {
   return h.stored;
 }
 
-const APPROVE: LineDraft = { gist: 'approve', writer: 'user::cneri', payload: { version: 'v2' } };
-const COMMENT: LineDraft = { gist: 'comment', writer: 'user::cneri', payload: { text: 'Bene così.' } };
+export const APPROVE: LineDraft = { gist: 'approve', writer: 'user::cneri', payload: { version: 'v2' } };
+export const COMMENT: LineDraft = { gist: 'comment', writer: 'user::cneri', payload: { text: 'Bene così.' } };
 const say = (step: string, text: string) => console.log(`  ${step.padEnd(9)} ${text}`);
 const told = (o: Outcome): string => {
   if ('committed' in o) return `committed: ${o.committed.join(', ')}; head ${short(o.head)}`;
@@ -353,11 +354,14 @@ const RUNS: Record<string, { title: string; run: () => Promise<void> }> = {
   },
 };
 
-const only = process.argv[2];
-if (only !== undefined && !(only in RUNS)) throw new Error(`No run is named "${only}". The runs: ${Object.keys(RUNS).join(', ')}.`);
-for (const [name, { title, run }] of Object.entries(RUNS)) {
-  if (only !== undefined && name !== only) continue;
-  console.log(`${name}: ${title}`);
-  await run();
-  console.log();
+// run by name, not when a test imports the host
+if (process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const only = process.argv[2];
+  if (only !== undefined && !(only in RUNS)) throw new Error(`No run is named "${only}". The runs: ${Object.keys(RUNS).join(', ')}.`);
+  for (const [name, { title, run }] of Object.entries(RUNS)) {
+    if (only !== undefined && name !== only) continue;
+    console.log(`${name}: ${title}`);
+    await run();
+    console.log();
+  }
 }

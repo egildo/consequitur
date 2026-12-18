@@ -199,6 +199,42 @@ no-checkpoint: Without a trusted checkpoint: the store is rolled back to before 
   why       the lines show only that they agree with one another; whether they are the latest is unknown without a checkpoint kept apart, and an older one shows only that they extend it
 ```
 
+## Check your own host
+
+[checks.ts](../../packages/consequitur/examples/checks.ts) holds these promises as checks that any host can run on itself. A check acts as your clients do: it previews, submits, reads and sees the process restart. It asks nothing about how the host stores its lines or orders its work. The file is not in the package: copy it into your tests.
+
+1. **Wrap your entry points in an `Authority`:** `preview`, `submit`, `read` and `restart`. Add `stopAfter` if your tests can make the host stop between two of its writes; without it, the two checks that stop the host say `not checked`.
+
+2. **Give a `Fixture` from your domain:** a thread, a decision to review on it, a note the same writer may add before or after, someone else, two drafts that open the same case, and, if you have one, a draft that comes too late.
+
+3. **Run the list.** `open` starts a new host on the thread it is given; each check uses its own.
+
+   ```ts
+   const done = await checkAuthority((start) => myHost(start), fixture);
+   const failed = done.filter((c) => c.result === 'fails');
+   ```
+
+| Check | Promise |
+| --- | --- |
+| The batch on the thread is the one reviewed | publication |
+| A review the thread has moved past writes nothing | publication |
+| A review that time has overtaken writes nothing | publication |
+| Of two decisions on one head, none that is accepted is lost | publication |
+| Of two openings of one case, one is the thread | publication |
+| Only the writer who reviewed may submit, or learn the outcome | publication |
+| Stopped at any write, a reader finds the decision whole or not at all | publication |
+| Stopped at any write, the request sent again is told the truth | retry |
+| A response lost is given again, after a restart and with the thread gone on | retry |
+| Two copies of one request get one answer | retry |
+| A request name used for another decision is not accepted | retry |
+| The same line under two names is two requests | retry |
+
+Every authority needs the `publication` checks, or its thread is not coherent. The `retry` checks are for a host that tells its clients they may send again.
+
+Two hosts built differently keep the whole list: the one on this page, which writes only when the head has not moved, and [serial-host.ts](../../packages/consequitur/examples/serial-host.ts), which takes one request at a time and replaces one document. [The test](../../packages/consequitur/test/authority.test.ts) also runs nine hosts broken on purpose, and each check is failed by at least one of them.
+
+A pass is evidence, not proof. The checks that send two requests at once do it from one process, once: a host whose requests rarely overlap may pass by luck, so run them many times, and against two processes if you have them.
+
 ## What each guarantee rests on
 
 | The host omits | What still holds | What is lost |

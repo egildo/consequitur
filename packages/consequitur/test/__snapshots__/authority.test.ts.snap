@@ -1,0 +1,74 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a broken host is found out > one that gives readers handles of before 1`] = `
+[
+  "The batch on the thread is the one reviewed: A reader finds handles that do not agree with the lines.",
+  "A review the thread has moved past writes nothing: A reader finds handles that do not agree with the lines.",
+  "Of two decisions on one head, none that is accepted is lost: A reader finds handles that do not agree with the lines.",
+  "Of two openings of one case, one is the thread: A reader finds handles that do not agree with the lines.",
+  "Stopped at any write, a reader finds the decision whole or not at all: Stopped after 1 writes: A reader finds handles that do not agree with the lines.",
+  "A response lost is given again, after a restart and with the thread gone on: A reader finds handles that do not agree with the lines.",
+  "Two copies of one request get one answer: A reader finds handles that do not agree with the lines.",
+  "A request name used for another decision is not accepted: A reader finds handles that do not agree with the lines.",
+]
+`;
+
+exports[`a broken host is found out > one that is meant to take one request at a time, and does not 1`] = `
+[
+  "Of two decisions on one head, none that is accepted is lost: A decision the writer was told is accepted is not on the thread.",
+  "Of two openings of one case, one is the thread: 2 of the two were accepted.",
+  "Two copies of one request get one answer: The writer is told {"head":"sha256:ac0d1041e2b8fa77872590a895afff34120e203bf78e3256ffae0826bf96e0e6"} and {"head":"sha256:f4af02a358a8e5435b1137e936c343e622afb10d40025201be54cc1c61408b2b"}.",
+]
+`;
+
+exports[`a broken host is found out > one that judges by the clock of the preview 1`] = `
+[
+  "A review that time has overtaken writes nothing: It was accepted.",
+]
+`;
+
+exports[`a broken host is found out > one that keeps no record of requests 1`] = `
+[
+  "Stopped at any write, the request sent again is told the truth: Stopped after 5 writes: the decision is on the thread, and the writer is told {"unknown":true}.",
+  "A response lost is given again, after a restart and with the thread gone on: The writer is told {"unknown":true}.",
+  "Two copies of one request get one answer: The writer is told {"head":"sha256:ac0d1041e2b8fa77872590a895afff34120e203bf78e3256ffae0826bf96e0e6"} and {"refused":"conflict"}.",
+  "A request name used for another decision is not accepted: It was accepted.",
+]
+`;
+
+exports[`a broken host is found out > one that remembers a request by its name alone 1`] = `
+[
+  "Only the writer who reviewed may submit, or learn the outcome: Someone else was told the outcome.",
+  "A request name used for another decision is not accepted: It was accepted.",
+]
+`;
+
+exports[`a broken host is found out > one that remembers a request by what it says 1`] = `
+[
+  "The same line under two names is two requests: The second was given the answer of the first.",
+]
+`;
+
+exports[`a broken host is found out > one that reviews again by itself when the thread has moved 1`] = `
+[
+  "A review the thread has moved past writes nothing: It was accepted.",
+]
+`;
+
+exports[`a broken host is found out > one that shows each line as it is written 1`] = `
+[
+  "Of two decisions on one head, none that is accepted is lost: A decision the writer was told is accepted is not on the thread.",
+  "Of two openings of one case, one is the thread: 2 of the two were accepted.",
+  "Stopped at any write, a reader finds the decision whole or not at all: Stopped after 1 writes: A reader finds handles that do not agree with the lines.",
+  "Stopped at any write, the request sent again is told the truth: Stopped after 1 writes: the decision is on the thread, and the writer is told {"refused":"stale-review"}.",
+  "Two copies of one request get one answer: The writer is told {"head":"sha256:ac0d1041e2b8fa77872590a895afff34120e203bf78e3256ffae0826bf96e0e6"} and {"head":"sha256:f4af02a358a8e5435b1137e936c343e622afb10d40025201be54cc1c61408b2b"}.",
+]
+`;
+
+exports[`a broken host is found out > one that writes whether or not the head moved 1`] = `
+[
+  "Of two decisions on one head, none that is accepted is lost: A decision the writer was told is accepted is not on the thread.",
+  "Of two openings of one case, one is the thread: 2 of the two were accepted.",
+  "Two copies of one request get one answer: The writer is told {"head":"sha256:ac0d1041e2b8fa77872590a895afff34120e203bf78e3256ffae0826bf96e0e6"} and {"head":"sha256:f4af02a358a8e5435b1137e936c343e622afb10d40025201be54cc1c61408b2b"}.",
+]
+`;
