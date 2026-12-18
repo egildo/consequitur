@@ -8,6 +8,7 @@ All notable changes to consequitur are written here, in the form of [Keep a Chan
 
 - `dryRun` and `post` judge the writer on the stamped line. They read it again from the caller's draft after an await, so a host that changed the draft's writer while the post was pending could skip the laws, with the original writer on the line (#7).
 - `checkKit` accepts a post refused as `unconfirmed` when the preview found the verdict; it used to report the kind as reading something besides its arguments (#7).
+- `verifyThread` reports an empty slot in a sparse array as an envelope finding; it used to throw (#7).
 
 ## [0.4.0] — 2026-12-16
 

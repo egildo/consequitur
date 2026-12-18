@@ -74,6 +74,13 @@ describe('verifyThread', () => {
     ]);
   });
 
+  it('an empty slot in the array is a finding at its index, not an exception', async () => {
+    const sparse: unknown[] = [lines[0]];
+    sparse[2] = lines[1];
+    expect((await verifyThread(Array(1))).findings).toEqual([{ at: 'envelope', index: 0, why: 'it is not an object' }]);
+    expect((await verifyThread(sparse)).findings).toEqual([{ at: 'envelope', index: 1, why: 'it is not an object' }]);
+  });
+
   it('a thread read by a schema it does not declare: the declaration differs, and no reading is made', async () => {
     const v = await verifyThread(lines, { schema: schemaOf('release'), handles });
     expect(v.claims).toMatchObject({ consistent: true, declaration: 'differs', projection: 'not-checked' });

@@ -84,7 +84,8 @@ export async function verifyThread(
     owed,
   });
 
-  lines.forEach((entry, index) => {
+  // a copy by iteration, so that an empty slot, which forEach skips, is an entry like any other
+  [...lines].forEach((entry, index) => {
     const why = envelopeProblem(entry);
     if (why !== undefined) findings.push({ at: 'envelope', index, why });
   });
