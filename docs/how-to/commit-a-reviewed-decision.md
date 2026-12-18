@@ -1,6 +1,6 @@
 # How to commit a reviewed decision
 
-This guide gets you a host that commits a line only as the writer reviewed it, and the evidence that says why it did or did not. It walks through one runnable example: an in-memory host for the editorial case, and cneri's final approval sent through it with something happening at each boundary.
+This guide gets you a host that commits a line only as the writer reviewed it, answers a request sent again with what the first one did, and holds the evidence that says why. It walks through one runnable example: an in-memory host for the editorial case, and cneri's final approval sent through it with something happening at each boundary.
 
 The engine gives the review and checks it; the host keeps it, checks who sends it back, and writes the batch only where the engine judged it. This page is about the host's part. The engine's part is [the reviewed post](../reference/posting.md#the-reviewed-post).
 
@@ -20,22 +20,22 @@ The example is [packages/consequitur/examples/host.ts](../../packages/consequitu
 1. **Preview, and give the writer a reference, not the review.** `dryRun` returns the review: the head it was made on, the lines the batch would write, the changes, the verdicts and the work newly owed. Show it, keep it on the server, and hand back an opaque reference. A writer who could send the review back could send another one.
 
    ```ts
-   const run = await dryRun(stored, draft, schema, now);
-   const ref = `review-${++made}`;
-   reviews.set(ref, { draft, review: run.review! });
+   const run = await dryRun(disk.state, draft, schema, now);
+   const ref = `review-${++disk.made}`;
+   disk.reviews.set(ref, { draft, review: run.review! });
    ```
 
-2. **On submit, find the review for the writer you authenticated now.** A reference sent by someone else, or sent twice, names no review.
+2. **On submit, find the review for the writer you authenticated now.** A reference sent by someone else, or sent twice, names no review. Say that the outcome is unknown, not that the line was refused: the reference may be gone because it was used.
 
    ```ts
-   const kept = reviews.get(ref);
-   if (kept === undefined || kept.draft.writer !== writer) return { unknownReview: true };
+   const kept = disk.reviews.get(ref);
+   if (kept === undefined || kept.draft.writer !== writer) return { unknown: true };
    ```
 
 3. **Post with the review and your clock now.** The engine judges the thread as it stands. A refusal of now wins: a deadline passed or a changed status refuses with its own code. Otherwise, if the batch differs from the review in any way, the post refuses with `stale-review` and the review as it stands: show it, and ask again.
 
    ```ts
-   const read = stored;
+   const read = disk.state;
    const out = await post(read, kept.draft, schema, now, { reviewed: kept.review });
    if (out.refusal) return { refused: out.refusal.code, detail: out.refusal.detail };
    ```
@@ -43,29 +43,46 @@ The example is [packages/consequitur/examples/host.ts](../../packages/consequitu
 4. **Write the batch only on the head the post read.** This is the conditional write, as HTTP's `If-Match` or a database's compare-and-set: in one transaction, check that the thread's last line is still the one `read` ended with, then append every line of `out.added` and the new handles. If the head moved, append nothing; the writer reviews again.
 
    ```ts
-   if (head(stored) !== head(read)) return { conflict: true };
-   commit(out.state);
-   reviews.delete(ref);
+   if (head(disk.state) !== head(read)) return { conflict: true };
    ```
 
-5. **Keep a checkpoint apart from the lines.** After each commit, keep the thread's first and last line ids where the store's writers cannot reach: another store, a witness, a note the writer keeps. Pass it to `verifyThread`, which then tells the revision you expect from a cut or rolled-back one.
+5. **Record the answer to the request in that same write.** The writer's client names each request, and sends again under the same name when no response comes. This is the idempotency key of payment services. Keep what the writer was told under the writer and that name, and under the thread when the host has more than one, together with the reference it was for. If the lines and the answer are written apart, a stop between the two loses one of them.
+
+   ```ts
+   const told = { committed: out.added.map((l) => l.gist), head: head(out.state)! };
+   const answers = new Map(disk.answers).set(key, { ref, told });
+   disk = { ...disk, state: out.state, checkpoint: sealOf(out.state), reviews, answers };
+   ```
+
+   Keep the name out of the lines. A line's id cannot stand in for it, since the same request stamped later has another id, and two requests may carry the same payload.
+
+6. **Look for that answer first, and once more before saying no.** A request that committed gets its first answer back, with the head it left; where the thread is now is a separate fact. The same name with another reference is refused. Two copies sent at once both find nothing at first, and only one can commit, so the other looks again before it reports a conflict or a refusal.
+
+   ```ts
+   const before = answered();
+   if (before !== undefined) return before;
+   const outcome = await attempt();
+   return 'committed' in outcome ? outcome : (answered() ?? outcome);
+   ```
+
+   A refusal needs no record: it wrote nothing, so the request can be judged again. Say how long you keep the answers. Once one has expired, the same request gets "unknown", and the writer reads the thread.
+
+7. **Keep a checkpoint apart from the lines.** After each commit, keep the thread's first and last line ids where the store's writers cannot reach: another store, a witness, a note the writer keeps. Pass it to `verifyThread`, which then tells the revision you expect from a cut or rolled-back one.
 
    ```ts
    checkpoint = { first: inOrder(lines)[0].id, last: inOrder(lines).at(-1)!.id };
    const v = await verifyThread(lines, { schema, handles, checkpoint });
    ```
 
-6. **Keep your own record of commands.** If the response is lost after the commit, the writer sends the same reference again and finds it gone. Telling them it was already committed is for the host to keep, by command id; the engine has no store.
-
 ## What the example prints
 
-Each run stops at one boundary: 2 is between preview and submit, 3 between the engine's check and the host's write, 4 after the commit. The last two runs take one guarantee away.
+Each run stops at one boundary: 2 is between preview and submit, 3 between the engine's check and the host's write, 4 after the commit. The last three runs take one guarantee away.
 
 <!-- host-example-output -->
 ```text
 quiet: Nothing happens between preview and submit
   preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
-  submit    committed: approve, publish, value_set, value_set
+  submit    committed: approve, publish, value_set, value_set; head ac0d1041
   why       the head is the one reviewed, the batch is the one shown, and the write landed on that head
 
 gap: Boundary 2: aconti comments between preview and submit
@@ -74,7 +91,7 @@ gap: Boundary 2: aconti comments between preview and submit
   submit    refused, stale-review: What the line would do is no longer what the writer reviewed: show the review again.
   why       the head moved, so the approval is not what cneri reviewed: further evidence, a new review, is required
   preview   cneri sees approve, publish, value_set, value_set on head 4e2f6817
-  submit    committed: approve, publish, value_set, value_set
+  submit    committed: approve, publish, value_set, value_set; head 3b74b5dd
 
 changes: Boundary 2: bgalli asks for changes between preview and submit
   preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
@@ -88,24 +105,58 @@ race: Boundary 3: aconti's comment lands after the engine's check and before the
   submit    conflict: the head moved, nothing appended
   why       the engine judged a head that is no longer the last; the conditional write refuses, and cneri must review again
 
-lost: Boundary 4: the response is lost after the commit, and cneri sends again
+lost: Boundary 4: the response is lost after the commit, the host restarts, the thread goes on, and cneri sends again
   preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
-  submit    committed: approve, publish, value_set, value_set
-  again     unknown review: the reference is gone
-  why       a reference is used once, so the second send writes nothing; telling cneri it was already committed is for the host to keep
+  submit    committed: approve, publish, value_set, value_set; head ac0d1041 (cneri never hears)
+  between   the host restarts; aconti comments
+  again     already committed: approve, publish, value_set, value_set; head ac0d1041; the thread is now at 88e6317b
+  stored    approvals of v2 by cneri: 1
+  why       the answer was kept in the same write as the lines, so it outlives the process and is given back as it was
+
+copies: Boundary 4: two copies of one request arrive at once
+  preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
+  one       committed: approve, publish, value_set, value_set; head ac0d1041
+  two       already committed: approve, publish, value_set, value_set; head ac0d1041; the thread is now at ac0d1041
+  stored    approvals of v2 by cneri: 1
+  why       neither found an answer at first; the conditional write let one commit, and the other looked again before saying no
+
+reused: Boundary 4: the same request name is sent for another decision
+  preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
+  submit    committed: approve, publish, value_set, value_set; head ac0d1041
+  preview   cneri sees comment on head ac0d1041
+  reused    refused, request-reused: The request "request-1" was for another review.
+  why       the old answer would be about something else, and committing would leave one name for two decisions
+
+same: The same decision is sent twice on purpose, each under its own name
+  preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
+  preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
+  submit    committed: approve, publish, value_set, value_set; head ac0d1041
+  second    refused, not-now: The gist "approve" may not be written by "user::cneri" on the thread as it stands.
+  preview   cneri sees comment on head ac0d1041
+  submit    committed: comment; head 85c06952
+  preview   cneri sees comment on head 85c06952
+  submit    committed: comment; head 76ca11d6
+  why       a new name is a new request, so the schema decides: it takes no second approval, and it takes the same comment twice
 
 no-conditional-write: Without the conditional write: the race again, and the host stores the batch anyway
   preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
   between   aconti comments, and the host's checkpoint records it
-  submit    committed: approve, publish, value_set, value_set
+  submit    committed: approve, publish, value_set, value_set; head ac0d1041
   stored    comments on the thread: 0
   alone     consistent true, revision unknown, projection agrees
   checked   consistent true, revision differs (last-not-found), projection agrees
   why       the batch was written on the old head, over aconti's comment: the lines alone are consistent and say nothing; only a checkpoint taken after the comment shows it gone
 
+no-record: Without the record of requests, or after it expires: the lost response again
+  preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
+  submit    committed: approve, publish, value_set, value_set; head ac0d1041 (cneri never hears)
+  again     unknown: the host holds neither this request nor its review
+  stored    approvals of v2 by cneri: 1
+  why       the used reference still keeps a second approval out, but cneri cannot tell whether the first went through: unknown is not a refusal, and the thread must be read
+
 no-checkpoint: Without a trusted checkpoint: the store is rolled back to before the approval
   preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
-  submit    committed: approve, publish, value_set, value_set
+  submit    committed: approve, publish, value_set, value_set; head ac0d1041
   tamper    someone with access to the store puts back the lines and handles of before
   alone     consistent true, revision unknown, projection agrees
   checked   consistent true, revision differs (last-not-found), projection agrees
@@ -121,7 +172,8 @@ no-checkpoint: Without a trusted checkpoint: the store is rolled back to before 
 | The reference (it sends the review to the client) | The engine still refuses a review that does not match. | Nothing stops a client from sending back a review it made itself, for a decision it was never shown. |
 | The conditional write | The engine's check, at the instant it ran. | A line written in the gap is overwritten, and the lines alone stay consistent: nothing in them shows the loss. |
 | The checkpoint | The lines agree with one another and with the handles. | Whether they are the latest: a rollback or a cut tail reads as a whole thread. An older checkpoint proves only the part up to it. |
-| The record of commands | Nothing is written twice. | The writer cannot tell a lost commit from a refused one. |
+| The record of requests | Nothing is written twice, since a reference is used once. | The writer cannot tell whether a request whose response was lost went through. |
+| The second look | Nothing is written twice. | Of two copies sent at once, one is told of a conflict with itself. |
 
 ## See also
 

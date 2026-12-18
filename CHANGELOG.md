@@ -4,6 +4,10 @@ All notable changes to consequitur are written here, in the form of [Keep a Chan
 
 ## [Unreleased]
 
+### Added
+
+- [How to commit a reviewed decision](docs/how-to/commit-a-reviewed-decision.md) shows a host that answers a request sent again with what the first one did: after a restart, with the thread gone on, and for two copies at once. The engine is unchanged (#7).
+
 ### Fixed
 
 - `dryRun` and `post` judge the writer on the stamped line. They read it again from the caller's draft after an await, so a host that changed the draft's writer while the post was pending could skip the laws, with the original writer on the line (#7).

@@ -151,6 +151,7 @@ How long a line has been expected, the engine does not say, since it reads no cl
 - **What a writer may post.** `offers(lines, writer, schema)` lists the gists, for a menu.
 - **Preview before sending.** `dryRun(state, draft, schema, now)` gives the same answer as `post` would, with `added`, `rounds` and every `verdicts` found, and changes nothing. See [How to preview a draft](preview-a-draft.md).
 - **Commit only what the writer reviewed.** Keep the review behind a reference, post with `reviewed`, write on the head the post read, and keep a checkpoint apart. See [How to commit a reviewed decision](commit-a-reviewed-decision.md).
+- **Answer a request sent again.** When a response is lost, the writer cannot tell whether the line was written. Record the answer in the same write as the lines, under a name the client gives the request. The same page shows it, steps 5 and 6.
 - **A line expected of a person.** An `expect` may name the kin `user`. The reading then lists what a person is expected to write, and your application decides whether to remind them, wait or ignore it.
 - **A thread that is not settled.** `settle(state, schema, now, policy)` goes on where a bound stopped it; the next `post` does the same.
 
