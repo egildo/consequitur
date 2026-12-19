@@ -4,6 +4,10 @@ All notable changes to consequitur are written here, in the form of [Keep a Chan
 
 ## [Unreleased]
 
+## [0.5.0] — 2026-12-19
+
+What must hold between one decision and the next, as checks a host can run on itself. The engine gains no function and no dependency; three faults are fixed. Threads, ids and schemas written for 0.4.0 read and replay as before (`test/baseline`).
+
 ### Added
 
 - [How to commit a reviewed decision](docs/how-to/commit-a-reviewed-decision.md) shows a host that answers a request sent again with what the first one did: after a restart, with the thread gone on, and for two copies at once. It also stops the host after each write of a batch, and shows that a reader finds the decision whole or not at all when the head moves last. The engine is unchanged (#7).
@@ -118,7 +122,8 @@ The first release.
 - `consequitur-render`: [`lineFacts`, `changes`, `keyed`, `previewer` and `band`](docs/reference/render.md) turn a reading into DOM, with no markup and no style of their own.
 - ESM packages for Node 20 and later, with their types.
 
-[Unreleased]: https://codeberg.org/egildo/consequitur/compare/v0.4.0...main
+[Unreleased]: https://codeberg.org/egildo/consequitur/compare/v0.5.0...main
+[0.5.0]: https://codeberg.org/egildo/consequitur/releases/tag/v0.5.0
 [0.4.0]: https://codeberg.org/egildo/consequitur/releases/tag/v0.4.0
 [0.3.2]: https://codeberg.org/egildo/consequitur/releases/tag/v0.3.2
 [0.3.1]: https://codeberg.org/egildo/consequitur/releases/tag/v0.3.1
