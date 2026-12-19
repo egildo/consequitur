@@ -1,6 +1,7 @@
 # Runs on the GitHub mirror when Codeberg pushes a release tag (vX.Y.Z).
 # Publishes every package whose version is not yet on npm, by trusted
-# publishing (OIDC): no npm token is stored anywhere. Re-run it to retry.# Provenance is off: npm requires package.json's repository to be the repository
+# publishing (OIDC): no npm token is stored anywhere. Re-run it to retry.
+# Provenance is off: npm requires package.json's repository to be the repository
 # that built the package, and that is Codeberg while the build runs on GitHub.
 name: publish
 
@@ -11,6 +12,9 @@ on:
 permissions:
   contents: read
   id-token: write
+
+# one tag has started two runs: the second waits for the first
+concurrency: ${{ github.workflow }}-${{ github.ref }}
 
 jobs:
   publish:
@@ -37,13 +41,4 @@ jobs:
       - name: Install the packed packages into an empty folder and run the quickstart, on Node 20 and 24
         run: node scripts/consumer.mjs "$NODE20" "$(which node)"
       - name: Publish the packages not yet on npm
-        run: |
-          pnpm -r --filter "./packages/*" --workspace-concurrency=1 exec sh -c '
-            name=$(node -p "require(\"./package.json\").name")
-            version=$(node -p "require(\"./package.json\").version")
-            if npm view "$name@$version" version >/dev/null 2>&1; then
-              echo "$name@$version is already on npm"
-            else
-              tarball=$(pnpm pack --pack-destination "$RUNNER_TEMP" | tail -1)
-              npm publish "$tarball" --access public --provenance=false
-            fi'
+        run: pnpm -r --filter "./packages/*" --workspace-concurrency=1 exec sh "$PWD/scripts/publish.sh"
