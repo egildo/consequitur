@@ -44,6 +44,8 @@ You need `consequitur` and a schema that reads without a problem: see [How to wr
    export const kit: Kit = { ...BASE_KIT, rules: [...BASE_KIT.rules, stampedRule] };
    ```
 
+   Give the kind a name no other rule of the kit has: `readSchema` refuses a kit with [two kinds of one name](../reference/schema.md#the-kit). To replace a base kind, leave it out of the list.
+
 3. **Bind it in a schema.** Add the binding to a gist of the JSON schema:
 
    ```json
@@ -98,7 +100,7 @@ You need `consequitur` and a schema that reads without a problem: see [How to wr
   ```
 
   `read` receives the binding with `strength` among its keys: pass `strength` to `keysAre` as a required key, and return it in the binding.
-- **A smaller kit.** Leave kinds out: `{ handles: [valueHandle], rules: [valueRule], laws: [] }`. The kinds are exported alone.
+- **A smaller kit.** Leave kinds out: `{ handles: [valueHandle], rules: [valueRule], laws: [] }`. The kinds are exported alone. A schema that needs a kind you left out does not read, and the problem names it.
 
 ## See also
 

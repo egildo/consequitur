@@ -8,6 +8,7 @@ import { referencesOf, resolvePayload } from './check.ts';
 import { conditionProblem } from './condition.ts';
 import { asStored, canonical, inOrder, lockedBy, revokeOf, stamp } from './line.ts';
 import { consequitur, expectations, holds } from './reading.ts';
+import { hasHandle } from './schema.ts';
 import type {
   Change,
   Denunciation,
@@ -143,6 +144,8 @@ export function admit(lines: EventLine[], draft: LineDraft, schema: Schema, now?
     if (typeof name !== 'string') return invalid('The key "name" must hold a string');
     const unfit = conditionProblem(when, schema, false);
     if (unfit !== undefined) return invalid(`The key "when" must hold a condition a goal may hold (${unfit.slice(0, -1)})`);
+    // as in a schema: a goal that reads a value no handle holds would wait for ever
+    if (!hasHandle(schema.kit, 'value') && referencesOf(when as Json).length > 0) return invalid('The key "when" reads a value, and the kit has no handle kind value');
     if (has(payload, 'with') && !isObject(payload.with)) return invalid('The key "with" must hold an object');
     if (has(payload, 'final') && typeof payload.final !== 'boolean') return invalid('The key "final" must hold a boolean');
     const outcome = typeof then === 'string' ? gists.find((g) => g.gist === then) : undefined;

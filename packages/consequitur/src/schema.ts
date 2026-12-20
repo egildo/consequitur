@@ -10,6 +10,7 @@
 // only that gist stated had never been said. `readGists` and `readLaws` read
 // their lists alone, and there one bad element does not stop the others.
 
+import { referencesOf } from './check.ts';
 import { conditionProblem, guardsProblems } from './condition.ts';
 import type { Condition, Contract, GistSchema, Json, Kit, LawBinding, Policy, Schema, SchemaHead, Writer } from './types.ts';
 import { idOf, isJson, isObject, isStrings, keysAre, kinOf } from './util.ts';
@@ -25,6 +26,9 @@ const MECHANICS = ['revoke', 'goal'];
 /** A schema that reads nothing: the answer when anything fails. */
 const emptySchema = (kit: Kit): Schema => ({ opening: '', authority: '::', sets: [], records: {}, judged: [], guards: {}, gists: [], laws: [], kit });
 
+/** Whether a kit has a handle kind. */
+export const hasHandle = (kit: Kit, kind: string): boolean => kit.handles.some((h) => h.kind === kind);
+
 /** The first thing wrong with one binding of a gist, in English, or undefined. */
 function bindingProblem(binding: unknown, kit: Kit, head: SchemaHead): string | undefined {
   if (!isObject(binding)) return 'it is not an object.';
@@ -37,7 +41,7 @@ function bindingProblem(binding: unknown, kit: Kit, head: SchemaHead): string | 
   }
   if (binding.rule === 'goal') return keysAre(binding, []) ? undefined : 'it does not have exactly the keys of a goal binding.';
   const kind = kit.rules.find((r) => r.rule === binding.rule)!;
-  const lacking = kind.handles.find((h) => !kit.handles.some((k) => k.kind === h));
+  const lacking = kind.handles.find((h) => !hasHandle(kit, h));
   if (lacking !== undefined) return `the rule ${kind.rule} states into the handle kind ${lacking}, which the kit does not have.`;
   const read = kind.read(binding, head);
   return typeof read === 'string' ? read : undefined;
@@ -150,9 +154,41 @@ export function readLaws(value: unknown, kit: Kit, head: SchemaHead): { laws: La
   return { laws, problems };
 }
 
+/**
+ * What makes a kit ambiguous: two kinds of one category under one name, where only the first would be asked, and a name
+ * the engine keeps for itself. A handle and a rule may share a name, as `value` does.
+ */
+function kitProblems(kit: Kit): string[] {
+  const problems: string[] = [];
+  const named: Array<[string, string[]]> = [
+    ['handle', kit.handles.map((h) => h.kind)],
+    ['rule', kit.rules.map((r) => r.rule)],
+    ['law', kit.laws.map((l) => l.law)],
+  ];
+  for (const [category, names] of named) {
+    for (const name of new Set(names.filter((n, at) => names.indexOf(n) < at))) problems.push(`The kit has the ${category} kind "${name}" more than once.`);
+  }
+  for (const name of MECHANICS) if (kit.rules.some((r) => r.rule === name)) problems.push(`The kit has a rule kind "${name}", which is a mechanic of the engine.`);
+  for (const h of kit.handles) if (h.roles.includes('warning')) problems.push(`The handle kind "${h.kind}" answers with the role "warning", which is the engine's.`);
+  return problems;
+}
+
+/**
+ * The references to a value that a schema makes under a kit that holds none. Without this, "no handle to read it from"
+ * would read as "nobody stated it".
+ */
+function valueProblems(head: SchemaHead, gists: GistSchema[], laws: LawBinding[]): string[] {
+  const parts: Array<[string, unknown]> = [
+    ...Object.entries(head.guards).map(([name, body]): [string, unknown] => [`guard "${name}"`, body]),
+    ...gists.flatMap((g): Array<[string, unknown]> => [[`gist "${g.gist}": when`, g.when], [`gist "${g.gist}": expect`, g.expect]]),
+    ...laws.map((l): [string, unknown] => [`law "${l.law}"`, l]),
+  ];
+  return parts.flatMap(([label, part]) => [...new Set(referencesOf(part as Json))].map((key) => `${label}: it reads the value "${key}", and the kit has no handle kind value.`));
+}
+
 /** The head's own faults: what it states, before it is set beside the gists. */
 function headProblems(json: Record<string, unknown>, kit: Kit): string[] {
-  const problems: string[] = [];
+  const problems: string[] = kitProblems(kit);
   const known = ['name', 'version', 'opening', 'authority', 'sets', 'records', 'judged', 'guards', 'gists', 'laws'];
   for (const key of Object.keys(json)) if (!known.includes(key)) problems.push(`The schema has the key "${key}", which it may not.`);
   if ('name' in json !== 'version' in json) problems.push('name and version go together: the schema has one without the other.');
@@ -162,6 +198,8 @@ function headProblems(json: Record<string, unknown>, kit: Kit): string[] {
   if (!kinOf(json.authority) || !idOf(json.authority)) problems.push('authority must be a writer, as KIN::ID.');
   if ('sets' in json && !(isStrings(json.sets) && json.sets.every((s) => s !== '') && new Set(json.sets).size === json.sets.length)) {
     problems.push('sets must be a list of distinct, non-empty names.');
+  } else if (isStrings(json.sets) && json.sets.length > 0 && !hasHandle(kit, 'set')) {
+    problems.push('The schema declares sets, and the kit has no handle kind set.');
   }
   if ('judged' in json && !(isStrings(json.judged) && json.judged.every((k) => k !== ''))) problems.push('judged must be a list of kins.');
   if ('guards' in json) problems.push(...guardsProblems(json.guards, isStrings(json.sets) ? json.sets : []));
@@ -240,7 +278,7 @@ export function readSchema(json: unknown, kit: Kit): { schema: Schema; problems:
   };
   const { gists, problems } = readGists(json.gists, kit, head);
   const { laws, problems: lawProblems } = 'laws' in json ? readLaws(json.laws, kit, head) : { laws: [], problems: [] };
-  problems.push(...lawProblems);
+  problems.push(...lawProblems, ...(hasHandle(kit, 'value') ? [] : valueProblems(head, gists, laws)));
   const all = [...fitProblems(head, gists), ...problems];
   if (all.length > 0) return { schema: emptySchema(kit), problems: all };
   return { schema: { ...head, gists, laws, kit }, problems: [] };
@@ -282,6 +320,7 @@ function entryProblem(entry: unknown, label: string, schema: Schema): string | u
   if ('gist' in leave && !schema.gists.some((g) => g.gist === leave.gist)) return `${label}: leave.gist must name a gist of the schema.`;
   if (!('while' in entry)) return undefined;
   const { while: condition } = entry;
+  if (!hasHandle(schema.kit, 'value')) return `${label}: while reads values, and the kit has no handle kind value.`;
   const fits = isObject(condition) && only(condition, ['values']) && isObject(condition.values) && Object.keys(condition.values).length > 0 && isJson(condition.values);
   return fits ? undefined : `${label}: while must be an object with only values, an object with at least one key.`;
 }

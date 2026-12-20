@@ -24,12 +24,14 @@ import {
   settle,
   stamp,
   whenHolds,
+  type Condition,
   type EventLine,
   type HandleDenunciation,
   type HandleKind,
   type Handles,
   type Json,
   type Kit,
+  type LawBinding,
   type LawKind,
   type LineDraft,
   type LineId,
@@ -440,6 +442,93 @@ describe('emptyState', () => {
     const { schema, problems } = readSchema({ ...TOY, records: { value: 'value_set' }, sets: [], gists: TOY.gists.filter((g) => g.gist !== 'vote' && g.gist !== 'vote_revoke'), laws: [] }, kit);
     expect(problems).toEqual([]);
     expect(emptyState(schema).handles).toEqual({ value: {} });
+  });
+});
+
+describe('an ambiguous kit is a problem of the schema read against it (#8)', () => {
+  const { handles, rules, laws } = BASE_KIT;
+  const silent: RuleKind = { ...rules[0], expect: () => undefined };
+
+  it.each<[string, Partial<Kit>, string]>([
+    ['two rule kinds of one name', { rules: [silent, ...rules] }, 'The kit has the rule kind "value" more than once.'],
+    ['two handle kinds of one name', { handles: [...handles, handles[0]] }, 'The kit has the handle kind "value" more than once.'],
+    ['two law kinds of one name', { laws: [...laws, laws[0]] }, `The kit has the law kind "${laws[0].law}" more than once.`],
+    ['a rule kind named revoke', { rules: [...rules, { ...silent, rule: 'revoke' }] }, 'The kit has a rule kind "revoke", which is a mechanic of the engine.'],
+    ['a rule kind named goal', { rules: [...rules, { ...silent, rule: 'goal' }] }, 'The kit has a rule kind "goal", which is a mechanic of the engine.'],
+    ['a handle kind that answers as a warning', { handles: [...handles, { ...handles[0], kind: 'other', roles: ['warning'] }] }, 'The handle kind "other" answers with the role "warning", which is the engine\'s.'],
+  ])('%s', (_name, part, problem) => {
+    const read = readSchema(SIBAR_JSON, { ...BASE_KIT, ...part });
+    expect(read.problems).toContain(problem);
+    expect(read.schema.gists).toEqual([]);
+  });
+
+  it('says a name once, however often it is taken', () => {
+    expect(readSchema(SIBAR_JSON, { ...BASE_KIT, laws: [...laws, laws[0], laws[0]] }).problems).toHaveLength(1);
+  });
+
+  it('a handle kind and a rule kind may share a name', () => {
+    expect(readSchema(SIBAR_JSON, BASE_KIT).problems).toEqual([]);
+  });
+});
+
+describe('a small kit: what it cannot read is not what nobody stated (#8)', () => {
+  const EMPTY: Kit = { handles: [], rules: [], laws: [] };
+  const VALUE: Kit = { handles: [BASE_KIT.handles[0]], rules: [], laws: [] };
+  const LATE: Condition = { has: { $value: 'deadline' } };
+  const note = (more: object = {}) => ({ gist: 'note', writers: ['user'], rules: [], ...more });
+  const small = (more: object = {}, gist: object = {}) => ({
+    opening: 'open',
+    authority: 'system::toy',
+    records: {},
+    gists: [{ gist: 'open', writers: ['user'], rules: [] }, note(gist)],
+    ...more,
+  });
+
+  it('a schema that asks for neither values nor sets reads with no kind at all', async () => {
+    const { schema, problems } = readSchema(small({}, { when: { line: { gist: 'open' } } }), EMPTY);
+    expect(problems).toEqual([]);
+    expect(gistsOf((await posted(schema, [mrossi('open', {}), mrossi('note', {})])).lines)).toEqual(['open', 'note']);
+  });
+
+  it.each<[string, object, string]>([
+    ['a when', small({}, { when: LATE }), 'gist "note": when: it reads the value "deadline", and the kit has no handle kind value.'],
+    ['an expect', small({}, { expect: { kin: 'user', while: { not: LATE } } }), 'gist "note": expect: it reads the value "deadline", and the kit has no handle kind value.'],
+    ['a guard', small({ guards: { late: LATE } }), 'guard "late": it reads the value "deadline", and the kit has no handle kind value.'],
+    ['a check of a line', small({}, { when: { line: { payload: { tag: { $value: 'deadline' } } } } }), 'gist "note": when: it reads the value "deadline", and the kit has no handle kind value.'],
+    ['a set', small({ sets: ['team'] }), 'The schema declares sets, and the kit has no handle kind set.'],
+  ])('without the handle kind, %s that needs it is a problem', (_name, json, problem) => {
+    expect(readSchema(json, EMPTY).problems).toEqual([problem]);
+  });
+
+  it('so is a law that reads a value', () => {
+    const law: LawKind = { law: 'unless', read: (b) => b as LawBinding, judge: () => [] };
+    expect(readSchema(small({ laws: [{ law: 'unless', while: LATE, strength: 'refuse' }] }), { ...EMPTY, laws: [law] }).problems).toEqual([
+      'law "unless": it reads the value "deadline", and the kit has no handle kind value.',
+    ]);
+  });
+
+  it('and a policy that does', () => {
+    const { schema } = readSchema(small(), EMPTY);
+    expect(readPolicy([{ leave: { sort: 'line' }, while: { values: { status: 'closed' } } }], schema).problems).toEqual([
+      'entry 0: while reads values, and the kit has no handle kind value.',
+    ]);
+  });
+
+  it('and a goal, when it is posted', async () => {
+    const gists = [{ gist: 'open', writers: ['user'], rules: [] }, { gist: 'wait', writers: ['user'], rules: [{ rule: 'goal' }] }, { gist: 'done', writers: ['goal'], rules: [] }];
+    const { schema, problems } = readSchema(small({ gists }), EMPTY);
+    expect(problems).toEqual([]);
+    const opened = await posted(schema, [mrossi('open', {})]);
+    const wait = (when: Condition) => post(opened, mrossi('wait', { name: 'g', when: when as unknown as Json, then: 'done' }), schema, NOW);
+    expect((await wait(LATE)).refusal).toMatchObject({ code: 'invalid-payload', detail: expect.stringContaining('the kit has no handle kind value') });
+    expect((await wait({ line: { gist: 'done' } })).refusal).toBeUndefined();
+  });
+
+  it('with it, a value nobody stated is absent, as ever', async () => {
+    const { schema, problems } = readSchema({ ...small({}, { when: LATE }), records: { value: 'value_set' }, gists: [...small({}, { when: LATE }).gists, { gist: 'value_set', writers: ['system'], rules: [] }] }, VALUE);
+    expect(problems).toEqual([]);
+    const opened = await posted(schema, [mrossi('open', {})]);
+    expect((await post(opened, mrossi('note', {}), schema, NOW)).refusal?.code).toBe('not-now');
   });
 });
 

@@ -4,6 +4,11 @@ All notable changes to consequitur are written here, in the form of [Keep a Chan
 
 ## [Unreleased]
 
+### Changed
+
+- `readSchema` refuses an [ambiguous kit](docs/reference/schema.md#the-kit): two handle, rule or law kinds of one name, of which only the first was asked; a rule kind named `revoke` or `goal`; a handle kind that answers with the role `warning`. To replace a base kind, leave it out of its list instead of adding yours beside it: `rules: [...BASE_KIT.rules.filter((r) => r.rule !== 'value'), myValueRule]` (#8).
+- A schema that needs a handle kind its kit lacks no longer reads: `sets` without the kind `set`, or a `$value` in a guard, a `when`, an `expect` or a law without the kind `value`. It used to read, and the value was taken as never stated. Policies and goals follow the same rule. Add the kind to the kit, or drop the reference. Nothing changes with `BASE_KIT`, or a kit that adds kinds with names of their own (#8).
+
 ## [0.5.0] — 2026-12-19
 
 What must hold between one decision and the next, as checks a host can run on itself. The engine gains no function and no dependency; three faults are fixed. Threads, ids and schemas written for 0.4.0 read and replay as before (`test/baseline`).

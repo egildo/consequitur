@@ -70,7 +70,7 @@ Reads a schema from JSON against a kit. It never throws. It names every problem 
 
 The problems come in three groups, and a head with a problem is reported alone:
 
-1. the head's own faults, and a key the schema may not have;
+1. an [ambiguous kit](#the-kit), the head's own faults, and a key the schema may not have;
 2. each gist schema and each law that does not read;
 3. how the head fits the gists: an opening gist or a record gist with no schema, a record gist with rules, a record gist whose writers do not fit, an opening gist or a record gist with an `expect`.
 
@@ -275,6 +275,10 @@ const kit: Kit = { ...BASE_KIT, rules: [...BASE_KIT.rules, myRule] };
 ```
 
 The order of `handles` is the order of [denunciations](reading.md#denunciations), and so of the answers. `readSchema` refuses a binding that names a rule the kit lacks, a rule whose kind states into a handle kind the kit lacks, a law the kit lacks, and a record role no handle kind of the kit answers with.
+
+**One name, one kind.** `readSchema` refuses every schema read against an ambiguous kit: one with two handle kinds, two rule kinds or two law kinds of one name; with a rule kind named `revoke` or `goal`, which are the engine's mechanics; or with a handle kind that answers with the role `warning`, which is the engine's. A handle kind and a rule kind may share a name, as `value` does.
+
+**Not readable is not the same as not stated.** The engine reads two handle kinds by name: a `$value` reference reads `value`, and a `$set` reference reads `set`. A kit may leave out either, and a schema that needs the one left out does not read: one that declares `sets` without the kind `set`, or that has a `$value` in a guard, a `when`, an `expect` or a law without the kind `value`. A policy with a `while`, and a goal whose `when` has a `$value`, are refused in the same way. With the kind in the kit, a value nobody stated is simply absent, as [conditions](conditions.md) say.
 
 ### Handle kinds
 
