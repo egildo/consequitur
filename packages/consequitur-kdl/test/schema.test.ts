@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { BASE_KIT, canonical, readSchema, type Condition, type Json } from 'consequitur';
+import { BASE_KIT, canonical, fingerprint, readSchema, type Condition, type Json } from 'consequitur';
 import { fromKdl, toKdl } from '../src/index.ts';
 
 const casePath = (domain: string, file: string) => join(import.meta.dirname, '..', '..', '..', 'cases', domain, file);
@@ -24,6 +24,11 @@ describe('the cases', () => {
 
     it(`${domain}: schema.kdl is what the writer writes of schema.json`, () => {
       expect(toKdl(json)).toBe(kdl);
+    });
+
+    it(`${domain}: both have the fingerprint that was frozen`, async () => {
+      const frozen = (JSON.parse(readFileSync(casePath('.', 'fingerprints.json'), 'utf8')) as Record<string, string>)[domain];
+      for (const form of [json, fromKdl(kdl).json]) expect(await fingerprint(readSchema(form, BASE_KIT).schema)).toBe(frozen);
     });
   }
 });

@@ -62,7 +62,7 @@ util.ts        small guards, `compare` (never localeCompare), `keysAre`, `kinOf`
 line.ts        the envelope, the hash and the chain: canonical, stamp, verify, inOrder, inForce, lockedBy
 check.ts       a check and a payload's references: the one place a reference is replaced
 condition.ts   consequitur's form of a condition, read through kdlet-guards
-schema.ts      readSchema, schemaJson, readGists, readLaws, readPolicy
+schema.ts      readSchema, schemaJson, fingerprint, readGists, readLaws, readPolicy
 reading.ts     the reading: the two passes over the lines in force, the goals, the holes
 settle.ts      admission, reconciliation, the dry run and the post, the diff
 offers.ts      offers

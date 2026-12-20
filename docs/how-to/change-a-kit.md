@@ -2,7 +2,7 @@
 
 This guide gets you an answer to one question before you change a [kit](../reference/glossary.md): which old [threads](../reference/glossary.md) would mean something else, and where. It reads the stored lines under the old kit and the new, posts the old requests again, and names the first place they part.
 
-A kit is code. The thread declares the name and the version of its schema, and the schema names its kinds; neither says which implementation ran. Correct a rule under the same name and the chain still verifies, the schema is the same to the byte, and a proceeding closed five years ago may have a different outcome.
+A kit is code. The thread declares the name and the version of its schema, and the schema names its kinds; neither says which implementation ran. Correct a rule under the same name and the chain still verifies, the schema has the same [fingerprint](../reference/schema.md#fingerprint), and a proceeding closed five years ago may have a different outcome.
 
 ## Before you begin
 

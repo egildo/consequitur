@@ -11,7 +11,7 @@ const cases = join(import.meta.dirname, '..', '..', '..', 'cases');
 // a day after the editorial deadline, as the baseline plays the cases
 const NOW = '2026-10-03T10:00:00.000Z';
 
-const SCENARIOS = readdirSync(cases).flatMap((name) => {
+const SCENARIOS = readdirSync(cases).filter((name) => !name.includes('.')).flatMap((name) => {
   const schema = strict(JSON.parse(readFileSync(join(cases, name, 'schema.json'), 'utf8')));
   return readScenarios(readFileSync(join(cases, name, 'scenarios.json'), 'utf8')).map((s) => ({ name: `${name} ${s.id}`, schema, steps: s.steps }));
 });

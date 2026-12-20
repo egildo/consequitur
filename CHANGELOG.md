@@ -6,6 +6,7 @@ All notable changes to consequitur are written here, in the form of [Keep a Chan
 
 ### Added
 
+- `fingerprint(schema)`: a [name for the conf of a schema](docs/reference/schema.md#fingerprint), `schema-v1:` and a SHA-256, the same from KDL and from JSON. It shows a binding changed under the same name and version. It does not cover the kit. The values of the four cases are frozen in `cases/fingerprints.json` (#8).
 - A guide, [How to change a kit that old threads were written under](docs/how-to/change-a-kit.md), with a runnable example: a poll read and posted again under its own kit, a changed rule and a changed law, and the first place each one parts. The counter, tally and cap kinds the tests used are now an example kit, written with nothing but the public exports (#8).
 
 ### Changed

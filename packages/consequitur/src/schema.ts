@@ -14,7 +14,7 @@ import { referencesOf } from './check.ts';
 import { conditionProblem, guardsProblems } from './condition.ts';
 import type { Condition, Contract, GistSchema, Json, Kit, LawBinding, Policy, Schema, SchemaHead, Writer } from './types.ts';
 import { idOf, isJson, isObject, isStrings, keysAre, kinOf } from './util.ts';
-import { canonical } from './line.ts';
+import { asStored, canonical, digestOf } from './line.ts';
 
 const GIST_NAME = /^[a-z][a-z0-9_]{0,31}$/;
 
@@ -303,6 +303,22 @@ export function schemaJson(schema: Schema): { [key: string]: Json } {
   };
   // Conditions are data but not assignable to Json, so the cast is the one place that says so.
   return json as unknown as { [key: string]: Json };
+}
+
+/**
+ * Names the conf of a schema: equal for two schemas that `schemaJson` writes alike, whatever the order of their keys
+ * and whether they came from KDL or JSON. It begins with the name of its recipe, as a line's id does: `schema-v1` is
+ * `schemaJson`, in canonical form, as UTF-8, by SHA-256, in hex. A change to any of these, the defaults `readSchema`
+ * fills in included, is another recipe under another name.
+ *
+ * The kit and the contracts are code and are not in it: one fingerprint may be read two ways. A key of a binding is
+ * the kind's own, so `required: false` and no `required` are two fingerprints, though the base kinds read them alike.
+ *
+ * Throws for a schema that did not read, since every one of those is the same empty schema.
+ */
+export async function fingerprint(schema: Schema): Promise<string> {
+  if (schema.opening === '') throw new TypeError('A schema that did not read has no fingerprint.');
+  return `schema-v1:${await digestOf(asStored(schemaJson(schema)) as Json)}`;
 }
 
 /** Whether an object holds only the keys given. */

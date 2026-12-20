@@ -34,12 +34,16 @@ const RECIPE = 'sha256';
 
 const hex = (bytes: Uint8Array): string => [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
 
+/** The SHA-256, in hex, of a value's canonical form as UTF-8. */
+export async function digestOf(value: Json): Promise<string> {
+  return hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical(value)))));
+}
+
 async function hashOf(line: Omit<EventLine, 'id'>): Promise<string> {
   const fields: Json[] = [line.previous, line.gist, line.writer, line.timestamp, line.payload];
   // every other line keeps the five fields, so no other id changes shape
   if (line.thread !== undefined) fields.push(line.thread);
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical(fields)));
-  return hex(new Uint8Array(digest));
+  return digestOf(fields);
 }
 
 /**

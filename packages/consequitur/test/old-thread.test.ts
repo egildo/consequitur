@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { CHANGED_CAP, CHANGED_TALLY, KEPT, early, readApart, rehearseApart, under } from '../examples/old-thread.ts';
 import { COUNTER_KIT } from '../examples/counter-kit.ts';
-import { checkKit, consequitur, schemaJson, verifyThread } from '../src/index.ts';
+import { checkKit, consequitur, fingerprint, verifyThread } from '../src/index.ts';
 
 const original = under(COUNTER_KIT);
 const tally = under(CHANGED_TALLY);
@@ -26,7 +26,7 @@ describe('an old thread', () => {
 
   it('carries nothing that tells one kit from another', async () => {
     for (const changed of [tally, cap]) {
-      expect(schemaJson(changed)).toEqual(schemaJson(original));
+      expect(await fingerprint(changed)).toBe(await fingerprint(original));
       expect((await verifyThread(KEPT.lines, { schema: changed })).claims).toMatchObject({ consistent: true, declaration: 'agrees' });
     }
   });

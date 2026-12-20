@@ -1,6 +1,6 @@
 # The schema and the kit
 
-This page covers the [schema](glossary.md) a domain is written in and how it is read: `readSchema`, `schemaJson`, `readGists` and `readLaws`; the [head](glossary.md), the [gist schemas](glossary.md), the [rule](glossary.md) and [law](glossary.md) bindings; and the [kit](glossary.md), `BASE_KIT`, and the interfaces a [handle kind](glossary.md), a [rule kind](glossary.md) and a law kind implement.
+This page covers the [schema](glossary.md) a domain is written in and how it is read: `readSchema`, `schemaJson`, `fingerprint`, `readGists` and `readLaws`; the [head](glossary.md), the [gist schemas](glossary.md), the [rule](glossary.md) and [law](glossary.md) bindings; and the [kit](glossary.md), `BASE_KIT`, and the interfaces a [handle kind](glossary.md), a [rule kind](glossary.md) and a law kind implement.
 
 ## Types
 
@@ -219,6 +219,32 @@ function schemaJson(schema: Schema): { [key: string]: Json };
 ```
 
 The inverse of `readSchema`: the schema as JSON, the form a host keeps, without its kit or its contracts, since they are code. `name` and `version` are there when the schema has them; `sets`, `judged`, `guards` and `laws` are always there, empty when the schema has none. `readSchema(schemaJson(schema), schema.kit)` reads the same schema.
+
+## `fingerprint`
+
+```ts
+function fingerprint(schema: Schema): Promise<string>;
+```
+
+A name for the conf of a schema, to keep beside a thread: a binding changed under the same name and version gives another one.
+
+```ts
+await fingerprint(schema); // 'schema-v1:1c6180eb2ee41ec5…', then 48 more hex digits: the release case
+```
+
+**The recipe.** `schema-v1` is, in order: `schemaJson(schema)`, so with `sets`, `judged`, `guards` and `laws` written when they are empty; its [`canonical`](thread.md#canonical) form; as UTF-8; by SHA-256; in lower-case hex. A change to any of these, the parts `readSchema` fills in included, will be another recipe under another name, so a fingerprint you keep never changes its meaning. The fingerprints of the four cases are in [`cases/fingerprints.json`](../../cases/fingerprints.json), for a reader written elsewhere to check itself against.
+
+| It does not tell apart | It tells apart |
+|---|---|
+| The order of an object's keys, and spacing. | The order of a list: gists, bindings and laws are read in order. |
+| The same conf in KDL and in JSON. | A name or a version, with all the rest the same. |
+| An empty `sets`, `judged`, `guards` or `laws`, and none. | Two ways to write one binding: `required: false`, and no `required`. What a key of a binding means is its kind's to say, not the engine's. |
+
+So two equal fingerprints are the same conf, and two different ones may still behave alike.
+
+It says nothing of the code. The [kit](#the-kit) and the [contracts](#payload-contracts) are not in it, and two kits can read one thread two ways under one fingerprint: see [How to change a kit that old threads were written under](../how-to/change-a-kit.md).
+
+A schema that did not read has no fingerprint, and `fingerprint` throws a `TypeError`: every such schema is the same empty one. It also throws where [`stamp`](thread.md#stamp) would, for a string that is not well-formed Unicode.
 
 ## Payload contracts
 
