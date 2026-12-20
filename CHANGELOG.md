@@ -4,6 +4,10 @@ All notable changes to consequitur are written here, in the form of [Keep a Chan
 
 ## [Unreleased]
 
+## [0.6.0] — 2026-12-20
+
+What an extension may change, and what a later reader must know to reproduce what it did. The engine gains one function, `fingerprint`, and no dependency. Threads and ids are those of 0.5.0 (`test/baseline`), and so are schemas read with the base kit. A few kits and schemas that used to read no longer do: see [Upgrading from 0.5.0](#upgrading-from-050).
+
 ### Added
 
 - `fingerprint(schema)`: a [name for the conf of a schema](docs/reference/schema.md#fingerprint), `schema-v1:` and a SHA-256, the same from KDL and from JSON. It shows a binding changed under the same name and version. It does not cover the kit. The values of the four cases are frozen in `cases/fingerprints.json` (#8).
@@ -12,8 +16,17 @@ All notable changes to consequitur are written here, in the form of [Keep a Chan
 
 ### Changed
 
-- `readSchema` refuses an [ambiguous kit](docs/reference/schema.md#the-kit): two handle, rule or law kinds of one name, of which only the first was asked; a rule kind named `revoke` or `goal`; a handle kind that answers with the role `warning`. To replace a base kind, leave it out of its list instead of adding yours beside it: `rules: [...BASE_KIT.rules.filter((r) => r.rule !== 'value'), myValueRule]` (#8).
-- A schema that needs a handle kind its kit lacks no longer reads: `sets` without the kind `set`, or a `$value` in a guard, a `when`, an `expect` or a law without the kind `value`. It used to read, and the value was taken as never stated. Policies and goals follow the same rule. Add the kind to the kit, or drop the reference. Nothing changes with `BASE_KIT`, or a kit that adds kinds with names of their own (#8).
+- `readSchema` refuses an [ambiguous kit](docs/reference/schema.md#the-kit). It used to ask the first of two kinds with one name and say nothing of the second (#8).
+- A schema that needs a handle kind its kit lacks no longer reads. It used to, and the value was taken as never stated. Policies and goals follow the same rule (#8).
+
+### Upgrading from 0.5.0
+
+Nothing to do with `BASE_KIT`, or with a kit that adds kinds with names of their own. What may need a change:
+
+- **Two handle, rule or law kinds of one name in a kit are a problem.** To replace a base kind, leave it out of its list instead of putting yours beside it: `rules: [...BASE_KIT.rules.filter((r) => r.rule !== 'value'), myValueRule]`. Until now the first of the two was the one asked: keep that one if old threads were written under it.
+- **A rule kind named `revoke` or `goal` is a problem**, and so is a handle kind with the role `warning`: these are the engine's. Rename yours, in the kit and in the schema.
+- **`sets` needs the handle kind `set`, and a `$value` in a guard, a `when`, an `expect` or a law needs the handle kind `value`.** Add the kind to the kit, or take out what needs it. `readPolicy` says the same of a `while`, and a goal whose `when` has a `$value` is refused as `invalid-payload`.
+- **Keep the new fingerprint beside the threads you already have**, with a name for the code that reads them, while you still know which it is. [What to keep](docs/how-to/be-the-authority.md#what-to-keep-so-that-an-old-thread-can-be-read) says what else.
 
 ## [0.5.0] — 2026-12-19
 
@@ -133,7 +146,8 @@ The first release.
 - `consequitur-render`: [`lineFacts`, `changes`, `keyed`, `previewer` and `band`](docs/reference/render.md) turn a reading into DOM, with no markup and no style of their own.
 - ESM packages for Node 20 and later, with their types.
 
-[Unreleased]: https://codeberg.org/egildo/consequitur/compare/v0.5.0...main
+[Unreleased]: https://codeberg.org/egildo/consequitur/compare/v0.6.0...main
+[0.6.0]: https://codeberg.org/egildo/consequitur/releases/tag/v0.6.0
 [0.5.0]: https://codeberg.org/egildo/consequitur/releases/tag/v0.5.0
 [0.4.0]: https://codeberg.org/egildo/consequitur/releases/tag/v0.4.0
 [0.3.2]: https://codeberg.org/egildo/consequitur/releases/tag/v0.3.2
