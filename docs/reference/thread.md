@@ -43,7 +43,7 @@ A thread's first line carries `thread`, its declaration, and no other line does:
 
 - `nonce`: a value used once, the one handed to `stamp` or 16 random bytes in lowercase hex. It makes two threads that open with the same draft at the same instant two threads.
 - `schema` and `version`: the name and version of the schema the thread is read by, when that schema has them.
-- `from`: the [seals](glossary.md) of a [consolidation](consolidation.md)'s two sources, when the thread is one. Each seal is the id of a source's first line and of its last line in reading order.
+- `from`: the [seals](glossary.md) of a [consolidation](consolidation.md)'s two sources, when the thread is one, or of the thread [this one takes the place of](../how-to/change-a-kit.md). Each seal is the id of a source's first line and of its last line in reading order.
 
 The declaration is inside the hash. A thread declared for one schema is refused whole by any other: see [`inOrder`](#inorder).
 

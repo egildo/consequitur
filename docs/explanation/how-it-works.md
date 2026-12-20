@@ -165,6 +165,20 @@ the schema's head. The one place it knows two kinds by name is a condition's ref
 handle, `$value` the `value` handle); that is the cost of conditions that every schema can use without
 a kind of its own.
 
+### Where a new feature belongs
+
+Most new proceedings need only conf. Ask which of these the feature decides, from the first row down, and stop at the first that fits:
+
+| It belongs in | When it decides | For example |
+|---|---|---|
+| The domain's schema | Which facts and constraints govern this case | Which gists count toward a ceiling, and who may post them |
+| The authority | Which outside facts to state, and which code to keep | The days that do not count in this proceeding |
+| A kit | How a consequence is derived, held or judged | Tallying a quantity, and stopping it at a ceiling |
+| `kdlet-guards` | How any condition is written and composed, threads or not | A comparison that other programs would use too |
+| The engine | Which lines count, and in what order consequences follow | Revoking a revocation puts its target back in force |
+
+The last row asks the most: every reader of every thread must agree on it. A kind that could change which lines are in force would change the evidence every other kind is given, so a kit cannot do that. If a feature needs the engine to know the name of a proceeding, it is in the wrong row.
+
 ## References in payloads
 
 A `{ "$value": key }` may stand wherever a JSON value stands in a payload, so a line can be written before

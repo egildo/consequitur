@@ -4,12 +4,13 @@
 //
 //   read      the lines as they are stored, under the old kit and the new, revision by revision
 //   rehearse  the requests as they were sent, posted again to an empty thread, each answer beside the one kept
+// The last run opens a new thread in the old one's place, under the changed kit.
 //
 // node packages/consequitur/examples/old-thread.ts [run]
 
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { canonical, consequitur, emptyState, post, readSchema, verifyThread, type EventLine, type Handles, type Json, type Kit, type LawKind, type LineDraft, type LineId, type Refusal, type RuleKind, type Schema } from 'consequitur';
+import { canonical, consequitur, emptyState, post, readSchema, verifyThread, type EventLine, type Handles, type Json, type Kit, type LawKind, type LineDraft, type LineId, type Refusal, type RuleKind, type Schema, type Seal } from 'consequitur';
 import { COUNTER_KIT, capLaw, tallyRule, type CounterAcc } from './counter-kit.ts';
 
 /** What the authority kept. A refused request leaves no line, so its answer is kept here or nowhere. */
@@ -105,6 +106,26 @@ export function early(count: number): Kept {
   return { ...KEPT, requests, lines, handles: consequitur(lines, emptyState(under(COUNTER_KIT)).handles, under(COUNTER_KIT)).expected };
 }
 
+/**
+ * The schema of the poll that takes the old one's place. Only its version must change: the declaration then tells the
+ * two kits apart, which under one version it cannot. Its opening also states how many votes carry over.
+ */
+const { gists, ...head } = KEPT.schema as { gists: Array<{ gist: string; rules: object[] }> };
+export const SUCCESSOR = {
+  ...head,
+  version: 2,
+  gists: gists.map((g) => (g.gist === 'open' ? { ...g, rules: [...g.rules, { rule: 'value', key: 'carried', from: 'carried', required: true }] } : g)),
+};
+
+/** Opens the new poll: its first line names the old one by its first and last line, and states what carries over. */
+export async function succeed() {
+  const schema = under(CHANGED_TALLY, SUCCESSOR);
+  const seal: Seal = { first: KEPT.lines[0].id, last: KEPT.lines.at(-1)!.id };
+  // the two votes in force that are not blank: the domain says so, and nothing in the seal does
+  const draft: LineDraft = { gist: 'open', writer: 'user::mrossi', payload: { title: 'Which colour?', carried: 2 } };
+  return { schema, seal, opened: await post(emptyState(schema), draft, schema, '2026-12-01T09:00:00.000Z', { from: [seal] }) };
+}
+
 const RUNS: Record<string, { title: string; run(): Promise<void> }> = {
   original: {
     title: 'The kit that wrote the thread',
@@ -132,6 +153,19 @@ const RUNS: Record<string, { title: string; run(): Promise<void> }> = {
     async run() {
       await compare(CHANGED_CAP, early(3));
       say('why', 'no request had come near the limit: agreement covers what was asked, and no more');
+    },
+  },
+  succeed: {
+    title: 'A new thread in the old one\'s place, under the changed rule and version 2 of the schema',
+    async run() {
+      const { schema, opened } = await succeed();
+      const { declaration } = (await verifyThread(KEPT.lines, { schema })).claims;
+      say('old', `its declaration ${declaration === 'agrees' ? 'agrees' : 'differs'}: version 2 does not read it`);
+      const [line] = opened.added;
+      say('new', `${line.gist} by ${line.writer}, version ${line.thread!.version}, carrying over ${line.payload.carried} votes`);
+      const { claims } = await verifyThread(KEPT.lines, { schema: under(COUNTER_KIT), handles: KEPT.handles, checkpoint: line.thread!.from![0] });
+      say('seal', `the old thread ${claims.revision} it, and still reads under its own kit: handles ${claims.projection === 'agrees' ? 'agree' : 'differ'}`);
+      say('why', 'the seal says which thread came before; what survives of it is what the opening states');
     },
   },
 };

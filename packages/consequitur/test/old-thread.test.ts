@@ -2,9 +2,9 @@
 // kit stops giving what it holds, the engine or the kit has changed what an old thread means.
 
 import { describe, expect, it } from 'vitest';
-import { CHANGED_CAP, CHANGED_TALLY, KEPT, early, readApart, rehearseApart, under } from '../examples/old-thread.ts';
+import { CHANGED_CAP, CHANGED_TALLY, KEPT, early, readApart, rehearseApart, succeed, under } from '../examples/old-thread.ts';
 import { COUNTER_KIT } from '../examples/counter-kit.ts';
-import { checkKit, consequitur, fingerprint, verifyThread } from '../src/index.ts';
+import { checkKit, consequitur, fingerprint, post, verifyThread } from '../src/index.ts';
 
 const original = under(COUNTER_KIT);
 const tally = under(CHANGED_TALLY);
@@ -49,6 +49,19 @@ describe('an old thread', () => {
     expect(readApart(early(3).lines, original, cap)).toBeUndefined();
     expect(await rehearseApart(early(3), cap)).toBeUndefined();
     expect((await rehearseApart(early(4), cap))?.at).toBe(4);
+  });
+
+  it('gives way to a new one that names it, and neither is read as the other', async () => {
+    const { schema, seal, opened } = await succeed();
+    expect(opened.refusal).toBeUndefined();
+    expect(opened.added[0].thread).toMatchObject({ schema: 'poll', version: 2, from: [seal] });
+    expect((await verifyThread(KEPT.lines, { schema: original, checkpoint: seal })).claims).toMatchObject({ revision: 'matches', declaration: 'agrees' });
+    expect(() => consequitur(KEPT.lines, KEPT.handles, schema)).toThrow(/version/);
+    expect(() => consequitur(opened.state.lines, opened.state.handles, original)).toThrow(/version/);
+    // what carries over is the value the opening states: the seal brings no vote, and the new count starts from none
+    expect(opened.state.handles).toEqual({ value: { title: 'Which colour?', carried: 2 }, set: {}, counter: {} });
+    const blank = await post(opened.state, { gist: 'vote', writer: 'user::bgalli', payload: {} }, schema, '2026-12-01T09:01:00.000Z');
+    expect(blank.state.handles.counter).toEqual({});
   });
 
   it('is read by a kit that owes the engine nothing', async () => {

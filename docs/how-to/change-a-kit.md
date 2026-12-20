@@ -33,7 +33,19 @@ The example is a poll. Its kit, [counter-kit.ts](../../packages/consequitur/exam
 
 5. **Do both, for a rule and for a law.** A changed rule shows in the reading. A changed law does not: a law judges a post and leaves nothing on the thread, so only the rehearsal can meet it.
 
-6. **Decide what the old threads are read with.** If nothing parts, you know it for these threads and these requests, and for no others: the last run below is a changed law that three requests do not notice and a fourth would. If something parts, go on reading the old threads with the old kit, and give the corrected kind to new ones.
+6. **Decide what the old threads are read with.** If nothing parts, you know it for these threads and these requests, and for no others: the `early` run below is a changed law that three requests do not notice and a fourth would. If something parts, go on reading the old threads with the old kit, and give the corrected kind to new ones.
+
+7. **Give the schema a new version with the new kit**, even if nothing else in the schema changes. The declaration is the one thing on a thread that tells the two apart: a thread of version 1 is then refused by the schema you read with the new kit, where under one version it would be read without a word.
+
+8. **If an old proceeding must go on under the new kit, open a new thread in its place.** Nothing is converted. Pass `from` to `post` with the [seal](../reference/glossary.md) of the old thread, the ids of its first and last lines, and let the opening state what carries over:
+
+   ```ts
+   const seal: Seal = { first: lines[0].id, last: lines.at(-1)!.id }; // the old thread's lines, in order
+   const draft = { gist: 'open', writer, payload: { title: 'Which colour?', carried: 2 } };
+   const opened = await post(emptyState(schema), draft, schema, now, { from: [seal] });
+   ```
+
+   The seal says which thread came before, and where it was when the new one opened. It brings nothing with it: what survives is for your domain to decide, and the new schema needs a binding for whatever the opening states. The old thread stays as it is, and is still read with its own kit. The engine does not close it: if it must take no more lines, refuse them in your host.
 
 ## What the example prints
 
@@ -66,6 +78,12 @@ early: The same changed law, on the thread as it stood after three requests
   read      the same at each of the 6 lines
   rehearse  the same answer to each of the 3 requests
   why       no request had come near the limit: agreement covers what was asked, and no more
+
+succeed: A new thread in the old one's place, under the changed rule and version 2 of the schema
+  old       its declaration differs: version 2 does not read it
+  new       open by user::mrossi, version 2, carrying over 2 votes
+  seal      the old thread matches it, and still reads under its own kit: handles agree
+  why       the seal says which thread came before; what survives of it is what the opening states
 ```
 
 The handles you keep are the cheapest alarm: in the `tally` run, `verifyThread` says that they differ from what the lines give. It cannot say whether the kit changed or the handles [fell behind](be-the-authority.md#when-the-handles-fall-behind-the-lines), and it says nothing of a changed law.

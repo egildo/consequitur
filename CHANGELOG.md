@@ -7,7 +7,8 @@ All notable changes to consequitur are written here, in the form of [Keep a Chan
 ### Added
 
 - `fingerprint(schema)`: a [name for the conf of a schema](docs/reference/schema.md#fingerprint), `schema-v1:` and a SHA-256, the same from KDL and from JSON. It shows a binding changed under the same name and version. It does not cover the kit. The values of the four cases are frozen in `cases/fingerprints.json` (#8).
-- A guide, [How to change a kit that old threads were written under](docs/how-to/change-a-kit.md), with a runnable example: a poll read and posted again under its own kit, a changed rule and a changed law, and the first place each one parts. The counter, tally and cap kinds the tests used are now an example kit, written with nothing but the public exports (#8).
+- A guide, [How to change a kit that old threads were written under](docs/how-to/change-a-kit.md), with a runnable example: a poll read and posted again under its own kit, a changed rule and a changed law, the first place each one parts, and a new thread that takes the old one's place. The counter, tally and cap kinds the tests used are now an example kit, written with nothing but the public exports (#8).
+- The authority's guide says [what to keep so that an old thread can be read](docs/how-to/be-the-authority.md#what-to-keep-so-that-an-old-thread-can-be-read), the payload contracts among it, and what cannot be known from the lines alone. [How it works](docs/explanation/how-it-works.md#where-a-new-feature-belongs) says where a new feature belongs (#8).
 
 ### Changed
 

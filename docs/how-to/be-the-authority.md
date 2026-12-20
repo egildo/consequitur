@@ -128,6 +128,35 @@ function rebuilt(lines: EventLine[]): Handles {
 
 Without the policy, `rebuilt` gives the values the thread expects in place of yours, and nothing says so.
 
+## What to keep so that an old thread can be read
+
+The lines say what was written, and the declaration names the schema. No line says which code read it. Keep these together, and bind them to the revision they are about by its first and last line ids:
+
+| Keep | It identifies |
+| --- | --- |
+| The first and last line ids: the checkpoint of step 7 | The history |
+| The schema as JSON, and its [`fingerprint`](../reference/schema.md#fingerprint) | The conf |
+| A name of yours for the code that read it, a release tag for example, and that code | The interpretation: the version of `consequitur`, the [kit](../reference/schema.md#the-kit) with its kinds in their order, the [contracts](../reference/schema.md#payload-contracts) attached to the schema, and everything these import |
+
+The contracts count. They are in neither the schema's JSON nor the kit, and a stricter one refuses today what was admitted then.
+
+That is enough to **read** a thread. To **make a decision again**, and see why a request was refused, keep for each request the draft, the handles, the instant, the policy, and the confirmation or the review it came with; for the first one, the nonce and any `from`. Keep your answer too: a refusal leaves no line.
+
+**Keep outside facts on the thread, not in the code.** A rule that counts working days from a calendar of its own gives another date once the calendar is corrected. Two things can be stated instead, and they are not the same:
+
+| The line states | A later reader can |
+| --- | --- |
+| The days that did not count | Do the sum again, and check it |
+| The date that came of it | Read what you asserted, and not check it |
+
+When the code changes, there are three things to do with an old thread, all in [How to change a kit that old threads were written under](change-a-kit.md):
+
+- **Read** it with the code that wrote it. This is always right, and is why you keep that code.
+- **Rehearse** its requests under the new code, on a thread apart, to see what would have been different. Send the drafts you were sent, not the lines the engine wrote.
+- **Succeed** it with a new thread that names it, when your domain allows the proceeding to go on under new rules.
+
+If the name of the code was lost, say that the original interpretation is unknown. The same holds for a thread exported as lines alone. A schema name and version that match do not fill the gap.
+
 ## What you may claim
 
 Claim only what you can show. The first three are needed for the thread to be one coherent history; the others are promises you may make or not.
@@ -138,6 +167,7 @@ Claim only what you can show. The first three are needed for the thread to be on
 | A case has one opening | Yes | The same checks |
 | The handles agree with the lines | Yes | `projection: 'agrees'` before each post, or both written in one transaction |
 | These are the lines of the revision expected | No | `verifyThread` with a checkpoint kept apart |
+| This is how the thread was read at the time | No | The name of the code that read it, kept with the checkpoint, and [that code](#what-to-keep-so-that-an-old-thread-can-be-read) |
 | A request sent again gets its first answer | No | The `retry` checks, and how long you keep the answers |
 | The work a line stands for was done | No | What the world answers, [asked by name](#answer-the-lines-the-thread-expects-of-you) |
 
