@@ -4,6 +4,10 @@ All notable changes to consequitur are written here, in the form of [Keep a Chan
 
 ## [Unreleased]
 
+### Added
+
+- A guide, [How to change a kit that old threads were written under](docs/how-to/change-a-kit.md), with a runnable example: a poll read and posted again under its own kit, a changed rule and a changed law, and the first place each one parts. The counter, tally and cap kinds the tests used are now an example kit, written with nothing but the public exports (#8).
+
 ### Changed
 
 - `readSchema` refuses an [ambiguous kit](docs/reference/schema.md#the-kit): two handle, rule or law kinds of one name, of which only the first was asked; a rule kind named `revoke` or `goal`; a handle kind that answers with the role `warning`. To replace a base kind, leave it out of its list instead of adding yours beside it: `rules: [...BASE_KIT.rules.filter((r) => r.rule !== 'value'), myValueRule]` (#8).

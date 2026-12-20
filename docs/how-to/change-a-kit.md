@@ -1,0 +1,76 @@
+# How to change a kit that old threads were written under
+
+This guide gets you an answer to one question before you change a [kit](../reference/glossary.md): which old [threads](../reference/glossary.md) would mean something else, and where. It reads the stored lines under the old kit and the new, posts the old requests again, and names the first place they part.
+
+A kit is code. The thread declares the name and the version of its schema, and the schema names its kinds; neither says which implementation ran. Correct a rule under the same name and the chain still verifies, the schema is the same to the byte, and a proceeding closed five years ago may have a different outcome.
+
+## Before you begin
+
+You need a clone of the repository and Node 22.18 or later, which runs TypeScript as it is. You have already read [How to add a kind to a kit](add-a-kind.md) and [How to be the authority of a thread](be-the-authority.md).
+
+```sh
+node packages/consequitur/examples/old-thread.ts            # every run
+node packages/consequitur/examples/old-thread.ts tally      # one run, by name
+```
+
+The example is a poll. Its kit, [counter-kit.ts](../../packages/consequitur/examples/counter-kit.ts), has a `counter` handle, a `tally` rule that adds one for each vote in force, and a `cap` law that stops the counter at a limit. The poll itself is a file that is never written again, [old-thread.json](../../packages/consequitur/examples/old-thread.json). [old-thread.ts](../../packages/consequitur/examples/old-thread.ts) compares.
+
+## Steps
+
+1. **Keep the requests with their answers, not only the lines.** For each request: the draft as it was sent, your clock's instant, and what you answered. If you pass a policy, a confirmation or a review to `post`, keep those too. A refused request leaves no line, so a thread alone cannot say that a vote was once refused.
+
+2. **Keep the old kit, and build the new one beside it.** A kit is a value, so both can be loaded at once. Replace the kind in its list:
+
+   ```ts
+   const changed: Kit = { ...COUNTER_KIT, rules: COUNTER_KIT.rules.map((r) => (r.rule === 'tally' ? tallyNoBlanks : r)) };
+   ```
+
+3. **Read the stored lines under both.** Nothing is posted. Compare the two readings whole: the lines in force, the expected handles, the goals and the denunciations. Go one revision at a time, since a later revocation can hide a difference that was there when someone acted on it. `readApart` in the example does this, and returns the first line where the readings part.
+
+4. **Rehearse the requests under the new kit.** Post them again, in order, to an empty thread that is not the stored one, each at its own instant and with the [nonce](../reference/thread.md#the-declaration) of the thread's first line. With the same inputs, the same answer has the same ids. `rehearseApart` in the example stops at the first answer that is not the one you kept: from there the two threads are different threads.
+
+   Send only what was sent to you. The records and the goals' lines are the engine's, and it writes them again.
+
+5. **Do both, for a rule and for a law.** A changed rule shows in the reading. A changed law does not: a law judges a post and leaves nothing on the thread, so only the rehearsal can meet it.
+
+6. **Decide what the old threads are read with.** If nothing parts, you know it for these threads and these requests, and for no others: the last run below is a changed law that three requests do not notice and a fourth would. If something parts, go on reading the old threads with the old kit, and give the corrected kind to new ones.
+
+## What the example prints
+
+<!-- old-thread-example-output -->
+```text
+original: The kit that wrote the thread
+  verify    chain consistent, declaration agrees, handles agree
+  read      the same at each of the 12 lines
+  rehearse  the same answer to each of the 7 requests
+  why       this is what keeping the kit gives: the same reading, and the same answers down to the ids
+
+tally: A changed rule: tally no longer counts a blank vote
+  verify    chain consistent, declaration agrees, handles differ
+  read      differs from line 5, vote by user::bgalli: 2 votes then, 1 now
+  rehearse  differs from request 3, vote by user::bgalli
+            then: vote, counted
+            now:  vote
+  why       the schema is the same to the byte, and the chain still verifies: neither says that the rule changed
+
+cap: A changed law: cap refuses the vote that reaches the limit, not the one that passes it
+  verify    chain consistent, declaration agrees, handles agree
+  read      the same at each of the 12 lines
+  rehearse  differs from request 4, vote by user::lbianchi
+            then: vote, counted
+            now:  refused, law
+  why       a law judges a post and leaves nothing to read, so only the rehearsal can meet it
+
+early: The same changed law, on the thread as it stood after three requests
+  verify    chain consistent, declaration agrees, handles agree
+  read      the same at each of the 6 lines
+  rehearse  the same answer to each of the 3 requests
+  why       no request had come near the limit: agreement covers what was asked, and no more
+```
+
+The handles you keep are the cheapest alarm: in the `tally` run, `verifyThread` says that they differ from what the lines give. It cannot say whether the kit changed or the handles [fell behind](be-the-authority.md#when-the-handles-fall-behind-the-lines), and it says nothing of a changed law.
+
+## See also
+
+- [The schema and the kit](../reference/schema.md#what-a-kind-owes-the-engine): what a kind owes the engine. A kind that reads the clock or a calendar outside the thread changes its answer with no change of code.
+- [The thread](../reference/thread.md#verifythread): `verifyThread`, its claims and its findings.

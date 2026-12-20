@@ -8,12 +8,10 @@ import { describe, expect, it } from 'vitest';
 import {
   BASE_KIT,
   answer,
-  compare,
   diff,
   dryRun,
   emptyState,
   inForce,
-  keysAre,
   kinOf,
   lockedBy,
   offers,
@@ -27,14 +25,12 @@ import {
   type Condition,
   type EventLine,
   type HandleDenunciation,
-  type HandleKind,
   type Handles,
   type Json,
   type Kit,
   type LawBinding,
   type LawKind,
   type LineDraft,
-  type LineId,
   type Offer,
   type Policy,
   type RuleKind,
@@ -42,6 +38,7 @@ import {
   type ThreadState,
   type Writer,
 } from '../src/index.ts';
+import { COUNTER_KIT, tallyRule } from '../examples/counter-kit.ts';
 import { PLAIN, SIBAR, SIBAR_JSON, SYSTEM_WRITER, hold, membersOf, sibar, valuesOf } from './helpers.ts';
 
 const NOW = '2026-10-03T10:00:00.000Z';
@@ -62,73 +59,7 @@ async function posted(schema: Schema, drafts: LineDraft[], from: ThreadState = e
   return state;
 }
 
-// --- a toy: a handle kind, a rule kind and a law kind that are not the library's ---------------------------
-
-/** What the toy's rule states: how many lines in force tally a counter, and the last of them. */
-type CounterAcc = Map<string, { n: number; line: LineId }>;
-
-const recordOf = (handle: Json | undefined): { [key: string]: Json } => (typeof handle === 'object' && handle !== null && !Array.isArray(handle) ? handle : {});
-
-/** The `counter` handle: a number under each name. A name nobody tallies is expected to be 0. */
-const counterHandle: HandleKind = {
-  kind: 'counter',
-  roles: ['count'],
-  empty: () => ({}),
-  start: (): CounterAcc => new Map(),
-  expected: (acc) => Object.fromEntries([...(acc as CounterAcc)].sort(([a], [b]) => compare(a, b)).map(([name, tally]) => [name, tally.n])),
-  compare(acc, found) {
-    const tallies = acc as CounterAcc;
-    const held = recordOf(found);
-    const out: HandleDenunciation[] = [];
-    for (const key of [...new Set([...tallies.keys(), ...Object.keys(held)])].sort(compare)) {
-      const expected = tallies.get(key)?.n ?? 0;
-      const found = typeof held[key] === 'number' ? held[key] : 0;
-      if (expected !== found) out.push({ sort: 'handle', kind: 'counter', key, expected, found });
-    }
-    return out;
-  },
-  answer: (d, found) => ({ handle: { ...recordOf(found), [d.key]: d.expected as number }, role: 'count', payload: { key: d.key, count: d.expected as number } }),
-  diff(before, after) {
-    const was = recordOf(before);
-    const is = recordOf(after);
-    return [...new Set([...Object.keys(was), ...Object.keys(is)])]
-      .sort(compare)
-      .filter((key) => was[key] !== is[key])
-      .map((key) => ({ kind: 'counter', key, before: was[key], after: is[key] }));
-  },
-};
-
-/** The `tally` rule: each line in force adds one to a named counter. */
-const tallyRule: RuleKind = {
-  rule: 'tally',
-  handles: ['counter'],
-  read: (binding) => (keysAre(binding, ['counter']) && typeof binding.counter === 'string' ? { rule: 'tally', counter: binding.counter } : 'a tally binding names a counter.'),
-  admit: () => undefined,
-  expect(binding, line, acc) {
-    const tallies = acc('counter') as CounterAcc;
-    const name = binding.counter as string;
-    tallies.set(name, { n: (tallies.get(name)?.n ?? 0) + 1, line: line.id });
-  },
-};
-
-/** The `cap` law: a counter may not pass a limit. */
-const capLaw: LawKind = {
-  law: 'cap',
-  read: (binding) =>
-    keysAre(binding, ['counter', 'limit', 'strength']) && typeof binding.counter === 'string' && typeof binding.limit === 'number'
-      ? { law: 'cap', counter: binding.counter, limit: binding.limit, strength: binding.strength === 'confirm' ? 'confirm' : 'refuse' }
-      : 'a cap law names a counter and a limit.',
-  judge: (binding, _before, after) => {
-    const count = recordOf(after.handles.counter)[binding.counter as string];
-    return typeof count === 'number' && count > (binding.limit as number) ? [{ detail: `The counter "${binding.counter}" would pass ${binding.limit}.` }] : [];
-  },
-};
-
-const TOY_KIT: Kit = {
-  handles: [...BASE_KIT.handles, counterHandle],
-  rules: [...BASE_KIT.rules, tallyRule],
-  laws: [...BASE_KIT.laws, capLaw],
-};
+// --- a toy schema on the example's kit: a handle kind, a rule kind and a law kind that are not the library's ---
 
 const TOY = {
   opening: 'open',
@@ -149,7 +80,7 @@ const TOY = {
 };
 
 const toy = (): Schema => {
-  const { schema, problems } = readSchema(TOY, TOY_KIT);
+  const { schema, problems } = readSchema(TOY, COUNTER_KIT);
   expect(problems).toEqual([]);
   return schema;
 };
@@ -160,7 +91,7 @@ describe('a kit with kinds of its own', () => {
 
   it('reads a schema that uses them, and refuses it where the kit lacks them', () => {
     const schema = toy();
-    expect(schema.kit).toBe(TOY_KIT);
+    expect(schema.kit).toBe(COUNTER_KIT);
     expect(schema.laws).toEqual(TOY.laws);
 
     // the head names a record role the base kit has no handle kind for: nothing can be read
@@ -233,8 +164,8 @@ describe('a kit with kinds of its own', () => {
     const schema = toy();
     const before = await posted(schema, [open, vote]);
     const after = await posted(schema, [vote], before);
-    expect(diff(before.handles, after.handles, TOY_KIT)).toEqual([{ kind: 'counter', key: 'votes', before: 1, after: 2 }]);
-    expect(diff(emptyState(schema).handles, after.handles, TOY_KIT)).toEqual([
+    expect(diff(before.handles, after.handles, COUNTER_KIT)).toEqual([{ kind: 'counter', key: 'votes', before: 1, after: 2 }]);
+    expect(diff(emptyState(schema).handles, after.handles, COUNTER_KIT)).toEqual([
       { kind: 'value', key: 'title', after: 'Which colour?' },
       { kind: 'counter', key: 'votes', before: undefined, after: 2 },
     ]);

@@ -92,7 +92,7 @@ You need `consequitur` and a schema that reads without a problem: see [How to wr
 ## Variations
 
 - **A rule that refuses a payload.** Return a sentence from `admit(binding, payload, written, schema)`. It becomes an `invalid-payload` refusal with the gist added. `payload` has each reference that resolves replaced; a reference that does not resolve counts as present.
-- **A handle kind.** Add it to `handles` of the kit. It owns one sort of handle, so it gives `empty`, `start`, `expected`, `compare`, `answer` and `diff`, and names its `roles`. The schema must then name a record gist for each role in `records`, or `readSchema` refuses it. The order of `handles` is the order of the [denunciations](../reference/reading.md#denunciations). A rule that states into it lists its name in `handles`, and reaches its accumulator with `acc('<kind>')`. The test `counterHandle` in [`kinds.test.ts`](../../packages/consequitur/test/kinds.test.ts) is a small model, with a rule and a law that go with it.
+- **A handle kind.** Add it to `handles` of the kit. It owns one sort of handle, so it gives `empty`, `start`, `expected`, `compare`, `answer` and `diff`, and names its `roles`. The schema must then name a record gist for each role in `records`, or `readSchema` refuses it. The order of `handles` is the order of the [denunciations](../reference/reading.md#denunciations). A rule that states into it lists its name in `handles`, and reaches its accumulator with `acc('<kind>')`. `counterHandle` in [`counter-kit.ts`](../../packages/consequitur/examples/counter-kit.ts) is a small model, with a rule and a law that go with it.
 - **A law kind.** Add it to `laws`. It gives `read` and `judge`; `judge` returns one entry, with a `detail` in English, for each breach. A schema binds it in `laws` with its `strength`:
 
   ```json
@@ -104,6 +104,7 @@ You need `consequitur` and a schema that reads without a problem: see [How to wr
 
 ## See also
 
+- [How to change a kit that old threads were written under](change-a-kit.md): what to check before you correct a kind that threads already use.
 - [The schema and the kit](../reference/schema.md#the-kit): the interfaces of the three kinds, the base kinds and their accumulators.
 - [Posting](../reference/posting.md#laws-and-verdicts): how a verdict is made from a law's entry.
 - [How it works: mechanics and kinds](../explanation/how-it-works.md#the-boundary-mechanics-and-kinds): why these are kinds and the rest are not.

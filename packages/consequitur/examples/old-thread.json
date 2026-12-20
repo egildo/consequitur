@@ -1,0 +1,121 @@
+{
+  "schema": {
+    "name": "poll",
+    "version": 1,
+    "opening": "open",
+    "authority": "system::polls",
+    "sets": [],
+    "records": {
+      "value": "value_set",
+      "join": "joined",
+      "leave": "left",
+      "count": "counted"
+    },
+    "judged": [
+      "user"
+    ],
+    "gists": [
+      {
+        "gist": "open",
+        "writers": [
+          "user"
+        ],
+        "rules": [
+          {
+            "rule": "value",
+            "key": "title",
+            "from": "title",
+            "required": true
+          }
+        ]
+      },
+      {
+        "gist": "vote",
+        "writers": [
+          "user"
+        ],
+        "rules": [
+          {
+            "rule": "tally",
+            "counter": "votes"
+          }
+        ]
+      },
+      {
+        "gist": "vote_revoke",
+        "writers": [
+          "user"
+        ],
+        "rules": [
+          {
+            "rule": "revoke",
+            "from": "target",
+            "gists": [
+              "vote"
+            ]
+          }
+        ]
+      },
+      {
+        "gist": "value_set",
+        "writers": [
+          "system"
+        ],
+        "rules": []
+      },
+      {
+        "gist": "joined",
+        "writers": [
+          "system"
+        ],
+        "rules": []
+      },
+      {
+        "gist": "left",
+        "writers": [
+          "system"
+        ],
+        "rules": []
+      },
+      {
+        "gist": "counted",
+        "writers": [
+          "system"
+        ],
+        "rules": []
+      }
+    ],
+    "laws": [
+      {
+        "law": "cap",
+        "counter": "votes",
+        "limit": 3,
+        "strength": "refuse"
+      }
+    ]
+  },
+  "requests": [
+    {"now":"2026-10-01T09:00:00.000Z","draft":{"gist":"open","writer":"user::mrossi","payload":{"title":"Which colour?"}},"answer":{"added":["sha256:582f0cb1160dca3817e2a7b103199dafc9544538b0af5d546c57ff54823f588b","sha256:131580bb366f83c3a1f79f3c7ff9d2c060f76785ce4c99244cfb6870f884410a"]}},
+    {"now":"2026-10-01T09:01:00.000Z","draft":{"gist":"vote","writer":"user::mrossi","payload":{"choice":"blue"}},"answer":{"added":["sha256:b5df5b4f2912b794419e4bd93fa29e3b495ed017c80f6c2d8c22f94861e269cc","sha256:f117d94f1f321e0d6cd0450e7ea5f09c800b18664cc370eca24938279c3b8443"]}},
+    {"now":"2026-10-01T09:02:00.000Z","draft":{"gist":"vote","writer":"user::bgalli","payload":{}},"answer":{"added":["sha256:40395e6b56fe5493ffa1e7cf61db786290fd33a4fd9090f3f5486f3715cf7a2c","sha256:418a82eaf6234bb5d595deb6d2007c869c1924679b228fb2ceddb207f78d102b"]}},
+    {"now":"2026-10-01T09:03:00.000Z","draft":{"gist":"vote","writer":"user::lbianchi","payload":{"choice":"green"}},"answer":{"added":["sha256:af09037a10fe666f59524c37cc5c74006278f1020627717cadb765925df00d7a","sha256:d2e9e719148bf802071be0448cadce5418dc5dbcf313e9acd0d05e18c645a914"]}},
+    {"now":"2026-10-01T09:04:00.000Z","draft":{"gist":"vote","writer":"user::cneri","payload":{"choice":"blue"}},"answer":{"refusal":{"code":"law","detail":"The line would break: cap.","verdicts":[{"law":"cap","strength":"refuse","detail":"The counter \"votes\" would pass 3."}]}}},
+    {"now":"2026-10-01T09:05:00.000Z","draft":{"gist":"vote_revoke","writer":"user::lbianchi","payload":{"target":"sha256:af09037a10fe666f59524c37cc5c74006278f1020627717cadb765925df00d7a"}},"answer":{"added":["sha256:6c80656efe4e409615aaf51187057478cf3e09e852920852bdc10ebce7b57513","sha256:fc7676f179e6f8bffa4a0cd7d1ae65631fbeaf9bd88cbb9ccb222a520214ccc5"]}},
+    {"now":"2026-10-01T09:06:00.000Z","draft":{"gist":"vote","writer":"user::cneri","payload":{"choice":"blue"}},"answer":{"added":["sha256:78771aa1fd41ddec124094e3fd70e5a3e46ee9de6925217bc021872d66ba4955","sha256:a870f097b161fd2f8f696d5bb044b62807889fd854b6522134e37c91ad91a4e4"]}}
+  ],
+  "lines": [
+    {"id":"sha256:582f0cb1160dca3817e2a7b103199dafc9544538b0af5d546c57ff54823f588b","previous":null,"gist":"open","writer":"user::mrossi","timestamp":"2026-10-01T09:00:00.000Z","payload":{"title":"Which colour?"},"thread":{"nonce":"5f0c1d7a9b3e4c62a8d1e07f46b92c35","schema":"poll","version":1}},
+    {"id":"sha256:131580bb366f83c3a1f79f3c7ff9d2c060f76785ce4c99244cfb6870f884410a","previous":"sha256:582f0cb1160dca3817e2a7b103199dafc9544538b0af5d546c57ff54823f588b","gist":"value_set","writer":"system::polls","timestamp":"2026-10-01T09:00:00.000Z","payload":{"key":"title","value":"Which colour?"}},
+    {"id":"sha256:b5df5b4f2912b794419e4bd93fa29e3b495ed017c80f6c2d8c22f94861e269cc","previous":"sha256:131580bb366f83c3a1f79f3c7ff9d2c060f76785ce4c99244cfb6870f884410a","gist":"vote","writer":"user::mrossi","timestamp":"2026-10-01T09:01:00.000Z","payload":{"choice":"blue"}},
+    {"id":"sha256:f117d94f1f321e0d6cd0450e7ea5f09c800b18664cc370eca24938279c3b8443","previous":"sha256:b5df5b4f2912b794419e4bd93fa29e3b495ed017c80f6c2d8c22f94861e269cc","gist":"counted","writer":"system::polls","timestamp":"2026-10-01T09:01:00.000Z","payload":{"key":"votes","count":1}},
+    {"id":"sha256:40395e6b56fe5493ffa1e7cf61db786290fd33a4fd9090f3f5486f3715cf7a2c","previous":"sha256:f117d94f1f321e0d6cd0450e7ea5f09c800b18664cc370eca24938279c3b8443","gist":"vote","writer":"user::bgalli","timestamp":"2026-10-01T09:02:00.000Z","payload":{}},
+    {"id":"sha256:418a82eaf6234bb5d595deb6d2007c869c1924679b228fb2ceddb207f78d102b","previous":"sha256:40395e6b56fe5493ffa1e7cf61db786290fd33a4fd9090f3f5486f3715cf7a2c","gist":"counted","writer":"system::polls","timestamp":"2026-10-01T09:02:00.000Z","payload":{"key":"votes","count":2}},
+    {"id":"sha256:af09037a10fe666f59524c37cc5c74006278f1020627717cadb765925df00d7a","previous":"sha256:418a82eaf6234bb5d595deb6d2007c869c1924679b228fb2ceddb207f78d102b","gist":"vote","writer":"user::lbianchi","timestamp":"2026-10-01T09:03:00.000Z","payload":{"choice":"green"}},
+    {"id":"sha256:d2e9e719148bf802071be0448cadce5418dc5dbcf313e9acd0d05e18c645a914","previous":"sha256:af09037a10fe666f59524c37cc5c74006278f1020627717cadb765925df00d7a","gist":"counted","writer":"system::polls","timestamp":"2026-10-01T09:03:00.000Z","payload":{"key":"votes","count":3}},
+    {"id":"sha256:6c80656efe4e409615aaf51187057478cf3e09e852920852bdc10ebce7b57513","previous":"sha256:d2e9e719148bf802071be0448cadce5418dc5dbcf313e9acd0d05e18c645a914","gist":"vote_revoke","writer":"user::lbianchi","timestamp":"2026-10-01T09:05:00.000Z","payload":{"target":"sha256:af09037a10fe666f59524c37cc5c74006278f1020627717cadb765925df00d7a"}},
+    {"id":"sha256:fc7676f179e6f8bffa4a0cd7d1ae65631fbeaf9bd88cbb9ccb222a520214ccc5","previous":"sha256:6c80656efe4e409615aaf51187057478cf3e09e852920852bdc10ebce7b57513","gist":"counted","writer":"system::polls","timestamp":"2026-10-01T09:05:00.000Z","payload":{"key":"votes","count":2}},
+    {"id":"sha256:78771aa1fd41ddec124094e3fd70e5a3e46ee9de6925217bc021872d66ba4955","previous":"sha256:fc7676f179e6f8bffa4a0cd7d1ae65631fbeaf9bd88cbb9ccb222a520214ccc5","gist":"vote","writer":"user::cneri","timestamp":"2026-10-01T09:06:00.000Z","payload":{"choice":"blue"}},
+    {"id":"sha256:a870f097b161fd2f8f696d5bb044b62807889fd854b6522134e37c91ad91a4e4","previous":"sha256:78771aa1fd41ddec124094e3fd70e5a3e46ee9de6925217bc021872d66ba4955","gist":"counted","writer":"system::polls","timestamp":"2026-10-01T09:06:00.000Z","payload":{"key":"votes","count":3}}
+  ],
+  "handles": {"value":{"title":"Which colour?"},"set":{},"counter":{"votes":3}}
+}
