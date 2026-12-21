@@ -1,6 +1,6 @@
 # Consolidation
 
-This page covers the [consolidation](glossary.md) of two threads into one by replay: the preparing function `consolidate`, the [derived schema](glossary.md) and its [schema conflicts](glossary.md) (`deriveSchema`), the [seals](glossary.md) a new thread's [declaration](thread.md#the-declaration) names, and the [drill](glossary.md) that walks the replay one step at a time (`startDrill`, `stepDrill`). Nothing here reads a clock, draws randomness or touches storage; `now` is an argument of every step.
+This page covers the [consolidation](glossary.md) of two threads into one by replay: the preparing function `consolidate`, the [derived schema](glossary.md) and its [schema conflicts](glossary.md) (`deriveSchema`), the [seals](glossary.md) a new thread's [declaration](thread.md#the-declaration) names, and the [drill](glossary.md) that walks the replay one step at a time (`startDrill`, `stepDrill`). The host supplies the time of each step and owns storage. Supply a nonce to reproduce the opening, or the first post draws one.
 
 A consolidation is never a merge. Each [source](glossary.md) is replayed into the new thread, the first's steps and then the second's, through [`post`](posting.md#post) as any line is. The sources are not changed.
 
@@ -72,7 +72,16 @@ function deriveSchema(
 
 The schema of a consolidated thread, from its sources' two: what both share is kept once, what only one has is added. It never throws.
 
-When the two schemas are equal in canonical form, name and version included, `same` is true and the schema is the first. Otherwise the derived schema is new: it takes `options.name`, at version 1, and the first source's kit. The parts are compared by their canonical form, where key order does not count and list order does:
+`same` compares the canonical forms of [`schemaJson`](schema.md#schemajson), including name and version. Kits and attached payload contracts are outside that comparison.
+
+| Conf | Schema used by the drill | Contracts applied on replay |
+|---|---|---|
+| Equal | The first schema itself, including its kit | The first schema's contracts |
+| Different | A new schema named by `options.name`, at version 1, read with the first kit | None attached by derivation |
+
+Swapping sources can therefore change admission even when `same` is true. There is no conflict for a difference in code.
+
+The parts are compared by their canonical form, where key order does not count and list order does:
 
 | Part | Derived | A conflict when |
 |---|---|---|
@@ -137,7 +146,7 @@ interface Drill {
 }
 ```
 
-A drill is a plain value, never changed: `stepDrill` gives the next one. It plays the steps of a consolidation into the new thread, one step a call, and stops where it cannot go on, to wait for a choice.
+`stepDrill` returns the next drill and leaves the previous one intact. The labels are a map and the schemas contain executable kinds. Serializing the drill as JSON loses both. It plays the steps of a consolidation into the new thread, one step a call, and stops where it cannot go on, to wait for a choice.
 
 ### `startDrill`
 
@@ -163,7 +172,7 @@ The drill's next state. Without a stop, it plays the next step, with no choice. 
 | a law only one source has | `keep`, `drop`, or `abort` |
 | a step | `again`, `edit` with a whole replacement step, `skip`, or `abort` |
 
-- **A schema answer** is recorded, and the drill stops at the next unanswered conflict. Once every conflict is answered the schema is derived and the new thread begun. An answer that cannot read is not kept: the drill stops again at the same conflict, with the reader's `problems`. An answer can read when the schema reads with the conflicts still open all answered `first`, or all `second`, so a choice that reads only together with a later one, such as an authority and the writers of its records, is kept until that one is given. Once none is open, the answers are tried as they are, and the last one is refused when they do not read together.
+- **A schema answer** is recorded, and the drill stops at the next unanswered conflict. Once every conflict is answered the schema is derived and the new thread begun. An answer that cannot read is not kept: the drill stops again at the same conflict, with the reader's `problems`. An answer can read when the schema reads with the conflicts still open all answered `first`, or all `second`, so a choice that reads only together with a later one, such as an authority and the writers of its records, is kept until that one is given. These probes keep one-sided laws. An answer that requires a mix of later first and second choices, or dropping a later law, can be rejected early. Once none is open, the answers are tried together and the last one is refused when they do not read together.
 - **`again`** plays the step again against the thread as it stands. A host answers the cause by posting a line to `drill.state` itself, and handing the drill back as `{ ...drill, state }`.
 - **`edit`** replaces the step and plays it; the new step keeps the old label when it has none. Its index joins `edited`.
 - **`skip`** leaves the step out and moves on; its index joins `skipped`. A later step that points at it stops at a placeholder that finds no line.

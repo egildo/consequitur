@@ -183,17 +183,17 @@ else state = result.state;
 One post can add several lines, in this order, which `added` holds:
 
 1. **The draft's line**, stamped as it was handed.
-2. **What each round of settling writes**, round after round, until nothing is left to answer. In a round:
+2. **What each round of settling writes**, round after round, until nothing is left to answer or the bound is reached. In a round:
    1. the lines goals owe, in the order of the [denunciations](reading.md#denunciations), goal by goal, by name, each goal's outcome before its warnings. A round writes the outcome of one goal at most;
    2. then the [records](glossary.md), one for each difference between what the thread expects and the handles: the value handle's keys in sorted order, then the set handle's sets in sorted order, each with its members in sorted order.
 
-A goal's outcome is written in the round that finds its `when` met, before that round's records. What the outcome changes is recorded in the next round. In the tutorial's last vote, `added` is the vote, the goal's `close_vote`, the record for `voters` (round 1), and the record for `status` (round 2). `rounds` holds the denunciations each round answered, in this order.
+When several goals are met, only the earliest eligible one in thread order writes its outcome, before that round's records. The others are evaluated again in the next round. What the outcome changes is recorded in the next round. In the tutorial's last vote, `added` is the vote, the goal's `close_vote`, the record for `voters` (round 1), and the record for `status` (round 2). `rounds` holds the denunciations each round answered, in this order.
 
 ### The reviewed post
 
-`confirmed: true` says the writer agreed, not to what. A review says to what: the dry run gives it, the host keeps it, the writer is shown it, and the post hands it back as `reviewed`. The post makes the dry run again, at its own `now`, and goes on only when the review it gives is the one handed back, in canonical form. So the writer agreed to the consequences that are recorded, or nothing is recorded.
+`confirmed: true` carries no evidence of what the writer saw. To bind consent to the consequences, the host shows the writer the review from a dry run, keeps it and supplies it to `post` as `reviewed`. The post runs the draft again at its own `now` and proceeds only when the canonical reviews agree.
 
-A review holds what the writer is shown and nothing that changes with the stamping:
+Besides its version, a review contains six fields.
 
 - `head`: the thread's last line when the dry run was made, or null. Any line written since makes the review stale, even one that changes nothing else.
 - `schema`: its name and version.
@@ -202,7 +202,9 @@ A review holds what the writer is shown and nothing that changes with the stampi
 - `verdicts`: the laws broken, without their `detail`.
 - `owed`: the line denunciations once the batch is written that were not there before it: lines a kin is now expected to write, or a goal's beyond the bound.
 
-The id of a line the batch writes is `{ "$batch": n }`, its place in the batch, and a writer `goal::` and such an id is `{ "$goal": n }`. Stamping times and the nonce are left out; ids of lines already in the thread, and every time a payload states, stay. Two dry runs of one decision give one review, whenever they stamp; a deadline that passed in between changes the decision, or refuses the line. A policy changed in between makes the review stale when it changes what the batch writes, and not otherwise: the review holds the decision, not the policy that made it.
+The id of a line the batch writes is `{ "$batch": n }`, its place in the batch, and a writer `goal::` and such an id is `{ "$goal": n }`. Stamping times and the nonce are left out; ids of lines already in the thread, and every time a payload states, stay. A rule that [copies the timestamp into a handle](../how-to/add-a-kind.md) makes that time part of the decision. A later stamp can then change the review. A deadline crossing can also cause a refusal.
+
+The review compares consequences. It omits the fingerprint, kit, contracts, policy and the full before and after readings. A change to one of these inputs makes the review stale only if it changes a compared field and the post would otherwise proceed. For example, an expected line from a kin is identified by gist and kin. A different job for the same kin and gist does not by itself create a new entry in `owed`.
 
 The order holds: a refusal the dry run finds now, by `admit`, the opening rule or a `refuse` verdict, comes before `stale-review`. `confirmed` is not read when `reviewed` is given; a host that binds confirmations its own way keeps using it.
 
@@ -211,10 +213,8 @@ The engine keeps no review: it has no storage, keys or clock. The host does the 
 1. Authenticate the writer, and load the thread. On an empty thread, reserve the nonce the opening line will declare, and hand it to the dry run and the post.
 2. Keep the review server-side, with the writer, the thread and the policy and kit revisions it was made under, and give the client an opaque reference to it, not the review to send back.
 3. On submit, find the review by its reference for that writer and thread, and post with it at the authority's `now`. A `stale-review` carries the review to show instead.
-4. Write the batch, and the handles, at once, and only on the head the post read: a write that landed since is a conflict, and the review must be made again.
-5. Use a reference once. A resubmit after a lost response finds it gone, and nothing is written twice.
-
-`test/review.test.ts` keeps such a host in memory and puts another client's write in each gap.
+4. Publish the entire batch and handles atomically on the head the post read. Check the revision of any governing inputs that can change independently in the same write.
+5. Consume the reference on success. To answer a retry after a lost reply, [keep the request and its answer](../how-to/commit-a-reviewed-decision.md) with the commit. A missing reference alone leaves the outcome unknown.
 
 ## `settle`
 

@@ -10,7 +10,7 @@ You need `consequitur` and a schema that reads without a problem: see [How to wr
 
 ## Steps
 
-1. **Write the kind.** A rule kind is a plain object of four members. `read` and `admit` return a sentence when something is wrong, `expect` states what a line expects.
+1. **Write the kind.** A rule kind names itself and its handle kinds, and supplies three functions. `read` and `admit` return a sentence when something is wrong, `expect` states what a line expects.
 
    ```ts
    import { keysAre, type RuleKind, type ValueAcc } from 'consequitur';
@@ -34,6 +34,8 @@ You need `consequitur` and a schema that reads without a problem: see [How to wr
    };
    ```
 
+   Use `read` to validate. Returning a binding with a default filled in does not change the stored binding. Apply defaults consistently when using it, or require the key.
+
    The rule states and never compares: the handle kind compares what the thread expects with the handle. The lines reach `expect` in reading order, so the latest line of the gist wins. The members are on the [schema](../reference/schema.md#rule-kinds) page.
 
 2. **Put it in a kit.** A kit is three lists. Add to the base kit's list and leave the rest:
@@ -46,7 +48,7 @@ You need `consequitur` and a schema that reads without a problem: see [How to wr
 
    Give the kind a name no other rule of the kit has: `readSchema` refuses a kit with [two kinds of one name](../reference/schema.md#the-kit). To replace a base kind, leave it out of the list.
 
-3. **Bind it in a schema.** Add the binding to a gist of the JSON schema:
+3. **Bind it in a schema.** Replace the `rules` of `approve` with this binding. Keep its reviewer guard if present. The example shows the gist before the guard is added.
 
    ```json
    { "gist": "approve", "writers": ["user"], "rules": [{ "rule": "stamped", "key": "approvedAt" }] }
@@ -80,7 +82,7 @@ You need `consequitur` and a schema that reads without a problem: see [How to wr
    import { checkKit, type Step } from 'consequitur';
 
    const steps: Step[] = [
-     { writer: 'user::mrossi', gist: 'create', payload: { name: 'Review' } },
+     { writer: 'user::mrossi', gist: 'create', payload: { name: 'Review', assignTo: ['bgalli'] } },
      { writer: 'user::bgalli', gist: 'approve', payload: {} },
    ];
    console.log(await checkKit(schema, steps, '2026-10-19T09:00:00.000Z'));
@@ -88,6 +90,8 @@ You need `consequitur` and a schema that reads without a problem: see [How to wr
    ```
 
    `stampedRule` keeps a string, so it has nothing to copy. A rule that keeps an object or a list from a payload copies it first, with `structuredClone`.
+
+7. **Try the review at a later instant.** This rule makes the stamping time visible as `approvedAt` and in a record payload. Preview an approval, then [post with that review](../reference/posting.md#the-reviewed-post) one second later. The result is `stale-review` even if no other line was added. Repeating the preview while the clock advances will keep changing the decision. For an audit timestamp use the line's own timestamp. For a date the writer must approve, put the agreed date in the draft and validate it separately from the posting time.
 
 ## Variations
 

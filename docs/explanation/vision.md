@@ -20,15 +20,15 @@ writing a line that says so. A difference that is someone else's to answer, a li
 judge what a line would cause before it is accepted; a **dry run** answers «what if this line
 were sent?» without sending it.
 
-A new workflow is then a new schema, not new code: the team that owns an external system only
-has to post a line.
+A new workflow that uses the same kinds of consequence needs only a schema. A new kind
+can be supplied in a kit. The team that owns an external system reports what happened by posting a line.
 
 ## Who it serves
 
 - **The developer** of an application whose records are conversations. They get a pure engine:
   lines in, a reading out, the lines to write next; storage, transport and screens stay theirs.
-- **The schema author**, who knows the domain and writes gists, rules, goals and laws as JSON,
-  watching a thread re-read itself in the playground as they type.
+- **The schema author**, who knows the domain and writes schemas as JSON or KDL,
+  exercises them with scenarios and inspects the results.
 - **The person using the application**, who sees, before sending a line, what it will cause.
 
 ## What it deliberately is not

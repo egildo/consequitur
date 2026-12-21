@@ -1,6 +1,36 @@
 # How it works
 
-This page gives the shape of the code, its packages, its modules and its boundaries, with the reasons. What each export does is in the [reference](../reference/README.md), and why it is built so in the [principles](principles.md).
+A thread orders the evidence. A schema and its kit say how to read it. An authority decides which proposed additions become part of the record. These are separate operations, even when one application performs all three.
+
+## One approval through the system
+
+A second reviewer approves the current draft. The goal fires, changes the expected status and causes the authority to record the change. The three lines have three ids, but the decision has one point at which it becomes visible.
+
+```text
+KDL ── fromKdl ──► JSON ── readSchema with a kit ──► schema
+                                                       │
+stored lines + handles ───────────────────────────► reading ──► offers and screen
+                                                       │
+writer + draft + time + policy ───────────────────► dryRun ──► review
+                                                       │
+authority loads current inputs and posts with the review
+                         │
+              refusal or proposed batch
+                         │
+authority publishes the whole batch and its result together
+                         │
+             approve → ready → value_set
+```
+
+The [quickstart](../../README.md#quickstart) shows the three lines. The [reviewed decision](../how-to/commit-a-reviewed-decision.md) shows what happens when another writer goes first or the reply never arrives. Three questions about the same approval need different evidence.
+
+| Question | What answers it | What can still differ |
+|---|---|---|
+| Did the writer see these consequences? | A [review](../reference/posting.md#the-reviewed-post) kept for this writer and draft, compared at submission | The clock can cross a deadline. An unchanged head alone cannot authorize the post. |
+| Did the authority commit them? | The complete batch made visible on its original basis, with the answer kept under the request identity | A prefix can be a valid chain. A new request for the same draft can be a separate decision. |
+| Can another reader reproduce them? | A [checkpoint](../reference/thread.md#verifythread), the conf and its [fingerprint](../reference/schema.md#fingerprint), the retained code and the inputs to the post | A changed law can give the same reading of every stored line and refuse the very next draft. |
+
+A **reading** starts with lines already written. A **rehearsal** starts with submissions, including refused ones, and generates the consequences again. A **consolidation** makes a different thread with its own opening and choices. The host must retain the original batch boundaries if a reader will need them. See [changing a kit](../how-to/change-a-kit.md) and [consolidation](../reference/consolidation.md).
 
 ## The packages
 
@@ -19,8 +49,9 @@ gives the trace; consequitur registers its two words on it and resolves the refe
 fails on one that leaves, but that one. A condition language shared with kdlet is worth more than a copy
 kept dependency-free ([chosen dependencies](decisions/chosen-dependencies.md)).
 
-Tests read the cases from `cases/`, never a fixture of their own, except a toy that isolates one rule, so the
-tests and the playground cannot drift apart.
+Tests and the playground share the cases they play. Compatibility tests also need evidence that stays
+fixed while the program changes. The [old histories](../../packages/consequitur/test/baseline/) and the
+[closed poll](../../packages/consequitur/examples/old-thread.json) serve that purpose.
 
 ## Publishing
 
@@ -57,16 +88,18 @@ show it and take it up again. The new thread's first line names its sources, so 
 ## The modules of `consequitur`
 
 ```
-types.ts       every type, kits' interfaces included
+types.ts       shared types, including the interfaces for kits
 util.ts        small guards, `compare` (never localeCompare), `keysAre`, `kinOf`, `idOf`
 line.ts        the envelope, the hash and the chain: canonical, stamp, verify, inOrder, inForce, lockedBy
 check.ts       a check and a payload's references: the one place a reference is replaced
 condition.ts   consequitur's form of a condition, read through kdlet-guards
-schema.ts      readSchema, schemaJson, fingerprint, readGists, readLaws, readPolicy
+schema.ts      readSchema, schemaJson, fingerprint, readGists, readLaws, readPolicy, withContracts
 reading.ts     the reading: the two passes over the lines in force, the goals, the holes
-settle.ts      admission, reconciliation, the dry run and the post, the diff
+settle.ts      admission, reconciliation, the dry run, review, post and diff
+verify.ts      verifyThread: consistency, checkpoint, declaration and projection
 offers.ts      offers
 scenario.ts    the one resolver of scenarios, and saving one from a thread or replaying one
+conformance.ts checkKit: plays a scenario twice and checks the kinds against their obligations
 derive.ts      the schema of a consolidation, from its sources' two, with its conflicts
 consolidate.ts two sources made the steps, the seals and the derived schema of one new thread
 drill.ts       the replay walked one step at a time
@@ -80,12 +113,11 @@ The reference has a page for each area: [the thread](../reference/thread.md), [t
 [conditions](../reference/conditions.md), [the reading](../reference/reading.md), [posting](../reference/posting.md),
 [offers](../reference/offers.md), [scenarios](../reference/scenarios.md) and [consolidation](../reference/consolidation.md).
 
-Each file imports only from those above it in this list, apart from `kit.ts`, which gathers the
-kinds and is imported by nothing but `index.ts` and the consumer. The reading is synchronous and pure;
-only what must be hashed (`stamp`, so `settle`, `dryRun`, `post`) is asynchronous. `stamp` is also the one
-place that draws randomness, for the nonce of a thread's first line when none is handed to it. Every entry
-that reads a thread against a schema comes through `inOrder` with the schema, so a thread that is not one
-chain, or is declared for another schema, is refused in one place, with one sentence.
+Reading is synchronous. Stamping and verification wait for the platform to compute hashes, as does
+`fingerprint`. Posting, scenario playback and the checks that exercise them are asynchronous too.
+`stamp` draws a nonce for an opening when the caller supplies none. The chain walk and declaration
+check live in `line.ts`. Ordering lines does not verify their hashes. Use
+[`verifyThread`](../reference/thread.md#verifythread) to check stored evidence.
 
 ## The modules of `consequitur-render`
 
@@ -99,8 +131,8 @@ band.ts        band: the pointer line over a layer
 
 Its one dependency is `consequitur`. It owns no markup and no style: the application builds every node and
 paints the band's classes. The screen is a deduction from the thread, its reading and the draft; nothing is
-read back from the DOM. Only `facts.ts` and `changes.ts` are pure; the other three touch the DOM, and their
-tests run under jsdom.
+read back from the DOM. The facts and changes are pure. The previewer uses timers and callbacks.
+Only the keyed nodes and the band need a DOM.
 
 ## The modules of `consequitur-kdl`
 
@@ -161,9 +193,10 @@ admission and the laws ask it.
 
 The engine never names a gist except through the schema, and never names a domain word: the
 opening gist, the authority, the record gists, the sets, the judged kins and the named guards are in
-the schema's head. The one place it knows two kinds by name is a condition's references (`$set` reads the `set`
-handle, `$value` the `value` handle); that is the cost of conditions that every schema can use without
-a kind of its own.
+the schema's head. Two handle names have a meaning beyond the kit.
+Conditions read `value` and `set`, payload resolution uses `value`, and a policy can test held values.
+A rule that writes to a new handle can give that handle its own representation. To make a result
+available to a guard, a rule can instead state it under a key of `value`.
 
 ### Where a new feature belongs
 
@@ -198,20 +231,23 @@ answers it, and the thread stays settled.
 
 1. **Admit** the draft: who may write the gist, whether its `when` holds for this writer, payload and
    instant, whether the payload fits each rule kind's reading of it, and the mechanics of revoke and goal.
-   The payload is judged as it will be stored.
+   The payload is judged as it will be stored. An attached
+   [contract](../reference/schema.md#payload-contracts) checks the written payload, including a goal's
+   proposed outcome when the goal is set.
 2. **Append** it, stamped at the instant the host gives; on an empty thread, with the declaration. Refuse it
    if the opening rule would break, since no reconciliation could answer that.
 3. **Settle**: read; the handle kinds compare what the thread expects with the handles; the authority
    answers what its policy does not leave and no kin answers; each handle kind answers its own, and each record is written as
    the authority; repeat, one goal's outcome a round in thread order, within the bound the goals give
    ([goals fire in thread order](decisions/goals-fire-in-thread-order.md)).
-4. **Judge** what the line left behind, if its writer's kin is judged: each law of the schema. A fact from
-   outside has already happened, so it is never judged.
-5. **Decide**: a `refuse` verdict refuses; a `confirm` verdict needs the writer's confirmation.
+4. **Judge** the proposed transition against each law if the schema lists the writer's kin in `judged`.
+   It can leave out a kin that reports facts that already happened.
+5. **Decide.** A refusal or a `refuse` verdict wins. With a review, compare the consequences and
+   refuse a changed decision as `stale-review`. Without one, a `confirm` verdict needs explicit confirmation.
 
 `diff` then tells a host, kind by kind, what to apply to its own copy of the handles. The engine reads no
-clock: the instant is always the host's argument, so a dry run and a post, given one instant and one nonce,
-give the same lines.
+clock. With fixed inputs, including the instant and opening nonce, and deterministic kinds, a successful
+post adds the lines the dry run showed. Nothing has been saved yet.
 
 ## Who answers a denunciation
 
@@ -219,7 +255,7 @@ A denunciation is a difference between what the thread expects and what is, and 
 ([a denunciation names who answers it](decisions/a-denunciation-names-who-answers-it.md)):
 
 - **the engine**, for the authority: a difference in a handle, answered by a record, and a line a goal owes,
-  written by the goal. A post writes them before it returns;
+  written by the goal. A post answers them within the settlement bound, subject to policy;
 - **a kin**: a line the thread expects, by a gist's `expect`, while its condition holds. The denunciation
   names the kin, and the engine never writes the line;
 - **nobody**: the opening rule. No line can mend a thread with no opening, or two.
@@ -227,34 +263,26 @@ A denunciation is a difference between what the thread expects and what is, and 
 A hole is answered by a person too, but it is listed apart and not denounced
 ([holes are unstated values](decisions/holes-are-unstated-values.md)).
 
-`settled` means that nothing is left that the engine answers. A thread that waits for a kin is settled: the
-bound, the law `settles` and the policy read it so.
+The opening rule must hold for a reading to be settled. Work owed to a kin can remain.
+[`settle`](../reference/posting.md#settle) also counts what the policy leaves as settled.
+A successful post can reach the bound with work still to do. Check the reading separately.
 
 ## Around the engine
 
-The engine is one part of four, and the only one in these packages.
+The **engine** reads, admits, settles and judges. It holds no state between calls. The **client**
+previews what a draft would do. The **authority** authenticates the writer, supplies the time and
+decides whether to publish the proposal. It can serialize submissions for a case or check the head and
+other governing inputs atomically as it publishes. Readers must see the previous complete revision or
+its complete successor. A host that promises safe retries keeps the request and its answer with that
+success. See [how to be the authority](../how-to/be-the-authority.md).
 
-- **The engine** reads, admits, settles and judges. It holds no state between calls, reads no clock and
-  calls nobody.
-- **The host**, the thread's authority, is the application's server. It states each writer from the identity
-  it authenticated, posts with its own clock, one post a thread at a time, and stores the lines a post adds
-  and the handles in one transaction ([How to be the authority](../how-to/be-the-authority.md)).
-- **The kins that answer** are whoever the schema expects a line of: a worker of the host, another system, a
-  person. Each reads the denunciations that name its kin, does the work in the world, and posts the line,
-  through the host, as a writer of that kin; it is admitted as any line is. If the work fails, it posts the
-  line the schema gives for a failure, when there is one.
-- **The clients** dry-run a draft and show what it would cause, the lines the thread would then expect
-  included; what they show is advice, and the host's post is the answer
-  ([principles](principles.md), «The server decides, a client previews»).
+A **kin that answers** can be a person, a worker or another system. The engine tells it which gist
+is expected while a condition holds. The host chooses how to find threads to revisit. A queue can
+prompt a worker to read again. It cannot tell the worker whether a publication already happened.
 
-Nothing passes between the engine and a kin but lines. The engine names what it expects; the kin answers
-by writing; the next reading finds the denunciation gone. So there is no message to deliver and no queue in
-the engine: the thread is the outbox. A denunciation is a reading of lines the host stored in one transaction
-with the post that made it, so what is expected and the state are committed together. Where a kin finds the
-threads that expect something of it, a queue fed after each post or a sweep over open threads, is the host's
-choice.
-
-The reading is level-triggered, as Kubernetes' controllers are: an expected line is denounced for as long as
-its condition holds, not once when it starts to. A worker that stops loses nothing, since the next reading
-denounces the same line. It may also act twice: the work was done and the line not yet posted when it
-stopped. So the work must be idempotent, keyed by what it acts on.
+The [release case](../../cases/release/schema.kdl) shows why. While R1.0 is approved and unrecorded,
+the reading asks for `published` from `system`. If the worker stops after publishing, it must ask
+the registry before trying again. If R2.0 is approved meanwhile, the very same gist and kin refer
+to a different job. A sweep of current expectations alone can miss R1.0. The
+[worker example](../how-to/be-the-authority.md#the-worker-stopped-at-each-point) also checks past
+approvals against recorded publications and reports unresolved cases to a person.

@@ -14,32 +14,49 @@ npm install consequitur consequitur-render
 
 ## Steps
 
-1. **Run the dry run while the person composes.** `previewer` waits 250 ms after the last change, runs the draft, and shows the answer. `keyOf` says when two drafts are the same, so include whatever the answer depends on: the draft, and the thread's length.
+1. **Run the dry run while the person composes.** `previewer` waits 250 ms after the last change, runs the draft, and shows the answer. The key identifies a draft and the inputs it was previewed against. Here the page increments a revision whenever those inputs change. Two different threads can have the same length.
 
    ```ts
-   import { dryRun, type DryRun, type LineDraft } from 'consequitur';
+   import { dryRun, post, type DryRun, type LineDraft } from 'consequitur';
    import { previewer } from 'consequitur-render';
 
+   let revision = 0;
+   const keyOf = (draft: LineDraft) => JSON.stringify([revision, draft]);
    const preview = previewer<LineDraft, DryRun>({
-     keyOf: (draft) => JSON.stringify([draft, state.lines.length]),
+     keyOf,
      run: (draft) => dryRun(state, draft, schema, new Date().toISOString(), { policy }),
      show: (answer, fresh) => drawPreview(answer, fresh),
      onError: (error) => drawFailure(error),
    });
    form.addEventListener('input', () => preview.change(readDraft()));
+   function inputsChanged() {
+     revision++;
+     preview.change(readDraft());
+   }
    ```
 
-   Call `preview.change(null)` when the form closes, and `preview.dispose()` when the page goes.
+   Call `inputsChanged()` after replacing the thread, handles, schema, kit, contracts or policy, and when a known deadline passes. Call `preview.change(null)` when the form closes, and `preview.dispose()` when the page goes.
 
 2. **Draw the answer.** `answer` is the `DryRun`, or `null` when there is no draft. `answer.refusal` says why the line cannot go; `answer.added` is the lines it would add, the draft's first; `answer.verdicts` is every law it would break. While a newer draft waits, `show` gets the last answer with `fresh` false: dim it.
 
-3. **Send only what the person saw.** The answer is advice: `post` judges again. A `confirm` verdict needs the writer's confirmation, so confirm only when the answer on screen is the draft's own.
+3. **Check the review when sending.** In a local application that owns the thread, run this inside the submit handler. Show every consequence the writer is asked to confirm. A fresh key means the answer matches the last inputs the page supplied. The clock may still have crossed a deadline.
 
    ```ts
+   const draft = readDraft();
    const shown = preview.current();
-   const confirmed = shown !== null && shown.fresh && shown.answer.verdicts.length > 0 && personClickedConfirm;
-   const result = await post(state, draft, schema, new Date().toISOString(), { policy, confirmed });
+   if (!draft || !shown?.fresh || shown.key !== keyOf(draft)) return;
+   const { review, verdicts } = shown.answer;
+   if (!review || verdicts.some(v => v.strength === 'refuse')) return;
+   if (verdicts.some(v => v.strength === 'confirm') && !personClickedConfirm) return;
+   const result = await post(state, draft, schema, new Date().toISOString(), { policy, reviewed: review });
+   if (result.refusal) {
+     showRefusal(result.refusal);
+     inputsChanged();
+     return;
+   }
    ```
+
+   With a server, have the authority make and retain the review. Display its answer and send the reference with a request identity on submit. Follow [How to commit a reviewed decision](commit-a-reviewed-decision.md) for stale reviews, concurrent writes and retries.
 
 4. **Draw the thread.** `lineFacts` gives what the reading holds about each line: in force or not, revoked by which line, the goal it is, what wrote it. `keyed` keeps one node for each line id, builds it again only when its `key` changes, and leaves focus and scroll alone. Put in `key` everything your node shows that can change.
 
@@ -71,6 +88,7 @@ npm install consequitur consequitur-render
    const before = reading;
    reading = result.reading;
    state = result.state;
+   inputsChanged();
    cards.update(lineFacts(state.lines, reading, schema));
    for (const change of changes(before, reading)) {
      if (change.of === 'line' && change.change === 'in-force') cards.node(change.key)?.classList.add('arrived');

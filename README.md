@@ -91,6 +91,7 @@ From a checkout, run `pnpm install` and `pnpm dev`, then open <http://localhost:
 - Build a workflow from scratch. [Tutorial](docs/tutorial/your-first-thread.md)
 - Write a schema, integrate the engine, or preview a draft in an app. [How-to guides](docs/how-to/README.md)
 - Look up the API, schema format, and terminology. [Reference](docs/reference/README.md)
-- Read about the design and its tradeoffs. [Explanation](docs/explanation/README.md) · [Project archive](docs/project/README.md)
+- Follow [one approval through the system](docs/explanation/how-it-works.md#one-approval-through-the-system) or explore the [design decisions](docs/explanation/README.md).
+- For contributors, see [the project and its checks](docs/project/README.md) and [the next work](docs/project/next.md).
 
 [MIT license](LICENSE)

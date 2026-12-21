@@ -21,12 +21,12 @@ You need a schema that reads without a problem (see [How to write a schema](writ
 
    A draft of kin `goal` or of a record gist is never admitted: the engine writes those.
 
-2. **Load the thread.** The state is the lines and the handles: your own copy of the record that the thread governs. A new thread starts from `emptyState(schema)`.
+2. **Load the thread.** The state is the lines and the handles: your own copy of the record that the thread governs. Use `emptyState(schema)` only when the case is known to be new. A missing history for an existing case needs investigation. Before evaluating a draft, check the loaded revision and its governing inputs as described in step 7.
 
    ```ts
    import { emptyState, type ThreadState } from 'consequitur';
 
-   const state: ThreadState = (await store.load(threadId)) ?? emptyState(schema);
+   const state: ThreadState = isNewCase ? emptyState(schema) : await store.loadExisting(threadId);
    ```
 
 3. **Post with your clock.** `now` is an argument of every call; give the same instant to everything you do for one request. An invalid `now` is your mistake, not a refusal: `post` throws a `RangeError`.
@@ -47,7 +47,7 @@ You need a schema that reads without a problem (see [How to write a schema](writ
    }
    ```
 
-   The codes are in [one table](../reference/posting.md#refusal-codes). Two come from the [laws](../reference/glossary.md). `law` is a `refuse` verdict: the line would leave the thread in a state the schema forbids, and `verdicts` says which law and why. `unconfirmed` is a `confirm` verdict: show the verdicts to the writer, and if they agree, post the same draft again with `confirmed: true`.
+   The codes are in [one table](../reference/posting.md#refusal-codes). Two come from the [laws](../reference/glossary.md). `law` is a `refuse` verdict: the line would leave the thread in a state the schema forbids, and `verdicts` says which law and why. For `unconfirmed`, preview the draft with `dryRun`, show its consequences and keep the review. On confirmation, [submit with `reviewed`](commit-a-reviewed-decision.md). A changed decision needs a new review. Use `confirmed: true` only if you bind consent to the decision yourself.
 
 5. **Store what was added, then keep the new state.** `result.added` is the draft's line and every line reconciliation wrote after it, in order. Store them all or none, and the new handles with them, in one transaction. `diff` says what changed in the handles, for you to apply to your own copy.
 
@@ -56,12 +56,15 @@ You need a schema that reads without a problem (see [How to write a schema](writ
 
    const changes = diff(state.handles, result.state.handles, schema.kit);
    // [{ kind: 'value', key: 'status', before: 'open', after: 'closed' }, …]
-   await store.append(threadId, result.added, changes);
+   const basis = result.added[0].previous;
+   // This host checks the basis and the input revision in the same write.
+   const saved = await store.appendIfCurrent(threadId, basis, inputRevision, result.added, changes);
+   if (!saved) return reply('conflict', 'Reload the case and review again.');
    ```
 
    Run one post at a time for each thread, or write only if the thread's last line is still `result.added[0].previous`, which is `null` for an opening. A second post made against the same state would write a line with the same `previous`, and `inOrder` refuses a thread that forks.
 
-   That line covers the lines alone. The post was also judged on the handles, the schema with its kit and contracts, and the policy. If anything but a post can change them while one is running, give them a version and check it in the same step.
+   Here `inputRevision` identifies the other inputs you loaded in step 2. A line id covers only the lines. The post was also judged on the handles, the schema with its kit and contracts, and the policy. If anything but a post can change them while one is running, give them a version and check it in the same step.
 
 6. **Use a policy for what you do not enforce.** The [policy](../reference/glossary.md) is your configuration, outside the thread: it lists denunciations the authority leaves unanswered. Read it once against the schema, and pass it to every `post` and `dryRun`.
 
@@ -72,7 +75,7 @@ You need a schema that reads without a problem (see [How to write a schema](writ
    if (problems.length > 0) throw new Error(problems.join('\n'));
    ```
 
-   A policy with a problem reads as the empty policy. The entries are on the [posting](../reference/posting.md#the-policy) page.
+   A policy with a problem reads as the empty policy. Stop on any problem before posting. The entries are on the [posting](../reference/posting.md#the-policy) page.
 
 7. **Verify a stored thread, against a checkpoint you keep apart.** After each commit, keep the thread's first and last line ids somewhere the store's writers cannot reach. When you load lines from a place you do not control, or on a schedule, hand them to `verifyThread` with that checkpoint, the schema and the handles.
 
@@ -89,7 +92,7 @@ You need a schema that reads without a problem (see [How to write a schema](writ
    // claims: { consistent: true, revision: 'matches', declaration: 'agrees', projection: 'agrees' }
    ```
 
-   `verifyThread` never throws: each claim it cannot make has a finding. `owed` is work outstanding, not a fault. The claims and findings are on the [thread](../reference/thread.md#verifythread) page. `verify` and `inOrder` still check one line and the order.
+   For the exact stored revision require `consistent`, `revision: 'matches'`, `declaration: 'agrees'` and `projection: 'agrees'`. A result of `extends` leaves the newer tail unwitnessed. This matters if publication succeeded and the checkpoint write failed. Recover the committed head from independent evidence before advancing the checkpoint. An empty list of findings alone is insufficient. `owed` lists outstanding work when the projection was checked. The claims and findings are on the [thread](../reference/thread.md#verifythread) page. `verify` and `inOrder` still check one line and the order.
 
 ## What the thread proves, and what you do
 
@@ -105,17 +108,17 @@ A seal stored beside the only copy of the lines fails with them. An older checkp
 
 ## When the handles fall behind the lines
 
-If the lines were stored and the handles were not, `verifyThread` says `projection: 'differs'`. Look before you post: the next post answers the difference, as it answers any other, and writes on the thread a second record of changes it already holds. They cannot be taken off again.
+Check the revision of the handles before using them. A lagging handle can make the next post write a second record of a change already recorded. A projection difference can also mean you used the wrong kit. Check the history and its interpretation before repairing anything.
 
-Rebuild the handles from the lines. This writes nothing:
+For the base kit with no policy exceptions, rebuild the handles from the verified lines without writing records.
 
 ```ts
-import { answer, consequitur, emptyState, reconcile, type EventLine, type Handles } from 'consequitur';
+import { consequitur, emptyState, reconcile, type EventLine, type Handles } from 'consequitur';
 
 function rebuilt(lines: EventLine[]): Handles {
   const { handles } = emptyState(schema);
   const reading = consequitur(lines, handles, schema);
-  const denunciations = answer(reading, handles, policy).filter((d) => d.sort === 'handle');
+  const denunciations = reading.denunciations.filter((d) => d.sort === 'handle');
   return reconcile({ ...reading, denunciations }, handles, schema).handles;
 }
 ```
@@ -123,10 +126,12 @@ function rebuilt(lines: EventLine[]): Handles {
 | To rebuild | You need | Because |
 | --- | --- | --- |
 | What the thread governs | The lines, checked against a checkpoint, and the schema and kit that read them | The handles follow from them. |
-| What your policy leaves | Your own copy of those values | The thread expects one value and you keep another. The lines do not say which: `rebuilt` leaves the key out, and you put yours back. |
+| What your policy leaves | Your own copy of those values | The helper computes what the lines expect. The host can hold a different value. |
 | Who sent which request, and the reviews not yet submitted | Your own record of them | They were never on the thread. |
 
-Without the policy, `rebuilt` gives the values the thread expects in place of yours, and nothing says so.
+**A conditional policy can hide the difference.** The [SIBAR policy](../../cases/sibar-activity/policy.json) leaves assignees alone while the held status is closed. Create with Ana assigned, close, then have Ana quit. The lines expect an empty set. The host still holds Ana. Both sets pass the projection check under this policy. Starting with empty handles also loses the status that the policy tests.
+
+Restore the independently held values from the same revision, including values the policy reads. Check the result with `verifyThread` and the original policy before publishing it conditionally on that revision. If those values are lost, report the gap. A passing projection check cannot recover them.
 
 ## What to keep so that an old thread can be read
 
@@ -140,7 +145,7 @@ The lines say what was written, and the declaration names the schema. No line sa
 
 The contracts count. They are in neither the schema's JSON nor the kit, and a stricter one refuses today what was admitted then.
 
-That is enough to **read** a thread. To **make a decision again**, and see why a request was refused, keep for each request the draft, the handles, the instant, the policy, and the confirmation or the review it came with; for the first one, the nonce and any `from`. Keep your answer too: a refusal leaves no line.
+That is enough to derive expectations. To reproduce the **comparison**, keep the handles at that revision and the policy used to count it settled. To **make a decision again**, retain the starting head, those inputs, the draft, the instant, and any confirmation or review. For an opening keep the nonce and any `from`. Keep the answer, including refusals, and the ordered ids added by each success. Those ids tell a later reader where each batch ended.
 
 **Keep outside facts on the thread, not in the code.** A rule that counts working days from a calendar of its own gives another date once the calendar is corrected. Two things can be stated instead, and they are not the same:
 
@@ -208,7 +213,7 @@ A gist whose schema has an [`expect`](../reference/schema.md#expected-lines) is 
 
    The denunciation names the gist, not its payload. Take what the work needs from `reading.expected`, as the condition read it.
 
-3. **Ask the world before you do the work, and again before you write what came of it.** The worker may stop after the work and before the line is posted. The next reading denounces the same line, and cannot say whether the work was done. So name the work by what it acts on, a tag and what was built for a publication, and ask for it by that name where it is done:
+3. **Ask the world before you do the work, and again before you write what came of it.** The worker may stop after the work and before the line is posted. While the condition holds, the next reading still asks for the gist. It cannot say whether the work was done. So name the work by what it acts on, a tag and what was built for a publication, and ask for it by that name where it is done:
 
    | The world answers | So | The worker |
    | --- | --- | --- |
@@ -219,7 +224,7 @@ A gist whose schema has an [`expect`](../reference/schema.md#expected-lines) is 
 
    An error from the work itself is not a failure until the world says it is not there: the response may be what was lost. If the world cannot be asked, as with a message sent, do the work again only if twice does no harm; otherwise a person decides.
 
-4. **Post the line, as your kin, through steps 3 to 5 above.** Give it the writer of your kin that does the work, `system::tabularium` for example, and store what the post adds. The line is admitted as any line is, so its gist's `when` must hold: a refusal here means the schema expects a line it does not allow, which is the schema's fault, not the worker's.
+4. **Post the line, as your kin, through steps 3 to 5 above.** Give it the writer of your kin that does the work, `system::tabularium` for example, and store what the post adds. The line is admitted as any line is, so its gist's `when` must hold: on refusal, reload the thread and check whether the same work is still expected. The approval may have changed. If the obligation persists, check the writer, payload and schema before retrying.
 
 5. **Post a failure, if the schema has a gist for it** and the world says the work is not done. The line is still expected after a failure, so a retry needs nothing new: the next reading finds it. A line such as `publish_failed` keeps on the thread that the work was tried and why it failed.
 
@@ -307,12 +312,12 @@ record-first: Recording first: the worker writes the line, and stops before it p
   why       a thread that owes nothing says the line was written, not that the work was done
 ```
 
-A thread that owes nothing says that every line expected was written. It does not say that the work behind them was done: that rests on your worker.
+An empty list of current expectations says nothing about an earlier obligation whose condition stopped holding. In the `overtaken` run, both versions are in the registry and only R2.0 has a publication line.
 
 ## Variations
 
 - **What a writer may post.** `offers(lines, writer, schema)` lists the gists, for a menu.
-- **Preview before sending.** `dryRun(state, draft, schema, now)` gives the same answer as `post` would, with `added`, `rounds` and every `verdicts` found, and changes nothing. See [How to preview a draft](preview-a-draft.md).
+- **Preview before sending.** `dryRun(state, draft, schema, now, { policy })` shows the proposed additions, rounds and verdicts. A law can still refuse the post. See [How to preview a draft](preview-a-draft.md).
 - **Commit only what the writer reviewed.** Keep the review behind a reference, post with `reviewed`, write on the head the post read, and keep a checkpoint apart. See [How to commit a reviewed decision](commit-a-reviewed-decision.md).
 - **Answer a request sent again.** When a response is lost, the writer cannot tell whether the line was written. Record the answer in the same write as the lines, under a name the client gives the request. The same page shows it, steps 5 and 6.
 - **Check what your host promises.** Twelve checks run on any host through its own entry points, whatever it stores its lines in. See [Check your own host](commit-a-reviewed-decision.md#check-your-own-host).

@@ -218,7 +218,9 @@ Read one list alone. Each element that passes is kept and each that fails is nam
 function schemaJson(schema: Schema): { [key: string]: Json };
 ```
 
-The inverse of `readSchema`: the schema as JSON, the form a host keeps, without its kit or its contracts, since they are code. `name` and `version` are there when the schema has them; `sets`, `judged`, `guards` and `laws` are always there, empty when the schema has none. `readSchema(schemaJson(schema), schema.kit)` reads the same schema.
+Returns the conf as a JSON object. It includes `name` and `version` when present and always includes `sets`, `judged`, `guards` and `laws`, even when empty. Nested objects and arrays are shared with the schema. Copy them before editing.
+
+`readSchema(schemaJson(schema), schema.kit)` restores the conf with the supplied kit. Reattach [payload contracts](#payload-contracts) separately. Neither kind of code travels in JSON.
 
 ## `fingerprint`
 
@@ -367,7 +369,7 @@ interface RuleKind {
 }
 ```
 
-- `read` is asked once, when the schema is read.
+- `read` validates the binding when the schema is read. A string reports a problem. On success the schema keeps the original binding. Returning a new object with extra defaults leaves the binding passed to `admit` and `expect` unchanged.
 - `admit` is asked of a draft and of a goal's `with` alike. `payload` is the draft with each reference that resolves replaced by its value and each that does not left in place: a reference counts as present and is not checked. `written` is the payload as written. The sentence it returns is completed with the gist and becomes an `invalid-payload` refusal.
 - `expect` is asked of each line in force, with each reference in its payload replaced, one that resolves to nothing left out. `acc(kind)` gives the accumulator of a handle kind, or `undefined` when the kit lacks it.
 
@@ -388,7 +390,7 @@ interface LawKind {
 }
 ```
 
-- `read` receives the whole binding, `strength` among its keys: `readSchema` has checked that it is `refuse` or `confirm`, and asks `read` after. A kind lists `strength` as a required key (`keysAre(binding, ['set', 'strength'])`), since a key it does not list is a problem, and returns the binding with `strength` in it, since the engine takes the strength from there.
+- `read` receives the whole binding, `strength` among its keys: `readSchema` has checked that it is `refuse` or `confirm`, and asks `read` after. A kind lists `strength` as a required key (`keysAre(binding, ['set', 'strength'])`), since a key it does not list is a problem, and returns the binding with `strength` in it, as required by the return type. As with rules, the engine keeps the original binding and its strength for judgment.
 - `judge` gives one entry for each breach, each with a `detail` in English; the engine adds the law's name and strength to make a [verdict](posting.md#laws-and-verdicts).
 
 ### What a kind owes the engine
@@ -411,7 +413,7 @@ Plays the [steps](scenarios.md) on a new thread under the schema, twice, and say
 expect(await checkKit(schema, scenario.steps, '2026-10-19T09:00:00.000Z')).toEqual([]);
 ```
 
-The check sees only what the steps make the kinds do: give it steps that reach every binding, revocations and goals included. It cannot prove a kind pure, only find where one is not.
+The check uses one fixed instant. A rule can be deterministic and still make a [later review](../how-to/add-a-kind.md) differ by deriving a value from a timestamp. The check sees only what the steps make the kinds do: give it steps that reach every binding, revocations and goals included. It cannot prove a kind pure, only find where one is not.
 
 ### `keysAre` and `optionalFlag`
 

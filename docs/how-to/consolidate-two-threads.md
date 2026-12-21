@@ -6,7 +6,7 @@ A [consolidation](../reference/glossary.md) is never a merge. Each [source](../r
 
 ## Before you begin
 
-You need the lines of both threads and the schema each is read by (a `Source` is `{ lines, schema }`), and the host's `now`. The two threads may be read by one schema or by two.
+You need the lines of both threads and the schema each is read by (a `Source` is `{ lines, schema }`), and the host's `now`. For each source recover [the interpretation you kept](be-the-authority.md#what-to-keep-so-that-an-old-thread-can-be-read). Check its lines with [`verifyThread`](../reference/thread.md#verifythread) against a checkpoint you trust. Require consistency, the intended revision and agreement with the declaration before replay. `consolidate` checks order and declaration only.
 
 ## Steps
 
@@ -22,7 +22,7 @@ You need the lines of both threads and the schema each is read by (a `Source` is
 
    Look at `c.steps` (the lines to replay, labels prefixed `1:` and `2:`), `c.taken` (how many each source gave), and `c.from` (the two seals).
 
-2. **See whether the schemas conflict.** When the sources are read by one schema, `c.derived.same` is true and the new thread uses it: go to step 4. When they differ, `c.derived.conflicts` lists what disagrees. The [reference](../reference/consolidation.md#deriveschema) says what a conflict is, and which parts are added without a question.
+2. **See whether the schemas conflict.** If `c.derived.same` is true, the conf agrees. Check the code too. The drill uses the first kit and, for equal conf, only the first schema's contracts. If these are the intended rules, continue at step 4. For different conf, `c.derived.conflicts` lists the parts that need a choice. The [reference](../reference/consolidation.md#deriveschema) says what a conflict is, and which parts are added without a question.
 
    ```ts
    for (const [index, conflict] of c.derived.conflicts.entries()) {
@@ -51,13 +51,19 @@ You need the lines of both threads and the schema each is read by (a `Source` is
 
    Pass a `nonce` to make the new thread's first line reproducible. Pass the `policy` your authority uses.
 
+   **Check the destination before the first replayed step.** Different conf produces a new schema without attached contracts. If the destination needs contracts, attach the chosen ones with [`withContracts`](../reference/schema.md#payload-contracts) once the schema is known. Stop if the first kit cannot interpret the destination. The source contracts can disagree, and the engine cannot choose which one should apply.
+
 5. **Walk it, and answer each stop.** `stepDrill` plays one step a call, or takes your `choice` at a stop. A drill is never changed: keep the one it returns. A stop is a schema conflict, a law only one source has, or a step that was refused.
 
    ```ts
-   import { stepDrill, type Choice, type Stop } from 'consequitur';
+   import { stepDrill, withContracts, type Choice, type Stop } from 'consequitur';
 
    const now = new Date().toISOString();
    while (drill.status === 'going') {
+     if (drill.schema && drill.next === 0 && !drill.stop) {
+       // Supply the contracts chosen for this schema, or {} to keep those already attached.
+       drill = { ...drill, schema: withContracts(drill.schema, destinationContracts) };
+     }
      const choice = drill.stop && (await ask(drill.stop)); // your code or your person
      drill = await stepDrill(drill, now, choice);
    }
@@ -77,38 +83,38 @@ You need the lines of both threads and the schema each is read by (a `Source` is
    ```ts
    async function ask(stop: Stop): Promise<Choice> {
      if (stop.at === 'schema') return stop.conflict.part === 'one-sided-law' ? { do: 'keep' } : { do: 'first' };
+     if (stop.refusal?.code !== 'unreconcilable' || stop.step.gist !== 'create') return { do: 'abort' };
      return { do: 'edit', step: { ...stop.step, gist: 'memo', writer: 'user::mrossi', payload: { assignTo: ['lbianchi'] } } };
    }
    ```
 
    A step that points at a skipped one stops again, at a placeholder that finds no line. A `by-hand` part that does not read is not kept: the drill stops at the same conflict and `stop.problems` says why. `again` plays the step against the thread as it stands; to answer the cause first, post a line to `drill.state` yourself and hand the drill back as `{ ...drill, state }`.
 
-6. **Take the result.** When `drill.status` is `'done'`, `drill.state` is the new thread and `drill.schema` the schema it is read by, which you keep, since the thread declares it. Store the lines and the schema. `'aborted'` leaves nothing to keep.
+6. **Check the new thread before saving.** An aborted drill leaves no result to publish. A finished drill can be empty if all steps were skipped. Check the opening against the two source seals in argument order.
 
    ```ts
-   if (drill.status === 'done') await store.save(newId, drill.state!.lines, drill.schema!);
+   import { inOrder, verifyThread } from 'consequitur';
+
+   if (drill.status === 'done' && drill.state && drill.schema) {
+     const { lines, handles } = drill.state;
+     const { claims } = await verifyThread(lines, { schema: drill.schema, handles, policy });
+     if (!claims.consistent || claims.declaration !== 'agrees' || claims.projection !== 'agrees') {
+       throw new Error('The result needs review.');
+     }
+     const seals = inOrder(lines)[0]?.thread?.from;
+     if (seals?.length !== 2 || !c.from.every((s, i) =>
+       s.first === seals[i].first && s.last === seals[i].last
+     )) throw new Error('The sources differ.');
+     await store.save(newId, drill.state, drill.schema);
+   }
    ```
 
-7. **Check the seals.** The new thread's first line names its sources in `thread.from`: for each, the id of its first line, and of its last line in reading order, where it was closed. They are the ones `consolidate` gave, and they name lines of the sources you handed over.
-
-   ```ts
-   import { inOrder, verify, type Seal } from 'consequitur';
-
-   const seals = drill.state!.lines[0]!.thread!.from!;
-   const sealed = (seal: Seal, source: Source) => {
-     const lines = inOrder(source.lines, source.schema);
-     return lines[0]!.id === seal.first && lines.some((line) => line.id === seal.last);
-   };
-   console.log(JSON.stringify(seals) === JSON.stringify(c.from), sealed(seals[0]!, first), sealed(seals[1]!, second)); // true true true
-   console.log((await Promise.all(drill.state!.lines.map((line) => verify(line)))).every(Boolean)); // true
-   ```
-
-   A line posted to a source after the seal has another id and is visibly after it; a seal whose `last` is no line of the source says it is not that source.
+   Here `save` publishes a complete new revision and keeps its conf and interpretation. Retain the choices separately if you need to explain edits and omissions. The seals identify the sources and where each ended. They say nothing about which steps survived.
 
 ## Variations
 
 - **Always the same answer.** A host with no person can choose by rule: `'first'` for each conflict, `'keep'` for each one-sided law, `'skip'` for each refused step.
-- **Show it and take it up again.** A drill is a plain value. Keep it, show `drill.steps`, `drill.skipped` and `drill.edited`, and call `stepDrill` later.
+- **Show it and take it up again.** Keep the drill in memory, show `drill.steps`, `drill.skipped` and `drill.edited`, and call `stepDrill` later. Across a restart, restore the labels as a map and the schemas with their code. A JSON round trip of the drill loses both.
 - **The playground.** Its «Consolida» tab is a working host: [`consolidation.ts`](../../playground/src/consolidation.ts) is the logic and [`consolidation-view.ts`](../../playground/src/consolidation-view.ts) the drawing.
 
 ## See also

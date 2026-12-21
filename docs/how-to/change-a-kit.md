@@ -25,13 +25,13 @@ The example is a poll. Its kit, [counter-kit.ts](../../packages/consequitur/exam
    const changed: Kit = { ...COUNTER_KIT, rules: COUNTER_KIT.rules.map((r) => (r.rule === 'tally' ? tallyNoBlanks : r)) };
    ```
 
-3. **Read the stored lines under both.** Nothing is posted. Compare the two readings whole: the lines in force, the expected handles, the goals and the denunciations. Go one revision at a time, since a later revocation can hide a difference that was there when someone acted on it. `readApart` in the example does this, and returns the first line where the readings part.
+3. **Read the stored lines under both.** Nothing is posted. Compare the two readings whole: the lines in force, the expected handles, the goals and the denunciations. Use [chain order](../reference/thread.md#inorder). Compare at each committed head with the handles held there, since a later revocation can hide an earlier difference. The poll file is already ordered. For diagnosis, `readApart` tries every prefix and supplies the old kit's expectations as handles. A prefix can fall inside a batch, and a policy can leave the actual handles different.
 
 4. **Rehearse the requests under the new kit.** Post them again, in order, to an empty thread that is not the stored one, each at its own instant and with the [nonce](../reference/thread.md#the-declaration) of the thread's first line. With the same inputs, the same answer has the same ids. `rehearseApart` in the example stops at the first answer that is not the one you kept: from there the two threads are different threads.
 
-   Send only what was sent to you. The records and the goals' lines are the engine's, and it writes them again.
+   First reproduce the baseline with the original kit. Send only the submitted drafts. The engine writes records and goal outcomes again. The poll checks refusal objects and ordered ids. If the review itself matters, also compare the previews, including changes, verdicts and newly owed work. Two decisions can write the same lines and show different consequences.
 
-5. **Do both, for a rule and for a law.** A changed rule shows in the reading. A changed law does not: a law judges a post and leaves nothing on the thread, so only the rehearsal can meet it.
+5. **Do both, for a rule and for a law.** A changed rule can show in the reading. A changed law does not: a law judges a post and leaves nothing on the thread, so only the rehearsal can meet it.
 
 6. **Decide what the old threads are read with.** If nothing parts, you know it for these threads and these requests, and for no others: the `early` run below is a changed law that three requests do not notice and a fourth would. If something parts, go on reading the old threads with the old kit, and give the corrected kind to new ones.
 

@@ -56,7 +56,7 @@ npm install consequitur consequitur-kdl
 
    Check that it catches a fault: change `"opening": "create"` to `"start"`. `problems` is then `['The opening gist "start" has no schema.']`. Change it back.
 
-3. **Add the gists a writer may post.** Add these two to `gists`. A [gist](../reference/glossary.md) names what happened, and `writers` lists the [kins](../reference/glossary.md) that may write it.
+3. **Add the gists a writer may post.** Add these three to `gists`. A [gist](../reference/glossary.md) names what happened, and `writers` lists the [kins](../reference/glossary.md) that may write it.
 
    ```json
    { "gist": "approve", "writers": ["user"], "rules": [] },
@@ -153,7 +153,7 @@ npm install consequitur consequitur-kdl
 
 ## Variations
 
-- **Keep the schema as JSON from a schema you hold.** `schemaJson(schema)` writes a read schema back as JSON, without its kit. [`fingerprint(schema)`](../reference/schema.md#fingerprint) names that JSON in one string, so a change under the same name and version shows.
+- **Keep the schema as JSON from a schema you hold.** `schemaJson(schema)` writes a read schema back as JSON, without its kit or attached [payload contracts](../reference/schema.md#payload-contracts). [`fingerprint(schema)`](../reference/schema.md#fingerprint) names that JSON in one string, so a change under the same name and version shows.
 - **Warn when a goal is lost.** Name a gist for `warning` in `records` (`"warning": "goal_warning"`), and give that gist a schema with `"goal"` as its only writer.
 - **Expect a line from someone outside the engine.** Give the gist an `expect`, with the kin that must write it and the condition under `while` for as long as it must: a publication while the approved version is not the published one. Write «not yet done» into the condition. See [expected lines](../reference/schema.md#expected-lines), and [How to be the authority](be-the-authority.md) for the side that answers.
 - **Use a kind of your own.** Read against a larger kit: `readSchema(json, kit)`. See [How to add a kind to a kit](add-a-kind.md). `fromKdl` needs no kit.

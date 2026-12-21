@@ -164,20 +164,23 @@ type ChainBreak =
   | { kind: 'fork' | 'gap' | 'cut'; after: LineId };
 ```
 
-What a host can claim of the lines it stored, and the evidence against each claim it cannot make. The lines come from storage, so they are taken as unknown values, and a malformed one is a finding: `verifyThread` never throws. The other options are what the host trusts apart from the lines.
+What a host can claim of the lines it stored, and the evidence against each claim it cannot make. The input is an array of unknown entries from storage. Envelope errors are findings. If you request a projection, the supplied kit also runs. Exceptions from custom kinds propagate. The other options are what the host trusts apart from the lines.
 
 | Evidence | Claim |
 |---|---|
 | Every entry is a line, every id its hash, and the lines are one chain | `consistent`: the lines are internally consistent. Nothing more. |
 | A `checkpoint` kept apart from the lines, whose first and last are the chain's | `revision: 'matches'`: the lines are that revision. |
 | A `checkpoint` whose last is on the chain before its end | `revision: 'extends'`: the lines extend it; the newer tail is not proven. |
+| A nonempty chain and a supplied `schema` with matching name and version, or both unnamed | `declaration: 'agrees'`. This checks neither the fingerprint nor the kit. |
 | A `schema` the first line declares, and `handles` the reading under it expects | `projection: 'agrees'`, but for what the `policy` leaves. |
 
-Each claim needs the ones before it. While the lines are not consistent, no other claim is made: `revision` is `unknown`, the others `not-checked`. Without a checkpoint, `revision` is `unknown`: a thread whose tail was cut off reads as a whole shorter thread, and only a checkpoint tells them apart. With one, `revision` is `differs` when its first line is not the thread's (`first-differs`: another thread, since a first line's id carries its nonce), when its last is not on the chain (`last-not-found`: cut, or forked), and when there are no lines at all (`history-missing`). No lines and no checkpoint is a new, empty thread. A checkpoint stored beside the only copy of the lines shares their failure modes: keep it apart.
+**Revision and declaration are independent once consistency holds.** A checkpoint mismatch can coexist with an agreeing declaration and projection. A projection requires an agreeing declaration and supplied handles. Without a projection, `owed` is empty even when work may be outstanding.
+
+While the lines are not consistent, no other claim is made: `revision` is `unknown`, the others `not-checked`. Without a checkpoint, `revision` is `unknown`: a thread whose tail was cut off reads as a whole shorter thread, and only a checkpoint tells them apart. With one, `revision` is `differs` when its first line is not the thread's (`first-differs`: another thread, since a first line's id carries its nonce), when its last is not on the chain (`last-not-found`: cut, or forked), and when there are no lines at all (`history-missing`). An empty array without a checkpoint is consistent with a new thread. Only the host knows whether it expected one. A checkpoint stored beside the only copy of the lines shares their failure modes: keep it apart.
 
 An envelope finding names the entry by its index in `lines`: an entry that is not an object, a field of the wrong type, a writer that is not `kin::id`, a timestamp that is not an ISO instant, a declaration on a line that is not the first, and a key past the envelope's, which the hash does not cover. A chain finding is what [`inOrder`](#inorder) throws, as data.
 
-The projection is read with [`consequitur`](reading.md#consequitur), and a denunciation the authority would [answer](posting.md#reconcile-and-answer) is a projection finding when it is a handle's, or the opening rule's. A line still owed, by the engine or by a kin, is not a fault: it is in `owed`, work outstanding.
+The projection uses [`consequitur`](reading.md#consequitur). A broken opening rule and each handle discrepancy the authority would [answer](posting.md#reconcile-and-answer) are findings. `owed` lists the lines the engine would answer under the policy and those a kin owes. Neither makes the projection differ. Verification does not replay admission, run payload contracts, judge past posts or locate batch boundaries.
 
 ## Writers and strings
 

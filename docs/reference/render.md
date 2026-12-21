@@ -135,11 +135,11 @@ The [dry run](glossary.md) while a draft is composed. After `delay` milliseconds
 - `change(null)` forgets the answer and shows `null`.
 - A run that rejects leaves the answer on screen, stale, and calls `onError` with the error and the draft, when the draft is still the one on screen; without `onError` the rejection is dropped. The same draft coming back is run again.
 
-The answer is advice: the authority judges again on sending. An application confirms only what `current()` says is `fresh`, with the draft's key. Timers only, no `requestAnimationFrame`, so a hidden page still settles.
+`fresh` compares keys only. The previewer cannot observe a changed thread, a new policy or a deadline passing. Include the revision of the inputs in the key and call `change` when they change. The authority [checks the review on submission](posting.md#the-reviewed-post). The previewer uses timers and needs no DOM.
 
 ```ts
 const preview = previewer({
-  keyOf: (draft) => JSON.stringify(draft),
+  keyOf: (draft) => JSON.stringify([revision, draft]),
   run: (draft) => dryRun(state, draft, schema, new Date().toISOString(), { policy }),
   show: (answer, fresh) => drawPreview(answer, fresh),
 });

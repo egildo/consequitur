@@ -21,18 +21,21 @@ The example is [packages/consequitur/examples/host.ts](../../packages/consequitu
 
    ```ts
    const run = await dryRun(seen(disk), draft, schema, now);
+   if (run.refusal) return { refusal: run.refusal };
    const ref = `review-${++disk.made}`;
    disk.reviews.set(ref, { draft, review: run.review! });
    ```
 
-2. **On submit, find the review for the writer you authenticated now.** A reference sent by someone else, or sent twice, names no review. Say that the outcome is unknown, not that the line was refused: the reference may be gone because it was used.
+   This example has one case, a fixed schema and no policy. For multiple cases bind the draft and review to the case, writer and governing revisions. Keep your own copy. A client may see the consequences but cannot supply the evidence the host trusts.
+
+2. **On submit, authenticate the writer and check access to the case and prior answer.** Look up the request first as in step 6. Only a new request needs a live review. A successful commit consumes its reference. If neither answer nor review is available to this writer, report an unknown outcome.
 
    ```ts
    const kept = disk.reviews.get(ref);
    if (kept === undefined || kept.draft.writer !== writer) return { unknown: true };
    ```
 
-3. **Post with the review and your clock now.** The engine judges the thread as it stands. A refusal of now wins: a deadline passed or a changed status refuses with its own code. Otherwise, if the batch differs from the review in any way, the post refuses with `stale-review` and the review as it stands: show it, and ask again.
+3. **Post with the review and your clock now.** The engine judges the thread as it stands. A current refusal takes precedence. For example, a deadline that passed can cause `not-now`. Otherwise, a change to the [reviewed fields](../reference/posting.md#the-reviewed-post) gives `stale-review`. Preview again for a new reference and show the new consequences.
 
    ```ts
    const read = seen(disk);
@@ -40,14 +43,14 @@ The example is [packages/consequitur/examples/host.ts](../../packages/consequitu
    if (out.refusal) return { refused: out.refusal.code, detail: out.refusal.detail };
    ```
 
-4. **Show the batch all at once, and only on the head the post read.** A batch is several lines, and any part of it is still a valid chain, so nothing in the lines says that a part is missing. In a database, one transaction is enough: check that the thread's last line is still the one `read` ended with, then append every line of `out.added` and the new handles. Where you cannot write several things at once, write the lines first and move the thread's head last, as git writes its objects before it moves the branch. Readers start from the head, so a line it does not reach does no harm.
+4. **Show the batch all at once, and only on the head the post read.** A batch may add several lines. A prefix of the resulting chain can still verify. In a database, atomically condition the write of all of `out.added` and the new handles on the head that `read` saw. Where you cannot write several things at once, write the lines first and move the thread's head last, as git writes its objects before it moves the branch. Readers start from the head, so a line it does not reach does no harm.
 
    ```ts
    for (const line of out.added) disk.rows.set(line.id, line);
    if (disk.head !== head(read)) return { conflict: true };
    ```
 
-   The check on the head is the conditional write, as HTTP's `If-Match` or a database's compare-and-set; make it and move the head in one step. If the head moved, show nothing; the writer reviews again.
+   The check on the head is the conditional write, as HTTP's `If-Match` or a database's compare-and-set; make it and move the head in one step. If the head moved, publish nothing and ask for another review. If the handles, conf, code or policy can change independently, check their revisions in that same write. Decide explicitly whether a change of governing rules requires another review even when the displayed consequences agree.
 
 5. **Record the answer to the request in the step that shows the batch.** The writer's client names each request, and sends again under the same name when no response comes. This is the idempotency key of payment services. Keep what the writer was told under the writer and that name, and under the thread when the host has more than one, together with the reference it was for. If the batch and the answer are written apart, a stop between the two loses one of them.
 
@@ -68,7 +71,7 @@ The example is [packages/consequitur/examples/host.ts](../../packages/consequitu
    return 'committed' in outcome ? outcome : (answered() ?? outcome);
    ```
 
-   A refusal needs no record: it wrote nothing, so the request can be judged again. Say how long you keep the answers. Once one has expired, the same request gets "unknown", and the writer reads the thread.
+   This example remembers successes for retry. A refusal may be judged again. Keep refusals separately if you need to rehearse past decisions. Say how long you keep the answers. Once one has expired, the same request gets "unknown", and the writer reads the thread.
 
 7. **Keep a checkpoint apart from the lines.** After each commit, keep the thread's first and last line ids where the store's writers cannot reach: another store, a witness, a note the writer keeps. Pass it to `verifyThread`, which then tells the revision you expect from a cut or rolled-back one.
 
@@ -76,6 +79,8 @@ The example is [packages/consequitur/examples/host.ts](../../packages/consequitu
    checkpoint = { first: inOrder(lines)[0].id, last: inOrder(lines).at(-1)!.id };
    const v = await verifyThread(lines, { schema, handles, checkpoint });
    ```
+
+   The in-memory example models this separation by letting a change to the stored head leave the checkpoint untouched. On a real host, keep the witness outside the store's failure boundary. A stop before the new checkpoint is recorded leaves the preceding checkpoint valid only up to its own head.
 
 ## What the example prints
 
