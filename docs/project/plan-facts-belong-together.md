@@ -1,10 +1,10 @@
-# Plan for 0.7: the facts of a decision belong together
+# Plan: the facts of a decision belong together
 
-Status: draft of 22 December 2026. The first part is built and not yet released; the other two are not agreed. It builds on [the next work after 0.6](next.md), which holds the reproductions. Names in the parts not yet built are provisional.
+Status: draft of 22 December 2026. The first part is built and not yet released; the other two are not agreed. It builds on [the next work after 0.6](next.md), which holds the reproductions. Names in the parts not yet built are provisional. The plan has no number: each release takes its own from [what it changes](../../CHANGELOG.md#what-a-version-number-says).
 
 An approver retracts a release. The line says R2.0 and points at the publication of R1.0. Every check passes, the review shows exactly what will happen, the thread verifies, and the wrong release is withdrawn.
 
-0.4 to 0.6 established what a writer reviewed, how a host publishes it and how to read it years later. **0.7 asks whether the facts inside one decision agree, and whether a domain with a rule of its own can be built without touching the engine.** Three pieces of work follow, in this order. The line format and existing ids do not change.
+0.4 to 0.6 established what a writer reviewed, how a host publishes it and how to read it years later. **This plan asks whether the facts inside one decision agree, and whether a domain with a rule of its own can be built without touching the engine.** Three pieces of work follow, in this order. The line format and existing ids do not change.
 
 ## 1. A retraction agrees with what it takes back
 
@@ -58,7 +58,7 @@ Two threads can be read by the same schema while only one host attached [payload
 
 Give `startDrill` an option, `contracts`, for the new thread. If either source has contracts and the option is absent, `startDrill` throws before any step and names the gists. `contracts: {}` means none.
 
-**This breaks a host that consolidates threads with contracts today.** It must add the option. The changelog says so.
+**This breaks a host that consolidates threads with contracts today.** It must add the option, so the release that carries this moves the second number. The changelog says so.
 
 ### Done when
 
@@ -95,7 +95,7 @@ Then change the rule so that equal sessions count once. Reading the old lines, `
 
 ## To decide
 
-- **A correction after the certificate is issued.** In the trial the certificate stands and nobody is told. Proposed for 0.7: leave it so, and say so in the case.
+- **A correction after the certificate is issued.** In the trial the certificate stands and nobody is told. Proposed: leave it so, and say so in the case.
 
 ## What was tried
 

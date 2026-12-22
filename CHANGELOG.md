@@ -2,6 +2,17 @@
 
 All notable changes to consequitur are written here, in the form of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The three packages, `consequitur`, `consequitur-kdl` and `consequitur-render`, share one version.
 
+## What a version number says
+
+From the release after 0.6.0, and until 1.0, the number says what an upgrade asks of you:
+
+- **The third number moves** for fixes and additions. You change nothing. npm brings these releases to a range such as `^0.6.0`.
+- **The second number moves** when something that used to work may need a change. «Upgrading from» says what. A new member of a type you may switch over, such as `Refusal['code']`, counts as one of these.
+
+A new kind in the base kit is an addition, though a kit that already has its own kind of that name beside the base ones is refused until one of the two goes.
+
+**A stored thread is not tied to the number.** Read with the same schema and the same kit, it keeps its ids and its reading in every release. `test/baseline` checks this on histories written by 0.3.2. A release may stop reading a schema, as 0.6.0 did with a few, and then the second number moves. Ids, [fingerprints](docs/reference/schema.md#fingerprint) and schemas each carry a version of their own.
+
 ## [Unreleased]
 
 ### Added
