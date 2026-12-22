@@ -14,6 +14,13 @@
         { "not": { "line": { "gist": "published", "payload": { "tag": { "$value": "approved" } } } } },
         { "not": { "line": { "gist": "retracted", "payload": { "tag": { "$value": "approved" } } } } }
       ]
+    },
+    "answered": {
+      "any": [
+        { "not": { "has": { "$value": "approved" } } },
+        { "not": { "guard": "never-published" } },
+        { "line": { "gist": "publish_failed", "payload": { "tag": { "$value": "approved" } } } }
+      ]
     }
   },
   "gists": [
@@ -43,7 +50,9 @@
       "gist": "approved",
       "writers": ["user"],
       "rules": [{ "rule": "value", "key": "approved", "from": "tag", "required": true }],
-      "when": { "all": [{ "guard": "approver" }, { "is": { "$draft": "tag" }, "values": [{ "$value": "built" }] }] }
+      "when": {
+        "all": [{ "guard": "approver" }, { "is": { "$draft": "tag" }, "values": [{ "$value": "built" }] }, { "guard": "answered" }]
+      }
     },
     {
       "gist": "published",
@@ -74,7 +83,7 @@
       "gist": "retracted",
       "writers": ["user"],
       "rules": [{ "rule": "revoke", "from": "target", "gists": ["published"] }],
-      "when": { "all": [{ "guard": "approver" }, { "is": { "$draft": "tag" }, "values": [{ "$value": "published" }] }] }
+      "when": { "all": [{ "guard": "approver" }, { "has": { "$draft": "tag" } }] }
     },
     { "gist": "value_set", "writers": ["system"], "rules": [] },
     { "gist": "joined", "writers": ["system"], "rules": [] },

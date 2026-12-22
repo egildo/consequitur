@@ -6,6 +6,8 @@ Assessment of [0.6.0](https://codeberg.org/egildo/consequitur/src/tag/v0.6.0) on
 
 ## First session · Which publication did the approver retract?
 
+**Settled in 0.6.1**, with a law instead of the rule tried below: see [the plan](plan-facts-belong-together.md#1-a-retraction-agrees-with-what-it-takes-back). The page is kept as it was assessed.
+
 Run `pnpm --filter consequitur exec vitest run test/release.test.ts`. In [that test](../../packages/consequitur/test/release.test.ts), take the state from `play('two-releases')` and post one more draft. The following reproduces the result on 0.6.0 inside an async test.
 
 ```ts

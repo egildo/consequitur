@@ -312,7 +312,7 @@ record-first: Recording first: the worker writes the line, and stops before it p
   why       a thread that owes nothing says the line was written, not that the work was done
 ```
 
-An empty list of current expectations says nothing about an earlier obligation whose condition stopped holding. In the `overtaken` run, both versions are in the registry and only R2.0 has a publication line.
+An empty list of current expectations says nothing about an earlier obligation whose condition stopped holding. In the `overtaken` run, both versions are in the registry and only R2.0 has a publication line. The example runs version 1 of the case. [Version 2](../../cases/release-2/schema.kdl) prevents that run: its guard `answered` refuses the next approval until the last one is published, retracted or recorded as failed. The wait lasts as long as the worker records nothing, so give it a line for failure. Keep the comparison with the registry, since a retry after a recorded failure can still go unrecorded.
 
 ## Variations
 

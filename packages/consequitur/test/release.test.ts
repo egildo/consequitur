@@ -37,6 +37,10 @@ const SCHEMA_JSON = JSON.parse(readFileSync(casePath('schema.json'), 'utf8')) as
 const SCHEMA: Schema = strict(SCHEMA_JSON);
 const SCENARIOS = new Map(readScenarios(readFileSync(casePath('scenarios.json'), 'utf8')).map((s) => [s.id, s]));
 const SCHEMA_2 = strict(JSON.parse(readFileSync(casePath('schema.json', 'release-2'), 'utf8')));
+/** Version 1's scenarios on version 2. One step is refused there for another reason: no `when` asks for the current tag, and the law refuses the target. */
+const SCENARIOS_1_ON_2 = new Map(
+  [...SCENARIOS].map(([id, s]) => [id, { ...s, steps: s.steps.map((step) => (step.label === 'retracted-unpublished' ? { ...step, refused: 'law' as const } : step)) }]),
+);
 const SCENARIOS_2 = new Map(readScenarios(readFileSync(casePath('scenarios.json', 'release-2'), 'utf8')).map((s) => [s.id, s]));
 
 const PUBLISHED: Denunciation = { sort: 'line', gist: 'published', kin: 'system' };
@@ -219,18 +223,18 @@ describe('the release: a retraction and its target', () => {
 });
 
 describe('the release, version 2', () => {
-  it.each([...SCENARIOS.keys()])('plays «%s» of version 1 to the same lines, readings and refusals', async (id) => {
-    const [one, two] = [await play(id), await play(id, CONTRACTED_2)];
+  it.each([...SCENARIOS.keys()])('plays «%s» of version 1 to the same lines and readings, and refuses the same steps', async (id) => {
+    const [one, two] = [await play(id), await play(id, CONTRACTED_2, SCENARIOS_1_ON_2)];
     const said = (run: Awaited<ReturnType<typeof play>>) => run.state.lines.map(({ gist, writer }) => [gist, writer]);
     expect(said(two)).toEqual(said(one));
     expect(expected(two.readings)).toEqual(expected(one.readings));
-    expect(two.refused).toEqual(one.refused);
+    expect(two.refused).toEqual(one.refused.map(([label, code]) => [label, label === 'retracted-unpublished' ? 'law' : code]));
     expect(two.state.handles).toEqual(one.state.handles);
   });
 
   it('«wrong target»: refused by the law, and the publications stand until the right one is named', async () => {
     const run = await play('wrong-target', CONTRACTED_2, SCENARIOS_2);
-    expect(run.refused).toEqual([['retract-r2-wrong', 'law'], ['retract-r1', 'not-now']]);
+    expect(run.refused).toEqual([['retract-r2-wrong', 'law']]);
     expect(valuesOf(run.state.handles)).toMatchObject({ published: 'R1.0', history: ['R1.0'] });
   });
 
@@ -245,6 +249,43 @@ describe('the release, version 2', () => {
     expect(run.refused).toEqual([['publish-r1-again', 'not-now']]);
     expect(expected(run.readings).slice(-2)).toEqual([['approve-r1-again', false], ['publish-r1-again', false]]);
     expect(valuesOf(run.state.handles)).toMatchObject({ approved: 'R1.0', published: 'R2.0' });
+  });
+
+  it('«older retracted»: R1.0 is withdrawn while R2.0 stays out, once, and is not expected again', async () => {
+    const run = await play('older-retracted', CONTRACTED_2, SCENARIOS_2);
+    expect(run.refused).toEqual([['retract-r1-twice', 'not-revocable']]);
+    expect(expected(run.readings).slice(-2)).toEqual([['retract-r1', false], ['retract-r1-twice', false]]);
+    expect(valuesOf(run.state.handles)).toMatchObject({ approved: 'R2.0', published: 'R2.0', history: ['R2.0'] });
+  });
+
+  it('a retraction that states no tag is refused, with the contract and without it', async () => {
+    const sent = async (schema: Schema) => {
+      const { state } = await play('two-releases', schema);
+      const target = state.lines.find((l) => l.gist === 'published')!.id;
+      return (await post(state, { gist: 'retracted', writer: 'user::lbianchi', payload: { target } }, schema, NOW)).refusal?.code;
+    };
+    expect(await sent(SCHEMA_2)).toBe('not-now');
+    expect(await sent(CONTRACTED_2)).toBeDefined();
+  });
+
+  it('«approval waits»: R2.0 is approved once R1.0 is recorded, and neither publication is lost', async () => {
+    const run = await play('approval-waits', CONTRACTED_2, SCENARIOS_2);
+    expect(run.refused).toEqual([['approve-r2-early', 'not-now']]);
+    expect(expected(run.readings).slice(-6)).toEqual([
+      ['tag-r2', true],
+      ['build-r2', true],
+      ['approve-r2-early', true],
+      ['publish-r1-late', false],
+      ['approve-r2', true],
+      ['publish-r2', false],
+    ]);
+    expect(valuesOf(run.state.handles)).toMatchObject({ published: 'R2.0', history: ['R1.0', 'R2.0'] });
+  });
+
+  it('«approved after failure»: a recorded failure lets the next approval through, and R1.0 can no longer be recorded', async () => {
+    const run = await play('approved-after-failure', CONTRACTED_2, SCENARIOS_2);
+    expect(run.refused).toEqual([['publish-r1-late', 'not-now']]);
+    expect(valuesOf(run.state.handles)).toMatchObject({ published: 'R2.0', history: ['R2.0'] });
   });
 
   it('a version 1 thread is not read by version 2', async () => {

@@ -25,6 +25,17 @@ guard never-published {
         }
     }
 }
+guard answered {
+    any {
+        not {
+            has (value)approved
+        }
+        not never-published
+        line gist=publish_failed {
+            payload tag=(value)approved
+        }
+    }
+}
 gist opened user {
     join from=approvers required=#true set=approvers
 }
@@ -49,6 +60,7 @@ gist approved user {
         all {
             guard approver
             is (draft)tag (value)built
+            guard answered
         }
     }
 }
@@ -84,7 +96,7 @@ gist retracted user {
     when {
         all {
             guard approver
-            is (draft)tag (value)published
+            has (draft)tag
         }
     }
 }

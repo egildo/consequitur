@@ -15,10 +15,14 @@ A new kind in the base kit is an addition, though a kit that already has its own
 
 ## [Unreleased]
 
+## [0.6.1] — 2026-12-22
+
+A retraction agrees with what it takes back. The base kit gains one law, and the release case a second version. Threads, ids and readings are those of 0.6.0, and nothing you have needs a change unless your kit has a law of the same name.
+
 ### Added
 
 - [`matches-target`](docs/reference/schema.md#law-bindings), a law kind of the base kit, exported as `matchesTarget`: a line that revokes another and states a payload key must state what its target states. Without it, a retraction of R2.0 that points at the publication of R1.0 is admitted and withdraws R1.0.
-- Version 2 of the release case, in `cases/release-2/`. It binds the law, and takes and expects the publication of a tag once, even after a retraction. Version 1 stays as it was, and so do the threads opened under it: version 2 does not read them. [How to write a schema](docs/how-to/write-a-schema.md#variations) shows the contract a host attaches so that every tag is stated outright.
+- Version 2 of the release case, in `cases/release-2/`. It binds the law, and takes and expects the publication of a tag once, even after a retraction. Any publication still out can be retracted, not only the current one, and the next approval waits until the last one is published, retracted or recorded as failed. Version 1 stays as it was, and so do the threads opened under it: version 2 does not read them. [How to write a schema](docs/how-to/write-a-schema.md#variations) shows the contract a host attaches so that every tag is stated outright.
 
 ### Upgrading from 0.6.0
 
@@ -166,7 +170,8 @@ The first release.
 - `consequitur-render`: [`lineFacts`, `changes`, `keyed`, `previewer` and `band`](docs/reference/render.md) turn a reading into DOM, with no markup and no style of their own.
 - ESM packages for Node 20 and later, with their types.
 
-[Unreleased]: https://codeberg.org/egildo/consequitur/compare/v0.6.0...main
+[Unreleased]: https://codeberg.org/egildo/consequitur/compare/v0.6.1...main
+[0.6.1]: https://codeberg.org/egildo/consequitur/releases/tag/v0.6.1
 [0.6.0]: https://codeberg.org/egildo/consequitur/releases/tag/v0.6.0
 [0.5.0]: https://codeberg.org/egildo/consequitur/releases/tag/v0.5.0
 [0.4.0]: https://codeberg.org/egildo/consequitur/releases/tag/v0.4.0
