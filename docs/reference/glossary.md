@@ -26,6 +26,7 @@ One entry per name. A name links to the reference page that describes it, where 
 | **[mechanic](schema.md#rule-bindings)** | What belongs to the thread itself and is not a kind: the envelope and its hash, reading order, **revoke**, **goal**, the opening rule, `when`, `expect`, the loop and bound of reconciliation, the place of laws in a post. The engine reads them; a kit cannot replace them. |
 | **[rule kind](schema.md#rule-kinds)** | The code behind a rule: how its binding is read, why a payload cannot carry it, what it expects, and into which handle kinds. |
 | **[revoke](schema.md#revoke)** | The rule that takes a line out of force. Always specific: a revoking gist lists the gists it may revoke. |
+| **[target](schema.md#revoke)** | The line a revoking line takes out of force, or would. The `from` of the `revoke` binding names the payload key that holds its id. An offer lists the possible ones as `targets`. |
 | **[in force](reading.md#in-force)** | Not revoked by a line that is itself in force. |
 | **[handles](reading.md#types)** | The values on the record that the thread explains, outside the thread so they can be listed and searched. |
 | **[handle kind](schema.md#handle-kinds)** | The code behind a sort of handle: its empty form, how expectations of it are compared with it, how a denunciation of it is answered, how two of its handles differ, and the roles of the records it writes. Two ship with the library: |

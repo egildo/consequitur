@@ -4,6 +4,15 @@ All notable changes to consequitur are written here, in the form of [Keep a Chan
 
 ## [Unreleased]
 
+### Added
+
+- [`matches-target`](docs/reference/schema.md#law-bindings), a law kind of the base kit, exported as `matchesTarget`: a line that revokes another and states a payload key must state what its target states. Without it, a retraction of R2.0 that points at the publication of R1.0 is admitted and withdraws R1.0.
+- Version 2 of the release case, in `cases/release-2/`. It binds the law, and takes and expects the publication of a tag once, even after a retraction. Version 1 stays as it was, and so do the threads opened under it: version 2 does not read them. [How to write a schema](docs/how-to/write-a-schema.md#variations) shows the contract a host attaches so that every tag is stated outright.
+
+### Upgrading from 0.6.0
+
+- **A kit that adds a law kind of its own named `matches-target` beside the base ones is ambiguous**, and `readSchema` refuses it. Rename yours, or leave the base one out.
+
 ## [0.6.0] — 2026-12-20
 
 What an extension may change, and what a later reader must know to reproduce what it did. The engine gains one function, `fingerprint`, and no dependency. Threads and ids are those of 0.5.0 (`test/baseline`), and so are schemas read with the base kit. A few kits and schemas that used to read no longer do: see [Upgrading from 0.5.0](#upgrading-from-050).

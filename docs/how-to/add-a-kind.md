@@ -93,6 +93,14 @@ You need `consequitur` and a schema that reads without a problem: see [How to wr
 
 7. **Try the review at a later instant.** This rule makes the stamping time visible as `approvedAt` and in a record payload. Preview an approval, then [post with that review](../reference/posting.md#the-reviewed-post) one second later. The result is `stale-review` even if no other line was added. Repeating the preview while the clock advances will keep changing the decision. For an audit timestamp use the line's own timestamp. For a date the writer must approve, put the agreed date in the draft and validate it separately from the posting time.
 
+## Name a kind and its keys
+
+A schema author meets these names in KDL, in problems and in refusals, often without your code at hand. Follow the ones they already know:
+
+- **A law is a verb whose subject is the line or the thread**: `keeps-set`, `keeps-goals`, `matches-target`, `settles`. A refused post builds its sentence from the name: «The line would break: keeps-set.» Read yours in that sentence before you settle on it.
+- **`from` is a payload key, and `key` is a key of the value handle.** In `value from=tag key=published`, the payload's `tag` is held as `published`. Do not call a payload key `key`: a thread may hold a value of the same name, and the reader will take the binding to mean that one.
+- **One word for one thing.** Look in the [glossary](../reference/glossary.md) before you bring in a word from elsewhere, even a better known one.
+
 ## Variations
 
 - **A rule that refuses a payload.** Return a sentence from `admit(binding, payload, written, schema)`. It becomes an `invalid-payload` refusal with the gist added. `payload` has each reference that resolves replaced; a reference that does not resolve counts as present.

@@ -200,9 +200,13 @@ A law binding names its kind and its `strength`, `refuse` or `confirm`, and the 
 |---|---|
 | `{ law: 'keeps-set', set, strength, while? }` | Once the line has settled, the set is empty, and `while`, when there is one, holds. |
 | `{ law: 'keeps-goals', strength }` | The line makes a goal in force lost, through a node it was not lost through before. One verdict for each goal. |
+| `{ law: 'matches-target', from, strength }` | The line revokes another and states the payload key `from`, and its [target](glossary.md) does not state the same. |
 | `{ law: 'settles', strength }` | The thread, once the line and its reconciliations are read, is still not settled. A line a kin is expected to write leaves it settled. |
 
 `keeps-set` names a set the head declares. Its `while` is a condition that may not read the writer, the draft or the instant; it is read on the handles after the line settles and on the lines then in force, as they are written, with the schema's guards. Its verdict carries `set`. `keeps-goals`' verdict carries `goal`, the goal's line, and `path`, the node that would make it lost.
+
+`matches-target` keeps a line that names its target twice, by id and by a word a person reads, from saying two things: a retraction of R2.0 cannot point at the publication of R1.0. Databases do this with a composite foreign key. The target is the one the gist's own `revoke` binding names. References in both payloads are replaced by the values the thread held before the line, and one that reads nothing agrees with nothing. A line that does not state the key is left alone, so a misspelt `from` judges nothing: post a wrong target once in a test. Its verdict carries only the `detail`, with both values.
+
 ## `readGists` and `readLaws`
 
 ```ts
@@ -234,7 +238,7 @@ A name for the conf of a schema, to keep beside a thread: a binding changed unde
 await fingerprint(schema); // 'schema-v1:1c6180eb2ee41ec5…', then 48 more hex digits: the release case
 ```
 
-**The recipe.** `schema-v1` is, in order: `schemaJson(schema)`, so with `sets`, `judged`, `guards` and `laws` written when they are empty; its [`canonical`](thread.md#canonical) form; as UTF-8; by SHA-256; in lower-case hex. A change to any of these, the parts `readSchema` fills in included, will be another recipe under another name, so a fingerprint you keep never changes its meaning. The fingerprints of the four cases are in [`cases/fingerprints.json`](../../cases/fingerprints.json), for a reader written elsewhere to check itself against.
+**The recipe.** `schema-v1` is, in order: `schemaJson(schema)`, so with `sets`, `judged`, `guards` and `laws` written when they are empty; its [`canonical`](thread.md#canonical) form; as UTF-8; by SHA-256; in lower-case hex. A change to any of these, the parts `readSchema` fills in included, will be another recipe under another name, so a fingerprint you keep never changes its meaning. The fingerprints of the cases are in [`cases/fingerprints.json`](../../cases/fingerprints.json), for a reader written elsewhere to check itself against.
 
 | It does not tell apart | It tells apart |
 |---|---|
@@ -294,7 +298,7 @@ interface Kit {
 const BASE_KIT: Kit;
 ```
 
-The kinds a schema may use. `BASE_KIT` holds the handle kinds `value` and `set`; the rule kinds `value`, `collect-writer`, `join` and `leave`; and the law kinds `keeps-set`, `keeps-goals` and `settles`. Each is also exported alone: `valueHandle`, `setHandle`, `valueRule`, `collectWriterRule`, `joinRule`, `leaveRule`, `keepsSet`, `keepsGoals` and `settles`.
+The kinds a schema may use. `BASE_KIT` holds the handle kinds `value` and `set`; the rule kinds `value`, `collect-writer`, `join` and `leave`; and the law kinds `keeps-set`, `keeps-goals`, `matches-target` and `settles`. Each is also exported alone: `valueHandle`, `setHandle`, `valueRule`, `collectWriterRule`, `joinRule`, `leaveRule`, `keepsSet`, `keepsGoals`, `matchesTarget` and `settles`.
 
 A kit is a plain value. A kind is registered by putting it in a list, and a smaller kit is a shorter list:
 

@@ -155,7 +155,26 @@ npm install consequitur consequitur-kdl
 
 - **Keep the schema as JSON from a schema you hold.** `schemaJson(schema)` writes a read schema back as JSON, without its kit or attached [payload contracts](../reference/schema.md#payload-contracts). [`fingerprint(schema)`](../reference/schema.md#fingerprint) names that JSON in one string, so a change under the same name and version shows.
 - **Warn when a goal is lost.** Name a gist for `warning` in `records` (`"warning": "goal_warning"`), and give that gist a schema with `"goal"` as its only writer.
-- **Expect a line from someone outside the engine.** Give the gist an `expect`, with the kin that must write it and the condition under `while` for as long as it must: a publication while the approved version is not the published one. Write «not yet done» into the condition. See [expected lines](../reference/schema.md#expected-lines), and [How to be the authority](be-the-authority.md) for the side that answers.
+- **Expect a line from someone outside the engine.** Give the gist an `expect`, with the kin that must write it and the condition under `while` for as long as it must: a publication while the approved version is not the published one. Write «not yet done» into the condition, and make sure the gist's `when` admits the line whenever it is expected, or it is owed for ever: [version 2 of the release case](../../cases/release-2/schema.kdl) asks both through one guard, `never-published`. See [expected lines](../reference/schema.md#expected-lines), and [How to be the authority](be-the-authority.md) for the side that answers.
+- **Make a revoking line agree with its target.** When the line states a word of its target besides its id, a tag for example, add the law `{ "law": "matches-target", "from": "tag", "strength": "refuse" }`. It judges the kins in `judged`. See [law bindings](../reference/schema.md#law-bindings).
+- **Refuse a reference where the word must not change.** A payload may state `{ "$value": "built" }` instead of a tag, and it is read again as the thread goes on: approve «the built tag», build R2.0, and R2.0 is approved. A schema cannot refuse this; a [payload contract](../reference/schema.md#payload-contracts) can. It is code, so each host attaches it after reading the schema:
+
+  ```ts
+  import { withContracts, type Contract } from 'consequitur';
+
+  const tagOutright: Contract = {
+    '~standard': {
+      version: 1,
+      vendor: 'release',
+      validate: (value) =>
+        typeof (value as { tag?: unknown }).tag === 'string'
+          ? { value }
+          : { issues: [{ message: 'must be a string, not a reference', path: ['tag'] }] },
+    },
+  };
+  const stating = ['tagged', 'built', 'approved', 'published', 'publish_failed', 'retracted'];
+  const release = withContracts(schema, Object.fromEntries(stating.map((gist) => [gist, tagOutright])));
+  ```
 - **Use a kind of your own.** Read against a larger kit: `readSchema(json, kit)`. See [How to add a kind to a kit](add-a-kind.md). `fromKdl` needs no kit.
 
 ## See also

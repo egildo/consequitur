@@ -65,6 +65,7 @@ cases/
   editorial-review/        schema.json, schema.kdl, scenarios.json
   warehouse-arrival/       schema.json, schema.kdl, scenarios.json
   release/                 schema.json, schema.kdl, scenarios.json
+  release-2/               version 2 of release: schema.json, schema.kdl, and the scenarios it adds
 ```
 
 A [scenario](../reference/scenarios.md) is a domain's story as data: steps posted to an empty thread. The player
@@ -106,7 +107,7 @@ drill.ts       the replay walked one step at a time
 kit.ts         BASE_KIT
 handles/       value, set
 rules/         value, collect-writer, join, leave
-laws/          keeps-set, keeps-goals, settles
+laws/          keeps-set, keeps-goals, matches-target, settles
 ```
 
 The reference has a page for each area: [the thread](../reference/thread.md), [the schema and the kit](../reference/schema.md),

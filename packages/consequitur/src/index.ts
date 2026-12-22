@@ -32,4 +32,5 @@ export { joinRule } from './rules/join.ts';
 export { leaveRule } from './rules/leave.ts';
 export { keepsSet } from './laws/keeps-set.ts';
 export { keepsGoals } from './laws/keeps-goals.ts';
+export { matchesTarget } from './laws/matches-target.ts';
 export { settles } from './laws/settles.ts';

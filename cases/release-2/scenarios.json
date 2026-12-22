@@ -1,0 +1,57 @@
+[
+  {
+    "id": "wrong-target",
+    "title": "R2.0 is out and its retraction names the publication of R1.0: the line and its target must state the same tag, so it is refused, and the one that names its own publication is not",
+    "steps": [
+      {"label": "open", "writer": "user::mrossi", "gist": "opened", "payload": {"package": "consequitur", "approvers": ["mrossi", "lbianchi"]}},
+      {"label": "tag-r1", "writer": "system::git", "gist": "tagged", "payload": {"tag": "R1.0"}},
+      {"label": "build-r1", "writer": "system::mac", "gist": "built", "payload": {"tag": "R1.0", "outputs": {"consequitur-1.0.0.tgz": "sha256:4f1c0a"}}},
+      {"label": "approve-r1", "writer": "user::lbianchi", "gist": "approved", "payload": {"tag": "R1.0"}},
+      {"label": "publish-r1", "writer": "system::tabularium", "gist": "published", "payload": {"tag": "R1.0"}},
+      {"label": "tag-r2", "writer": "system::git", "gist": "tagged", "payload": {"tag": "R2.0"}},
+      {"label": "build-r2", "writer": "system::gitlab", "gist": "built", "payload": {"tag": "R2.0", "outputs": {"consequitur-2.0.0.tgz": "sha256:9b7e21"}}},
+      {"label": "approve-r2", "writer": "user::mrossi", "gist": "approved", "payload": {"tag": "R2.0"}},
+      {"label": "publish-r2", "writer": "system::tabularium", "gist": "published", "payload": {"tag": "R2.0"}},
+      {"label": "retract-r2-wrong", "writer": "user::lbianchi", "gist": "retracted", "payload": {"tag": "R2.0", "target": {"$line": "publish-r1"}}, "refused": "law"},
+      {"label": "retract-r1", "writer": "user::lbianchi", "gist": "retracted", "payload": {"tag": "R1.0", "target": {"$line": "publish-r1"}}, "refused": "not-now"},
+      {"label": "retract-r2", "writer": "user::lbianchi", "gist": "retracted", "payload": {"tag": "R2.0", "target": {"$line": "publish-r2"}}}
+    ]
+  },
+  {
+    "id": "published-once",
+    "title": "A tag is published once: neither a second publication nor one after its retraction is taken, and none is expected",
+    "steps": [
+      {"label": "open", "writer": "user::mrossi", "gist": "opened", "payload": {"package": "consequitur", "approvers": ["mrossi", "lbianchi"]}},
+      {"label": "tag-r1", "writer": "system::git", "gist": "tagged", "payload": {"tag": "R1.0"}},
+      {"label": "build-r1", "writer": "system::mac", "gist": "built", "payload": {"tag": "R1.0", "outputs": {"consequitur-1.0.0.tgz": "sha256:4f1c0a"}}},
+      {"label": "approve-r1", "writer": "user::lbianchi", "gist": "approved", "payload": {"tag": "R1.0"}},
+      {"label": "publish-r1", "writer": "system::tabularium", "gist": "published", "payload": {"tag": "R1.0"}},
+      {"label": "tag-r2", "writer": "system::git", "gist": "tagged", "payload": {"tag": "R2.0"}},
+      {"label": "build-r2", "writer": "system::gitlab", "gist": "built", "payload": {"tag": "R2.0", "outputs": {"consequitur-2.0.0.tgz": "sha256:9b7e21"}}},
+      {"label": "approve-r2", "writer": "user::mrossi", "gist": "approved", "payload": {"tag": "R2.0"}},
+      {"label": "publish-r2", "writer": "system::tabularium", "gist": "published", "payload": {"tag": "R2.0"}},
+      {"label": "publish-r2-twice", "writer": "system::tabularium", "gist": "published", "payload": {"tag": "R2.0"}, "refused": "not-now"},
+      {"label": "retract-r2", "writer": "user::lbianchi", "gist": "retracted", "payload": {"tag": "R2.0", "target": {"$line": "publish-r2"}}},
+      {"label": "publish-r2-again", "writer": "system::tabularium", "gist": "published", "payload": {"tag": "R2.0"}, "refused": "not-now"}
+    ]
+  },
+  {
+    "id": "approved-again",
+    "title": "R2.0 is out and R1.0, out before it, is tagged, built and approved again: its publication is not taken, and is not expected either",
+    "steps": [
+      {"label": "open", "writer": "user::mrossi", "gist": "opened", "payload": {"package": "consequitur", "approvers": ["mrossi", "lbianchi"]}},
+      {"label": "tag-r1", "writer": "system::git", "gist": "tagged", "payload": {"tag": "R1.0"}},
+      {"label": "build-r1", "writer": "system::mac", "gist": "built", "payload": {"tag": "R1.0", "outputs": {"consequitur-1.0.0.tgz": "sha256:4f1c0a"}}},
+      {"label": "approve-r1", "writer": "user::lbianchi", "gist": "approved", "payload": {"tag": "R1.0"}},
+      {"label": "publish-r1", "writer": "system::tabularium", "gist": "published", "payload": {"tag": "R1.0"}},
+      {"label": "tag-r2", "writer": "system::git", "gist": "tagged", "payload": {"tag": "R2.0"}},
+      {"label": "build-r2", "writer": "system::gitlab", "gist": "built", "payload": {"tag": "R2.0", "outputs": {"consequitur-2.0.0.tgz": "sha256:9b7e21"}}},
+      {"label": "approve-r2", "writer": "user::mrossi", "gist": "approved", "payload": {"tag": "R2.0"}},
+      {"label": "publish-r2", "writer": "system::tabularium", "gist": "published", "payload": {"tag": "R2.0"}},
+      {"label": "tag-r1-again", "writer": "system::git", "gist": "tagged", "payload": {"tag": "R1.0"}},
+      {"label": "build-r1-again", "writer": "system::mac", "gist": "built", "payload": {"tag": "R1.0", "outputs": {"consequitur-1.0.0.tgz": "sha256:4f1c0a"}}},
+      {"label": "approve-r1-again", "writer": "user::lbianchi", "gist": "approved", "payload": {"tag": "R1.0"}},
+      {"label": "publish-r1-again", "writer": "system::tabularium", "gist": "published", "payload": {"tag": "R1.0"}, "refused": "not-now"}
+    ]
+  }
+]
