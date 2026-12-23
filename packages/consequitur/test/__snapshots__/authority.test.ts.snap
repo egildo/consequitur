@@ -17,7 +17,7 @@ exports[`a broken host is found out > one that is meant to take one request at a
 [
   "Of two decisions on one head, none that is accepted is lost: A decision the writer was told is accepted is not on the thread.",
   "Of two openings of one case, one is the thread: 2 of the two were accepted.",
-  "Two copies of one request get one answer: The writer is told {"head":"sha256:ac0d1041e2b8fa77872590a895afff34120e203bf78e3256ffae0826bf96e0e6"} and {"head":"sha256:f4af02a358a8e5435b1137e936c343e622afb10d40025201be54cc1c61408b2b"}.",
+  "Two copies of one request get one answer: The writer is told two different things.",
 ]
 `;
 
@@ -31,7 +31,7 @@ exports[`a broken host is found out > one that keeps no record of requests 1`] =
 [
   "Stopped at any write, the request sent again is told the truth: Stopped after 5 writes: the decision is on the thread, and the writer is told {"unknown":true}.",
   "A response lost is given again, after a restart and with the thread gone on: The writer is told {"unknown":true}.",
-  "Two copies of one request get one answer: The writer is told {"head":"sha256:ac0d1041e2b8fa77872590a895afff34120e203bf78e3256ffae0826bf96e0e6"} and {"refused":"conflict"}.",
+  "Two copies of one request get one answer: The writer is told two different things.",
   "A request name used for another decision is not accepted: It was accepted.",
 ]
 `;
@@ -61,7 +61,7 @@ exports[`a broken host is found out > one that shows each line as it is written 
   "Of two openings of one case, one is the thread: 2 of the two were accepted.",
   "Stopped at any write, a reader finds the decision whole or not at all: Stopped after 1 writes: A reader finds handles that do not agree with the lines.",
   "Stopped at any write, the request sent again is told the truth: Stopped after 1 writes: the decision is on the thread, and the writer is told {"refused":"stale-review"}.",
-  "Two copies of one request get one answer: The writer is told {"head":"sha256:ac0d1041e2b8fa77872590a895afff34120e203bf78e3256ffae0826bf96e0e6"} and {"head":"sha256:f4af02a358a8e5435b1137e936c343e622afb10d40025201be54cc1c61408b2b"}.",
+  "Two copies of one request get one answer: The writer is told two different things.",
 ]
 `;
 
@@ -69,6 +69,6 @@ exports[`a broken host is found out > one that writes whether or not the head mo
 [
   "Of two decisions on one head, none that is accepted is lost: A decision the writer was told is accepted is not on the thread.",
   "Of two openings of one case, one is the thread: 2 of the two were accepted.",
-  "Two copies of one request get one answer: The writer is told {"head":"sha256:ac0d1041e2b8fa77872590a895afff34120e203bf78e3256ffae0826bf96e0e6"} and {"head":"sha256:f4af02a358a8e5435b1137e936c343e622afb10d40025201be54cc1c61408b2b"}.",
+  "Two copies of one request get one answer: The writer is told two different things.",
 ]
 `;

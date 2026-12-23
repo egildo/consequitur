@@ -143,8 +143,11 @@ const BROKEN: Array<[string, (start: ThreadState) => Authority]> = [
   }],
 ];
 
+/** Which of two requests sent at once is answered first is nobody's promise, so a snapshot says only that the answers differ. */
+const unordered = (why: string) => why.replace(/told \{.*\} and \{.*\}\.$/, 'told two different things.');
+
 describe('a broken host is found out', async () => {
-  const failed = new Map(await Promise.all(BROKEN.map(async ([name, open]) => [name, (await checkAuthority(open, FIXTURE)).filter((c) => c.result === 'fails').map((c) => `${c.check}: ${c.why}`)] as const)));
+  const failed = new Map(await Promise.all(BROKEN.map(async ([name, open]) => [name, (await checkAuthority(open, FIXTURE)).filter((c) => c.result === 'fails').map((c) => `${c.check}: ${unordered(c.why!)}`)] as const)));
 
   it.each(BROKEN.map(([name]) => name))('one that %s', (name) => {
     expect(failed.get(name)).toMatchSnapshot();
