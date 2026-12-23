@@ -1,6 +1,6 @@
 # Plan: the facts of a decision belong together
 
-Status: revised on 23 December 2026. The first part is out, in 0.6.1. The other two are ready to build and go out together, as 0.7.0: [how it gets built](#4-how-it-gets-built) says who does what. It builds on [the next work after 0.6](next.md), which holds the reproductions. The plan has no number: each release takes its own from [what it changes](../../CHANGELOG.md#what-a-version-number-says).
+Status: complete on 23 December 2026. The first part is in 0.6.1 and the other two are in 0.7.0. [How it gets built](#4-how-it-gets-built) says who did what. It builds on [the next work after 0.6](next.md), which holds the reproductions. The plan has no number: each release takes its own from [what it changes](../../CHANGELOG.md#what-a-version-number-says).
 
 An approver retracts a release. The line says R2.0 and points at the publication of R1.0. Every check passes, the review shows exactly what will happen, the thread verifies, and the wrong release is withdrawn.
 

@@ -15,6 +15,8 @@ A new kind in the base kit is an addition, though a kit that already has its own
 
 ## [Unreleased]
 
+## [0.7.0] — 2026-12-23
+
 A consolidation says which payload contracts the new thread applies, and a fifth case has a rule of its own. A host that consolidates threads with contracts must now say which it wants: see [Upgrading from 0.6.1](#upgrading-from-061). Threads, ids, schemas and readings are those of 0.6.1.
 
 ### Added
@@ -189,7 +191,8 @@ The first release.
 - `consequitur-render`: [`lineFacts`, `changes`, `keyed`, `previewer` and `band`](docs/reference/render.md) turn a reading into DOM, with no markup and no style of their own.
 - ESM packages for Node 20 and later, with their types.
 
-[Unreleased]: https://codeberg.org/egildo/consequitur/compare/v0.6.1...main
+[Unreleased]: https://codeberg.org/egildo/consequitur/compare/v0.7.0...main
+[0.7.0]: https://codeberg.org/egildo/consequitur/releases/tag/v0.7.0
 [0.6.1]: https://codeberg.org/egildo/consequitur/releases/tag/v0.6.1
 [0.6.0]: https://codeberg.org/egildo/consequitur/releases/tag/v0.6.0
 [0.5.0]: https://codeberg.org/egildo/consequitur/releases/tag/v0.5.0
