@@ -453,9 +453,9 @@ Helpers for a kind's `read`. `keysAre` says whether the keys of a binding, besid
 
 ```ts
 function has(object: unknown, key: string): boolean;
-function isRecord(value: unknown): value is { [key: string]: Json };
+function isRecord(value: unknown): value is Record<string, unknown>;
 ```
 
-More helpers for a kind, which reads bindings and payloads it cannot trust. `isRecord` says whether a value is an object that is neither `null` nor a list. `has` says whether such an object has a property of its own under `key`: a key that holds `null` is there, and a key every object inherits, such as `toString`, is not.
+More helpers for a kind, which reads bindings and payloads it cannot trust. `isRecord` says whether a value is an object that is neither `null` nor a list. It does not look inside, so it says nothing about what the keys hold. `has` says whether such an object has a property of its own under `key`: a key that holds `null` is there, and a key every object inherits, such as `toString`, is not.
 
 A kind also has [`revokeOf`](reading.md#in-force), [`kinOf`, `idOf`, `compare` and `isJson`](thread.md#writers-and-strings) and [`canonical`](thread.md#canonical). All are from `consequitur`, so a kind written outside the library can do what the base kit's do.

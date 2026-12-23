@@ -71,6 +71,8 @@ fixed while the program changes. The [old histories](../../packages/consequitur/
 
 The six packages are built to a git-ignored `dist` by `tsc` alone, which emits per-file ESM and declarations with `rewriteRelativeImportExtensions`; a small script rewrites the `./x.ts` specifiers that remain in the declarations. Development reads the sources instead: each `package.json` keeps `exports` at `./src/index.ts`, so the playground and the tests resolve the workspace without a build. `publishConfig` points `exports`, `main` and `types` at `dist`, and `files` is `["dist"]`, so a tarball holds the built files, the README, the licence and the manifest. The six versions move together. The core has the base kit, scenarios and consolidation among its development dependencies, for the tests of the engine that use them. That is a cycle pnpm warns of, and no published package has it.
 
+The publish workflow has never published a new name. `consequitur-base-kit`, `consequitur-scenarios` and `consequitur-consolidation` need their first version and trusted publishing set up before the `v0.8.0` tag is pushed, and that first version is 0.8.0 or later. A module packed at an earlier one asks npm for a core that lacks the names it imports.
+
 ## The cases and their scenarios
 
 ```

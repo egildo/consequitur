@@ -1,5 +1,5 @@
-// The kinds the library ships. A schema names kinds; `readSchema` refuses one its
-// kit lacks. A consumer builds its own kit by adding to these lists.
+// The base kit: the core's two handle kinds with the rules and laws most schemas
+// start from. A host adds its own with `combineKits`.
 
 import { setHandle, valueHandle, type Kit } from 'consequitur';
 import { keepsGoals } from './laws/keeps-goals.ts';

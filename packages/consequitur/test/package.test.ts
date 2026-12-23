@@ -30,9 +30,9 @@ it.each([
   const { dependencies } = JSON.parse(readFileSync(join(packages, name, 'package.json'), 'utf8'));
   expect(Object.keys(dependencies).sort()).toEqual(allowed);
   const src = join(packages, name, 'src') + sep;
+  // the compiler's own scan: every form of import, with or without a semicolon
   const imported = sourcesOf(name).flatMap(([f, text]) =>
-    [...text.matchAll(/^(?:import|export|\}).*? from ['"]([^'"]+)['"];|\bimport\(?\s*['"]([^'"]+)['"]/gm)].map((m) => {
-      const to = (m[1] ?? m[2])!;
+    ts.preProcessFile(text, true, true).importedFiles.map(({ fileName: to }) => {
       // a relative path that leaves src would reach another package by the back door
       if (to.startsWith('.')) return resolve(src, dirname(f), to).startsWith(src) ? undefined : to;
       return to.split('/').slice(0, to.startsWith('@') ? 2 : 1).join('/');

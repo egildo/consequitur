@@ -6,7 +6,7 @@ A **thread** is an append-only list of **lines**. Each line has a **gist** (what
 
 The reading is pure: no clock, no randomness, no I/O. Two readers agree given the same lines, handles, schema and deterministic kit. [What to retain for a later reader](https://codeberg.org/egildo/consequitur/src/branch/main/docs/how-to/be-the-authority.md#what-to-keep-so-that-an-old-thread-can-be-read)
 
-Install the package with Node.js 20 or later.
+Install the core and the base kit, with Node.js 20 or later.
 
 ```sh
 npm install consequitur consequitur-base-kit

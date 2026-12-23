@@ -11,7 +11,7 @@ export const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
 /** A plain JSON object; anything else a handle was given reads as an empty one. */
-export const isRecord = (value: unknown): value is { [key: string]: Json } => isObject(value);
+export const isRecord = (value: unknown): value is Record<string, unknown> => isObject(value);
 
 /** A key is absent when the object has no property of that name; `null` is a value. */
 export const has = (object: unknown, key: string): boolean => isObject(object) && Object.hasOwn(object, key);

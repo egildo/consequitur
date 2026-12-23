@@ -80,6 +80,10 @@ You need `consequitur`, `consequitur-base-kit` and a schema that reads without a
 
 6. **Check what the kind owes the engine.** A kind shares no object with a line, changes nothing it is handed, and reads nothing but its arguments ([the obligations](../reference/schema.md#what-a-kind-owes-the-engine)). `checkKit`, from `consequitur-scenarios`, plays steps through the schema and says where a kind breaks one. Put it in your tests, with steps that reach every binding of your kind:
 
+   ```sh
+   npm install -D consequitur-scenarios
+   ```
+
    ```ts
    import { checkKit, type Step } from 'consequitur-scenarios';
 

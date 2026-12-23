@@ -8,7 +8,7 @@ Consequitur is a TypeScript library for workflows where the history matters. A s
 
 ## Quickstart
 
-Install the package with Node.js 20 or later.
+Install the core and the base kit, with Node.js 20 or later.
 
 ```sh
 npm install consequitur consequitur-base-kit

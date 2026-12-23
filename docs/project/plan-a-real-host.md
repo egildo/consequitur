@@ -43,7 +43,7 @@ A small command-line tool in a repository of its own. It installs `consequitur` 
 
 ### What npm can answer
 
-The [example worker](../../packages/consequitur/examples/release-worker.ts) knows four answers. The real world adds a fifth, because publishing takes minutes and moves three packages one at a time.
+The [example worker](../../packages/consequitur/examples/release-worker.ts) knows four answers. The real world adds a fifth, because publishing takes minutes and moves the packages one at a time.
 
 | npm says | The tag on the forge | The worker |
 |---|---|---|

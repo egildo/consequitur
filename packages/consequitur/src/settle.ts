@@ -125,13 +125,13 @@ export function admit(lines: EventLine[], draft: LineDraft, schema: Schema, now?
   }
 
   // the `when` reads the draft as it will be stored; one that is not an object has nothing to read
-  if (gist.when !== undefined && !holds(expected, draft.writer, gist.when, schema, isRecord(stored) ? stored : {}, now)) {
+  if (gist.when !== undefined && !holds(expected, draft.writer, gist.when, schema, (isRecord(stored) ? stored : {}) as Payload, now)) {
     return refuse('not-now', `The gist "${draft.gist}" may not be written by "${draft.writer}" on the thread as it stands.`);
   }
 
   const invalid = (detail: string) => refuse('invalid-payload', `${detail} in a "${draft.gist}" line.`);
   if (!plain || !isRecord(stored)) return invalid('The payload must be an object');
-  const payload = stored;
+  const payload = stored as Payload;
 
   // the values a reference reads are the thread's as it stands, before the draft
   const values = expected.values;
