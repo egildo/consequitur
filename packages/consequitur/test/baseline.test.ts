@@ -1,7 +1,8 @@
 // The 0.3.2 baseline of #6: every scenario of every case, as 0.3.2 played it (`test/baseline/`, written by
-// `scripts/baseline.mjs` from the v0.3.2 tag). Stored lines must still verify and read the same, and playing
-// the scenarios again must make the same lines. A difference is a change to history: make it on purpose,
-// say so in the changelog, and only then write the fixtures again.
+// `scripts/baseline.mjs` from the v0.3.2 tag). Stored lines must still verify and read the same: the changelog
+// promises it in every release, so a difference there is a fault in the engine, not a reason to write the
+// fixtures again. Playing the scenarios again must make the same lines: a difference there changes what a post
+// writes, so it moves the second number, and the changelog says so.
 
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
