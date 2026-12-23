@@ -1,6 +1,6 @@
 # Plan: a real host
 
-Status: approved on 23 December 2026, being built. It takes up «A real host» from [the evidence still missing](next.md#evidence-still-missing).
+Status: approved on 23 December 2026. Step 1 is built and the tool for step 2 is ready: it waits for a real release to watch. It takes up «A real host» from [the evidence still missing](next.md#evidence-still-missing).
 
 A release goes out like this today. The tests pass and a person says go. A tag is pushed and a workflow publishes three packages to npm. It works. But the go is said in a conversation, nothing ties it to the build that was tested, and if the work stops between the tag and npm, whoever comes next must work out what happened.
 
@@ -38,7 +38,7 @@ A small command-line tool in a repository of its own. It installs `consequitur` 
 
 - **One SQLite file**, through the `node:sqlite` module that comes with Node, so there is no dependency to add. The lines, the handles and the answer to the request go in one transaction, written only if the last line is still the one the post read.
 - **Reviews are in the file too**, so an approval can be shown by one process and confirmed by another.
-- **A second copy elsewhere.** After each release the lines and the [seal](../reference/glossary.md) go to a private git repository, which is pushed. The seal is what shows that the file was cut or rolled back.
+- **A second copy elsewhere.** The lines and the [seal](../reference/glossary.md) go to a private git repository after every line written, and it is pushed after each release. The seal is what shows that the file was cut or rolled back, so a thread is checked before it is copied: otherwise a file rolled back would overwrite the only evidence of it.
 - **What reads a thread:** the version of `consequitur` and the schema's fingerprint, [kept with it](../how-to/be-the-authority.md#what-to-keep-so-that-an-old-thread-can-be-read).
 
 ### What npm can answer
@@ -49,7 +49,8 @@ The [example worker](../../packages/consequitur/examples/release-worker.ts) know
 |---|---|---|
 | None of them is there | Not pushed | Pushes the tag: this is the work |
 | Not all of them are there | Pushed, a run is going | Records nothing and looks again later |
-| Not all of them are there | Pushed, every run has ended | Records `publish_failed`. Running the workflow again is safe, since it publishes only what is missing |
+| Not all of them are there | Pushed, every run has failed | Records `publish_failed`. Running the workflow again is safe, since it publishes only what is missing |
+| Not all of them are there | Pushed, a run has succeeded | Records nothing and looks again later: npm takes minutes to show what it accepted |
 | All there, as approved | Pushed | Records `published` |
 | Something else under that version | Any | Records nothing and tells a person |
 | No answer | Any | Records nothing and looks again later |
@@ -66,9 +67,9 @@ Each step is useful alone, and the next starts only if the one before it holds.
 
 The SQLite host and nothing else, with the [twelve checks](../how-to/commit-a-reviewed-decision.md#check-your-own-host) as its first test.
 
-- [ ] All twelve hold with two processes on one file, each stop being a real `SIGKILL`, on Node 24 and on the current Node.
-- [ ] A host without the transaction and one without the check on the last line both fail, so the test can fail.
-- [ ] A thread whose file is replaced by an older copy is found out by its seal.
+- [x] All of them hold, except the one about a review that time overtakes, which this schema cannot raise, with two processes on one file, each stop being a real `SIGKILL`, on Node 24 and on the current Node.
+- [x] A host without the transaction and one without the check on the last line both fail, so the test can fail.
+- [x] A thread whose file is replaced by an older copy is found out by its seal.
 
 ### 2. It watches
 
@@ -111,16 +112,25 @@ On 23 December 2026:
 - **The approval is a claim at first.** The tool says so in its README and in `status`. Real proof needs a gesture that only the person can make, such as a signature with a key that waits for a touch. It becomes necessary when a second person approves, or when an agent may run `approve` unattended.
 - **It has its own repository, called `imprimatur`.**
 
+## What the build found
+
+- **An approval cannot be taken back.** In version 2 of the release case, a tag that is approved and never published stops every later approval. A repository published by hand cannot even record a failure to get past it. No scenario of the case shows this. The library can already say it: a `withdrawn` gist that revokes `approved`, open to an approver until the tag is published. In a trial on 23 December it freed the thread, let the same tag be approved again and was refused after the publication. Before it takes a withdrawal, the tool must ask npm whether the packages are out. **It changes the schema, so it is a decision, and it has to be taken before step 3.**
+- **`publish_failed` is admitted any number of times, even after `published`.** The tool holds itself to one for each approval.
+- **A second approval of the same tag has an empty review.** Nothing in `changes` or `owed` says that the build beneath it is another one. A host that shows only the review hides what matters, so the tool shows the build too.
+- **The guide leaves out two things a host needs:** check a thread before copying it, and copy after every line.
+- **`consequitur` does not export its version**, though the guide tells a host to keep it with each thread.
+- **A preview gives a review even when a law will refuse the post.** A host has to look at `verdicts` as well.
+
 ## What was tried
 
 On 23 December, in throwaway scripts against 0.7.0. Nothing was written to npm or to a forge.
 
 - **The twelve checks on SQLite**, with two processes sharing one file: eight rounds, four on Node 24.7 and four on 25.6, with 128 processes killed in the middle of a request. All held. Without the transaction, both checks that stop the host failed. Without the check on the last line, both checks that race two decisions failed.
-- **Two processes opening the file at once** locked each other out until the waiting time was the first thing each of them set. A test with one process would not have shown it.
+- **Two processes opening the file at once** locked each other out. A test with one process would not have shown it. Setting the waiting time first seemed to cure it, and the build found it was not enough: with SQLite's write-ahead log, four processes on a new file still failed 12 times in 160. Without that log they never did, in 400.
 - **The same archive twice.** The six packages of 0.6.1 and 0.7.0, packed on a Mac from their tags, match npm's once unpacked and differ before.
 - **The release case against the real npm**, read only: both releases were found as approved, a version that does not exist was absent and the hashes of another build were told apart.
 
-`node:sqlite` still prints a warning that it is experimental on Node 24.7, and does not on 25.6.
+`node:sqlite` still prints a warning that it is experimental, on Node 24.7 and on 25.6.
 
 **Not tried:** pushing a tag from the tool, reading the state of a workflow run, npm answering for only some of the packages, a power cut rather than a killed process and any kind of signature.
 
