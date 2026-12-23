@@ -5,21 +5,22 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { kitOf } from '../../../cases/kits.ts';
 import { BASE_KIT, canonical, fingerprint, readSchema, type Condition, type Json } from 'consequitur';
 import { fromKdl, toKdl } from '../src/index.ts';
 
 const casePath = (domain: string, file: string) => join(import.meta.dirname, '..', '..', '..', 'cases', domain, file);
 
 describe('the cases', () => {
-  for (const domain of ['sibar-activity', 'editorial-review', 'warehouse-arrival', 'release', 'release-2']) {
+  for (const domain of ['sibar-activity', 'editorial-review', 'warehouse-arrival', 'release', 'release-2', 'course-credit']) {
     const json = JSON.parse(readFileSync(casePath(domain, 'schema.json'), 'utf8')) as Record<string, Json>;
     const kdl = readFileSync(casePath(domain, 'schema.kdl'), 'utf8');
 
-    it(`${domain}: schema.kdl reads to the same object as schema.json, which the base kit reads`, () => {
+    it(`${domain}: schema.kdl reads to the same object as schema.json, which its kit reads`, () => {
       const { json: read, problems } = fromKdl(kdl);
       expect(problems).toEqual([]);
       expect(read).toEqual(json);
-      expect(readSchema(read, BASE_KIT).problems).toEqual([]);
+      expect(readSchema(read, kitOf(domain)).problems).toEqual([]);
     });
 
     it(`${domain}: schema.kdl is what the writer writes of schema.json`, () => {
@@ -28,7 +29,7 @@ describe('the cases', () => {
 
     it(`${domain}: both have the fingerprint that was frozen`, async () => {
       const frozen = (JSON.parse(readFileSync(casePath('.', 'fingerprints.json'), 'utf8')) as Record<string, string>)[domain];
-      for (const form of [json, fromKdl(kdl).json]) expect(await fingerprint(readSchema(form, BASE_KIT).schema)).toBe(frozen);
+      for (const form of [json, fromKdl(kdl).json]) expect(await fingerprint(readSchema(form, kitOf(domain)).schema)).toBe(frozen);
     });
   }
 });

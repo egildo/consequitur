@@ -88,6 +88,20 @@ succeed: A new thread in the old one's place, under the changed rule and version
 
 The handles you keep are the cheapest alarm: in the `tally` run, `verifyThread` says that they differ from what the lines give. It cannot say whether the kit changed or the handles [fell behind](be-the-authority.md#when-the-handles-fall-behind-the-lines), and it says nothing of a changed law.
 
+## When the change reaches a goal
+
+The poll has no goals. Where a schema has them, a changed rule can part the reading from the rehearsal, because the outcome of a goal is a line. Once written it stays on the thread, whatever the new kit makes of the condition.
+
+[The course](../../cases/course-credit/schema.kdl) grants a certificate after 60 minutes of supervised practice. Its kit, [course-kit.ts](../../packages/consequitur/examples/course-kit.ts), has one rule of its own, `sum`, which adds up the sessions in force. The first of its [scenarios](../../cases/course-credit/scenarios.json) records two sessions of 30 minutes, takes one back, records a third and issues the certificate. Now change `sum` so that equal sessions count once:
+
+| | Total | Goal met | `reached` on the thread | Certificate |
+|---|---|---|---|---|
+| The old lines, under the old kit | 60 | yes | yes | issued |
+| The old lines, read under the new kit | 30 | no | yes | issued |
+| The old requests, rehearsed under the new kit | 30 | no | never written | refused, `not-now` |
+
+The reading says that the goal is not met and shows its outcome beside it. It cannot say that the outcome would not have been written, nor that the certificate would have been refused: only the rehearsal does. [The test](../../packages/consequitur/test/course.test.ts) holds the changed rule and both checks. That rule must remember which sessions it has counted, and it keeps them with the accumulator of one reading, never in the module: a kind [reads nothing but its arguments](../reference/schema.md#what-a-kind-owes-the-engine).
+
 ## See also
 
 - [The schema and the kit](../reference/schema.md#what-a-kind-owes-the-engine): what a kind owes the engine. A kind that reads the clock or a calendar outside the thread changes its answer with no change of code.

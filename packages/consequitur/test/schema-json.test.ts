@@ -5,11 +5,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { kitOf } from '../../../cases/kits.ts';
 import { BASE_KIT, canonical, readSchema, type Json } from '../src/index.ts';
 import { schemaJson } from '../src/schema.ts';
 import { RECORD_GISTS, SIBAR, custom } from './helpers.ts';
 
-const CASES = ['sibar-activity', 'editorial-review', 'warehouse-arrival', 'release', 'release-2'];
+const CASES = ['sibar-activity', 'editorial-review', 'warehouse-arrival', 'release', 'release-2', 'course-credit'];
 
 /** A case as its file holds it. */
 const caseJson = (name: string): { [key: string]: Json } =>
@@ -17,35 +18,35 @@ const caseJson = (name: string): { [key: string]: Json } =>
 
 describe('schemaJson', () => {
   it.each(CASES)('gives JSON that reads back as the same schema, for %s', (name) => {
-    const { schema, problems } = readSchema(caseJson(name), BASE_KIT);
+    const { schema, problems } = readSchema(caseJson(name), kitOf(name));
     expect(problems).toEqual([]);
     const json = schemaJson(schema);
-    const again = readSchema(json, BASE_KIT);
+    const again = readSchema(json, kitOf(name));
     expect(again.problems).toEqual([]);
     expect(canonical(schemaJson(again.schema))).toBe(canonical(json));
   });
 
   it.each(CASES)('leaves the kit out, since it is code and not data, for %s', (name) => {
-    const { schema } = readSchema(caseJson(name), BASE_KIT);
+    const { schema } = readSchema(caseJson(name), kitOf(name));
     expect('kit' in schemaJson(schema)).toBe(false);
   });
 
   it.each(CASES)('survives a JSON round trip unchanged, for %s', (name) => {
-    const { schema } = readSchema(caseJson(name), BASE_KIT);
+    const { schema } = readSchema(caseJson(name), kitOf(name));
     const json = schemaJson(schema);
     expect(JSON.parse(JSON.stringify(json))).toStrictEqual(json);
   });
 
   it.each(CASES)('names the schema with its name and version, as the case file does, for %s', (name) => {
     const file = caseJson(name);
-    const { schema } = readSchema(file, BASE_KIT);
+    const { schema } = readSchema(file, kitOf(name));
     const json = schemaJson(schema);
     expect(json.name).toBe(file.name);
     expect(json.version).toBe(file.version);
   });
 
   it.each(CASES)('keeps the keys in the order the case file writes them, for %s', (name) => {
-    const { schema } = readSchema(caseJson(name), BASE_KIT);
+    const { schema } = readSchema(caseJson(name), kitOf(name));
     expect(Object.keys(schemaJson(schema))).toEqual(Object.keys(caseJson(name)));
   });
 

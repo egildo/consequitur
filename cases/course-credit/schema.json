@@ -1,0 +1,57 @@
+{
+  "name": "course-credit",
+  "version": 1,
+  "opening": "enrolled",
+  "authority": "system::register",
+  "sets": ["office"],
+  "records": { "value": "value_set", "join": "joined", "leave": "left", "warning": "goal_warning" },
+  "judged": ["user"],
+  "guards": {
+    "office": { "is": { "$writer": "id" }, "values": [{ "$set": "office" }] },
+    "enough": {
+      "any": [
+        { "more": [{ "$value": "minutes" }, { "$value": "threshold" }] },
+        { "is": { "$value": "minutes" }, "values": [{ "$value": "threshold" }] }
+      ]
+    },
+    "certificate-due": {
+      "all": [{ "guard": "enough" }, { "line": { "gist": "reached" } }, { "not": { "line": { "gist": "issued" } } }]
+    }
+  },
+  "gists": [
+    {
+      "gist": "enrolled",
+      "writers": ["user"],
+      "rules": [
+        { "rule": "join", "set": "office", "from": "office", "required": true },
+        { "rule": "value", "key": "threshold", "from": "threshold", "required": true }
+      ]
+    },
+    { "gist": "set_goal", "writers": ["user"], "rules": [{ "rule": "goal" }], "when": { "guard": "office" } },
+    {
+      "gist": "session",
+      "writers": ["user"],
+      "rules": [{ "rule": "sum", "key": "minutes", "from": "minutes" }],
+      "when": { "guard": "office" }
+    },
+    {
+      "gist": "corrected",
+      "writers": ["user"],
+      "rules": [{ "rule": "revoke", "from": "target", "gists": ["session"] }],
+      "when": { "guard": "office" }
+    },
+    { "gist": "reached", "writers": ["goal"], "rules": [] },
+    {
+      "gist": "issued",
+      "writers": ["user"],
+      "rules": [],
+      "when": { "all": [{ "guard": "office" }, { "guard": "certificate-due" }] },
+      "expect": { "kin": "user", "while": { "guard": "certificate-due" } }
+    },
+    { "gist": "value_set", "writers": ["system"], "rules": [] },
+    { "gist": "joined", "writers": ["system"], "rules": [] },
+    { "gist": "left", "writers": ["system"], "rules": [] },
+    { "gist": "goal_warning", "writers": ["goal"], "rules": [] }
+  ],
+  "laws": [{ "law": "settles", "strength": "refuse" }]
+}
