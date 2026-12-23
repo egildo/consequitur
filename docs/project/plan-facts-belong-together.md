@@ -1,6 +1,6 @@
 # Plan: the facts of a decision belong together
 
-Status: revised on 23 December 2026. The first part is out, in 0.6.1. The other two are ready to build and go out together, as 0.7.0: [how it gets built](#4-how-it-gets-built) says who does what. It builds on [the next work after 0.6](next.md), which holds the reproductions. Names in the parts not yet built are provisional. The plan has no number: each release takes its own from [what it changes](../../CHANGELOG.md#what-a-version-number-says).
+Status: revised on 23 December 2026. The first part is out, in 0.6.1. The other two are ready to build and go out together, as 0.7.0: [how it gets built](#4-how-it-gets-built) says who does what. It builds on [the next work after 0.6](next.md), which holds the reproductions. The plan has no number: each release takes its own from [what it changes](../../CHANGELOG.md#what-a-version-number-says).
 
 An approver retracts a release. The line says R2.0 and points at the publication of R1.0. Every check passes, the review shows exactly what will happen, the thread verifies, and the wrong release is withdrawn.
 
@@ -74,11 +74,11 @@ Give `startDrill` an option, `contracts`, for the new thread. It is a record fro
 
 ### Done when
 
-- [ ] Either order of the sources, with the same option, applies the same contracts, for equal schemas and for different ones. A test compares the steps refused as `invalid-payload`.
-- [ ] A host that forgets is stopped before the first step, whichever source has the contracts.
-- [ ] A missing gist and a record of either source are refused at the start.
-- [ ] A consolidation without contracts behaves as before, and no existing test of the drill changes.
-- [ ] The [reference](../reference/consolidation.md) and the [guide](../how-to/consolidate-two-threads.md) use the option. The guide no longer attaches contracts by hand inside the loop.
+- [x] Either order of the sources, with the same option, applies the same contracts, for equal schemas and for different ones. A test compares the steps refused as `invalid-payload`.
+- [x] A host that forgets is stopped before the first step, whichever source has the contracts.
+- [x] A missing gist and a record of either source are refused at the start.
+- [x] A consolidation without contracts behaves as before, and no existing test of the drill changes.
+- [x] The [reference](../reference/consolidation.md) and the [guide](../how-to/consolidate-two-threads.md) use the option. The guide no longer attaches contracts by hand inside the loop.
 
 ## 3. A course that grants a certificate
 
@@ -99,7 +99,7 @@ A fifth case, with a rule the library does not have. A course grants a certifica
 
 Then change the rule so that equal sessions count once. Reading the old lines, `reached` is still there and the goal is no longer met. Playing the requests again, `reached` is never written. That is the difference between reading and rehearsing which 0.6 could not show, because its example has no goals.
 
-The changed rule must keep what it has counted per reading, not in the module: a kit reads nothing but its arguments, and `checkKit` is there to say so.
+The changed rule must keep what it has counted per reading, not in the module: a kit reads nothing but its arguments. `checkKit` does not catch this one: a count kept in the module is taken in by the first reading, and every reading after it gives the same wrong total. The two tests of the changed rule do catch it.
 
 **The tests must learn about kits.** With the case in place and nothing else changed, `conformance.test.ts` and `handles.test.ts` fail: they find the cases by folder and read them with the base kit. The JSON test, the KDL test and the packed consumer read them with the base kit too. One file, `cases/kits.ts`, says which kit a case needs, and every other case gets `BASE_KIT`. `tsconfig.json` already includes that place. Keep it out of the engine.
 
@@ -107,12 +107,12 @@ The changed rule must keep what it has counted per reading, not in the module: a
 
 ### Done when
 
-- [ ] The table above is a test, step by step, and so are the refusals.
-- [ ] Two more tests hold the changed rule: reading the old lines, and playing the requests again.
-- [ ] The case is in JSON and in KDL, with one fingerprint for both, added to `cases/fingerprints.json`. The old values do not change.
-- [ ] `checkKit` finds nothing in either rule.
-- [ ] The example kit runs against the packed packages, on Node 20 and 24.
-- [ ] Nothing under `packages/*/src` changed for this case. If something had to, stop and write down the smallest failing example first.
+- [x] The table above is a test, step by step, and so are the refusals.
+- [x] Two more tests hold the changed rule: reading the old lines, and playing the requests again.
+- [x] The case is in JSON and in KDL, with one fingerprint for both, added to `cases/fingerprints.json`. The old values do not change.
+- [x] `checkKit` finds nothing in either rule.
+- [x] The example kit runs against the packed packages, on Node 20 and 24.
+- [x] Nothing under `packages/*/src` changed for this case. If something had to, stop and write down the smallest failing example first.
 
 ## 4. How it gets built
 
@@ -154,7 +154,7 @@ On 22 December 2026, on the retraction:
 - **The next approval waits** for the answer to the last. Two other ways were weighed: leaving a lost publication to a person, as version 1 does, and a line of its own for one noticed late, which would need extra bookkeeping, since a condition cannot compare a past line with the draft's tag.
 - **This part ships alone, as 0.6.1.** It only adds. The second part asks a change of some hosts, so it waits for 0.7.
 
-Proposed on 23 December, and settled when the work starts:
+On 23 December 2026, on the other two:
 
 - **An issued certificate stands** after a later correction, and nobody is told. The case says so.
 - **The contracts part and the course go out together**, as 0.7.0.
@@ -182,5 +182,6 @@ Not tried: the playground with either part. It attaches no contracts, and it doe
 - **A publication acknowledged late, after a recorded failure.** Version 2 holds the next approval until the last has an answer, and a failure is one. If a retry then succeeds and is not recorded, a person still has to look. So they do on every thread of version 1.
 - **Only your own approval.** In the editorial case any reviewer may withdraw another's approval, [by choice](../reference/schema.md#payload-contracts). A law could narrow it if that choice changes.
 - **Two tests from the next work:** recovery of handles under a policy, and a review of a rule that keeps the time. Both behaviours are documented.
+- **A threshold that is not a number.** `value` takes whatever the enrolment states, so the course accepts text, which no total ever meets, or a reference. A payload contract would refuse both.
 - **Detecting two different kits** in a consolidation. Kits are code and carry no version, so there is nothing sound to compare yet.
 - **Checks on proposed changes, Firefox and Safari, and a real host.** They stay in [the evidence still missing](next.md#evidence-still-missing).

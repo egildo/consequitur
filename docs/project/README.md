@@ -31,7 +31,7 @@ pnpm consumer
 pnpm build
 ```
 
-[The consumer check](../../scripts/consumer.mjs) packs all three packages, installs them in an empty directory and runs the imports, quickstart and case fingerprints on the current Node. To exercise both release runtimes, run `node scripts/consumer.mjs /path/to/node20 /path/to/node24` instead. The last build above is the playground.
+[The consumer check](../../scripts/consumer.mjs) packs all three packages, installs them in an empty directory and runs the imports, the quickstart, the case fingerprints and the course with its own kit on the current Node. To exercise both release runtimes, run `node scripts/consumer.mjs /path/to/node20 /path/to/node24` instead. The last build above is the playground.
 
 ## Archive
 

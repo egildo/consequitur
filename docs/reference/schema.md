@@ -417,7 +417,7 @@ Plays the [steps](scenarios.md) on a new thread under the schema, twice, and say
 expect(await checkKit(schema, scenario.steps, '2026-10-19T09:00:00.000Z')).toEqual([]);
 ```
 
-The check uses one fixed instant. A rule can be deterministic and still make a [later review](../how-to/add-a-kind.md) differ by deriving a value from a timestamp. The check sees only what the steps make the kinds do: give it steps that reach every binding, revocations and goals included. It cannot prove a kind pure, only find where one is not.
+The check uses one fixed instant. A rule can be deterministic and still make a [later review](../how-to/add-a-kind.md) differ by deriving a value from a timestamp. The check sees only what the steps make the kinds do: give it steps that reach every binding, revocations and goals included. It cannot prove a kind pure, only find where one is not. A count kept in the module can pass: the first reading takes it in, and every later one gives the same wrong answer.
 
 ### `keysAre` and `optionalFlag`
 

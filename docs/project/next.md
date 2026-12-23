@@ -42,6 +42,8 @@ The first session is complete when a test shows where the retraction rule is enf
 
 ## Next experiment · A consequence that changes a goal
 
+**Settled in 0.7.0**, as [the course](../../cases/course-credit/scenarios.json): see [the plan](plan-facts-belong-together.md#3-a-course-that-grants-a-certificate). The section is kept as it was written, before the case existed.
+
 The poll in [the compatibility example](../../packages/consequitur/examples/old-thread.ts) has a rule and a law but no goals. The four cases use the base kit. A fifth case should make a new rule change both a goal and what a person is asked to do. Here is one proposed test of that boundary.
 
 A course grants a certificate after 60 minutes of supervised practice. Two sessions may have the same duration. Both count. A correction can take one back. The base `collect` rule keeps distinct values, so collecting durations alone loses the second contribution.

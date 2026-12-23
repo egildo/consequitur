@@ -15,6 +15,21 @@ A new kind in the base kit is an addition, though a kit that already has its own
 
 ## [Unreleased]
 
+A consolidation says which payload contracts the new thread applies, and a fifth case has a rule of its own. A host that consolidates threads with contracts must now say which it wants: see [Upgrading from 0.6.1](#upgrading-from-061). Threads, ids, schemas and readings are those of 0.6.1.
+
+### Added
+
+- A fifth case, in `cases/course-credit/`: a course that grants a certificate after enough minutes of supervised practice. Its rule, `sum`, is not in the base kit. It lives in an example kit, `packages/consequitur/examples/course-kit.ts`, written with public exports only. An issued certificate stands after a later correction.
+- The guide to changing a kit shows [a change that reaches a goal](docs/how-to/change-a-kit.md#when-the-change-reaches-a-goal): the old lines still hold the outcome, and the old requests played again never write it.
+
+### Changed
+
+- [`startDrill`](docs/reference/consolidation.md#startdrill) takes `contracts`, the payload contracts the new thread applies, in place of any the sources had. It throws before any step when a source has contracts and the option is absent. It used to apply the first source's when the schemas were equal and none when they differed, so the order of the sources could change what was admitted.
+
+### Upgrading from 0.6.1
+
+- **If you consolidate threads whose schemas have payload contracts, pass `contracts` to `startDrill`**, or `{}` for none. Remove any code that attaches them to `drill.schema` by hand. A consolidation without contracts needs no change.
+
 ## [0.6.1] — 2026-12-23
 
 A retraction agrees with what it takes back. The base kit gains one law, and the release case a second version. Threads, ids and readings are those of 0.6.0, and nothing you have needs a change unless your kit has a law of the same name.
