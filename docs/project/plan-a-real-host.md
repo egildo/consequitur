@@ -31,7 +31,7 @@ A small command-line tool in a repository of its own. It installs `consequitur` 
 | `status` | Says what is published, what is owed and what a person must look at. Writes nothing | |
 
 - **One thread for each repository**, across its releases. Packages that share a version share the thread, and `built` holds one hash for each.
-- **The schema** is version 2 of the release case, copied into the tool and unchanged. If it must change, that is a finding: write it down before changing it.
+- **The schema** began as version 2 of the release case, copied into the tool. It is now version 3, for one finding: [an approval could not be taken back](#what-the-build-found). The case itself is unchanged until the new version has proved itself on real releases.
 - **The past stays out.** A thread starts at the next release. Approvals written afterwards for old releases would be claims about a day nobody recorded.
 
 ### Where it keeps things
@@ -114,7 +114,8 @@ On 23 December 2026:
 
 ## What the build found
 
-- **An approval cannot be taken back.** In version 2 of the release case, a tag that is approved and never published stops every later approval. A repository published by hand cannot even record a failure to get past it. No scenario of the case shows this. The library can already say it: a `withdrawn` gist that revokes `approved`, open to an approver until the tag is published. In a trial on 23 December it freed the thread, let the same tag be approved again and was refused after the publication. Before it takes a withdrawal, the tool must ask npm whether the packages are out. **It changes the schema, so it is a decision, and it has to be taken before step 3.**
+- **An approval could not be taken back.** In version 2 of the release case, a tag that is approved and never published stops every later approval. A repository published by hand could not even record a failure to get past it. No scenario of the case shows this. The library could already say it, so version 3 of the tool's schema has a gist `withdrawn` that revokes the approval in force: open to any approver, with a reason, until the tag is published. Before it takes one, the tool asks npm, the forge and GitHub whether the packages are out or on their way. It was added on 23 December, before any real thread existed, because a thread stays under the schema it was opened with.
+- **A withdrawal gives back the approval before it.** If an earlier tag was approved and failed, its approval stands again and is owed an answer. That is what revoking means, and a person has to be told.
 - **`publish_failed` is admitted any number of times, even after `published`.** The tool holds itself to one for each approval.
 - **A second approval of the same tag has an empty review.** Nothing in `changes` or `owed` says that the build beneath it is another one. A host that shows only the review hides what matters, so the tool shows the build too.
 - **The guide leaves out two things a host needs:** check a thread before copying it, and copy after every line.
