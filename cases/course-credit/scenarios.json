@@ -17,7 +17,7 @@
   },
   {
     "id": "refused",
-    "title": "Practice is supervised, so the learner records no session, sets no goal and corrects nothing; a session is a positive whole number of minutes, written outright",
+    "title": "Practice is supervised, so the learner records no session, sets no goal and corrects nothing; a session is a positive whole number of minutes, written outright; a correction is not taken back",
     "steps": [
       {"label": "enrol", "writer": "user::mrossi", "gist": "enrolled", "payload": {"learner": "bgalli", "threshold": 60, "office": ["mrossi", "lbianchi"]}},
       {"label": "goal-by-learner", "writer": "user::bgalli", "gist": "set_goal", "payload": {"name": "practice", "when": {"guard": "enough"}, "then": "reached"}, "refused": "not-now"},
@@ -30,7 +30,9 @@
       {"label": "reference", "writer": "user::lbianchi", "gist": "session", "payload": {"minutes": {"$value": "threshold"}}, "refused": "invalid-payload"},
       {"label": "missing", "writer": "user::lbianchi", "gist": "session", "payload": {}, "refused": "invalid-payload"},
       {"label": "session", "writer": "user::lbianchi", "gist": "session", "payload": {"minutes": 30}},
-      {"label": "correct-by-learner", "writer": "user::bgalli", "gist": "corrected", "payload": {"target": {"$line": "session"}}, "refused": "not-now"}
+      {"label": "correct-by-learner", "writer": "user::bgalli", "gist": "corrected", "payload": {"target": {"$line": "session"}}, "refused": "not-now"},
+      {"label": "correct", "writer": "user::mrossi", "gist": "corrected", "payload": {"target": {"$line": "session"}}},
+      {"label": "correct-a-correction", "writer": "user::mrossi", "gist": "corrected", "payload": {"target": {"$line": "correct"}}, "refused": "not-revocable"}
     ]
   },
   {

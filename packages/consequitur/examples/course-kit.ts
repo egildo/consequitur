@@ -6,6 +6,9 @@
 
 import { BASE_KIT, keysAre, type Kit, type RuleKind, type ValueAcc } from 'consequitur';
 
+/** What a session may add. */
+const counts = (amount: unknown): amount is number => Number.isSafeInteger(amount) && (amount as number) > 0;
+
 /**
  * The `sum` rule: each line in force adds the whole number under `from` to the value held under `key`.
  *
@@ -21,14 +24,16 @@ export const sumRule: RuleKind = {
       : 'a sum binding has exactly a key and a from.',
   // judged as it was written: a reference is read again as the thread goes on, so it could change what was counted
   admit(binding, _payload, written) {
-    const amount = written[binding.from as string];
-    return Number.isSafeInteger(amount) && (amount as number) > 0 ? undefined : `The key "${binding.from}" must hold a positive whole number, not a reference`;
+    return counts(written[binding.from as string]) ? undefined : `The key "${binding.from}" must hold a positive whole number, not a reference`;
   },
   expect(binding, line, acc) {
+    // a line written under another kit was never admitted by this one: what it lacks it does not state
+    const amount = line.payload[binding.from as string];
+    if (!counts(amount)) return;
     const stated = acc('value') as ValueAcc;
     const key = binding.key as string;
     const total = (stated.get(key)?.value ?? 0) as number;
-    stated.set(key, { value: total + (line.payload[binding.from as string] as number), line: line.id, collected: false });
+    stated.set(key, { value: total + amount, line: line.id, collected: false });
   },
 };
 

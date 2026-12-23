@@ -144,6 +144,14 @@ describe('a contract the new thread cannot take', () => {
     }
   });
 
+  it('is given to the drill, not to startDrill, when only a part written by hand brings its gist', async () => {
+    const c = consolidate(await source('tuesday', SAME), await source('saved', OPEN_COMMENT));
+    expect(() => startDrill(c, { name: 'arrivals', contracts: { remark: REFUSE } })).toThrow('The gist "remark" has no schema');
+    const part = { gist: 'remark', writers: ['user'], rules: [] };
+    const known = await stepDrill({ ...startDrill(c, { name: 'arrivals' }), contracts: { remark: REFUSE } }, NOW, { do: 'by-hand', part });
+    expect(known.schema!.contracts).toEqual({ remark: REFUSE });
+  });
+
   it('is refused by stepDrill when a part written by hand takes its gist away, and the drill before it still goes on', async () => {
     const c = consolidate(await source('tuesday', SAME), await source('saved', OPEN_COMMENT));
     const drill = startDrill(c, { name: 'arrivals', contracts: { comment: REFUSE } });

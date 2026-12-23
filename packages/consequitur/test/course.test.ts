@@ -88,9 +88,11 @@ describe('the course', () => {
       ['reference', 'invalid-payload'],
       ['missing', 'invalid-payload'],
       ['correct-by-learner', 'not-now'],
+      ['correct-a-correction', 'not-revocable'],
     ]);
-    // the one session taken is the whole total
-    expect(rows.at(-1)).toEqual(['correct-by-learner', 30, false, 0, false]);
+    // the one session taken is the whole total, until it is corrected
+    expect(rows.at(-3)).toEqual(['correct-by-learner', 30, false, 0, false]);
+    expect(rows.at(-1)).toEqual(['correct-a-correction', undefined, false, 0, false]);
   });
 
   it('leaves an issued certificate standing after a correction, and nothing is owed', async () => {
@@ -120,6 +122,15 @@ describe('the course', () => {
       ['goal', 60, true, 1, true],
     ]);
     expect(refused).toEqual([['issue-early', 'not-now']]);
+  });
+
+  it.each([[{}], [{ minutes: '30' }], [{ minutes: -5 }]])('reads a stored session the rule would not admit as stating nothing: %j', async (payload) => {
+    // an old line, written under a kit that asked less of a session
+    const lax = strict(JSON_FORM, { ...COURSE_KIT, rules: COURSE_KIT.rules.map((r) => (r === sumRule ? { ...sumRule, admit: () => undefined, expect: () => {} } : r)) });
+    let { state } = await play('goal-set-late', lax);
+    const out = await post(state, { writer: 'user::lbianchi', gist: 'session', payload }, lax, NOW);
+    expect(out.refusal).toBeUndefined();
+    expect(valuesOf(consequitur(out.state.lines, out.state.handles, SCHEMA).expected).minutes).toBe(60);
   });
 
   it('is not read when a sum does not say what it adds', () => {

@@ -113,6 +113,12 @@ describe('contracts', () => {
     await expect(post(state, draft('aconti', 'comment', { text: 'x' }), later, T0)).rejects.toThrow(TypeError);
   });
 
+  it('are looked up by the gist alone: one named like a member of every object has none unless it is given one', async () => {
+    const named = strict({ ...JSON_SCHEMA, gists: [...JSON_SCHEMA.gists, { gist: 'constructor', writers: ['user'], rules: [] }] });
+    const state = await playedTo('request', named);
+    expect((await post(state, draft('aconti', 'constructor'), withContracts(named, {}), T0)).refusal).toBeUndefined();
+  });
+
   it('are refused for a gist the schema lacks, for a record, and when they are not Standard Schemas', () => {
     expect(() => withContracts(SCHEMA, { aprove: VERSIONED })).toThrow('The gist "aprove" has no schema, so it takes no contract.');
     expect(() => withContracts(SCHEMA, { value_set: VERSIONED })).toThrow('is a record');

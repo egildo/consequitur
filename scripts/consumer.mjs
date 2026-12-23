@@ -1,7 +1,7 @@
 // The packages as a consumer gets them: each packed, installed from its tarball into an empty folder, and the
 // README's quickstart run there, on each Node given (paths to node binaries), or on this one. Each Node also takes the
-// fingerprint of every case, from its JSON and from its KDL, and must find the one in `cases/fingerprints.json`, and plays
-// the course's scenarios with the example kit, against the installed packages.
+// fingerprint of every case, from its JSON and from its KDL, and must find the one in `cases/fingerprints.json`, plays the
+// course's scenarios with the example kit, and consolidates two of its threads, against the installed packages.
 //   node scripts/consumer.mjs [node ...]
 
 import { execFileSync } from 'node:child_process';
@@ -34,7 +34,7 @@ writeFileSync(
 writeFileSync(
   join(dir, 'cases.mjs'),
   `import { readFileSync } from 'node:fs';
-import { checkKit, fingerprint, readScenarios, readSchema } from 'consequitur';
+import { checkKit, consolidate, emptyState, fingerprint, post, readScenarios, readSchema, startDrill, stepDrill } from 'consequitur';
 import { fromKdl } from 'consequitur-kdl';
 import { kitOf } from './kits.mjs';
 const file = (name) => readFileSync(${JSON.stringify(join(root, 'cases'))} + '/' + name, 'utf8');
@@ -50,6 +50,25 @@ for (const { id, steps } of readScenarios(file('course-credit/scenarios.json')))
   const problems = await checkKit(schema, steps, '2026-10-20T10:00:00.000Z');
   if (problems.length > 0) throw new Error('course-credit, ' + id + ': ' + problems.join(' '));
 }
+// two courses made one: the contract the drill is given refuses both sessions, and a thread opens once
+const NOW = '2026-10-20T10:00:00.000Z';
+const course = async () => {
+  let state = emptyState(schema);
+  for (const [gist, payload] of [['enrolled', { threshold: 60, office: ['mrossi'] }], ['session', { minutes: 30 }]]) {
+    const out = await post(state, { writer: 'user::mrossi', gist, payload }, schema, NOW);
+    if (out.refusal) throw new Error('the drill, ' + gist + ': ' + out.refusal.detail);
+    state = out.state;
+  }
+  return { lines: state.lines, schema };
+};
+const never = { '~standard': { version: 1, vendor: 'consumer', validate: () => ({ issues: [{ message: 'never' }] }) } };
+let drill = startDrill(consolidate(await course(), await course()), { contracts: { session: never } });
+const refused = [];
+while (drill.status === 'going') {
+  if (drill.stop) refused.push(drill.stop.step.gist + ' ' + drill.stop.refusal.code);
+  drill = await stepDrill(drill, NOW, drill.stop && { do: 'skip' });
+}
+if (drill.status !== 'done' || refused.join() !== 'session invalid-payload,enrolled unreconcilable,session invalid-payload') throw new Error('the drill: ' + drill.status + ', ' + refused.join());
 `,
 );
 

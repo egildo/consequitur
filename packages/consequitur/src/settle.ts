@@ -71,8 +71,9 @@ export function payloadProblem(schema: Schema, gist: GistSchema, payload: Payloa
  * A contract that answers with a promise is the caller's mistake, since admission is synchronous: a `TypeError` is thrown.
  */
 function contractProblem(schema: Schema, gist: string, payload: Payload): string | undefined {
-  const contract = schema.contracts?.[gist];
-  if (contract === undefined) return undefined;
+  // own keys only: a gist may be named `constructor`
+  if (!schema.contracts || !Object.hasOwn(schema.contracts, gist)) return undefined;
+  const contract = schema.contracts[gist];
   const result = contract['~standard'].validate(payload);
   if (typeof (result as { then?: unknown }).then === 'function') throw new TypeError(`The contract for "${gist}" answered with a promise; a contract must answer at once.`);
   const { issues } = result as Awaited<typeof result>;

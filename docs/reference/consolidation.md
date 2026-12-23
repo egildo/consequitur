@@ -170,6 +170,7 @@ When the schemas differ, it throws an `Error` before any step when the derived s
 - **Without it**, `startDrill` throws an `Error` before any step when either source has contracts, and names their gists: «The sources have contracts for approve, submit: say which the new thread applies.»
 - **A gist that takes no contract** is refused before any step, with the `TypeError` of [`withContracts`](schema.md#payload-contracts): one the derived schema lacks, or one that either source uses as a record.
 - **A part written by hand** can still take a contracted gist away or make it a record. That is known only once every conflict is answered, so the call to `stepDrill` that gives the last answer throws the same `TypeError`. The drill it was given is unchanged: answer again from it, or from an earlier one if the part was given before the last answer.
+- **A contract the start is too early to judge** goes to the drill instead. If only a part written by hand brings the gist, or the answers make an ordinary gist of one that a source uses as a record, start with the other contracts, or `{}`, and hand `{ ...drill, contracts }` to `stepDrill` with the last answer.
 
 ### `stepDrill`
 

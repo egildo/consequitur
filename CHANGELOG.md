@@ -26,6 +26,10 @@ A consolidation says which payload contracts the new thread applies, and a fifth
 
 - [`startDrill`](docs/reference/consolidation.md#startdrill) takes `contracts`, the payload contracts the new thread applies, in place of any the sources had. It throws before any step when a source has contracts and the option is absent. It used to apply the first source's when the schemas were equal and none when they differed, so the order of the sources could change what was admitted.
 
+### Fixed
+
+- A gist named like a member of every JavaScript object, such as `constructor`, made `post` throw as soon as the schema had any payload contract, or an empty record of them.
+
 ### Upgrading from 0.6.1
 
 - **If you consolidate threads whose schemas have payload contracts, pass `contracts` to `startDrill`**, or `{}` for none. Remove any code that attaches them to `drill.schema` by hand. A consolidation without contracts needs no change.
