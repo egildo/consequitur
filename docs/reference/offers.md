@@ -1,5 +1,7 @@
 # Offers
 
+**Package:** `consequitur`.
+
 This page covers what a [writer](glossary.md) may post to a thread as it stands: `offers`, the menu a screen draws from, and `whenHolds` and `holds`, the one question the menu and admission both ask of a gist's [`when`](glossary.md).
 
 ## Types

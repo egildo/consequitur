@@ -1,6 +1,8 @@
-# Scenarios
+# consequitur-scenarios
 
-This page covers [scenarios](glossary.md): a domain's story as data, a list of [steps](glossary.md) posted one after the other to an empty thread. It covers playing one (`playScenario`, `resolve`, `draftOf`), reading a file of them (`readScenarios`), saving one from a thread (`prune`, `stepsOf`, `holed`), and the lines a replay takes (`replayed`). The module knows no gist and no domain; the engine never sees a scenario, only the lines the player posts.
+**Package:** `consequitur-scenarios`. It depends on `consequitur` alone, which has the other names on this page, such as `post`, `emptyState` and `LineDraft`.
+
+This page covers [scenarios](glossary.md): a domain's story as data, a list of [steps](glossary.md) posted one after the other to an empty thread. It covers playing one (`playScenario`, `resolve`, `draftOf`), reading a file of them (`readScenarios`), saving one from a thread (`prune`, `stepsOf`, `holed`), and the lines a replay takes (`replayed`). The package also checks a kit against scenarios, with [`checkKit`](schema.md#checkkit). It knows no gist and no domain; the engine never sees a scenario, only the lines the player posts.
 
 ## Types
 
@@ -103,6 +105,9 @@ Plays the steps in order. Each is resolved against the thread `io.lines()` gives
 It throws what `resolve` throws.
 
 ```ts
+import { emptyState, post } from 'consequitur';
+import { playScenario, type Io } from 'consequitur-scenarios';
+
 let state = emptyState(schema);
 const io: Io = {
   lines: () => state.lines,
@@ -169,6 +174,8 @@ function holed(steps: Step[], holes: Record<string, Json>): Step[];
 The steps with each payload value equal to one of the values of `holes`, compared by its canonical form, replaced by `{ "$value": key }`, its key: a [hole](reading.md#holes). It looks wherever a value stands in a payload, a list's item and a check's payload included. One value in several lines becomes one hole; a value two keys share goes to the first of them. A placeholder or a reference is left as it is, and so is everything outside the payloads. Played, the steps open the thread with these holes; a [fill](schema.md#value) line states each value.
 
 ```ts
+import { holed } from 'consequitur-scenarios';
+
 holed(steps, { ddt: 'DDT-4471', unloader: 'gverdi' });
 ```
 

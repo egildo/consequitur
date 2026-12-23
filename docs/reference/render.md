@@ -1,5 +1,7 @@
 # consequitur-render
 
+**Package:** `consequitur-render`. The names of the thread, the reading and the schema are from `consequitur`.
+
 This page covers every export of `consequitur-render`: helpers that turn a [reading](glossary.md) into DOM, owning no markup and no style. `lineFacts` and `changes` are pure and touch no DOM; `keyed`, `previewer` and `band` touch the DOM, which they take as an argument or from `document`. The application builds every node and paints every class.
 
 Its one dependency is `consequitur`.

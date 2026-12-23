@@ -1,6 +1,8 @@
 # The thread
 
-This page covers the [line](glossary.md), its envelope and its [id](glossary.md), the [declaration](glossary.md) on a [thread](glossary.md)'s first line, and the reading order: `canonical`, `stamp`, `verify`, `inOrder`, `verifyThread`, and the helpers for [writers](glossary.md) and strings. All are exported by `consequitur`.
+**Package:** `consequitur`.
+
+This page covers the [line](glossary.md), its envelope and its [id](glossary.md), the [declaration](glossary.md) on a [thread](glossary.md)'s first line, and the reading order: `canonical`, `stamp`, `verify`, `inOrder`, `verifyThread` and the helpers for [writers](glossary.md) and strings.
 
 ## Types
 

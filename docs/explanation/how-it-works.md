@@ -34,19 +34,33 @@ A **reading** starts with lines already written. A **rehearsal** starts with sub
 
 ## The packages
 
-| Package | Holds |
-|---|---|
-| `packages/consequitur` | the engine: a thread, a schema, the kinds, the reading, the authority's part |
-| `packages/consequitur-render` | a reading made into DOM ([reference](../reference/render.md)) |
-| `packages/consequitur-kdl` | a schema written in KDL, read into the schema object and written back ([reference](../reference/kdl.md)) |
-| `playground/` | the sample application, with a domain picker: the SIBAR activity bench and the editorial review, and a panel to try a consolidation, built only on the three packages and the cases; private, never published |
-| `cases/<domain>/` | a domain's schema, in JSON and in KDL, its scenarios and, for SIBAR, its policy; not a package |
+| Package | Holds | You add it when |
+|---|---|---|
+| `packages/consequitur` | the core: a thread, conditions, a schema, the reading, the authority's part, offers and verification, the handles `value` and `set`, the types a kind is written against and `combineKits` | always |
+| `packages/consequitur-base-kit` | `BASE_KIT`: the rules and laws most schemas start from ([reference](../reference/schema.md#the-kit)) | you write a schema with the usual rules |
+| `packages/consequitur-scenarios` | a story played on a thread, one saved from a thread, and `checkKit` ([reference](../reference/scenarios.md)) | you keep templates, or test a schema or a kit |
+| `packages/consequitur-consolidation` | two threads made one: the derived schema, the replay and the drill ([reference](../reference/consolidation.md)) | you make one thread out of two |
+| `packages/consequitur-kdl` | a schema written in KDL, read into the schema object and written back ([reference](../reference/kdl.md)) | you write schemas by hand |
+| `packages/consequitur-render` | a reading made into DOM ([reference](../reference/render.md)) | you show a thread on a screen |
+| `playground/` | the sample application, with a domain picker: the SIBAR activity bench and the editorial review, and a panel to try a consolidation, built on the six packages and the cases; private, never published | |
+| `cases/<domain>/` | a domain's schema, in JSON and in KDL, its scenarios and, for SIBAR, its policy; not a package | |
 
-The engine has one runtime dependency, `kdlet-guards`: kdlet's condition language. It evaluates a
+The first package is the **core** and the other five are its **modules**. You install the core and the modules you need. The arrows of their dependencies go one way:
+
+```text
+consequitur ◄── consequitur-base-kit
+            ◄── consequitur-scenarios ◄── consequitur-consolidation
+            ◄── consequitur-kdl
+            ◄── consequitur-render
+```
+
+The core imports no module, and `consequitur-consolidation` is the only module that imports another. Modules use the public exports only, so a package of your own can do what they do. A part is in the core when every reader of a thread must agree on it, or when the core itself reads it ([the core holds what every reader must agree on](decisions/the-core-holds-what-every-reader-must-agree-on.md)).
+
+The core has one runtime dependency, `kdlet-guards`: kdlet's condition language. It evaluates a
 condition node by node, with Kleene's three values where the host says a reference is not yet known, and
-gives the trace; consequitur registers its two words on it and resolves the references. Only
-`condition.ts` imports it; every other import stays inside `src/`. A test reads every import and
-fails on one that leaves, but that one. A condition language shared with kdlet is worth more than a copy
+gives the trace; consequitur registers its two words on it and resolves the references. In the core only
+`condition.ts` imports it. A test reads the imports of every package and fails on one the arrows above and
+the dependencies each package names do not allow. A condition language shared with kdlet is worth more than a copy
 kept dependency-free ([chosen dependencies](decisions/chosen-dependencies.md)).
 
 Tests and the playground share the cases they play. Compatibility tests also need evidence that stays
@@ -55,7 +69,7 @@ fixed while the program changes. The [old histories](../../packages/consequitur/
 
 ## Publishing
 
-The three packages are built to a git-ignored `dist` by `tsc` alone, which emits per-file ESM and declarations with `rewriteRelativeImportExtensions`; a small script rewrites the `./x.ts` specifiers that remain in the declarations. Development reads the sources instead: each `package.json` keeps `exports` at `./src/index.ts`, so the playground and the tests resolve the workspace without a build. `publishConfig` points `exports`, `main` and `types` at `dist`, and `files` is `["dist"]`, so a tarball holds the built files, the README, the licence and the manifest. The three versions move together.
+The six packages are built to a git-ignored `dist` by `tsc` alone, which emits per-file ESM and declarations with `rewriteRelativeImportExtensions`; a small script rewrites the `./x.ts` specifiers that remain in the declarations. Development reads the sources instead: each `package.json` keeps `exports` at `./src/index.ts`, so the playground and the tests resolve the workspace without a build. `publishConfig` points `exports`, `main` and `types` at `dist`, and `files` is `["dist"]`, so a tarball holds the built files, the README, the licence and the manifest. The six versions move together. The core has the base kit, scenarios and consolidation among its development dependencies, for the tests of the engine that use them. That is a cycle pnpm warns of, and no published package has it.
 
 ## The cases and their scenarios
 
@@ -71,29 +85,29 @@ cases/
 ```
 
 A [scenario](../reference/scenarios.md) is a domain's story as data: steps posted to an empty thread. The player
-is the engine's own (`scenario.ts`) and knows no gist. It posts each step through whatever its host's `send`
-is: the engine's tests post with `post`, the playground with its own `send`, so both play the same files. A
+is in `consequitur-scenarios` and knows no gist. It posts each step through whatever its host's `send`
+is: the tests post with `post`, the playground with its own `send`, so both play the same files. A
 step points at an earlier line by a placeholder, since an id is a hash nobody can write down.
 
 The reverse walk is in the same module: `prune` says which lines of a thread a scenario need not say, `stepsOf`
 turns the lines a person keeps into steps, and `holed` makes the values an application names into holes. The
-mechanical part of saving a template is the package's; the choices stay with the application.
+mechanical part of saving a template is in `consequitur-scenarios`; the choices stay with the application.
 
 ## Consolidation
 
 Two threads are made one by replay, never by merge ([threads are consolidated, never
 merged](decisions/threads-are-consolidated-never-merged.md); [reference](../reference/consolidation.md)).
-`consolidate` is pure: it prepares the steps, the derived schema and the two seals, and posts nothing.
+It is in `consequitur-consolidation`. `consolidate` is pure: it prepares the steps, the derived schema and the two seals, and posts nothing.
 The drill then plays the steps into a new thread, one per call, through `playScenario` and `post`, and stops
 where a schema conflict or a refused step needs a choice. It is a value, never changed, so a host can keep it,
 show it and take it up again. The new thread's first line names its sources, so it says where it came from.
 
-## The modules of `consequitur`
+## The files of `consequitur`
 
 ```
 types.ts       shared types, including the interfaces for kits
-util.ts        small guards, `compare` (never localeCompare), `keysAre`, `kinOf`, `idOf`
-line.ts        the envelope, the hash and the chain: canonical, stamp, verify, inOrder, inForce, lockedBy
+util.ts        small guards, `compare` (never localeCompare), `has`, `isRecord`, `keysAre`, `kinOf`, `idOf`
+line.ts        the envelope, the hash and the chain: canonical, stamp, verify, inOrder, inForce, revokeOf, lockedBy
 check.ts       a check and a payload's references: the one place a reference is replaced
 condition.ts   consequitur's form of a condition, read through kdlet-guards
 schema.ts      readSchema, schemaJson, fingerprint, readGists, readLaws, readPolicy, withContracts
@@ -101,15 +115,24 @@ reading.ts     the reading: the two passes over the lines in force, the goals, t
 settle.ts      admission, reconciliation, the dry run, review, post and diff
 verify.ts      verifyThread: consistency, checkpoint, declaration and projection
 offers.ts      offers
-scenario.ts    the one resolver of scenarios, and saving one from a thread or replaying one
-conformance.ts checkKit: plays a scenario twice and checks the kinds against their obligations
-derive.ts      the schema of a consolidation, from its sources' two, with its conflicts
-consolidate.ts two sources made the steps, the seals and the derived schema of one new thread
-drill.ts       the replay walked one step at a time
-kit.ts         BASE_KIT
+kit.ts         combineKits
 handles/       value, set
-rules/         value, collect-writer, join, leave
-laws/          keeps-set, keeps-goals, matches-target, settles
+```
+
+## The files of the base kit, scenarios and consolidation
+
+```
+consequitur-base-kit
+  kit.ts           BASE_KIT
+  rules/           value, collect-writer, join, leave
+  laws/            keeps-set, keeps-goals, matches-target, settles
+consequitur-scenarios
+  scenario.ts      the one resolver of scenarios, and saving one from a thread or replaying one
+  conformance.ts   checkKit: plays a scenario twice and checks the kinds against their obligations
+consequitur-consolidation
+  derive.ts        the schema of a consolidation, from its sources' two, with its conflicts
+  consolidate.ts   two sources made the steps, the seals and the derived schema of one new thread
+  drill.ts         the replay walked one step at a time
 ```
 
 The reference has a page for each area: [the thread](../reference/thread.md), [the schema and the kit](../reference/schema.md),
@@ -122,7 +145,7 @@ Reading is synchronous. Stamping and verification wait for the platform to compu
 check live in `line.ts`. Ordering lines does not verify their hashes. Use
 [`verifyThread`](../reference/thread.md#verifythread) to check stored evidence.
 
-## The modules of `consequitur-render`
+## The files of `consequitur-render`
 
 ```
 facts.ts       lineFacts: each line's facts (pure)
@@ -137,7 +160,7 @@ paints the band's classes. The screen is a deduction from the thread, its readin
 read back from the DOM. The facts and changes are pure. The previewer uses timers and callbacks.
 Only the keyed nodes and the band need a DOM.
 
-## The modules of `consequitur-kdl`
+## The files of `consequitur-kdl`
 
 ```
 schema.ts      fromKdl, toKdl
@@ -152,7 +175,7 @@ JSON; KDL is the form a person writes.
 ## The playground
 
 ```
-domain.ts      the Domain types, `defineDomain` (a case read with BASE_KIT, plus its UI schema), `domain()` and `useDomain`
+domain.ts      the Domain types, `defineDomain` (a case read with `BASE_KIT`, plus its UI schema), `domain()` and `useDomain`
 domains/       sibar.ts, editorial.ts: each domain's UI schema (labels, cards, compose, awaited, words, the guards' words, people, commands), its policy, its examples
 ui-schema.ts   the functions that read the domain in use: the Italian sentences of a line, a check, a condition and each of its nodes, a goal, a record, a law
 deduce.ts      the writer's offers, each line's actions, what a goal being composed may await (lineFacts feeds it)
@@ -169,9 +192,9 @@ beyond data is two optional parts: `commands`, buttons for what the page does it
 around the thread (SIBAR signs and makes documents), and `documents`, what it knows beyond the thread.
 The screen is a deduction: `main.ts` holds one `PageState`; `update` makes the next and
 draws it, `previewer` runs the dry run of the open draft, and nothing is read back from the DOM but the
-composer's own inputs. It imports the three packages through their public entry and reads the case's file;
+composer's own inputs. It imports the six packages through their public entry and reads the case's file;
 the inspector's «Schemi» and «Leggi» write it in KDL, with `toKdl`, or in JSON, as the person chooses. The
-engine, render and `consequitur-kdl` know nothing of it.
+packages know nothing of it.
 
 ## The boundary: mechanics and kinds
 
@@ -198,8 +221,13 @@ The engine never names a gist except through the schema, and never names a domai
 opening gist, the authority, the record gists, the sets, the judged kins and the named guards are in
 the schema's head. Two handle names have a meaning beyond the kit.
 Conditions read `value` and `set`, payload resolution uses `value`, and a policy can test held values.
-A rule that writes to a new handle can give that handle its own representation. To make a result
+So the two are in the core, and a new rule that
+states into `value` needs only the core. A rule that writes to a new handle can give that handle its own representation. To make a result
 available to a guard, a rule can instead state it under a key of `value`.
+
+The core ships those two handle kinds and no rule or law. The usual ones are `BASE_KIT`, in
+`consequitur-base-kit`. A module that adds kinds exports a kit, whole or partial, and a host joins the kits it
+needs with `combineKits`. There is no register, no hook and no discovery: a kit stays a plain value, which is what lets an old thread be read with the kit it was written under.
 
 ### Where a new feature belongs
 
@@ -209,9 +237,11 @@ Most new proceedings need only conf. Ask which of these the feature decides, fro
 |---|---|---|
 | The domain's schema | Which facts and constraints govern this case | Which gists count toward a ceiling, and who may post them |
 | The authority | Which outside facts to state, and which code to keep | The days that do not count in this proceeding |
-| A kit | How a consequence is derived, held or judged | Tallying a quantity, and stopping it at a ceiling |
+| A kit, yours or a module's | How a consequence is derived, held or judged | Tallying a quantity, and stopping it at a ceiling |
 | `kdlet-guards` | How any condition is written and composed, threads or not | A comparison that other programs would use too |
 | The engine | Which lines count, and in what order consequences follow | Revoking a revocation puts its target back in force |
+
+A kind starts in your application's kit. It becomes a **module**, a package that exports the kit, when a second application wants it, or when it brings a dependency that others should not install. It joins the base kit only when most schemas would use it. A helper that plays, saves or draws threads is a module too, since no reader of a thread has to agree on it.
 
 The last row asks the most: every reader of every thread must agree on it. A kind that could change which lines are in force would change the evidence every other kind is given, so a kit cannot do that. If a feature needs the engine to know the name of a proceeding, it is in the wrong row.
 

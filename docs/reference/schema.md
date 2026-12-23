@@ -1,6 +1,8 @@
 # The schema and the kit
 
-This page covers the [schema](glossary.md) a domain is written in and how it is read: `readSchema`, `schemaJson`, `fingerprint`, `readGists` and `readLaws`; the [head](glossary.md), the [gist schemas](glossary.md), the [rule](glossary.md) and [law](glossary.md) bindings; and the [kit](glossary.md), `BASE_KIT`, and the interfaces a [handle kind](glossary.md), a [rule kind](glossary.md) and a law kind implement.
+**Package:** `consequitur`, unless a name is said to come from another: `BASE_KIT` and the base rules and laws are in `consequitur-base-kit`, `checkKit` is in `consequitur-scenarios`.
+
+This page covers the [schema](glossary.md) a domain is written in and how it is read: `readSchema`, `schemaJson`, `fingerprint`, `readGists` and `readLaws`; the [head](glossary.md), the [gist schemas](glossary.md), the [rule](glossary.md) and [law](glossary.md) bindings; and the [kit](glossary.md), `combineKits`, `BASE_KIT`, and the interfaces a [handle kind](glossary.md), a [rule kind](glossary.md) and a law kind implement.
 
 ## Types
 
@@ -77,6 +79,9 @@ The problems come in three groups, and a head with a problem is reported alone:
 The schema keeps the kit, since the reading, admission and the laws ask it.
 
 ```ts
+import { readSchema } from 'consequitur';
+import { BASE_KIT } from 'consequitur-base-kit';
+
 const { schema, problems } = readSchema(JSON.parse(text), BASE_KIT);
 if (problems.length > 0) throw new Error(problems.join(' '));
 ```
@@ -289,22 +294,34 @@ Three things are easily taken for one another. On the editorial case, in `test/c
 ## The kit
 
 ```ts
+/** consequitur */
 interface Kit {
   handles: HandleKind[];
   rules: RuleKind[];
   laws: LawKind[];
 }
 
+function combineKits(...kits: Partial<Kit>[]): Kit;
+
+/** consequitur-base-kit */
 const BASE_KIT: Kit;
 ```
 
-The kinds a schema may use. `BASE_KIT` holds the handle kinds `value` and `set`; the rule kinds `value`, `collect-writer`, `join` and `leave`; and the law kinds `keeps-set`, `keeps-goals`, `matches-target` and `settles`. Each is also exported alone: `valueHandle`, `setHandle`, `valueRule`, `collectWriterRule`, `joinRule`, `leaveRule`, `keepsSet`, `keepsGoals`, `matchesTarget` and `settles`.
+The kinds a schema may use. A kit is a plain value: a kind is registered by putting it in a list, and a smaller kit is a shorter list.
 
-A kit is a plain value. A kind is registered by putting it in a list, and a smaller kit is a shorter list:
+The core has two handle kinds, `value` and `set`, exported as `valueHandle` and `setHandle`, and no rule or law. `BASE_KIT`, from `consequitur-base-kit`, holds those two handle kinds; the rule kinds `value`, `collect-writer`, `join` and `leave`; and the law kinds `keeps-set`, `keeps-goals`, `matches-target` and `settles`. The rules and laws are exported by the same package, each alone: `valueRule`, `collectWriterRule`, `joinRule`, `leaveRule`, `keepsSet`, `keepsGoals`, `matchesTarget` and `settles`.
+
+**Kits are put together with `combineKits`.** A [module](glossary.md) that adds kinds exports a kit, whole or partial, and a host joins the ones it needs:
 
 ```ts
-const kit: Kit = { ...BASE_KIT, rules: [...BASE_KIT.rules, myRule] };
+import { combineKits, type Kit, type RuleKind } from 'consequitur';
+import { BASE_KIT } from 'consequitur-base-kit';
+
+declare const sumRule: RuleKind; // yours
+const kit: Kit = combineKits(BASE_KIT, { rules: [sumRule] });
 ```
+
+It joins the three lists in the order given. The same kind object in two kits counts once, at its first place, since two modules may both bring `valueHandle`. Two different kinds under one name both stay, and `readSchema` refuses the kit. It takes no options and checks nothing itself.
 
 The order of `handles` is the order of [denunciations](reading.md#denunciations), and so of the answers. `readSchema` refuses a binding that names a rule the kit lacks, a rule whose kind states into a handle kind the kit lacks, a law the kit lacks, and a record role no handle kind of the kit answers with.
 
@@ -335,7 +352,7 @@ interface HandleKind {
 
 The rules write into the accumulator; the kind compares it with the handle, once for each reading, so a rule never compares. `HandleDenunciation` is on the [reading](reading.md#denunciations) page, `Change` on the [posting](posting.md#diff) page.
 
-The two base kinds:
+The core's two handle kinds:
 
 | | [`value`](glossary.md) | [`set`](glossary.md) |
 |---|---|---|
@@ -347,7 +364,7 @@ The two base kinds:
 | Record payload | `{ key, value }`, or `{ key }` when the key goes | `{ set, member, line? }` for `join`, `{ set, member }` for `leave` |
 | `diff` gives | `{ kind: 'value', key, before?, after? }` | `{ kind: 'set', key, member, change: 'join' \| 'leave' }` |
 
-Their accumulators are exported as types for a kit author who reads them:
+Their accumulators are exported by `consequitur` as types for a kit author who reads them:
 
 ```ts
 /** What the thread expects of one key. `collected` marks a list built by `collect`, which a later `collect` extends. */
@@ -407,6 +424,8 @@ The engine trusts its kinds with what it hands them. Every handle, rule and law 
 
 ### `checkKit`
 
+From `consequitur-scenarios`.
+
 ```ts
 function checkKit(schema: Schema, steps: Step[], now: string, options?: { policy?: Policy }): Promise<string[]>;
 ```
@@ -414,6 +433,8 @@ function checkKit(schema: Schema, steps: Step[], now: string, options?: { policy
 Plays the [steps](scenarios.md) on a new thread under the schema, twice, and says in English where a kind of the schema's kit breaks an obligation. At each step it previews and posts the draft. It then compares what it handed in before and after, edits every handle, reading, change and preview it got back and checks every line against its hash, and compares the preview with the post. It also compares the two plays. A step that does not play as written is a problem too, since the check then covers less than the steps say. An empty list when none was seen. It never throws: a kind that throws is a problem.
 
 ```ts
+import { checkKit } from 'consequitur-scenarios';
+
 expect(await checkKit(schema, scenario.steps, '2026-10-19T09:00:00.000Z')).toEqual([]);
 ```
 
@@ -427,3 +448,14 @@ function optionalFlag(binding: Record<string, unknown>): boolean;
 ```
 
 Helpers for a kind's `read`. `keysAre` says whether the keys of a binding, besides `rule` or `law`, are exactly `required` and any of `optional`. `optionalFlag` says whether `required` is absent or a boolean.
+
+### `has` and `isRecord`
+
+```ts
+function has(object: unknown, key: string): boolean;
+function isRecord(value: unknown): value is { [key: string]: Json };
+```
+
+More helpers for a kind, which reads bindings and payloads it cannot trust. `isRecord` says whether a value is an object that is neither `null` nor a list. `has` says whether such an object has a property of its own under `key`: a key that holds `null` is there, and a key every object inherits, such as `toString`, is not.
+
+A kind also has [`revokeOf`](reading.md#in-force), [`kinOf`, `idOf`, `compare` and `isJson`](thread.md#writers-and-strings) and [`canonical`](thread.md#canonical). All are from `consequitur`, so a kind written outside the library can do what the base kit's do.

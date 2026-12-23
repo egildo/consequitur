@@ -1,6 +1,8 @@
 # The reading
 
-This page covers the [reading](glossary.md): which lines are [in force](glossary.md) and which are revoked, what the lines expect of the [handles](glossary.md), the [goals](glossary.md) and their [trace](glossary.md), the lines the thread expects from a [kin](glossary.md), the [holes](glossary.md), the [denunciations](glossary.md) and who answers each, and what a `Reading` holds. Its functions are `consequitur`, `expectations`, `inForce`, `lockedBy` and `goalWriter`.
+**Package:** `consequitur`.
+
+This page covers the [reading](glossary.md): which lines are [in force](glossary.md) and which are revoked, what the lines expect of the [handles](glossary.md), the [goals](glossary.md) and their [trace](glossary.md), the lines the thread expects from a [kin](glossary.md), the [holes](glossary.md), the [denunciations](glossary.md) and who answers each, and what a `Reading` holds. Its functions are `consequitur`, `expectations`, `inForce`, `lockedBy`, `revokeOf` and `goalWriter`.
 
 The reading is pure and synchronous. It reads no clock, draws no randomness and hashes nothing, so readers given the same lines, handles, schema and deterministic kit agree. The base kinds tolerate incomplete payloads on a chain declared for its schema. A payload that lacks what a binding reads, or holds it in another shape, states nothing. A thread that is not one chain, or is declared for another schema, is refused whole, by [`inOrder`](thread.md#inorder).
 
@@ -53,9 +55,12 @@ if (!reading.settled) console.log(reading.denunciations);
 ```ts
 function inForce(lines: EventLine[], gists: GistSchema[]): { inForce: EventLine[]; revoked: EventLine[] };
 function lockedBy(line: EventLine, lines: EventLine[]): LineId | undefined;
+function revokeOf(gist: GistSchema | undefined): { from: string; gists: string[] } | undefined;
 ```
 
 `inForce` walks the thread from its last line to its first, so a revoking line that is itself revoked has no say and its target stands again. A line of a gist with a `revoke` binding takes out of force the line whose id its payload holds under `from`, when that line is earlier, of a gist the binding lists, and not written by a final goal. A payload that names a line of another gist, an unknown id or no string revokes nothing. Both lists are in reading order.
+
+`revokeOf` gives a gist's [`revoke`](schema.md#revoke) binding: the payload key that holds the target's id and the gists it may take out of force. It gives nothing for a gist with no such binding and for no gist. Only the first `revoke` binding is read. A kind that must know what a line revokes asks it, as `matches-target` does.
 
 `lockedBy` gives the id of the final goal that wrote a line, or nothing. A goal's writer is `goal::` and the id of the goal's line; the goal is final when its payload holds `final: true`. The lock outlives the goal: revoking a final goal leaves what it wrote locked.
 

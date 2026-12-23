@@ -1,6 +1,8 @@
 # Conditions
 
-This page covers the [condition](glossary.md) language as consequitur reads it: every node, every [reference](glossary.md), where each may stand, the three-valued answer, named [guards](glossary.md), the [check](glossary.md) a `line` node asks, the [trace](glossary.md), and the functions of the condition module. Each node is shown in JSON, the form a schema and a goal's payload hold, and in KDL, the form [`consequitur-kdl`](kdl.md) reads and writes.
+**Package:** `consequitur`.
+
+This page covers the [condition](glossary.md) language as consequitur reads it: every node, every [reference](glossary.md), where each may stand, the three-valued answer, named [guards](glossary.md), the [check](glossary.md) a `line` node asks, the [trace](glossary.md) and the functions that read a condition. Each node is shown in JSON, the form a schema and a goal's payload hold, and in KDL, the form [`consequitur-kdl`](kdl.md) reads and writes.
 
 A condition stands in five places: a gist's [`when`](glossary.md), a gist's [`expect`](schema.md#expected-lines), under its `while`, a [goal](glossary.md)'s `when`, a `keeps-set` law's `while`, and a named guard in the schema's head. consequitur evaluates it with [`kdlet-guards`](https://www.npmjs.com/package/kdlet-guards), on which it registers its two [words](glossary.md), `line` and `at-least`.
 

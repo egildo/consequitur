@@ -1,5 +1,7 @@
 # consequitur-kdl
 
+**Package:** `consequitur-kdl`. `readSchema` is from `consequitur` and `BASE_KIT` from `consequitur-base-kit`.
+
 This page covers every export of `consequitur-kdl`, `fromKdl` and `toKdl`, and the KDL form of a [schema](glossary.md). JSON is the model: a goal is a line and payloads are JSON. KDL is how a person writes a schema. `fromKdl` reads the text into the schema object, which [`readSchema`](schema.md#readschema) then reads as it reads a schema written in JSON; `toKdl` writes the object back. A condition `readSchema` accepts comes back from `toKdl` and `fromKdl` with the same canonical form, so it decides as it did: the tests write and read every node, every reference, and strings and numbers a KDL reader could take for something else. The order of a check's payload keys is not kept, and means nothing.
 
 Its dependencies are `consequitur`, for the two forms of a condition; `kdlet-guards`, whose `kdlet-guards/kdl` entry reads and writes a condition's nodes; and `@bgotink/kdl`, which parses and formats KDL.
@@ -21,6 +23,10 @@ Reads a schema written in KDL into the schema object. It never throws. What is w
 `gists` is always in `json`; `guards` and `laws` only when the text has one.
 
 ```ts
+import { readSchema } from 'consequitur';
+import { BASE_KIT } from 'consequitur-base-kit';
+import { fromKdl } from 'consequitur-kdl';
+
 const { json, problems } = fromKdl(text);
 if (problems.length > 0) throw new Error(problems.map((p) => `${p.line}:${p.column} ${p.message}`).join('\n'));
 const { schema, problems: more } = readSchema(json, BASE_KIT);

@@ -1,4 +1,6 @@
-# Consolidation
+# consequitur-consolidation
+
+**Package:** `consequitur-consolidation`. It depends on `consequitur`, which has `post` and `withContracts`, and on [`consequitur-scenarios`](scenarios.md), which has `Step`, `stepsOf`, `replayed` and `playScenario`.
 
 This page covers the [consolidation](glossary.md) of two threads into one by replay: the preparing function `consolidate`, the [derived schema](glossary.md) and its [schema conflicts](glossary.md) (`deriveSchema`), the [seals](glossary.md) a new thread's [declaration](thread.md#the-declaration) names, and the [drill](glossary.md) that walks the replay one step at a time (`startDrill`, `stepDrill`). The host supplies the time of each step and owns storage. Supply a nonce to reproduce the opening, or the first post draws one.
 
@@ -203,6 +205,8 @@ A step is played with [`playScenario`](scenarios.md#playscenario) and `post`, at
 It throws an `Error` when the drill is `done` or `aborted`, when a choice is given where the drill does not stop, and when the choice does not fit the stop. It throws a `TypeError` when [the contracts](#startdrill) do not fit the schema the answers give.
 
 ```ts
+import { consolidate, startDrill, stepDrill, type Choice, type Stop } from 'consequitur-consolidation';
+
 const choose = (stop: Stop): Choice =>
   stop.at === 'step' ? { do: 'skip' } : stop.conflict.part === 'one-sided-law' ? { do: 'keep' } : { do: 'first' };
 

@@ -1,6 +1,6 @@
 # Project
 
-Start with [the next work](next.md). The three architectural plans on Codeberg are closed. The last release is [0.7.0](https://codeberg.org/egildo/consequitur/src/tag/v0.7.0), on 23 December 2026. The next work is a proposal, with no release assigned. A plan drawn from it, [the facts of a decision belong together](plan-facts-belong-together.md), is complete: its first part is in 0.6.1, and the other two are in 0.7.0. The next one, [a real host](plan-a-real-host.md), is being built.
+Start with [the next work](next.md). The three architectural plans on Codeberg are closed. The last release is [0.7.0](https://codeberg.org/egildo/consequitur/src/tag/v0.7.0), on 23 December 2026. The next work is a proposal, with no release assigned. A plan drawn from it, [the facts of a decision belong together](plan-facts-belong-together.md), is complete: its first part is in 0.6.1, and the other two are in 0.7.0. Another, [a real host](plan-a-real-host.md), has its first step built and waits for a real release to watch. The current plan is [a core and its modules](plan-a-core-and-its-modules.md), being built for 0.8.0.
 
 ## What the three plans established
 
@@ -10,7 +10,7 @@ Read the closing comments as well as the proposals. In particular, [#7](https://
 |---|---|---|
 | [#6 · Preserve a decision](https://codeberg.org/egildo/consequitur/issues/6) · 0.4 | A review binds confirmation to the consequences shown. Verification separates consistency, revision, declaration and projection. | [Review](../../packages/consequitur/test/review.test.ts), [verification](../../packages/consequitur/test/verify.test.ts), [ownership](../../packages/consequitur/test/ownership.test.ts) and [0.3.2 histories](../../packages/consequitur/test/baseline.test.ts) |
 | [#7 · Publish and recover it](https://codeberg.org/egildo/consequitur/issues/7) · 0.5 | A host can show a whole batch once and return the original answer after a restart. Outside work needs its own evidence. | [Twelve host checks](../../packages/consequitur/examples/checks.ts), [two hosts and deliberately broken variants](../../packages/consequitur/test/authority.test.ts), [release worker](../../packages/consequitur/examples/release-worker.ts) |
-| [#8 · Read it years later](https://codeberg.org/egildo/consequitur/issues/8) · 0.6 | Kit registration is checked. A fingerprint identifies conf. An old poll shows why the authority also keeps the implementation and the requests. | [Compatibility example](../../packages/consequitur/test/old-thread.test.ts), [kit checks](../../packages/consequitur/test/conformance.test.ts) and [fingerprints](../../cases/fingerprints.json) |
+| [#8 · Read it years later](https://codeberg.org/egildo/consequitur/issues/8) · 0.6 | Kit registration is checked. A fingerprint identifies conf. An old poll shows why the authority also keeps the implementation and the requests. | [Compatibility example](../../packages/consequitur/test/old-thread.test.ts), [kit checks](../../packages/consequitur-scenarios/test/conformance.test.ts) and [fingerprints](../../cases/fingerprints.json) |
 
 For the design, see [how it works](../explanation/how-it-works.md). For the public contract use the [reference](../reference/README.md). For upgrades use the [changelog](../../CHANGELOG.md).
 
@@ -31,7 +31,7 @@ pnpm consumer
 pnpm build
 ```
 
-[The consumer check](../../scripts/consumer.mjs) packs all three packages, installs them in an empty directory and runs the imports, the quickstart, the case fingerprints and the course with its own kit on the current Node. To exercise both release runtimes, run `node scripts/consumer.mjs /path/to/node20 /path/to/node24` instead. The last build above is the playground.
+[The consumer check](../../scripts/consumer.mjs) packs all six packages, installs them in an empty directory and runs the imports, the quickstart, the case fingerprints, the course with its own kit and a consolidation on the current Node. It also installs the core alone and runs a kit written by hand there. To exercise both release runtimes, run `node scripts/consumer.mjs /path/to/node20 /path/to/node24` instead. The last build above is the playground.
 
 ## Archive
 
