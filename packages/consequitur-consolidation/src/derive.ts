@@ -4,9 +4,7 @@
 // A law only one source has is asked too: the new thread applies one set of laws, chosen
 // by the person. A pure function of two schemas: it reads no thread and no clock.
 
-import type { Json, Schema } from './types.ts';
-import { canonical } from './line.ts';
-import { readSchema, schemaJson } from './schema.ts';
+import { type Json, type Schema, canonical, readSchema, schemaJson } from 'consequitur';
 
 /**
  * One part two sources state differently, or a law only one of them has: what a person must answer before the

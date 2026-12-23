@@ -27,9 +27,37 @@ importers:
         specifier: ^0.3.0
         version: 0.3.0(@bgotink/kdl@0.4.0)
     devDependencies:
+      consequitur-base-kit:
+        specifier: workspace:^
+        version: link:../consequitur-base-kit
+      consequitur-consolidation:
+        specifier: workspace:^
+        version: link:../consequitur-consolidation
+      consequitur-scenarios:
+        specifier: workspace:^
+        version: link:../consequitur-scenarios
       fast-check:
         specifier: ^4.11.0
         version: 4.11.0
+
+  packages/consequitur-base-kit:
+    dependencies:
+      consequitur:
+        specifier: workspace:^
+        version: link:../consequitur
+
+  packages/consequitur-consolidation:
+    dependencies:
+      consequitur:
+        specifier: workspace:^
+        version: link:../consequitur
+      consequitur-scenarios:
+        specifier: workspace:^
+        version: link:../consequitur-scenarios
+    devDependencies:
+      consequitur-base-kit:
+        specifier: workspace:^
+        version: link:../consequitur-base-kit
 
   packages/consequitur-kdl:
     dependencies:
@@ -42,12 +70,33 @@ importers:
       kdlet-guards:
         specifier: ^0.3.0
         version: 0.3.0(@bgotink/kdl@0.4.0)
+    devDependencies:
+      consequitur-base-kit:
+        specifier: workspace:^
+        version: link:../consequitur-base-kit
 
   packages/consequitur-render:
     dependencies:
       consequitur:
         specifier: workspace:^
         version: link:../consequitur
+    devDependencies:
+      consequitur-base-kit:
+        specifier: workspace:^
+        version: link:../consequitur-base-kit
+      consequitur-scenarios:
+        specifier: workspace:^
+        version: link:../consequitur-scenarios
+
+  packages/consequitur-scenarios:
+    dependencies:
+      consequitur:
+        specifier: workspace:^
+        version: link:../consequitur
+    devDependencies:
+      consequitur-base-kit:
+        specifier: workspace:^
+        version: link:../consequitur-base-kit
 
   playground:
     dependencies:
@@ -57,12 +106,21 @@ importers:
       consequitur:
         specifier: workspace:*
         version: link:../packages/consequitur
+      consequitur-base-kit:
+        specifier: workspace:*
+        version: link:../packages/consequitur-base-kit
+      consequitur-consolidation:
+        specifier: workspace:*
+        version: link:../packages/consequitur-consolidation
       consequitur-kdl:
         specifier: workspace:*
         version: link:../packages/consequitur-kdl
       consequitur-render:
         specifier: workspace:*
         version: link:../packages/consequitur-render
+      consequitur-scenarios:
+        specifier: workspace:*
+        version: link:../packages/consequitur-scenarios
       markdown-it:
         specifier: ^15.0.2
         version: 15.0.2

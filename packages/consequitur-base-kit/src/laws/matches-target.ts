@@ -3,10 +3,7 @@
 // payloads are read with their references replaced by the values the thread held before the line: the line's own
 // effect on those values is not yet there to agree with.
 
-import { resolvePayload } from '../check.ts';
-import { canonical, revokeOf } from '../line.ts';
-import type { EventLine, Json, LawBinding, LawKind } from '../types.ts';
-import { has, isRecord, keysAre } from '../util.ts';
+import { resolvePayload, canonical, revokeOf, type EventLine, type Json, type LawBinding, type LawKind, has, isRecord, keysAre } from 'consequitur';
 
 export const matchesTarget: LawKind = {
   law: 'matches-target',

@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { emptyState, inOrder, playScenario, post, readPolicy, readScenarios, consequitur, type EventLine, type LineDraft, type Reading, type Schema, type ThreadState } from 'consequitur';
+import { emptyState, inOrder, post, readPolicy, consequitur, type EventLine, type LineDraft, type Reading, type Schema, type ThreadState } from 'consequitur';
+import { playScenario, readScenarios } from 'consequitur-scenarios';
 import { changes, keyOf, keyOfCheck, type ReadingChange } from '../src/index.ts';
 import { NOW, SIBAR, mrossi } from './helpers.ts';
 

@@ -3,11 +3,8 @@
 // the steps twice; at each it previews and posts, compares what was handed in before and after, edits every handle,
 // reading, change and preview it got back and verifies every line, and compares the preview with the post.
 
-import { canonical, verify } from './line.ts';
+import { canonical, verify, schemaJson, diff, dryRun, emptyState, post, type EventLine, type Json, type LineDraft, type Policy, type Schema, type ThreadState } from 'consequitur';
 import { playScenario, type Step } from './scenario.ts';
-import { schemaJson } from './schema.ts';
-import { diff, dryRun, emptyState, post } from './settle.ts';
-import type { EventLine, Json, LineDraft, Policy, Schema, ThreadState } from './types.ts';
 
 const NONCE = '0'.repeat(32);
 

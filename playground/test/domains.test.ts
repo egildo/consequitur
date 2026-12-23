@@ -2,7 +2,8 @@
 // for every line its examples write, and plays its examples to the end through the engine and the
 // shared resolver, the way the page and the engine's tests do.
 
-import { emptyState, nodes, playScenario, post, type EventLine, type LineDraft, type Refusal, type ThreadState } from 'consequitur';
+import { emptyState, nodes, post, type EventLine, type LineDraft, type Refusal, type ThreadState } from 'consequitur';
+import { playScenario } from 'consequitur-scenarios';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { defineDomain, useDomain, type Domain } from '../src/domain.ts';
 import { DOMAINS } from '../src/domains/index.ts';

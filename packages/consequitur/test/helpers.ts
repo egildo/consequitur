@@ -3,7 +3,8 @@
 
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { BASE_KIT, nodes, readSchema, type Condition, type GistSchema, type GoalReading, type Handles, type Json, type Kit, type Schema, type SchemaHead, type ThreadState, type Trace, type Writer } from '../src/index.ts';
+import { nodes, readSchema, type Condition, type GistSchema, type GoalReading, type Handles, type Json, type Kit, type Schema, type SchemaHead, type ThreadState, type Trace, type Writer } from '../src/index.ts';
+import { BASE_KIT } from 'consequitur-base-kit';
 
 const root = join(import.meta.dirname, '..', '..', '..');
 

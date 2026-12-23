@@ -5,10 +5,10 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { BASE_KIT, canonical, readSchema, type GistSchema, type Json, type LawBinding, type Schema } from '../src/index.ts';
-import { deriveSchema, type Answer, type DerivedSchema, type SchemaConflict } from '../src/derive.ts';
-import { schemaJson } from '../src/schema.ts';
-import { SIBAR, SIBAR_JSON, sibar, strict } from './helpers.ts';
+import { canonical, readSchema, type GistSchema, type Json, type LawBinding, type Schema, schemaJson } from 'consequitur';
+import { deriveSchema, type Answer, type DerivedSchema, type SchemaConflict } from '../src/index.ts';
+import { BASE_KIT } from 'consequitur-base-kit';
+import { SIBAR, SIBAR_JSON, sibar, strict } from '../../consequitur/test/helpers.ts';
 
 /** A case as its file holds it. */
 const caseJson = (name: string): { [key: string]: Json } =>

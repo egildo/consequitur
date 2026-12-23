@@ -7,7 +7,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { COURSE_KIT, sumRule } from '../examples/course-kit.ts';
 import { readApart, rehearseApart, type Kept } from '../examples/old-thread.ts';
-import { checkKit, consequitur, emptyState, playScenario, post, readScenarios, readSchema, verifyThread, type Denunciation, type GistSchema, type Json, type Kit, type Schema, type ValueAcc } from '../src/index.ts';
+import { consequitur, emptyState, post, readSchema, verifyThread, type Denunciation, type GistSchema, type Json, type Kit, type Schema, type ValueAcc } from '../src/index.ts';
+import { checkKit, playScenario, readScenarios } from 'consequitur-scenarios';
 import { strict, valuesOf } from './helpers.ts';
 
 const NOW = '2026-10-20T10:00:00.000Z';

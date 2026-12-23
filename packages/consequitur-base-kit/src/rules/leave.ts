@@ -1,9 +1,7 @@
 // The `leave` rule: the line's writer stops being expected in a set, until a
 // later line asks again.
 
-import type { SetAcc } from '../handles/set.ts';
-import type { RuleBinding, RuleKind } from '../types.ts';
-import { idOf, keysAre } from '../util.ts';
+import { type SetAcc, type RuleBinding, type RuleKind, idOf, keysAre } from 'consequitur';
 
 export const leaveRule: RuleKind = {
   rule: 'leave',

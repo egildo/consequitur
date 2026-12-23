@@ -4,10 +4,8 @@
 
 import type { Consolidation } from './consolidate.ts';
 import { deriveSchema, type Answer, type SchemaConflict } from './derive.ts';
-import { playScenario, type Io, type Labels, type Step } from './scenario.ts';
-import { withContracts } from './schema.ts';
-import { emptyState, post } from './settle.ts';
-import type { Contract, Json, LineId, Policy, Refusal, Schema, ThreadState } from './types.ts';
+import { withContracts, emptyState, post, type Contract, type Json, type LineId, type Policy, type Refusal, type Schema, type ThreadState } from 'consequitur';
+import { playScenario, type Io, type Labels, type Step } from 'consequitur-scenarios';
 
 type Played = Awaited<ReturnType<typeof playScenario>>;
 type SchemaStop = Extract<Stop, { at: 'schema' }>;

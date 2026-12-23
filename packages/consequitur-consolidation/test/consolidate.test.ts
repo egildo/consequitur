@@ -4,11 +4,10 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { consolidate, type Source } from '../src/consolidate.ts';
-import { deriveSchema } from '../src/derive.ts';
-import { emptyState, inOrder, playScenario, post, readPolicy, readScenarios, type Io, type LineDraft, type Policy, type Refusal, type Schema, type Seal, type Step, type ThreadState } from '../src/index.ts';
-import { replayed, stepsOf } from '../src/scenario.ts';
-import { strict } from './helpers.ts';
+import { consolidate, type Source, deriveSchema } from '../src/index.ts';
+import { emptyState, inOrder, post, readPolicy, type LineDraft, type Policy, type Refusal, type Schema, type Seal, type ThreadState } from 'consequitur';
+import { playScenario, readScenarios, type Io, type Step, replayed, stepsOf } from 'consequitur-scenarios';
+import { strict } from '../../consequitur/test/helpers.ts';
 
 const NOW = '2026-10-13T10:00:00.000Z';
 const NONCE = '00'.repeat(16);

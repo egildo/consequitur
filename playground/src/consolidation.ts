@@ -2,7 +2,9 @@
 // its conflicts, and the drill walked choice by choice. A plain module over an immutable `Bench`; every
 // function returns the next bench, and `now` is an argument everywhere, so nothing here reads a clock.
 
-import { consolidate, emptyState, playScenario, post, startDrill, stepDrill, type Choice, type Consolidation, type Drill, type Source, type ThreadState } from 'consequitur';
+import { emptyState, post, type ThreadState } from 'consequitur';
+import { consolidate, startDrill, stepDrill, type Choice, type Consolidation, type Drill, type Source } from 'consequitur-consolidation';
+import { playScenario } from 'consequitur-scenarios';
 import type { Domain, Example } from './domain.ts';
 
 /** A source the panel holds: the example it was played from, and the domain that plays it. */

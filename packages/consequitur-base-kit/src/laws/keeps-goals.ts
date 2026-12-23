@@ -2,9 +2,7 @@
 // goal, with the path of the node that would make it lost. A goal lost before, through the same
 // node, is not new.
 
-import { lostAt } from '../condition.ts';
-import type { LawBinding, LawKind } from '../types.ts';
-import { keysAre } from '../util.ts';
+import { lostAt, type LawBinding, type LawKind, keysAre } from 'consequitur';
 
 export const keepsGoals: LawKind = {
   law: 'keeps-goals',

@@ -4,9 +4,9 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { admit, conditionHolds, consequitur, diff, draftOf, dryRun, emptyState, holed, inOrder, lockedBy, matches, offers, playScenario, post, prune, readPolicy, readScenarios, resolve, stepsOf, type Check, type EventLine, type Io, type LineDraft, type Policy, type Refusal, type Schema, type Seal, type Step, type ThreadState, type Writer } from '../src/index.ts';
-import { replayed } from '../src/scenario.ts';
-import { strict, SIBAR_JSON, membersOf, valuesOf } from './helpers.ts';
+import { admit, conditionHolds, consequitur, diff, dryRun, emptyState, inOrder, lockedBy, matches, offers, post, readPolicy, type Check, type EventLine, type LineDraft, type Policy, type Refusal, type Schema, type Seal, type ThreadState, type Writer } from 'consequitur';
+import { draftOf, holed, playScenario, prune, readScenarios, resolve, stepsOf, type Io, type Step, replayed } from '../src/index.ts';
+import { strict, SIBAR_JSON, membersOf, valuesOf } from '../../consequitur/test/helpers.ts';
 
 const NOW = '2026-10-03T10:00:00.000Z';
 const casePath = (...parts: string[]) => join(import.meta.dirname, '..', '..', '..', 'cases', ...parts);

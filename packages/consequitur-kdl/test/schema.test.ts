@@ -6,7 +6,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { kitOf } from '../../../cases/kits.ts';
-import { BASE_KIT, canonical, fingerprint, readSchema, type Condition, type Json } from 'consequitur';
+import { canonical, fingerprint, readSchema, type Condition, type Json } from 'consequitur';
+import { BASE_KIT } from 'consequitur-base-kit';
 import { fromKdl, toKdl } from '../src/index.ts';
 
 const casePath = (domain: string, file: string) => join(import.meta.dirname, '..', '..', '..', 'cases', domain, file);

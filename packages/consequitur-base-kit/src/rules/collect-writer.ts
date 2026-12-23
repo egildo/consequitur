@@ -2,9 +2,7 @@
 // handle holds under `key`, as `collect` adds a payload key's value. It reads the envelope,
 // so nobody can write it in another's name.
 
-import type { ValueAcc } from '../handles/value.ts';
-import type { Json, RuleBinding, RuleKind } from '../types.ts';
-import { idOf, keysAre } from '../util.ts';
+import { type ValueAcc, type Json, type RuleBinding, type RuleKind, idOf, keysAre } from 'consequitur';
 
 export const collectWriterRule: RuleKind = {
   rule: 'collect-writer',

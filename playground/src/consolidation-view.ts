@@ -3,7 +3,9 @@
 // bench after every event. It never reads the page's thread, state or domain in use, and names no gist: a
 // domain is read through DOMAINS alone.
 
-import { consequitur, type Choice, type Consolidation, type Drill, type Json, type Schema, type Step, type Stop } from 'consequitur';
+import { consequitur, type Json, type Schema } from 'consequitur';
+import type { Choice, Consolidation, Drill, Stop } from 'consequitur-consolidation';
+import type { Step } from 'consequitur-scenarios';
 import { advance, begin, EMPTY_BENCH, pick, run, type Bench } from './consolidation.ts';
 import { codeView } from './code.ts';
 import { h } from './dom.ts';

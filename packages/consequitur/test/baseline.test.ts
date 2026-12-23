@@ -9,8 +9,12 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error: a plain script, without types
 import { baselineOf } from '../../../scripts/baseline.mjs';
-import * as c from '../src/index.ts';
+import * as core from '../src/index.ts';
+import * as baseKit from 'consequitur-base-kit';
+import * as scenarios from 'consequitur-scenarios';
 import { strict } from './helpers.ts';
+
+const c = { ...core, ...baseKit, ...scenarios };
 
 const fixtures = join(import.meta.dirname, 'baseline');
 const cases = join(import.meta.dirname, '..', '..', '..', 'cases');

@@ -13,8 +13,9 @@
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { engineOf } from './baseline.mjs';
 import v8 from 'node:v8';
 
 const root = join(import.meta.dirname, '..');
@@ -26,7 +27,7 @@ const LAST = REVIEWERS.at(-1);
 const WARMUPS = 5;
 const TIMED = 30;
 
-const load = (src) => import(pathToFileURL(resolve(src)).href);
+const load = engineOf;
 const schemaOf = (c) => {
   const { schema, problems } = c.readSchema(JSON.parse(readFileSync(join(root, 'cases', 'editorial-review', 'schema.json'), 'utf8')), c.BASE_KIT);
   if (problems.length > 0) throw new Error(problems.join(' '));

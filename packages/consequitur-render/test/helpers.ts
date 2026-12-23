@@ -2,7 +2,8 @@
 
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { BASE_KIT, emptyState, post, readSchema, type LineDraft, type PostResult, type Schema, type ThreadState, type Writer } from 'consequitur';
+import { emptyState, post, readSchema, type LineDraft, type PostResult, type Schema, type ThreadState, type Writer } from 'consequitur';
+import { BASE_KIT } from 'consequitur-base-kit';
 
 const root = join(import.meta.dirname, '..', '..', '..');
 

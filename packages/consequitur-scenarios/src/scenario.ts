@@ -25,11 +25,7 @@
 // This module is the one resolver: the engine's tests, the playground and any application that keeps a
 // scenario import it. It knows no gist and no domain.
 
-import { matches, validCheck } from './check.ts';
-import { nodes } from './condition.ts';
-import { canonical, inOrder } from './line.ts';
-import type { Check, EventLine, Json, LineDraft, LineId, Payload, Reading, Refusal, Schema, Seal, Writer } from './types.ts';
-import { isObject, kinOf } from './util.ts';
+import { matches, validCheck, nodes, canonical, inOrder, type Check, type EventLine, type Json, type LineDraft, type LineId, type Payload, type Reading, type Refusal, type Schema, type Seal, type Writer, isRecord, kinOf } from 'consequitur';
 
 export interface Step {
   /** Names the line this step posts, for a later `$line` or `$goal`. */
@@ -149,12 +145,12 @@ export function readScenarios(text: string): Scenario[] {
   const file: unknown = JSON.parse(text);
   if (!Array.isArray(file)) throw new Error('A scenarios file is a list of scenarios.');
   return file.map((scenario: unknown, at): Scenario => {
-    if (!isObject(scenario) || typeof scenario.id !== 'string' || typeof scenario.title !== 'string' || !Array.isArray(scenario.steps)) {
+    if (!isRecord(scenario) || typeof scenario.id !== 'string' || typeof scenario.title !== 'string' || !Array.isArray(scenario.steps)) {
       throw new Error(`The scenario ${at + 1} has no id, title and steps.`);
     }
     const id = scenario.id;
     scenario.steps.forEach((step: unknown, index) => {
-      const ok = isObject(step) && typeof step.writer === 'string' && step.writer.includes('::') && typeof step.gist === 'string' && isObject(step.payload);
+      const ok = isRecord(step) && typeof step.writer === 'string' && step.writer.includes('::') && typeof step.gist === 'string' && isRecord(step.payload);
       if (!ok) throw new Error(`The step ${index + 1} of "${id}" has no writer, gist and payload.`);
     });
     return scenario as unknown as Scenario;
@@ -268,7 +264,7 @@ export function stepsOf(kept: EventLine[], all: EventLine[], prefix = ''): Step[
 export function holed(steps: Step[], holes: Record<string, Json>): Step[] {
   const keys = new Map(Object.entries(holes).map(([key, value]) => [canonical(value), key] as const).reverse());
   const swap = (value: Json): Json => {
-    const placeholder = isObject(value) && Object.keys(value).length === 1 && Object.keys(value)[0].startsWith('$');
+    const placeholder = isRecord(value) && Object.keys(value).length === 1 && Object.keys(value)[0].startsWith('$');
     const key = placeholder ? undefined : keys.get(canonical(value));
     if (key !== undefined) return { $value: key };
     if (Array.isArray(value)) return value.map(swap);

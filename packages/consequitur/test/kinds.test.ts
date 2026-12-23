@@ -5,39 +5,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import {
-  BASE_KIT,
-  answer,
-  diff,
-  dryRun,
-  emptyState,
-  inForce,
-  kinOf,
-  lockedBy,
-  offers,
-  post,
-  readPolicy,
-  readSchema,
-  consequitur,
-  settle,
-  stamp,
-  whenHolds,
-  type Condition,
-  type EventLine,
-  type HandleDenunciation,
-  type Handles,
-  type Json,
-  type Kit,
-  type LawBinding,
-  type LawKind,
-  type LineDraft,
-  type Offer,
-  type Policy,
-  type RuleKind,
-  type Schema,
-  type ThreadState,
-  type Writer,
-} from '../src/index.ts';
+import { answer, combineKits, diff, dryRun, emptyState, inForce, kinOf, lockedBy, offers, post, readPolicy, readSchema, consequitur, settle, stamp, whenHolds, type Condition, type EventLine, type HandleDenunciation, type Handles, type Json, type Kit, type LawBinding, type LawKind, type LineDraft, type Offer, type Policy, type RuleKind, type Schema, type ThreadState, type Writer } from '../src/index.ts';
+import { BASE_KIT } from 'consequitur-base-kit';
 import { COUNTER_KIT, tallyRule } from '../examples/counter-kit.ts';
 import { PLAIN, SIBAR, SIBAR_JSON, SYSTEM_WRITER, hold, membersOf, sibar, valuesOf } from './helpers.ts';
 
@@ -109,7 +78,7 @@ describe('a kit with kinds of its own', () => {
   });
 
   it('refuses a rule whose handle kind the kit lacks', () => {
-    const kit: Kit = { ...BASE_KIT, rules: [...BASE_KIT.rules, tallyRule] };
+    const kit: Kit = combineKits(BASE_KIT, { rules: [tallyRule] });
     const { count: _count, ...records } = TOY.records;
     const { problems, schema } = readSchema({ ...TOY, records, laws: [] }, kit);
     expect(schema.gists.map((g) => g.gist)).not.toContain('vote');

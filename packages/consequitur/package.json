@@ -53,6 +53,9 @@
     "types": "./dist/index.d.ts"
   },
   "devDependencies": {
+    "consequitur-base-kit": "workspace:^",
+    "consequitur-consolidation": "workspace:^",
+    "consequitur-scenarios": "workspace:^",
     "fast-check": "^4.11.0"
   }
 }

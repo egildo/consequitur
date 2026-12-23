@@ -4,7 +4,8 @@
 import { describe, expect, it } from 'vitest';
 import { CHANGED_CAP, CHANGED_TALLY, KEPT, early, readApart, rehearseApart, succeed, under } from '../examples/old-thread.ts';
 import { COUNTER_KIT } from '../examples/counter-kit.ts';
-import { checkKit, consequitur, fingerprint, post, verifyThread } from '../src/index.ts';
+import { consequitur, fingerprint, post, verifyThread } from '../src/index.ts';
+import { checkKit } from 'consequitur-scenarios';
 
 const original = under(COUNTER_KIT);
 const tally = under(CHANGED_TALLY);

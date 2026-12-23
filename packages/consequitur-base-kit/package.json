@@ -1,0 +1,51 @@
+{
+  "name": "consequitur-base-kit",
+  "version": "0.7.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "The rules and laws most consequitur schemas start from.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "build": "node ../../scripts/build-package.mjs",
+    "prepack": "pnpm run build"
+  },
+  "dependencies": {
+    "consequitur": "workspace:^"
+  },
+  "keywords": [
+    "consequitur",
+    "rules",
+    "laws"
+  ],
+  "author": "Egildo Tagliareni <egildo@tagliareni.it>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://codeberg.org/egildo/consequitur.git",
+    "directory": "packages/consequitur-base-kit"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "homepage": "https://codeberg.org/egildo/consequitur",
+  "bugs": {
+    "url": "https://codeberg.org/egildo/consequitur/issues"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      }
+    },
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts"
+  }
+}

@@ -3,7 +3,8 @@
 // by `scripts/consumer.mjs`. The one here was first computed in Python, from the recipe alone.
 
 import { describe, expect, it } from 'vitest';
-import { BASE_KIT, fingerprint, readSchema, verify, withContracts, type EventLine } from '../src/index.ts';
+import { fingerprint, readSchema, verify, withContracts, type EventLine } from '../src/index.ts';
+import { BASE_KIT } from 'consequitur-base-kit';
 import { strict } from './helpers.ts';
 
 const OPEN = {

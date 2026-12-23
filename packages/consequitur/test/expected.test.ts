@@ -4,29 +4,8 @@
 // behaviour; the case that runs one past a revoke is in `editorial.test.ts`.
 
 import { describe, expect, it } from 'vitest';
-import {
-  answer,
-  consequitur,
-  dryRun,
-  emptyState,
-  expectations,
-  post,
-  readSchema,
-  reconcile,
-  settle,
-  stamp,
-  BASE_KIT,
-  type Condition,
-  type Denunciation,
-  type EventLine,
-  type GistSchema,
-  type LineDraft,
-  type Payload,
-  type Reading,
-  type Schema,
-  type ThreadState,
-  type Writer,
-} from '../src/index.ts';
+import { answer, consequitur, dryRun, emptyState, expectations, post, readSchema, reconcile, settle, stamp, type Condition, type Denunciation, type EventLine, type GistSchema, type LineDraft, type Payload, type Reading, type Schema, type ThreadState, type Writer } from '../src/index.ts';
+import { BASE_KIT } from 'consequitur-base-kit';
 import { HEAD, RECORD_GISTS, custom, hold } from './helpers.ts';
 
 const NOW = '2026-10-20T10:00:00.000Z';

@@ -6,7 +6,8 @@ import { describe, expect, it } from 'vitest';
 import { checkAuthority, type Authority, type Fixture, type Reply } from '../examples/checks.ts';
 import { APPROVE, COMMENT, fresh, host, opened, schema } from '../examples/host.ts';
 import { serialHost } from '../examples/serial-host.ts';
-import { emptyState, playScenario, post, readScenarios, type LineDraft, type ThreadState } from '../src/index.ts';
+import { emptyState, post, type LineDraft, type ThreadState } from '../src/index.ts';
+import { playScenario, readScenarios } from 'consequitur-scenarios';
 
 const SUBMIT: LineDraft = { gist: 'submit', writer: 'user::aconti', payload: { title: 'Le biblioteche civiche nel 2030', version: 'v1', authors: ['aconti'], editor: 'drusso' } };
 

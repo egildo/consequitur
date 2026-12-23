@@ -5,33 +5,10 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import {
-  admit,
-  conditionHolds,
-  conditionProblem,
-  consolidate,
-  dryRun,
-  emptyState,
-  fromModuleForm,
-  offers,
-  playScenario,
-  post,
-  readSchema,
-  startDrill,
-  stepDrill,
-  toModuleForm,
-  BASE_KIT,
-  type Condition,
-  type Drill,
-  type Io,
-  type LineDraft,
-  type Names,
-  type Refusal,
-  type Scope,
-  type Seal,
-  type Step,
-  type ThreadState,
-} from '../src/index.ts';
+import { admit, conditionHolds, conditionProblem, dryRun, emptyState, fromModuleForm, offers, post, readSchema, toModuleForm, type Condition, type LineDraft, type Names, type Refusal, type Scope, type Seal, type ThreadState } from '../src/index.ts';
+import { consolidate, startDrill, stepDrill, type Drill } from 'consequitur-consolidation';
+import { playScenario, type Io, type Step } from 'consequitur-scenarios';
+import { BASE_KIT } from 'consequitur-base-kit';
 import { strict } from './helpers.ts';
 
 const NAMES: Names = { sets: ['team'], guards: {} };

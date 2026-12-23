@@ -4,54 +4,9 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import {
-  BASE_KIT,
-  admit,
-  canonical,
-  compare,
-  dryRun,
-  emptyState,
-  inForce,
-  goalWriter,
-  inOrder,
-  keysAre,
-  lockedBy,
-  offers,
-  payloadProblem,
-  post,
-  prune,
-  readGists,
-  readLaws,
-  readSchema,
-  reconcile,
-  consequitur,
-  settle,
-  stamp,
-  validCheck,
-  verify,
-  whenHolds,
-  type Check,
-  type Condition,
-  type Denunciation,
-  type EventLine,
-  type GistSchema,
-  type HandleDenunciation,
-  type HandleKind,
-  type Handles,
-  type Json,
-  type Kit,
-  type LineDraft,
-  type Operand,
-  type Offer,
-  type Payload,
-  type Reading,
-  type Refusal,
-  type RuleKind,
-  type Schema,
-  type SchemaHead,
-  type ThreadState,
-  type Writer,
-} from '../src/index.ts';
+import { admit, combineKits, canonical, compare, dryRun, emptyState, inForce, goalWriter, inOrder, keysAre, lockedBy, offers, payloadProblem, post, readGists, readLaws, readSchema, reconcile, consequitur, settle, stamp, validCheck, verify, whenHolds, type Check, type Condition, type Denunciation, type EventLine, type GistSchema, type HandleDenunciation, type HandleKind, type Handles, type Json, type Kit, type LineDraft, type Operand, type Offer, type Payload, type Reading, type Refusal, type RuleKind, type Schema, type SchemaHead, type ThreadState, type Writer } from '../src/index.ts';
+import { BASE_KIT } from 'consequitur-base-kit';
+import { prune } from 'consequitur-scenarios';
 import { HEAD, PLAIN, RECORD_GISTS, SIBAR, SIBAR_JSON, SYSTEM_WRITER, allOf, custom, emptyHandles, hold, lineNodes, membersOf, sibar, strict, unchecked, valuesOf } from './helpers.ts';
 
 const NOW = '2026-10-03T10:00:00.000Z';
@@ -1308,7 +1263,7 @@ describe('posting to a thread', () => {
     admit: () => undefined,
     expect: (binding, _line, acc) => void (acc('stuck') as StuckAcc).add(binding.wish as string),
   };
-  const STUCK_KIT: Kit = { handles: [...BASE_KIT.handles, stuckHandle], rules: [...BASE_KIT.rules, wishRule], laws: BASE_KIT.laws };
+  const STUCK_KIT: Kit = combineKits(BASE_KIT, { handles: [stuckHandle], rules: [wishRule] });
   const STUCK_EXTRA: GistSchema[] = [
     { gist: 'wish', writers: ['user'], rules: [{ rule: 'wish', wish: 'never granted' }] },
     { gist: 'noted', writers: ['system'], rules: [] },
@@ -2959,26 +2914,13 @@ describe('the package', () => {
     expect(files).toEqual([
       'check.ts',
       'condition.ts',
-      'conformance.ts',
-      'consolidate.ts',
-      'derive.ts',
-      'drill.ts',
       'handles/set.ts',
       'handles/value.ts',
       'index.ts',
       'kit.ts',
-      'laws/keeps-goals.ts',
-      'laws/keeps-set.ts',
-      'laws/matches-target.ts',
-      'laws/settles.ts',
       'line.ts',
       'offers.ts',
       'reading.ts',
-      'rules/collect-writer.ts',
-      'rules/join.ts',
-      'rules/leave.ts',
-      'rules/value.ts',
-      'scenario.ts',
       'schema.ts',
       'settle.ts',
       'types.ts',

@@ -5,7 +5,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { dryRun, emptyState, playScenario, post, readScenarios, withContracts, type Contract, type LineDraft, type Schema, type ThreadState } from '../src/index.ts';
+import { dryRun, emptyState, post, withContracts, type Contract, type LineDraft, type Schema, type ThreadState } from '../src/index.ts';
+import { playScenario, readScenarios } from 'consequitur-scenarios';
 import { strict } from './helpers.ts';
 
 const casePath = (file: string) => join(import.meta.dirname, '..', '..', '..', 'cases', 'editorial-review', file);

@@ -4,7 +4,8 @@
 //
 // `cases/course-credit/` is the domain that uses it: a course that grants a certificate after enough minutes of practice.
 
-import { BASE_KIT, keysAre, type Kit, type RuleKind, type ValueAcc } from 'consequitur';
+import { combineKits, keysAre, type Kit, type RuleKind, type ValueAcc } from 'consequitur';
+import { BASE_KIT } from 'consequitur-base-kit';
 
 /** What a session may add. */
 const counts = (amount: unknown): amount is number => Number.isSafeInteger(amount) && (amount as number) > 0;
@@ -37,4 +38,4 @@ export const sumRule: RuleKind = {
   },
 };
 
-export const COURSE_KIT: Kit = { ...BASE_KIT, rules: [...BASE_KIT.rules, sumRule] };
+export const COURSE_KIT: Kit = combineKits(BASE_KIT, { rules: [sumRule] });

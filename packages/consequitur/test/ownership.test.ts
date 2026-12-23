@@ -4,7 +4,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
-import { consequitur, emptyState, playScenario, post, readScenarios, schemaJson, verify, type Json, type LineDraft } from '../src/index.ts';
+import { consequitur, emptyState, post, schemaJson, verify, type Json, type LineDraft } from '../src/index.ts';
+import { playScenario, readScenarios } from 'consequitur-scenarios';
 import { strict, valuesOf } from './helpers.ts';
 
 const SCHEMA = strict(JSON.parse(readFileSync(join(import.meta.dirname, '..', '..', '..', 'cases', 'editorial-review', 'schema.json'), 'utf8')));

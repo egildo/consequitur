@@ -9,7 +9,9 @@
 
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { BASE_KIT, inOrder, playScenario, post, dryRun, readSchema, readScenarios, verifyThread, emptyState, type LineDraft, type Review, type EventLine, type Seal, type ThreadState, type Verification } from 'consequitur';
+import { inOrder, post, dryRun, readSchema, verifyThread, emptyState, type LineDraft, type Review, type EventLine, type Seal, type ThreadState, type Verification } from 'consequitur';
+import { BASE_KIT } from 'consequitur-base-kit';
+import { playScenario, readScenarios } from 'consequitur-scenarios';
 
 const CASE = new URL('../../../cases/editorial-review/', import.meta.url);
 export const { schema } = readSchema(JSON.parse(readFileSync(new URL('schema.json', CASE), 'utf8')), BASE_KIT);

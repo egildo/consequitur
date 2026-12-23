@@ -6,7 +6,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { kitOf } from '../../../cases/kits.ts';
-import { answer, consequitur, dryRun, emptyState, inOrder, playScenario, post, readScenarios, reconcile, verifyThread, type EventLine, type Handles, type LineDraft, type Policy, type Schema, type ThreadState } from '../src/index.ts';
+import { answer, consequitur, dryRun, emptyState, inOrder, post, reconcile, verifyThread, type EventLine, type Handles, type LineDraft, type Policy, type Schema, type ThreadState } from '../src/index.ts';
+import { playScenario, readScenarios } from 'consequitur-scenarios';
 import { strict } from './helpers.ts';
 
 const cases = join(import.meta.dirname, '..', '..', '..', 'cases');

@@ -1,10 +1,7 @@
 // The `join` rule: the names under a payload key (a name, or a list of names)
 // are expected in a set. Whoever asked first keeps the line that asked.
 
-import { isValueReference } from '../check.ts';
-import type { SetAcc } from '../handles/set.ts';
-import type { Json, RuleBinding, RuleKind } from '../types.ts';
-import { has, keysAre, optionalFlag } from '../util.ts';
+import { isValueReference, type SetAcc, type Json, type RuleBinding, type RuleKind, has, keysAre, optionalFlag } from 'consequitur';
 
 // a reference no line states yet is a name to come: it is not checked
 const isName = (value: Json): boolean => typeof value === 'string' || isValueReference(value);

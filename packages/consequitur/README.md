@@ -9,13 +9,14 @@ The reading is pure: no clock, no randomness, no I/O. Two readers agree given th
 Install the package with Node.js 20 or later.
 
 ```sh
-npm install consequitur
+npm install consequitur consequitur-base-kit
 ```
 
 Save this as `review.mjs` and run `node review.mjs`. The goal waits for Ana and Bruno to approve the version named on the record. `dryRun` previews Bruno’s approval while the draft is still in review.
 
 ```js
-import { BASE_KIT, dryRun, emptyState, post, readSchema } from 'consequitur';
+import { dryRun, emptyState, post, readSchema } from 'consequitur';
+import { BASE_KIT } from 'consequitur-base-kit';
 
 const { schema, problems } = readSchema({
   name: 'review',

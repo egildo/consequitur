@@ -1,9 +1,7 @@
 // `keeps-set { set, while? }`: broken when, once the line has settled, the set is
 // empty while the condition `while` holds, read on the handles the thread has then.
 
-import { conditionHolds, conditionProblem } from '../condition.ts';
-import type { Condition, LawBinding, LawKind } from '../types.ts';
-import { isRecord, keysAre } from '../util.ts';
+import { conditionHolds, conditionProblem, type Condition, type LawBinding, type LawKind, isRecord, keysAre } from 'consequitur';
 
 export const keepsSet: LawKind = {
   law: 'keeps-set',

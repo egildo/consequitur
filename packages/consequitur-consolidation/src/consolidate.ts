@@ -4,9 +4,8 @@
 // its sources: it reads no clock and does not change them.
 
 import { deriveSchema, type DerivedSchema } from './derive.ts';
-import { inOrder } from './line.ts';
-import { replayed, stepsOf, type Step } from './scenario.ts';
-import type { EventLine, Schema, Seal } from './types.ts';
+import { inOrder, type EventLine, type Schema, type Seal } from 'consequitur';
+import { replayed, stepsOf, type Step } from 'consequitur-scenarios';
 
 /** A thread to be consolidated, with the schema it is read by. */
 export interface Source {

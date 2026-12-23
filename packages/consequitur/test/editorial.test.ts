@@ -6,30 +6,9 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import {
-  admit,
-  answer,
-  BASE_KIT,
-  emptyState,
-  lockedBy,
-  offers,
-  playScenario,
-  post,
-  readScenarios,
-  readSchema,
-  consequitur,
-  dryRun,
-  type Denunciation,
-  type EventLine,
-  type Json,
-  type Labels,
-  type LineDraft,
-  type Refusal,
-  type Schema,
-  type Step,
-  type ThreadState,
-  type Writer,
-} from '../src/index.ts';
+import { admit, answer, emptyState, lockedBy, offers, post, readSchema, consequitur, dryRun, type Denunciation, type EventLine, type Json, type LineDraft, type Refusal, type Schema, type ThreadState, type Writer } from '../src/index.ts';
+import { BASE_KIT } from 'consequitur-base-kit';
+import { playScenario, readScenarios, type Labels, type Step } from 'consequitur-scenarios';
 import { lineNodes, membersOf, strict, valuesOf } from './helpers.ts';
 
 const NOW = '2026-10-03T10:00:00.000Z';

@@ -5,8 +5,10 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { kitOf } from '../../../cases/kits.ts';
-import { BASE_KIT, checkKit, readScenarios, type Json, type Kit, type LawKind, type RuleKind, type Step } from '../src/index.ts';
-import { strict } from './helpers.ts';
+import { checkKit, readScenarios, type Step } from '../src/index.ts';
+import { combineKits, type Json, type Kit, type LawKind, type RuleKind } from 'consequitur';
+import { BASE_KIT } from 'consequitur-base-kit';
+import { strict } from '../../consequitur/test/helpers.ts';
 
 const cases = join(import.meta.dirname, '..', '..', '..', 'cases');
 // a day after the editorial deadline, as the baseline plays the cases
@@ -37,7 +39,7 @@ const PUBLISHED: Step[] = readScenarios(readFileSync(join(cases, 'editorial-revi
 
 /** The editorial schema with one more rule on its opening gist, or one more law, read with the base kit and the planted kind. */
 function planted(kind: { rule?: RuleKind; law?: LawKind }) {
-  const kit: Kit = { ...BASE_KIT, rules: [...BASE_KIT.rules, ...(kind.rule ? [kind.rule] : [])], laws: [...BASE_KIT.laws, ...(kind.law ? [kind.law] : [])] };
+  const kit: Kit = combineKits(BASE_KIT, { rules: kind.rule ? [kind.rule] : [], laws: kind.law ? [kind.law] : [] });
   const json = structuredClone(EDITORIAL);
   if (kind.rule) json.gists.find((g) => g.gist === 'submit')!.rules.push({ rule: kind.rule.rule });
   if (kind.law) json.laws.push({ law: kind.law.law, strength: 'refuse' });

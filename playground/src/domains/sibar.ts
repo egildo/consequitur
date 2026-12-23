@@ -2,7 +2,8 @@
 // `cases/sibar-activity/`; this is the application's side of it: the words, the cards, how a line is
 // composed, how a goal awaits it, the people, and the document system the page plays.
 
-import { kinOf, readScenarios, type EventLine } from 'consequitur';
+import { kinOf, type EventLine } from 'consequitur';
+import { readScenarios } from 'consequitur-scenarios';
 import policyText from '../../../cases/sibar-activity/policy.json?raw';
 import scenariosText from '../../../cases/sibar-activity/scenarios.json?raw';
 import schemaText from '../../../cases/sibar-activity/schema.json?raw';

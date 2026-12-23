@@ -1,5 +1,6 @@
 // Small guards the other files share. Not part of the public surface, except
-// `keysAre`, `compare`, `kinOf` and `idOf`, which a kit author needs too (see `index.ts`).
+// `keysAre`, `compare`, `has`, `isRecord`, `kinOf`, `idOf`, `isJson` and
+// `optionalFlag`, which a kit author needs too (see `index.ts`).
 
 import type { Json } from './types.ts';
 

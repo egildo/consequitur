@@ -1,8 +1,7 @@
 // `settles`: broken when the thread, after the line and the reconciliations it
 // causes, would still hold a denunciation: the bound of rounds was reached.
 
-import type { LawBinding, LawKind } from '../types.ts';
-import { keysAre } from '../util.ts';
+import { type LawBinding, type LawKind, keysAre } from 'consequitur';
 
 export const settles: LawKind = {
   law: 'settles',

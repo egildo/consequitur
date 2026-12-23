@@ -6,7 +6,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { kitOf } from '../../../cases/kits.ts';
-import { BASE_KIT, canonical, readSchema, type Json } from '../src/index.ts';
+import { canonical, readSchema, type Json } from '../src/index.ts';
+import { BASE_KIT } from 'consequitur-base-kit';
 import { schemaJson } from '../src/schema.ts';
 import { RECORD_GISTS, SIBAR, custom } from './helpers.ts';
 

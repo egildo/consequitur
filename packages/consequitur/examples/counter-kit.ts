@@ -3,7 +3,8 @@
 //
 // `old-thread.ts` reads a thread written under this kit with a changed copy of it.
 
-import { BASE_KIT, compare, keysAre, type HandleDenunciation, type HandleKind, type Json, type Kit, type LawKind, type LineId, type RuleKind } from 'consequitur';
+import { combineKits, compare, keysAre, type HandleDenunciation, type HandleKind, type Json, type Kit, type LawKind, type LineId, type RuleKind } from 'consequitur';
+import { BASE_KIT } from 'consequitur-base-kit';
 
 /** What `tally` states: how many lines in force tally a counter, and the last of them. */
 export type CounterAcc = Map<string, { n: number; line: LineId }>;
@@ -65,8 +66,8 @@ export const capLaw: LawKind = {
   },
 };
 
-export const COUNTER_KIT: Kit = {
-  handles: [...BASE_KIT.handles, counterHandle],
-  rules: [...BASE_KIT.rules, tallyRule],
-  laws: [...BASE_KIT.laws, capLaw],
-};
+export const COUNTER_KIT: Kit = combineKits(BASE_KIT, {
+  handles: [counterHandle],
+  rules: [tallyRule],
+  laws: [capLaw],
+});

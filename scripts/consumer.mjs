@@ -14,27 +14,29 @@ const root = join(import.meta.dirname, '..');
 const dir = mkdtempSync(join(tmpdir(), 'consequitur-consumer-'));
 const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
 
-for (const name of ['consequitur', 'consequitur-kdl', 'consequitur-render']) run('pnpm', ['pack', '--pack-destination', dir], join(root, 'packages', name));
+for (const name of ['consequitur', 'consequitur-base-kit', 'consequitur-scenarios', 'consequitur-consolidation', 'consequitur-kdl', 'consequitur-render']) run('pnpm', ['pack', '--pack-destination', dir], join(root, 'packages', name));
 writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: 'consumer', private: true, type: 'module' }));
 const tarballs = readdirSync(dir).filter((f) => f.endsWith('.tgz')).map((f) => join(dir, f));
 run('npm', ['install', '--no-audit', '--no-fund', ...tarballs], dir);
 
 const quickstart = /```js\n([\s\S]*?)```/.exec(readFileSync(join(root, 'README.md'), 'utf8'))[1];
 writeFileSync(join(dir, 'quickstart.mjs'), quickstart);
-writeFileSync(join(dir, 'imports.mjs'), "import 'consequitur'; import 'consequitur-kdl'; import 'consequitur-render';\n");
+writeFileSync(join(dir, 'imports.mjs'), "import 'consequitur'; import 'consequitur-base-kit'; import 'consequitur-scenarios'; import 'consequitur-consolidation'; import 'consequitur-kdl'; import 'consequitur-render';\n");
 // The kits of the cases are TypeScript, which Node 20 cannot run: their types are stripped here. The example kit already
-// imports the package by its name; `kits.ts` is in no package and imports by path, so its two paths are replaced.
+// imports the packages by name; `kits.ts` is in no package and imports by path, so its paths are replaced.
 const compilerOptions = { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022, verbatimModuleSyntax: true };
 const strip = (path) => ts.transpileModule(readFileSync(join(root, path), 'utf8'), { compilerOptions }).outputText;
 writeFileSync(join(dir, 'course-kit.mjs'), strip('packages/consequitur/examples/course-kit.ts'));
 writeFileSync(
   join(dir, 'kits.mjs'),
-  strip('cases/kits.ts').replace('../packages/consequitur/examples/course-kit.ts', './course-kit.mjs').replace('../packages/consequitur/src/index.ts', 'consequitur'),
+  strip('cases/kits.ts').replace('../packages/consequitur/examples/course-kit.ts', './course-kit.mjs').replace('../packages/consequitur/src/index.ts', 'consequitur').replace('../packages/consequitur-base-kit/src/index.ts', 'consequitur-base-kit'),
 );
 writeFileSync(
   join(dir, 'cases.mjs'),
   `import { readFileSync } from 'node:fs';
-import { checkKit, consolidate, emptyState, fingerprint, post, readScenarios, readSchema, startDrill, stepDrill } from 'consequitur';
+import { emptyState, fingerprint, post, readSchema } from 'consequitur';
+import { consolidate, startDrill, stepDrill } from 'consequitur-consolidation';
+import { checkKit, readScenarios } from 'consequitur-scenarios';
 import { fromKdl } from 'consequitur-kdl';
 import { kitOf } from './kits.mjs';
 const file = (name) => readFileSync(${JSON.stringify(join(root, 'cases'))} + '/' + name, 'utf8');

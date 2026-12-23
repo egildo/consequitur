@@ -5,7 +5,8 @@
 // writer, the selection, a toggle) or writes a line, which is what `send` does:
 // the page plays the server, and the thread it brings back replaces the old one.
 
-import { dryRun, emptyState, goalWriter, inOrder, playScenario, post, consequitur, type Check, type EventLine, type Json, type LineDraft, type LineId, type Refusal, type Writer } from 'consequitur';
+import { dryRun, emptyState, goalWriter, inOrder, post, consequitur, type Check, type EventLine, type Json, type LineDraft, type LineId, type Refusal, type Writer } from 'consequitur';
+import { playScenario } from 'consequitur-scenarios';
 import { previewer } from 'consequitur-render';
 import './style.css';
 import { lightingGone, type Handlers } from './cards.ts';

@@ -13,8 +13,11 @@
   "dependencies": {
     "@types/markdown-it": "^14.2.0",
     "consequitur": "workspace:*",
+    "consequitur-base-kit": "workspace:*",
+    "consequitur-consolidation": "workspace:*",
     "consequitur-kdl": "workspace:*",
     "consequitur-render": "workspace:*",
+    "consequitur-scenarios": "workspace:*",
     "markdown-it": "^15.0.2"
   },
   "devDependencies": {

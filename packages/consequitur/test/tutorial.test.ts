@@ -3,7 +3,8 @@
 // stamped at NOW, and the thread is opened with a fixed nonce, so the ids are the ones the page shows.
 
 import { describe, expect, it } from 'vitest';
-import { BASE_KIT, consequitur, dryRun, emptyState, offers, post, readSchema } from '../src/index.ts';
+import { consequitur, dryRun, emptyState, offers, post, readSchema } from '../src/index.ts';
+import { BASE_KIT } from 'consequitur-base-kit';
 
 const NOW = '2026-11-02T18:00:00Z';
 

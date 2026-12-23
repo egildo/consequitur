@@ -3,7 +3,8 @@
 // warehouse's own hole and fills are in `scenarios.test.ts`.
 
 import { describe, expect, it } from 'vitest';
-import { admit, consequitur, emptyState, offers, post, readGists, verify, BASE_KIT, type EventLine, type LineDraft, type Payload, type Reading, type Refusal, type RuleBinding, type Schema, type ThreadState, type Writer } from '../src/index.ts';
+import { admit, consequitur, emptyState, offers, post, readGists, verify, type EventLine, type LineDraft, type Payload, type Reading, type Refusal, type RuleBinding, type Schema, type ThreadState, type Writer } from '../src/index.ts';
+import { BASE_KIT } from 'consequitur-base-kit';
 import { HEAD, custom, membersOf, valuesOf } from './helpers.ts';
 
 const NOW = '2026-10-06T10:00:00.000Z';

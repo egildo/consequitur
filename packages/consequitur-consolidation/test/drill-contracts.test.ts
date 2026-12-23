@@ -5,8 +5,10 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { consolidate, emptyState, playScenario, post, readScenarios, startDrill, stepDrill, withContracts, type Choice, type Contract, type Drill, type Schema, type Source, type Step } from '../src/index.ts';
-import { strict } from './helpers.ts';
+import { consolidate, startDrill, stepDrill, type Choice, type Drill, type Source } from '../src/index.ts';
+import { emptyState, post, withContracts, type Contract, type Schema } from 'consequitur';
+import { playScenario, readScenarios, type Step } from 'consequitur-scenarios';
+import { strict } from '../../consequitur/test/helpers.ts';
 
 const NOW = '2026-10-13T10:00:00.000Z';
 const caseFile = (file: string) => readFileSync(join(import.meta.dirname, '..', '..', '..', 'cases', 'warehouse-arrival', file), 'utf8');

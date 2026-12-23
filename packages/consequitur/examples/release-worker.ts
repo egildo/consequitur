@@ -6,7 +6,9 @@
 // node packages/consequitur/examples/release-worker.ts [run]
 
 import { readFileSync } from 'node:fs';
-import { BASE_KIT, consequitur, emptyState, inOrder, playScenario, post, readScenarios, readSchema, type EventLine, type LineDraft } from 'consequitur';
+import { consequitur, emptyState, inOrder, post, readSchema, type EventLine, type LineDraft } from 'consequitur';
+import { BASE_KIT } from 'consequitur-base-kit';
+import { playScenario, readScenarios } from 'consequitur-scenarios';
 import type { Authority } from './checks.ts';
 import { serialHost } from './serial-host.ts';
 

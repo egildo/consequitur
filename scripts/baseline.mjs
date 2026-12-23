@@ -4,12 +4,18 @@
 //
 //   node scripts/baseline.mjs <consequitur src/index.ts> <cases dir> <out dir>
 
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const NOW = '2026-10-03T10:00:00.000Z';
 export const NONCE = '0123456789abcdef0123456789abcdef';
+
+/** The names of an engine's source, with those of the packages beside it that left the core in 0.8, when it has them. */
+export async function engineOf(src) {
+  const beside = ['base-kit', 'scenarios'].map((name) => resolve(src, `../../../consequitur-${name}/src/index.ts`)).filter((file) => existsSync(file));
+  return Object.assign({}, ...(await Promise.all([resolve(src), ...beside].map((file) => import(pathToFileURL(file).href)))));
+}
 
 /** Plays every scenario of one case and returns the fixture: per scenario, each step's outcome, the lines, the handles and the reading. */
 export async function baselineOf(c, dir) {
@@ -53,7 +59,7 @@ export async function baselineOf(c, dir) {
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [src, cases, out] = process.argv.slice(2).map((p) => resolve(p));
-  const c = await import(pathToFileURL(src).href);
+  const c = await engineOf(src);
   mkdirSync(out, { recursive: true });
   for (const name of readdirSync(cases).sort()) {
     writeFileSync(join(out, `${name}.json`), `${JSON.stringify(await baselineOf(c, join(cases, name)), null, 2)}\n`);

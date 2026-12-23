@@ -4,11 +4,7 @@
 // too: the value under `from` is stated under the key the payload holds under `keyFrom`.
 // `where` makes a binding apply only to lines whose payload holds the values it names.
 
-import { referencesOf, whereMatches } from '../check.ts';
-import type { ValueAcc } from '../handles/value.ts';
-import { canonical } from '../line.ts';
-import type { Json, Payload, RuleBinding, RuleKind, Schema } from '../types.ts';
-import { has, isJson, isObject, keysAre, optionalFlag } from '../util.ts';
+import { referencesOf, whereMatches, type ValueAcc, canonical, type Json, type Payload, type RuleBinding, type RuleKind, type Schema, has, isJson, isRecord, keysAre, optionalFlag } from 'consequitur';
 
 /** A value detached from the line or schema it came from, so editing the state derived from it leaves history unchanged (#6). */
 const own = (value: Json): Json => (typeof value === 'object' && value !== null ? structuredClone(value) : value);
@@ -16,7 +12,7 @@ const own = (value: Json): Json => (typeof value === 'object' && value !== null 
 const whereOf = (binding: RuleBinding): Payload | undefined => binding.where as Payload | undefined;
 
 const whereFits = (binding: Record<string, unknown>): boolean =>
-  !('where' in binding) || (isObject(binding.where) && Object.keys(binding.where).length > 0 && isJson(binding.where));
+  !('where' in binding) || (isRecord(binding.where) && Object.keys(binding.where).length > 0 && isJson(binding.where));
 
 /** The keys some binding of the schema states: any binding with a `key`, whatever its rule. */
 const statedKeys = (schema: Schema): Set<string> =>

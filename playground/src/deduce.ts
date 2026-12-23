@@ -5,23 +5,7 @@
 // and writer give the same answer, and the last answer is kept so a redraw that changes none of
 // them costs nothing.
 
-import {
-  canonical,
-  goalWriter,
-  nodes,
-  offers as offersOf,
-  validCheck,
-  type Check,
-  type EventLine,
-  type GoalReading,
-  type Handles,
-  type Json,
-  type LineId,
-  type Offer,
-  type Reading,
-  type ThreadState,
-  type Writer,
-} from 'consequitur';
+import { canonical, goalWriter, nodes, offers as offersOf, validCheck, type Check, type EventLine, type GoalReading, type Handles, type Json, type LineId, type Offer, type Reading, type ThreadState, type Writer } from 'consequitur';
 import { lineFacts, type LineFacts } from 'consequitur-render';
 import { domain, membersIn, type View } from './domain.ts';
 import { checkSentence, gistLabel, uiIndex, uiOf, usersOf } from './ui-schema.ts';

@@ -1,21 +1,10 @@
-// The kinds the library ships. A schema names kinds; `readSchema` refuses one its
-// kit lacks. A consumer builds its own kit by adding to these lists.
+// Kits put together. A module exports a kit, whole or partial, and a host joins the ones it needs.
 
-import { setHandle } from './handles/set.ts';
-import { valueHandle } from './handles/value.ts';
-import { keepsGoals } from './laws/keeps-goals.ts';
-import { keepsSet } from './laws/keeps-set.ts';
-import { matchesTarget } from './laws/matches-target.ts';
-import { settles } from './laws/settles.ts';
-import { collectWriterRule } from './rules/collect-writer.ts';
-import { joinRule } from './rules/join.ts';
-import { leaveRule } from './rules/leave.ts';
-import { valueRule } from './rules/value.ts';
 import type { Kit } from './types.ts';
 
-/** Handles `value` and `set`; rules `value`, `collect-writer`, `join`, `leave`; laws `keeps-set`, `keeps-goals`, `matches-target`, `settles`. The order of the handles is the order of denunciations. */
-export const BASE_KIT: Kit = {
-  handles: [valueHandle, setHandle],
-  rules: [valueRule, collectWriterRule, joinRule, leaveRule],
-  laws: [keepsSet, keepsGoals, matchesTarget, settles],
-};
+/** The three lists of the kits, joined in the order given. The same kind object in two kits counts once; two kinds under one name both stay, and `readSchema` refuses the kit. */
+export const combineKits = (...kits: Partial<Kit>[]): Kit => ({
+  handles: [...new Set(kits.flatMap((k) => k.handles ?? []))],
+  rules: [...new Set(kits.flatMap((k) => k.rules ?? []))],
+  laws: [...new Set(kits.flatMap((k) => k.laws ?? []))],
+});
