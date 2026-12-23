@@ -1,9 +1,10 @@
-// What a kit's kinds owe the engine (#6, §1), checked by `checkKit`: every case's scenarios with the base kit keep
+// What a kit's kinds owe the engine (#6, §1), checked by `checkKit`: every case's scenarios with its kit keep
 // it, and a kind planted to break each obligation is found.
 
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { kitOf } from '../../../cases/kits.ts';
 import { BASE_KIT, checkKit, readScenarios, type Json, type Kit, type LawKind, type RuleKind, type Step } from '../src/index.ts';
 import { strict } from './helpers.ts';
 
@@ -12,11 +13,11 @@ const cases = join(import.meta.dirname, '..', '..', '..', 'cases');
 const NOW = '2026-10-03T10:00:00.000Z';
 
 const SCENARIOS = readdirSync(cases).filter((name) => !name.includes('.')).flatMap((name) => {
-  const schema = strict(JSON.parse(readFileSync(join(cases, name, 'schema.json'), 'utf8')));
+  const schema = strict(JSON.parse(readFileSync(join(cases, name, 'schema.json'), 'utf8')), kitOf(name));
   return readScenarios(readFileSync(join(cases, name, 'scenarios.json'), 'utf8')).map((s) => ({ name: `${name} ${s.id}`, schema, steps: s.steps }));
 });
 
-describe('the base kit', () => {
+describe('the kit of each case', () => {
   it.each(SCENARIOS)('keeps what the engine relies on: $name', async ({ schema, steps }) => {
     expect(await checkKit(schema, steps, NOW)).toEqual([]);
   });

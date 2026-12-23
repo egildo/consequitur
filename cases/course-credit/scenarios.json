@@ -1,0 +1,59 @@
+[
+  {
+    "id": "granted",
+    "title": "Two sessions of 30 minutes both count and reach the 60 the course asks for: the first is corrected, a third makes up for it, and the office issues the certificate once",
+    "steps": [
+      {"label": "enrol", "writer": "user::mrossi", "gist": "enrolled", "payload": {"learner": "bgalli", "threshold": 60, "office": ["mrossi", "lbianchi"]}},
+      {"label": "goal", "writer": "user::mrossi", "gist": "set_goal", "payload": {"name": "practice", "when": {"guard": "enough"}, "then": "reached"}},
+      {"label": "session-1", "writer": "user::lbianchi", "gist": "session", "payload": {"minutes": 30}},
+      {"label": "session-2", "writer": "user::lbianchi", "gist": "session", "payload": {"minutes": 30}},
+      {"label": "correct-1", "writer": "user::mrossi", "gist": "corrected", "payload": {"target": {"$line": "session-1"}}},
+      {"label": "issue-early", "writer": "user::mrossi", "gist": "issued", "payload": {}, "refused": "not-now"},
+      {"label": "session-3", "writer": "user::lbianchi", "gist": "session", "payload": {"minutes": 30}},
+      {"label": "issue-by-learner", "writer": "user::bgalli", "gist": "issued", "payload": {}, "refused": "not-now"},
+      {"label": "issue", "writer": "user::mrossi", "gist": "issued", "payload": {}},
+      {"label": "issue-again", "writer": "user::lbianchi", "gist": "issued", "payload": {}, "refused": "not-now"}
+    ]
+  },
+  {
+    "id": "refused",
+    "title": "Practice is supervised, so the learner records no session, sets no goal and corrects nothing; a session is a positive whole number of minutes, written outright",
+    "steps": [
+      {"label": "enrol", "writer": "user::mrossi", "gist": "enrolled", "payload": {"learner": "bgalli", "threshold": 60, "office": ["mrossi", "lbianchi"]}},
+      {"label": "goal-by-learner", "writer": "user::bgalli", "gist": "set_goal", "payload": {"name": "practice", "when": {"guard": "enough"}, "then": "reached"}, "refused": "not-now"},
+      {"label": "goal", "writer": "user::mrossi", "gist": "set_goal", "payload": {"name": "practice", "when": {"guard": "enough"}, "then": "reached"}},
+      {"label": "session-by-learner", "writer": "user::bgalli", "gist": "session", "payload": {"minutes": 30}, "refused": "not-now"},
+      {"label": "zero", "writer": "user::lbianchi", "gist": "session", "payload": {"minutes": 0}, "refused": "invalid-payload"},
+      {"label": "negative", "writer": "user::lbianchi", "gist": "session", "payload": {"minutes": -5}, "refused": "invalid-payload"},
+      {"label": "fraction", "writer": "user::lbianchi", "gist": "session", "payload": {"minutes": 1.5}, "refused": "invalid-payload"},
+      {"label": "text", "writer": "user::lbianchi", "gist": "session", "payload": {"minutes": "30"}, "refused": "invalid-payload"},
+      {"label": "reference", "writer": "user::lbianchi", "gist": "session", "payload": {"minutes": {"$value": "threshold"}}, "refused": "invalid-payload"},
+      {"label": "missing", "writer": "user::lbianchi", "gist": "session", "payload": {}, "refused": "invalid-payload"},
+      {"label": "session", "writer": "user::lbianchi", "gist": "session", "payload": {"minutes": 30}},
+      {"label": "correct-by-learner", "writer": "user::bgalli", "gist": "corrected", "payload": {"target": {"$line": "session"}}, "refused": "not-now"}
+    ]
+  },
+  {
+    "id": "goal-set-late",
+    "title": "The minutes are there before anybody sets the goal: no certificate is expected or taken until it is set, and then it is met at once",
+    "steps": [
+      {"label": "enrol", "writer": "user::mrossi", "gist": "enrolled", "payload": {"learner": "bgalli", "threshold": 60, "office": ["mrossi", "lbianchi"]}},
+      {"label": "session-1", "writer": "user::lbianchi", "gist": "session", "payload": {"minutes": 30}},
+      {"label": "session-2", "writer": "user::lbianchi", "gist": "session", "payload": {"minutes": 30}},
+      {"label": "issue-early", "writer": "user::mrossi", "gist": "issued", "payload": {}, "refused": "not-now"},
+      {"label": "goal", "writer": "user::mrossi", "gist": "set_goal", "payload": {"name": "practice", "when": {"guard": "enough"}, "then": "reached"}}
+    ]
+  },
+  {
+    "id": "corrected-after-issue",
+    "title": "A session is corrected after the certificate is issued and the total falls below the threshold: the certificate stands, nothing is owed and nobody is told",
+    "steps": [
+      {"label": "enrol", "writer": "user::mrossi", "gist": "enrolled", "payload": {"learner": "bgalli", "threshold": 60, "office": ["mrossi", "lbianchi"]}},
+      {"label": "goal", "writer": "user::mrossi", "gist": "set_goal", "payload": {"name": "practice", "when": {"guard": "enough"}, "then": "reached"}},
+      {"label": "session-1", "writer": "user::lbianchi", "gist": "session", "payload": {"minutes": 45}},
+      {"label": "session-2", "writer": "user::lbianchi", "gist": "session", "payload": {"minutes": 45}},
+      {"label": "issue", "writer": "user::mrossi", "gist": "issued", "payload": {}},
+      {"label": "correct-1", "writer": "user::mrossi", "gist": "corrected", "payload": {"target": {"$line": "session-1"}}}
+    ]
+  }
+]

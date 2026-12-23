@@ -5,11 +5,13 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { kitOf } from '../../../cases/kits.ts';
 import { answer, consequitur, dryRun, emptyState, inOrder, playScenario, post, readScenarios, reconcile, verifyThread, type EventLine, type Handles, type LineDraft, type Policy, type Schema, type ThreadState } from '../src/index.ts';
 import { strict } from './helpers.ts';
 
 const cases = join(import.meta.dirname, '..', '..', '..', 'cases');
 const json = (name: string) => JSON.parse(readFileSync(join(cases, name, 'schema.json'), 'utf8'));
+const schemaOf = (name: string) => strict(json(name), kitOf(name));
 const T0 = '2026-10-02T10:00:00.000Z';
 
 /** The handles the lines account for, as the authority guide gives it: nothing is written, and what the policy leaves is left out. */
@@ -22,7 +24,7 @@ function rebuilt(lines: EventLine[], schema: Schema, policy: Policy = []): Handl
 
 /** Plays a scenario, and hands over the state before and after each post. */
 async function played(name: string, id: string, each: (before: ThreadState, after: ThreadState) => Promise<void> | void, until?: string): Promise<{ schema: Schema; state: ThreadState }> {
-  const schema = strict(json(name));
+  const schema = schemaOf(name);
   const { steps } = readScenarios(readFileSync(join(cases, name, 'scenarios.json'), 'utf8')).find((s) => s.id === id)!;
   let state = emptyState(schema);
   await playScenario(until === undefined ? steps : steps.slice(0, steps.findIndex((s) => s.label === until) + 1), {
@@ -44,7 +46,7 @@ const SCENARIOS = readdirSync(cases)
 
 describe('handles stored apart from the lines', () => {
   it.each(SCENARIOS)('%s, %s: after every post the lines rebuild them, and handles left behind are found', async (name, id) => {
-    const schema = strict(json(name));
+    const schema = schemaOf(name);
     let posts = 0;
     await played(name, id, async (before, after) => {
       posts++;

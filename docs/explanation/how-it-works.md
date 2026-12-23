@@ -66,6 +66,8 @@ cases/
   warehouse-arrival/       schema.json, schema.kdl, scenarios.json
   release/                 schema.json, schema.kdl, scenarios.json
   release-2/               version 2 of release: schema.json, schema.kdl, and the scenarios it adds
+  course-credit/           schema.json, schema.kdl, scenarios.json, read with a kit of its own
+  kits.ts                  which kit each case is read with, for the tests and the packed consumer
 ```
 
 A [scenario](../reference/scenarios.md) is a domain's story as data: steps posted to an empty thread. The player

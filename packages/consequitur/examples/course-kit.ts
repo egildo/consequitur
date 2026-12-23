@@ -1,0 +1,35 @@
+// A kit with one rule the library does not have: `sum` adds up what the lines in force state, where the base kit's
+// `collect` keeps distinct values and would count two sessions of 30 minutes once. It imports nothing but the package,
+// as your own kit would.
+//
+// `cases/course-credit/` is the domain that uses it: a course that grants a certificate after enough minutes of practice.
+
+import { BASE_KIT, keysAre, type Kit, type RuleKind, type ValueAcc } from 'consequitur';
+
+/**
+ * The `sum` rule: each line in force adds the whole number under `from` to the value held under `key`.
+ *
+ * It needs `key` to itself: no other binding of the schema may write it, or the total is lost. Totals past
+ * `Number.MAX_SAFE_INTEGER` are out of scope: they are no longer exact, and nothing here says so.
+ */
+export const sumRule: RuleKind = {
+  rule: 'sum',
+  handles: ['value'],
+  read: (binding) =>
+    keysAre(binding, ['key', 'from']) && typeof binding.key === 'string' && typeof binding.from === 'string'
+      ? { rule: 'sum', key: binding.key, from: binding.from }
+      : 'a sum binding has exactly a key and a from.',
+  // judged as it was written: a reference is read again as the thread goes on, so it could change what was counted
+  admit(binding, _payload, written) {
+    const amount = written[binding.from as string];
+    return Number.isSafeInteger(amount) && (amount as number) > 0 ? undefined : `The key "${binding.from}" must hold a positive whole number, not a reference`;
+  },
+  expect(binding, line, acc) {
+    const stated = acc('value') as ValueAcc;
+    const key = binding.key as string;
+    const total = (stated.get(key)?.value ?? 0) as number;
+    stated.set(key, { value: total + (line.payload[binding.from as string] as number), line: line.id, collected: false });
+  },
+};
+
+export const COURSE_KIT: Kit = { ...BASE_KIT, rules: [...BASE_KIT.rules, sumRule] };

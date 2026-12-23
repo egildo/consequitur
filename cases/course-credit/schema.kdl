@@ -1,0 +1,66 @@
+name course-credit
+version 1
+opening enrolled
+authority system::register
+sets office
+records join=joined leave=left value=value_set warning=goal_warning
+judged user
+guard office {
+    is (writer)id (set)office
+}
+guard enough {
+    any {
+        more (value)minutes (value)threshold
+        is (value)minutes (value)threshold
+    }
+}
+guard certificate-due {
+    all {
+        guard enough
+        line gist=reached
+        not {
+            line gist=issued
+        }
+    }
+}
+gist enrolled user {
+    join from=office required=#true set=office
+    value from=threshold key=threshold required=#true
+}
+gist set_goal user {
+    goal
+    when {
+        guard office
+    }
+}
+gist session user {
+    sum from=minutes key=minutes
+    when {
+        guard office
+    }
+}
+gist corrected user {
+    revoke from=target {
+        gists session
+    }
+    when {
+        guard office
+    }
+}
+gist reached goal
+gist issued user {
+    when {
+        all {
+            guard office
+            guard certificate-due
+        }
+    }
+    expect kin=user {
+        guard certificate-due
+    }
+}
+gist value_set system
+gist joined system
+gist left system
+gist goal_warning goal
+law settles strength=refuse
