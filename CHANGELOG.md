@@ -15,7 +15,7 @@ A new kind in the base kit is an addition, though a kit that already has its own
 
 ## [Unreleased]
 
-## [0.6.1] — 2026-12-22
+## [0.6.1] — 2026-12-23
 
 A retraction agrees with what it takes back. The base kit gains one law, and the release case a second version. Threads, ids and readings are those of 0.6.0, and nothing you have needs a change unless your kit has a law of the same name.
 
