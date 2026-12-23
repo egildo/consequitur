@@ -15,6 +15,8 @@ A new kind in the base kit is an addition, though a kit that already has its own
 
 ## [Unreleased]
 
+## [0.8.0] — 2026-12-23
+
 The engine is a core that stands alone, and what is built on it is a package you add when you need it. A host must change its imports and install the modules it uses: see [Upgrading from 0.7.0](#upgrading-from-070). Threads, ids, fingerprints and readings do not change.
 
 ### Added
@@ -219,7 +221,8 @@ The first release.
 - `consequitur-render`: [`lineFacts`, `changes`, `keyed`, `previewer` and `band`](docs/reference/render.md) turn a reading into DOM, with no markup and no style of their own.
 - ESM packages for Node 20 and later, with their types.
 
-[Unreleased]: https://codeberg.org/egildo/consequitur/compare/v0.7.0...main
+[Unreleased]: https://codeberg.org/egildo/consequitur/compare/v0.8.0...main
+[0.8.0]: https://codeberg.org/egildo/consequitur/releases/tag/v0.8.0
 [0.7.0]: https://codeberg.org/egildo/consequitur/releases/tag/v0.7.0
 [0.6.1]: https://codeberg.org/egildo/consequitur/releases/tag/v0.6.1
 [0.6.0]: https://codeberg.org/egildo/consequitur/releases/tag/v0.6.0

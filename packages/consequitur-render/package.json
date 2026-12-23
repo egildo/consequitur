@@ -1,6 +1,6 @@
 {
   "name": "consequitur-render",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "A consequitur reading made into DOM.",
   "type": "module",
   "exports": {
