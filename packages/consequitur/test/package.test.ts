@@ -1,21 +1,71 @@
+// Each package imports what the plan of 0.8 allows it, and no two export one name.
 // The engine runs where its host runs (#7): it needs one package, and reads no clock, network, file or process. What
 // it uses of the platform is Web Crypto, TextEncoder and structuredClone, which Node and browsers share.
 
 import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
+import ts from 'typescript';
 import { expect, it } from 'vitest';
 
-const root = join(import.meta.dirname, '..');
-const sources = readdirSync(join(root, 'src'), { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.ts')).map((f) => {
-  const text = readFileSync(join(root, 'src', f), 'utf8');
-  return [f, text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')] as const;
+const packages = join(import.meta.dirname, '..', '..');
+
+/** A package's source files, without their comments. */
+const sourcesOf = (name: string): Array<[string, string]> =>
+  readdirSync(join(packages, name, 'src'), { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.ts')).map((f) => {
+    const text = readFileSync(join(packages, name, 'src', f), 'utf8');
+    return [f, text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')];
+  });
+
+const sources = sourcesOf('consequitur');
+
+// what each package may import, and so declares (the plan of 0.8, section 1)
+it.each([
+  ['consequitur', ['kdlet-guards']],
+  ['consequitur-base-kit', ['consequitur']],
+  ['consequitur-scenarios', ['consequitur']],
+  ['consequitur-consolidation', ['consequitur', 'consequitur-scenarios']],
+  ['consequitur-kdl', ['@bgotink/kdl', 'consequitur', 'kdlet-guards']],
+  ['consequitur-render', ['consequitur']],
+])('%s imports its own files and what it declares, and no other package', (name, allowed) => {
+  const { dependencies } = JSON.parse(readFileSync(join(packages, name, 'package.json'), 'utf8'));
+  expect(Object.keys(dependencies).sort()).toEqual(allowed);
+  const src = join(packages, name, 'src') + sep;
+  const imported = sourcesOf(name).flatMap(([f, text]) =>
+    [...text.matchAll(/^(?:import|export|\}).*? from ['"]([^'"]+)['"];|\bimport\(?\s*['"]([^'"]+)['"]/gm)].map((m) => {
+      const to = (m[1] ?? m[2])!;
+      // a relative path that leaves src would reach another package by the back door
+      if (to.startsWith('.')) return resolve(src, dirname(f), to).startsWith(src) ? undefined : to;
+      return to.split('/').slice(0, to.startsWith('@') ? 2 : 1).join('/');
+    }),
+  );
+  expect([...new Set(imported.filter((i) => i !== undefined))].sort()).toEqual(allowed);
 });
 
-it('imports its own files and the one package it declares', () => {
-  const { dependencies } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
-  expect(Object.keys(dependencies)).toEqual(['kdlet-guards']);
-  const imported = sources.flatMap(([, text]) => [...text.matchAll(/^(?:import|export|\}).*? from '([^']+)';|\bimport\(?\s*'([^']+)'/gm)].map((m) => (m[1] ?? m[2])!));
-  expect([...new Set(imported.filter((i) => !i.startsWith('.')))]).toEqual(['kdlet-guards']);
+/** The names each package exports, types among them. */
+function exportedNames(names: string[]): Record<string, string[]> {
+  const entries = names.map((name) => join(packages, name, 'src', 'index.ts'));
+  const program = ts.createProgram(entries, { module: ts.ModuleKind.NodeNext, target: ts.ScriptTarget.ES2024, allowImportingTsExtensions: true, noEmit: true, skipLibCheck: true, types: [] });
+  const checker = program.getTypeChecker();
+  return Object.fromEntries(names.map((name, i) => {
+    const module = checker.getSymbolAtLocation(program.getSourceFile(entries[i]!)!)!;
+    return [name, checker.getExportsOfModule(module).map((s) => s.name).sort()];
+  }));
+}
+
+// section 4 of the plan: the names that left the core, and the one package each went to
+const MOVED = {
+  'consequitur-base-kit': 'BASE_KIT valueRule collectWriterRule joinRule leaveRule keepsSet keepsGoals matchesTarget settles',
+  'consequitur-scenarios': 'playScenario readScenarios resolve draftOf prune stepsOf holed replayed checkKit Io Labels Played Pruned Scenario Step',
+  'consequitur-consolidation': 'deriveSchema consolidate startDrill stepDrill Answer DerivedSchema SchemaConflict Consolidation Source Choice Drill Stop',
+};
+
+it('no two packages export one name, and each moved name is in its new package and not in the core', () => {
+  const exported = exportedNames(['consequitur', ...Object.keys(MOVED), 'consequitur-kdl', 'consequitur-render']);
+  const all = Object.values(exported).flat();
+  expect(all.filter((n, at) => all.indexOf(n) < at)).toEqual([]);
+  for (const [name, moved] of Object.entries(MOVED)) expect(exported[name]).toEqual(moved.split(' ').sort());
+  const gone = Object.values(MOVED).join(' ').split(' ');
+  expect(exported.consequitur!.filter((n) => gone.includes(n))).toEqual([]);
 });
 
 it('reads no clock, network, file or process', () => {

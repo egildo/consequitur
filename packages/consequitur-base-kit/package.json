@@ -8,7 +8,6 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "test": "vitest run --passWithNoTests",
     "build": "node ../../scripts/build-package.mjs",
     "prepack": "pnpm run build"
   },
