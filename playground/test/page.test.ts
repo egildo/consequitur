@@ -39,9 +39,13 @@ function choose(element: HTMLSelectElement | null, value: string): void {
   element.dispatchEvent(new Event('change', { bubbles: true }));
 }
 
-/** Lets the page's timers run, and the hashing that is not a timer, until `done` holds. */
+/**
+ * Lets the page's timers run, and the hashing that is not a timer, until `done` holds, for up to four seconds.
+ * The hashing takes real time on another thread, so the bound is a time and not a count of turns.
+ */
 async function until(done: () => boolean): Promise<void> {
-  for (let i = 0; i < 200; i++) {
+  const end = performance.now() + 4000;
+  while (performance.now() < end) {
     if (done()) return;
     await vi.advanceTimersByTimeAsync(50);
     await new Promise((resolve) => setImmediate(resolve));
