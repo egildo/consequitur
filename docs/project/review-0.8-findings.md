@@ -8,11 +8,11 @@ Places are given at commit `faa09d5`. A file named without a folder is in `packa
 - **Moderate**: the result is wrong or a person is misled, but it takes an unusual schema or host, or it shows.
 - **Minor**: small, rare or cosmetic.
 
-Two sceptics tried to disprove each finding. Their corrections are already in the text, and a fix they showed to be wrong is not repeated here. «Tried» means a reviewer applied the fix to a copy and ran the tests of the packages it touches.
+Two sceptics tried to disprove each finding. Their corrections are already in the text, and a fix they showed to be wrong is not repeated here. **Fixed** marks what has been corrected since, before 0.8.0 was published. «Tried» means a reviewer applied the fix to a copy and ran the tests of the packages it touches.
 
 ## Conditions and schemas
 
-**The advice for «at least» and «on or before» lets a draft through when a value is missing or of the wrong kind.** Serious. [Conditions](../reference/conditions.md#comparisons) says «on or before» is `not` of `after` and «at least» is `not` of `less`. A comparison that cannot be made is false, so its `not` holds. A cap written `not more ($draft amount) 1000` refuses 5000 and admits `"5000"` and no amount at all. The page's own deadline example admits everything when the deadline is unset or is a plain date. The editorial case has the same gap: with a deadline of `2026-10-02`, a revision passes on 19 October. Fix: say on the page that a `not` around a comparison also holds when the operands do not compare. Write «at least» as `any` of `more` and `is`, and a deadline as `before`. An optional deadline is `any` of `not has deadline` and `before now deadline`. (`docs/reference/conditions.md:77`, `cases/editorial-review/schema.kdl:109`)
+**The advice for «at least» and «on or before» lets a draft through when a value is missing or of the wrong kind.** Serious. **Fixed on the page. The case is frozen and has a note.** [Conditions](../reference/conditions.md#comparisons) says «on or before» is `not` of `after` and «at least» is `not` of `less`. A comparison that cannot be made is false, so its `not` holds. A cap written `not more ($draft amount) 1000` refuses 5000 and admits `"5000"` and no amount at all. The page's own deadline example admits everything when the deadline is unset or is a plain date. The editorial case has the same gap: with a deadline of `2026-10-02`, a revision passes on 19 October. Fix: say on the page that a `not` around a comparison also holds when the operands do not compare. Write «at least» as `any` of `more` and `is`, and a deadline as `before`. An optional deadline is `any` of `not has deadline` and `before now deadline`. (`docs/reference/conditions.md:77`, `cases/editorial-review/schema.kdl:109`)
 
 **A `$writer`, `$draft`, `$now` or `$set` inside a `line` check is accepted and read as a literal object.** Serious. «Nobody votes twice», written as `not` of a `line` whose payload is `{ member: { $writer: 'id' } }`, reads with no problem and never refuses anybody. The KDL reader refuses the same check, so the two forms disagree. Fix: refuse it in `readSchema` and when a goal is admitted, and name the reference in the sentence. Do not refuse it in `validCheck` alone, since that also reads stored goals. Refuse the reference shape only, one key holding a string, so that a literal such as `{ "$set": { … } }` stays legal. (`check.ts:50`, `condition.ts:106`)
 
@@ -78,7 +78,7 @@ Two sceptics tried to disprove each finding. Their corrections are already in th
 
 Here the code does what a document or a test says. The sceptics judged most of these to be by design. Each still needs a sentence, a decision or both.
 
-**A goal's outcome is not asked the `when` of its gist.** [Posting](../reference/posting.md) says so in one place. A schema's author who writes `publish goal user { when … }` will think the `when` guards the publication, and anyone who may set a goal can pass it. Say it beside `writers` and `when` in the schema reference and in step 5 of the guide to writing a schema.
+**A goal's outcome is not asked the `when` of its gist.** **Fixed.** [Posting](../reference/posting.md) says so in one place. A schema's author who writes `publish goal user { when … }` will think the `when` guards the publication, and anyone who may set a goal can pass it. Say it beside `writers` and `when` in the schema reference and in step 5 of the guide to writing a schema.
 
 **A goal goes on acting after its author has left.** In the SIBAR case a person can set a final goal that undoes their own removal. Say in the reading reference that a goal stays in force until it is revoked.
 
@@ -104,11 +104,11 @@ Here the code does what a document or a test says. The sceptics judged most of t
 
 ## Scenarios and consolidation
 
-**Two threads opened from one template lose the first one's goals when they are consolidated.** Serious. The goals have the same names and the later one is read, so the first source's goals stay as lines and never fire. The fills of the second source also change what the first source's references mean, and with that who is assigned. I consolidated two «saved» warehouse threads: eight goal lines in force, four goals read, the thread settled. The only stop was the second opening. Fix: a warning in [the guide](../how-to/consolidate-two-threads.md) now, then have `consolidate` return the goal names and value keys the two sources share. (`packages/consequitur-consolidation/src/consolidate.ts:57`)
+**Two threads opened from one template lose the first one's goals when they are consolidated.** Serious. **The warning is written. `consolidate` does not yet return the shared names.** The goals have the same names and the later one is read, so the first source's goals stay as lines and never fire. The fills of the second source also change what the first source's references mean, and with that who is assigned. I consolidated two «saved» warehouse threads: eight goal lines in force, four goals read, the thread settled. The only stop was the second opening. Fix: a warning in [the guide](../how-to/consolidate-two-threads.md) now, then have `consolidate` return the goal names and value keys the two sources share. (`packages/consequitur-consolidation/src/consolidate.ts:57`)
 
-**A drill saved and restored answers the remaining conflicts by itself.** Serious. Unanswered conflicts are `undefined`, JSON writes `null`, and `null` counts as answered. The schema is then derived with choices nobody made. The guide lists three things a JSON round trip loses and not this one. I reproduced it with `release` and `release-2`. Fix, tried: treat `null` as unanswered in `answered`. (`packages/consequitur-consolidation/src/drill.ts:218`)
+**A drill saved and restored answers the remaining conflicts by itself.** Serious. **Fixed.** Unanswered conflicts are `undefined`, JSON writes `null`, and `null` counts as answered. The schema is then derived with choices nobody made. The guide lists three things a JSON round trip loses and not this one. I reproduced it with `release` and `release-2`. Fix, tried: treat `null` as unanswered in `answered`. (`packages/consequitur-consolidation/src/drill.ts:218`)
 
-**`stepsOf` leaves the old thread's ids inside a `$find`.** Moderate. A step that points at a goal's outcome or a record which names a line cannot find it in the new thread. The drill stops, and skipping the step loses a retraction. Fix, tried: `payload: replace(line.payload)`. For a goal that waits on a goal that was not kept, report it. (`packages/consequitur-scenarios/src/scenario.ts:224`)
+**`stepsOf` leaves the old thread's ids inside a `$find`.** Moderate. **Fixed. A goal that was not kept is not yet reported.** A step that points at a goal's outcome or a record which names a line cannot find it in the new thread. The drill stops, and skipping the step loses a retraction. Fix, tried: `payload: replace(line.payload)`. For a goal that waits on a goal that was not kept, report it. (`packages/consequitur-scenarios/src/scenario.ts:224`)
 
 **A template made with `holed` can throw when it is opened.** Minor. The `$find` keeps the value that became a hole. Fix, tried: swap only in a `$find` whose writer is a `$goal`. (`packages/consequitur-scenarios/src/scenario.ts:254`)
 
@@ -172,7 +172,7 @@ Here the code does what a document or a test says. The sceptics judged most of t
 
 ## Writing a module
 
-**A second copy of the core makes every schema unreadable.** Moderate. A module that depends on `^0.8.0` beside a host on 0.9 brings its own core. Its `value` handle is then another object, and `readSchema` says the kit has the kind «more than once», which does not say why. Fix: make `consequitur` a peer dependency of the modules, tell authors to do the same with a range such as `>=0.8.0 <1`, and say in the message that two copies may be installed. (`kit.ts:5`, `docs/how-to/add-a-kind.md` step 8)
+**A second copy of the core makes every schema unreadable.** Moderate. **Fixed.** A module that depends on `^0.8.0` beside a host on 0.9 brings its own core. Its `value` handle is then another object, and `readSchema` says the kit has the kind «more than once», which does not say why. Fix: make `consequitur` a peer dependency of the modules, tell authors to do the same with a range such as `>=0.8.0 <1`, and say in the message that two copies may be installed. (`kit.ts:5`, `docs/how-to/add-a-kind.md` step 8)
 
 **A review never matches when a handle uses the new line's id as an object key.** Moderate. Every reviewed post is refused as stale. No shipped kind does this. Fix, tried: map keys as well as values, and document that an id may not stand inside a longer string. (`settle.ts:338`)
 
@@ -210,7 +210,7 @@ The cases are frozen evidence, so a correction means a new version of the case o
 
 **The tutorial cannot be followed as printed.** Moderate. Its code calls `expect`, which it neither installs nor imports, and uses `NOW`, which it defines only in prose. Fix: define `NOW` with the names, and show `console.log` with its output as the quickstart does.
 
-**The upgrade notes leave out the version a host records.** Moderate. A host that keeps the version of `consequitur` beside each line has named the rules as well until now. From 0.8.0 it must keep the version of the base kit too. One bullet.
+**The upgrade notes leave out the version a host records.** Moderate. **Fixed.** A host that keeps the version of `consequitur` beside each line has named the rules as well until now. From 0.8.0 it must keep the version of the base kit too. One bullet.
 
 **Nothing in the packages points to the upgrade notes.** Minor. A link to the changelog in the core's README.
 
@@ -226,7 +226,7 @@ A reviewer changed one line of source at a time, 381 times, and ran the tests: 2
 
 **Most of `verifyThread` is unguarded.** Minor. The test of its policy passes without the policy. (`packages/consequitur/test/verify.test.ts`)
 
-**The test that forbids a clock no longer reads the modules.** Minor. The split moved the files out of its reach. Add the base kit, the scenarios and the consolidation. (`packages/consequitur/test/package.test.ts:71`)
+**The test that forbids a clock no longer reads the modules.** Minor. **Fixed.** The split moved the files out of its reach. Add the base kit, the scenarios and the consolidation. (`packages/consequitur/test/package.test.ts:71`)
 
 **Six documented behaviours of the base kit have no test.** Minor. Among them, a `keeps-set` whose `while` names a guard, and `matches-target` judging an old revoke again.
 
@@ -238,9 +238,9 @@ A reviewer changed one line of source at a time, 381 times, and ran the tests: 2
 
 ## Packages and publishing
 
-**Published by hand with `npm publish`, a new package cannot be installed.** Moderate. npm does not rewrite `workspace:^` or apply `publishConfig.exports`. The script then sees the version on npm and reports success, and 0.8.0 of that name is used up. The command is `pnpm --filter <name> publish --access public`. Write it in the plan and in [how it works](../explanation/how-it-works.md#publishing). A `prepublishOnly` that stops anything but pnpm was tried and works by hand. The workflow's own path was not run with it. (`scripts/publish.sh:11`)
+**Published by hand with `npm publish`, a new package cannot be installed.** Moderate. **Fixed.** npm does not rewrite `workspace:^` or apply `publishConfig.exports`. The script then sees the version on npm and reports success, and 0.8.0 of that name is used up. The command is `pnpm --filter <name> publish --access public`. Write it in the plan and in [how it works](../explanation/how-it-works.md#publishing). A `prepublishOnly` that stops anything but pnpm was tried and works by hand. The workflow's own path was not run with it. (`scripts/publish.sh:11`)
 
-**The publish run can put the core out alone.** Minor. It stops at the first failure and can be run again. The plan says the new names come «before or with the tag» and how it works says «before». «Before» is right. An `npm view` of each name proves that it exists and not that the workflow may publish it.
+**The publish run can put the core out alone.** Minor. **The order in the plan is fixed.** It stops at the first failure and can be run again. The plan says the new names come «before or with the tag» and how it works says «before». «Before» is right. An `npm view` of each name proves that it exists and not that the workflow may publish it.
 
 **`require('consequitur')` fails where Node could load it.** Minor. Name the condition `default` instead of `import`, in all six packages.
 

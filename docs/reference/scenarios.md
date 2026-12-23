@@ -161,7 +161,7 @@ function stepsOf(kept: EventLine[], all: EventLine[], prefix?: string): Step[];
 The steps of the lines a person kept, in the reading order of `all`, the whole thread, with every id in a payload made a placeholder:
 
 - the id of an earlier kept line becomes `{ "$line": label }`, and `goal::` and such an id `{ "$goal": label }`;
-- the id of a line of `all` that was not kept becomes `{ "$find": { gist, payload } }` of that line, or `{ "$find": { gist } }` when its payload is empty, since that line will be awaited and not replayed. When a kept goal wrote the line, the check also holds `"writer": { "$goal": label }`: the line is found by the goal that caused it, and two goals' equal outcomes are never mistaken for each other.
+- the id of a line of `all` that was not kept becomes `{ "$find": { gist, payload } }` of that line, or `{ "$find": { gist } }` when its payload is empty, since that line will be awaited and not replayed. The ids in its payload become placeholders too. When a kept goal wrote the line, the check also holds `"writer": { "$goal": label }`: the line is found by the goal that caused it, and two goals' equal outcomes are never mistaken for each other.
 
 A step is labelled when a later step points at it, by its position among the kept lines from `"1"`, after `prefix`. A [consolidation](consolidation.md) gives each source its own prefix, so the labels of two sources stay apart. A step carries no `confirmed` and no `refused`.
 

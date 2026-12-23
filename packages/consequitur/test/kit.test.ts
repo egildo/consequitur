@@ -19,7 +19,7 @@ it('keeps two kinds under one name, which readSchema refuses, and changes no inp
   const rules = [...BASE_KIT.rules];
   const other = { rules: [{ ...rules[0]! }] };
   const kit = combineKits(BASE_KIT, other);
-  expect(readSchema({ opening: 'opened', authority: 'system::app', gists: [] }, kit).problems).toContain(`The kit has the rule kind "${rules[0]!.rule}" more than once.`);
+  expect(readSchema({ opening: 'opened', authority: 'system::app', gists: [] }, kit).problems).toContain(`The kit has the rule kind "${rules[0]!.rule}" more than once: two kinds share the name, or a package is installed twice.`);
   expect(BASE_KIT.rules).toEqual(rules);
   expect(other.rules).toHaveLength(1);
 });

@@ -108,7 +108,13 @@ You need `consequitur`, `consequitur-base-kit` and a schema that reads without a
    export const STAMPED_KIT: Partial<Kit> = { handles: [valueHandle], rules: [stampedRule] };
    ```
 
-   Its one dependency is `consequitur`. `consequitur-scenarios`, for `checkKit`, is a development dependency, and so is `consequitur-base-kit` if your tests read a schema with the usual rules. A host adds it as it adds the base kit: `combineKits(BASE_KIT, STAMPED_KIT)`. It names no register and no hook. A change of its code can change what old threads mean: see [How to change a kit](change-a-kit.md).
+   Declare `consequitur` as a peer dependency, so that your module and its host share one copy:
+
+   ```json
+   "peerDependencies": { "consequitur": ">=0.8.0 <1" }
+   ```
+
+   As an ordinary dependency it could bring a second copy, whose `value` handle is another object, and `readSchema` would refuse the kit. The range is wide because the second number moves at each breaking release, and most of them will not touch your kind. For your tests, `consequitur` is a development dependency too. So is `consequitur-scenarios`, for `checkKit`, and `consequitur-base-kit` if they read a schema with the usual rules. A host adds it as it adds the base kit: `combineKits(BASE_KIT, STAMPED_KIT)`. It names no register and no hook. A change of its code can change what old threads mean: see [How to change a kit](change-a-kit.md).
 
 ## Name a kind and its keys
 

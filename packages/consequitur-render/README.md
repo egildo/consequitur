@@ -9,7 +9,6 @@ npm install consequitur-render consequitur
 ```
 
 - `lineFacts(lines, reading, schema)`: each line's facts, in reading order: in force, revoked by, its goal's reading, what wrote it (pure, no DOM);
-- `changes(before, after)`: what a reading changed into, line by line (pure);
 - `keyed`: nodes kept by line id, rebuilt only when their key changes;
 - `previewer`: the debounced dry run while a draft is composed, with stale answers dropped and a failed run told to `onError`;
 - `band`: the pointer line over a layer, a drag from a slot to a line.
@@ -24,7 +23,7 @@ for (const facts of lineFacts(state.lines, reading, schema)) {
 }
 ```
 
-Its one dependency is `consequitur`. `keyed`, `previewer` and `band` touch the DOM and take it as an argument or from `document`.
+It has no dependency of its own, and `consequitur` is a peer dependency, so that this package and yours share one copy. `keyed`, `previewer` and `band` touch the DOM and take it as an argument or from `document`.
 
 ## Documents
 

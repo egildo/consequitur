@@ -2,7 +2,7 @@
 
 **Package:** `consequitur`, unless a name is said to come from another: `BASE_KIT` and the base rules and laws are in `consequitur-base-kit`, `checkKit` is in `consequitur-scenarios`.
 
-This page covers the [schema](glossary.md) a domain is written in and how it is read: `readSchema`, `schemaJson`, `fingerprint`, `readGists` and `readLaws`; the [head](glossary.md), the [gist schemas](glossary.md), the [rule](glossary.md) and [law](glossary.md) bindings; and the [kit](glossary.md), `combineKits`, `BASE_KIT`, and the interfaces a [handle kind](glossary.md), a [rule kind](glossary.md) and a law kind implement.
+This page covers the [schema](glossary.md) a domain is written in and how it is read: `readSchema`, `schemaJson` and `fingerprint`; the [head](glossary.md), the [gist schemas](glossary.md), the [rule](glossary.md) and [law](glossary.md) bindings; and the [kit](glossary.md), `combineKits`, `BASE_KIT`, and the interfaces a [handle kind](glossary.md), a [rule kind](glossary.md) and a law kind implement.
 
 ## Types
 
@@ -127,9 +127,9 @@ With `BASE_KIT` the roles are `value`, `join` and `leave`:
 A gist schema has the keys `gist`, `writers` and `rules`, may have `when` and `expect`, and has no other.
 
 - `gist`: lower snake case, starting with a letter, at most 32 characters. A gist with a schema earlier in the list is a problem.
-- `writers`: a list of kins, not empty. The kin `goal` lets a [goal](glossary.md) write the gist; a draft of kin `goal` is never admitted from outside.
+- `writers`: a list of kins, not empty. The kin `goal` lets a [goal](glossary.md) write the gist, without asking its `when`; a draft of kin `goal` is never admitted from outside.
 - `rules`: a list of bindings, at most one `revoke` and at most one `goal`. Each names a rule of the kit or a mechanic, and is read by its kind.
-- `when`: a [condition](conditions.md), read with the writer, the draft and the instant the line is admitted at. See [offers](offers.md) and [`admit`](posting.md#admit).
+- `when`: a [condition](conditions.md), read with the writer, the draft and the instant the line is admitted at. See [offers](offers.md) and [`admit`](posting.md#admit). It is asked of drafts only. A goal's outcome is not asked it, so with `goal` among the `writers`, whoever may set a goal can pass it.
 - `expect`: the kin the thread expects a line of this gist from, and the condition under `while` for as long as it does. See [expected lines](#expected-lines).
 
 ### Expected lines
@@ -211,15 +211,6 @@ A law binding names its kind and its `strength`, `refuse` or `confirm`, and the 
 `keeps-set` names a set the head declares. Its `while` is a condition that may not read the writer, the draft or the instant; it is read on the handles after the line settles and on the lines then in force, as they are written, with the schema's guards. Its verdict carries `set`. `keeps-goals`' verdict carries `goal`, the goal's line, and `path`, the node that would make it lost.
 
 `matches-target` keeps a line that names its target twice, by id and by a word a person reads, from saying two things: a retraction of R2.0 cannot point at the publication of R1.0. Databases do this with a composite foreign key. The target is the one the gist's own `revoke` binding names. References in both payloads are replaced by the values the thread held before the line, and one that reads nothing agrees with nothing. A line that does not state the key is left alone, so a misspelt `from` judges nothing: post a wrong target once in a test. Its verdict carries only the `detail`, with both values.
-
-## `readGists` and `readLaws`
-
-```ts
-function readGists(value: unknown, kit: Kit, head: SchemaHead): { gists: GistSchema[]; problems: string[] };
-function readLaws(value: unknown, kit: Kit, head: SchemaHead): { laws: LawBinding[]; problems: string[] };
-```
-
-Read one list alone. Each element that passes is kept and each that fails is named in `problems`, so one bad element does not stop the others. A gist that appears twice keeps its first schema, whether or not that one passed; a law that appears twice, the same, by its keys without its strength. A value that is not a list gives none and one problem.
 
 ## `schemaJson`
 
@@ -325,7 +316,7 @@ It joins the three lists in the order given. The same kind object in two kits co
 
 The order of `handles` is the order of [denunciations](reading.md#denunciations), and so of the answers. `readSchema` refuses a binding that names a rule the kit lacks, a rule whose kind states into a handle kind the kit lacks, a law the kit lacks, and a record role no handle kind of the kit answers with.
 
-**One name, one kind.** `readSchema` refuses every schema read against an ambiguous kit: one with two handle kinds, two rule kinds or two law kinds of one name; with a rule kind named `revoke` or `goal`, which are the engine's mechanics; or with a handle kind that answers with the role `warning`, which is the engine's. A handle kind and a rule kind may share a name, as `value` does.
+**One name, one kind.** `readSchema` refuses every schema read against an ambiguous kit: one with two handle kinds, two rule kinds or two law kinds of one name; with a rule kind named `revoke` or `goal`, which are the engine's mechanics; or with a handle kind that answers with the role `warning`, which is the engine's. Two copies of `consequitur` or of the base kit in one installation give two kinds of one name, since a kind is an object and not only its name. A handle kind and a rule kind may share a name, as `value` does.
 
 **Not readable is not the same as not stated.** The engine reads two handle kinds by name: a `$value` reference reads `value`, and a `$set` reference reads `set`. A kit may leave out either, and a schema that needs the one left out does not read: one that declares `sets` without the kind `set`, or that has a `$value` in a guard, a `when`, an `expect` or a law without the kind `value`. A policy with a `while`, and a goal whose `when` has a `$value`, are refused in the same way. With the kind in the kit, a value nobody stated is simply absent, as [conditions](conditions.md) say.
 

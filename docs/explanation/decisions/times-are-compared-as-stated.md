@@ -32,6 +32,8 @@ The canon, from memory and not re-read for this decision:
 
 **Numbers are JSON numbers.** `"7"` is text, and `less` on text does not hold.
 
+**A `not` around a comparison also holds when nothing compares.** «On or before» as `not` of `after`, and «at least» as `not` of `less`, are true of a missing value, so a guard written that way lets it through. [The reference](../../reference/conditions.md#comparisons) gives the forms to use since 0.8.0.
+
 **What does not compare is false, never an error that stops the reading.** A wrong kind or an absent operand makes the node false; the module records it where the host asks it to. A literal of the wrong kind is a problem of the schema, found when it is read.
 
 ## Consequences

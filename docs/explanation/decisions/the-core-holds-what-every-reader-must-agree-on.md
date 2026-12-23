@@ -8,7 +8,7 @@ Installing `consequitur` brought everything: the engine, the rules most schemas 
 
 ## Decision
 
-**A part is core when every reader of a thread must agree on it, or when the core itself reads it. Everything else is a module.** A module is a package of its own, added when it is needed: `consequitur-base-kit`, `consequitur-scenarios`, `consequitur-consolidation`, `consequitur-kdl`, `consequitur-render`. The core imports no module, and modules are written with its public exports only, so it also exports `has`, `isRecord` and `revokeOf`.
+**A part is core when every reader of every thread must agree on it, whatever its kit, or when the core itself reads it. Everything else is a module.** A module is a package of its own, added when it is needed: `consequitur-base-kit`, `consequitur-scenarios`, `consequitur-consolidation`, `consequitur-kdl`, `consequitur-render`. The core imports no module, and modules are written with its public exports only, so it also exports `has`, `isRecord` and `revokeOf`.
 
 **The handles `value` and `set` stay in the core.** Conditions read them as `$value` and `$set`, a hole is a missing `value`, and a schema's head declares the sets. The rules and laws that write and judge them are not read by the core and are in the base kit. A new rule that states into `value` needs only the core.
 
@@ -25,5 +25,7 @@ Installing `consequitur` brought everything: the engine, the rules most schemas 
 ## Consequences
 
 A breaking release: the names that left the core keep their spelling and move to one package each, listed in the [changelog](../../../CHANGELOG.md). No line, id, fingerprint, schema or reading changes.
+
+The modules take the core as a peer dependency. As an ordinary one, a module could bring a second copy of it, and the two `value` handles would then be two kinds of one name.
 
 It costs six packages to publish where there were three, one more line to install and import for almost everybody, three more names the core has to keep, and a cycle of development dependencies between the core and the modules its tests use. The six versions move together until one has a reason to leave.

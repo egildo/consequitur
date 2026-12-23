@@ -2,9 +2,9 @@
 
 **Package:** `consequitur-render`. The names of the thread, the reading and the schema are from `consequitur`.
 
-This page covers every export of `consequitur-render`: helpers that turn a [reading](glossary.md) into DOM, owning no markup and no style. `lineFacts` and `changes` are pure and touch no DOM; `keyed`, `previewer` and `band` touch the DOM, which they take as an argument or from `document`. The application builds every node and paints every class.
+This page covers every export of `consequitur-render`: helpers that turn a [reading](glossary.md) into DOM, owning no markup and no style. `lineFacts` is pure and touches no DOM; `keyed`, `previewer` and `band` touch the DOM, which they take as an argument or from `document`. The application builds every node and paints every class.
 
-Its one dependency is `consequitur`.
+It has no dependency of its own, and `consequitur` is a peer dependency.
 
 ## `lineFacts`
 
@@ -40,43 +40,6 @@ It throws what [`inOrder`](thread.md#inorder) throws. A domain's own facts are t
 for (const facts of lineFacts(state.lines, reading, schema)) {
   // facts.line, facts.inForce, facts.revokedBy, facts.goal …
 }
-```
-
-## `changes`, `keyOf` and `keyOfCheck`
-
-```ts
-type ReadingChange =
-  /** A line newly in force, or newly out of force. */
-  | { of: 'line'; key: LineId; change: 'in-force' | 'revoked' }
-  /** A goal newly read, newly met, unmet, or gone from the reading. */
-  | { of: 'goal'; key: LineId; change: 'set' | 'met' | 'unmet' | 'gone' }
-  /** A goal's `line` node that found its line, lost it, or became an orphan; `key` is from `keyOfCheck`. */
-  | { of: 'check'; key: string; change: 'found' | 'lost' | 'orphan' }
-  /** A denunciation that appeared, or disappeared; `key` is from `keyOf`. */
-  | { of: 'denunciation'; key: string; change: 'raised' | 'answered' }
-  /** A hole newly open, or newly filled; `key` is the hole's key. */
-  | { of: 'hole'; key: string; change: 'opened' | 'filled' }
-  /** The thread's settling flipped. */
-  | { of: 'settled'; change: 'settled' | 'unsettled' };
-
-function changes(before: Reading, after: Reading): ReadingChange[];
-function keyOf(denunciation: Denunciation): string;
-function keyOfCheck(goal: GoalReading, path: string): string;
-```
-
-`changes` says what changed from one reading to another: what a host animates, or tells a person. Two equal readings give none. The list is ordered by `of`, in the order above, then by key with `compare`, the changes of one key in the order they were found.
-
-- **A line** is `in-force` when it is newly in force, `revoked` when it is newly revoked.
-- **A goal** is `set` when the reading holds it for the first time, and also `met` if it is met already; `met` and `unmet` when that flips; `gone` when the reading no longer holds it.
-- **A check**, a `line` node of a goal's [trace](conditions.md#the-trace), is `found` when it finds a line it did not have (none, or another), `lost` when it finds none and had one, `orphan` when it is newly marked as one that can no longer hold. The checks of a goal newly set are read against checks that found nothing.
-- **A denunciation** is `raised` when its key is new, `answered` when its key is gone. A denunciation whose expectation changes keeps its key, and is no change.
-- **A [hole](glossary.md)** is `opened` when its key is newly listed, `filled` when it is gone.
-- **The thread** is `settled` or `unsettled` when its settling flips.
-
-A reading is built fresh each time, so a host that keeps nodes by reference needs a key for what has no id of its own. `keyOf` gives one for a denunciation: equal for two that say the same thing in two readings, different otherwise. A `handle` one is keyed by its kind, key and member; a `line` one a goal owes by the goal's line, the gist and the payload, and one a kin answers by the gist and the kin; a `thread` one by its rule. It does not read what is expected or found. `keyOfCheck` gives one for a node of a goal's condition: the goal's line id and the node's path, so two equal checks of one goal have two keys.
-
-```ts
-for (const change of changes(before, after)) if (change.of === 'goal' && change.change === 'met') flash(change.key);
 ```
 
 ## `keyed`

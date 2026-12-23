@@ -26,6 +26,8 @@ You need the lines of both threads and the schema each is read by (a `Source` is
    const c = consolidate(first, second); // the order of the arguments is the order of the replay
    ```
 
+   **Check the names the two threads share.** Of two goals with one name only the later is read, and a reference reads the latest value of its key. Two threads opened from one template share all these names. The second's goals then silence the first's, its fills change what the first's lines refer to, and the thread can still say it is settled. No stop tells you. Compare the names of the goals in force on both sides, and rename the second's in `c.steps` before you start the drill. A goal answers any line of the new thread, whichever side it came from: if both sides fill the same keys, or their goals wait for the same lines, leave the threads apart.
+
    Look at `c.steps` (the lines to replay, labels prefixed `1:` and `2:`), `c.taken` (how many each source gave), and `c.from` (the two seals).
 
 2. **See whether the schemas conflict.** If `c.derived.same` is true, the conf agrees. Check the code too, which is not compared. The drill uses the first source's kit, so stop if that kit cannot interpret the new thread. The contracts are yours to choose at step 4. If the conf agrees, continue there. For different conf, `c.derived.conflicts` lists the parts that need a choice. The [reference](../reference/consolidation.md#deriveschema) says what a conflict is, and which parts are added without a question.
@@ -116,7 +118,7 @@ You need the lines of both threads and the schema each is read by (a `Source` is
 ## Variations
 
 - **Always the same answer.** A host with no person can choose by rule: `'first'` for each conflict, `'keep'` for each one-sided law, `'skip'` for each refused step.
-- **Show it and take it up again.** Keep the drill in memory, show `drill.steps`, `drill.skipped` and `drill.edited`, and call `stepDrill` later. Across a restart, restore the labels as a map, and the schemas and the contracts with their code. A JSON round trip of the drill loses all three.
+- **Show it and take it up again.** Keep the drill in memory, show `drill.steps`, `drill.skipped` and `drill.edited`, and call `stepDrill` later. Across a restart, restore the labels as a map, and the schemas and the contracts with their code. A JSON round trip of the drill loses all three. It also writes each unanswered conflict as `null`, which the drill still counts as unanswered.
 - **The playground.** Its «Consolida» tab is a working host: [`consolidation.ts`](../../playground/src/consolidation.ts) is the logic and [`consolidation-view.ts`](../../playground/src/consolidation-view.ts) the drawing.
 
 ## See also

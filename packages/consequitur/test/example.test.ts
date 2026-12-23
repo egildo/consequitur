@@ -17,3 +17,14 @@ it.each([
   const printed = execFileSync(process.execPath, [join(root, 'packages', 'consequitur', 'examples', example)], { encoding: 'utf8' });
   expect(printed.trimEnd()).toBe(shown.trimEnd());
 });
+
+// the quickstart is in two READMEs: `scripts/consumer.mjs` runs the first against the packed packages
+it('the quickstart lets no user set a goal, and the package README shows the same one', () => {
+  const [code, copy] = ['README.md', 'packages/consequitur/README.md'].map((f) => /```js\n([\s\S]*?)```/.exec(readFileSync(join(root, f), 'utf8'))![1]!);
+  expect(copy).toBe(code);
+  const run = (text: string) => execFileSync(process.execPath, ['--input-type=module', '-e', text], { cwd: join(root, 'packages', 'consequitur'), encoding: 'utf8', stdio: 'pipe' });
+  expect(run(code!)).toBe('approve → ready → value_set\nin_review\nready\n');
+  const byUser = code!.replace("writer: 'system::review', payload: goal", "writer: 'user::mallory', payload: goal");
+  expect(byUser).not.toBe(code);
+  expect(() => run(byUser)).toThrow(/user/);
+});

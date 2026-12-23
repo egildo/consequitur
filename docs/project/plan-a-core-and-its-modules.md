@@ -6,7 +6,7 @@ You install `consequitur` and get everything: the engine, the rules most schemas
 
 ## 1. What is core
 
-A part is core when every reader of a thread must agree on it, or when the core itself reads it. Everything else is a module.
+A part is core when every reader of every thread must agree on it, whatever its kit, or when the core itself reads it. Everything else is a module.
 
 | Package | Holds | You add it when |
 |---|---|---|
@@ -82,4 +82,4 @@ It is done when:
 - **An organisation or a scope on npm.** The names follow `consequitur-kdl` and `consequitur-render`.
 - **Versions of their own.** The six packages move together. One can leave the group when it has a reason to.
 - **Making `$value` and `$set` pluggable.** No case has asked for a third reference to a handle. A rule that needs a guard to read its result states it under a key of `value`.
-- **Publishing.** Three names are new on npm, and the publish workflow has never published a new name by trusted publishing. Their first version needs the owner, before or with the tag.
+- **Publishing.** Three names are new on npm, and the publish workflow has never published a new name by trusted publishing. Their first version needs the owner, before the tag, [published by hand with pnpm](../explanation/how-it-works.md#publishing).

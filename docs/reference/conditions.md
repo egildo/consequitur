@@ -74,7 +74,15 @@ all {
 
 ## Comparisons
 
-The four [comparisons](glossary.md) are strict: «on or before» is `not` of `after`, «at least» is `not` of `less`.
+The four [comparisons](glossary.md) are strict, and false when an operand is missing or of the wrong kind. **So a `not` around a comparison holds when there is nothing to compare**: `not` of `more ($draft amount) 1000` refuses 5000, and admits a draft with no amount. Say what must be true instead:
+
+| To say | Write |
+|---|---|
+| at least, at most | `any` of `more` and `is`; `any` of `less` and `is` |
+| on or before, on or after, for dates | `any` of `before` and `is`; `any` of `after` and `is` |
+| the same, with `days` | `before` with one day more; `after` with one day less. `days` does not move the date `is` reads. |
+| within a deadline that is an instant | `before`. `is` compares text, and one instant can be written in two ways. |
+| within a deadline that may be unset | `any` of `not` of `has` the deadline, and `before` |
 
 - `before` and `after` compare times. A time is an RFC 3339 date, `2026-10-13`, or an instant with its offset, `2026-10-13T17:00:00Z`, compared as the moment it names. A date never compares with an instant.
 - `days` moves the right operand by whole calendar days, on dates only; a negative number moves it back. `{ "before": [a, b], "days": 5 }` holds when a is earlier than five days after b.
@@ -84,7 +92,10 @@ The four [comparisons](glossary.md) are strict: «on or before» is `not` of `af
 The operands of a comparison are `$value`, `$draft`, `$now` and plain values. A `$set` and a `$writer` are never a time or a number, and the reader refuses them there.
 
 ```json
-{ "not": { "after": [{ "$now": "instant" }, { "$value": "deadline" }] } }
+{ "any": [
+  { "not": { "has": { "$value": "deadline" } } },
+  { "before": [{ "$now": "instant" }, { "$value": "deadline" }] }
+] }
 ```
 
 ## References
@@ -192,14 +203,6 @@ The first thing wrong with a condition, as an English sentence, or `undefined`. 
 - `line` holds a check;
 - `guard` names a guard of `names`.
 
-### `guardsProblems`
-
-```ts
-function guardsProblems(value: unknown, sets: string[]): string[];
-```
-
-The problems of a head's `guards`: an object of conditions by name, each read as a `when` reads, with no guard named `""`, none that names a guard the object lacks, and none that depends on itself. Each problem names its guard.
-
 ### `conditionHolds`
 
 ```ts
@@ -242,15 +245,14 @@ function lostAt(trace: Trace): string | undefined;
 
 `nodes` gives every node of a trace with its path, depth first from the root. `lostAt` gives the path of the node that made a lost trace lost: down from the root, through an `all` to its first lost child and through a guard to its body, to the node whose loss is its own (a `line`) or its children's together (an `any`, an `atLeast`). It gives nothing when the root is not lost.
 
-### `validCheck`, `matches` and `resolveCheck`
+### `validCheck` and `matches`
 
 ```ts
 function validCheck(check: unknown): check is Check;
 function matches(check: Check, line: EventLine): boolean;
-function resolveCheck(line: Check, handles: Handles): Check | undefined;
 ```
 
-`validCheck` says whether a value can be read as a check, as above. `matches` says whether a line equals every part a check states; it does not resolve references. `resolveCheck` gives the check with each `$value` in its payload replaced by the value handle's value, or nothing when one names a key the handle lacks.
+`validCheck` says whether a value can be read as a check, as above. `matches` says whether a line equals every part a check states; it does not resolve references.
 
 ### `whereMatches`
 

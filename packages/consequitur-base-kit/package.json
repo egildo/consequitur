@@ -9,9 +9,10 @@
   },
   "scripts": {
     "build": "node ../../scripts/build-package.mjs",
-    "prepack": "pnpm run build"
+    "prepack": "pnpm run build",
+    "prepublishOnly": "node ../../scripts/pnpm-only.mjs"
   },
-  "dependencies": {
+  "peerDependencies": {
     "consequitur": "workspace:^"
   },
   "keywords": [
@@ -46,5 +47,8 @@
     },
     "main": "./dist/index.js",
     "types": "./dist/index.d.ts"
+  },
+  "devDependencies": {
+    "consequitur": "workspace:^"
   }
 }

@@ -166,7 +166,7 @@ function kitProblems(kit: Kit): string[] {
     ['law', kit.laws.map((l) => l.law)],
   ];
   for (const [category, names] of named) {
-    for (const name of new Set(names.filter((n, at) => names.indexOf(n) < at))) problems.push(`The kit has the ${category} kind "${name}" more than once.`);
+    for (const name of new Set(names.filter((n, at) => names.indexOf(n) < at))) problems.push(`The kit has the ${category} kind "${name}" more than once: two kinds share the name, or a package is installed twice.`);
   }
   for (const name of MECHANICS) if (kit.rules.some((r) => r.rule === name)) problems.push(`The kit has a rule kind "${name}", which is a mechanic of the engine.`);
   for (const h of kit.handles) if (h.roles.includes('warning')) problems.push(`The handle kind "${h.kind}" answers with the role "warning", which is the engine's.`);

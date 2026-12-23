@@ -88,6 +88,8 @@ npm install consequitur consequitur-base-kit consequitur-kdl
 
    A reviewer then posts a `set_goal` line with the payload `{ "name": "approved", "when": { "line": { "gist": "approve" } }, "then": "close" }`. The reading is on the [reading](../reference/reading.md#goals) page.
 
+   **A goal's outcome is not asked the `when` of its gist.** Any reviewer here can set a goal that waits for a line already written, and `close` follows at once. When nobody may avoid a condition, put it in the `when` of a gist that goals cannot write, or let only `system` write `set_goal`, without the `reviewer` guard, and have your application post the goal.
+
 6. **Add a law.** A [law](../reference/glossary.md) judges what a line would cause. This one refuses a line of a kin in `judged` that would leave the set empty while the status is `open`:
 
    ```json

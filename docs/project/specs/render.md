@@ -132,6 +132,8 @@ one is going, or a button other than the first, resolves null.
 
 ## 5 · `changes`, `keyOf`, `keyOfCheck` — what a reading changed into (pure, no DOM)
 
+*Removed in 0.8.0: nothing used them.*
+
 ```ts
 export type ReadingChange =
   | { of: 'line'; key: LineId; change: 'in-force' | 'revoked' }

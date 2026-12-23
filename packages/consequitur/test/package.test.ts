@@ -16,8 +16,6 @@ const sourcesOf = (name: string): Array<[string, string]> =>
     return [f, text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')];
   });
 
-const sources = sourcesOf('consequitur');
-
 // what each package may import, and so declares (the plan of 0.8, section 1)
 it.each([
   ['consequitur', ['kdlet-guards']],
@@ -27,8 +25,10 @@ it.each([
   ['consequitur-kdl', ['@bgotink/kdl', 'consequitur', 'kdlet-guards']],
   ['consequitur-render', ['consequitur']],
 ])('%s imports its own files and what it declares, and no other package', (name, allowed) => {
-  const { dependencies } = JSON.parse(readFileSync(join(packages, name, 'package.json'), 'utf8'));
-  expect(Object.keys(dependencies).sort()).toEqual(allowed);
+  const { dependencies = {}, peerDependencies = {} } = JSON.parse(readFileSync(join(packages, name, 'package.json'), 'utf8'));
+  expect([...Object.keys(dependencies), ...Object.keys(peerDependencies)].sort()).toEqual(allowed);
+  // a module and its host share one core: a second copy would bring a second `value` handle
+  expect(Object.keys(peerDependencies)).toEqual(name === 'consequitur' ? [] : ['consequitur']);
   const src = join(packages, name, 'src') + sep;
   // the compiler's own scan: every form of import, with or without a semicolon
   const imported = sourcesOf(name).flatMap(([f, text]) =>
@@ -68,7 +68,7 @@ it('no two packages export one name, and each moved name is in its new package a
   expect(exported.consequitur!.filter((n) => gone.includes(n))).toEqual([]);
 });
 
-it('reads no clock, network, file or process', () => {
+it.each(['consequitur', 'consequitur-base-kit', 'consequitur-scenarios', 'consequitur-consolidation'])('%s reads no clock, network, file or process', (name) => {
   const ambient = /\bDate\.now|\bnew Date\(\)|\bMath\.random|\bperformance\.|\bprocess\.|\bfetch\(|\bsetTimeout|\bsetInterval|\blocalStorage|\bdocument\.|\bwindow\.|\bnavigator\.|\brequire\(|\bBuffer\b/;
-  expect(sources.filter(([, text]) => ambient.test(text)).map(([f]) => f)).toEqual([]);
+  expect(sourcesOf(name).filter(([, text]) => ambient.test(text)).map(([f]) => f)).toEqual([]);
 });

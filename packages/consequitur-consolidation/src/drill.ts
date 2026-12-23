@@ -162,7 +162,8 @@ function answerSchema(drill: Drill, stop: SchemaStop, choice: Choice | undefined
  * given. With none open, the answers are tried as they are, and the last one is refused when they do not read.
  */
 function answered(drill: Drill, stop: SchemaStop, answer: Answer): Drill {
-  const answers = [...drill.answers];
+  // JSON writes an answer not given as null, so a drill saved and restored has null where this one has undefined
+  const answers = Array.from(drill.answers, (a) => a ?? undefined);
   answers[stop.index] = answer;
   const { schemas, derived } = drill.consolidation;
   const derive = (fill: (conflict: SchemaConflict) => Answer) =>

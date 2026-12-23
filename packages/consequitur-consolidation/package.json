@@ -10,10 +10,13 @@
   "scripts": {
     "test": "vitest run",
     "build": "node ../../scripts/build-package.mjs",
-    "prepack": "pnpm run build"
+    "prepack": "pnpm run build",
+    "prepublishOnly": "node ../../scripts/pnpm-only.mjs"
+  },
+  "peerDependencies": {
+    "consequitur": "workspace:^"
   },
   "dependencies": {
-    "consequitur": "workspace:^",
     "consequitur-scenarios": "workspace:^"
   },
   "keywords": [
@@ -50,6 +53,7 @@
     "types": "./dist/index.d.ts"
   },
   "devDependencies": {
+    "consequitur": "workspace:^",
     "consequitur-base-kit": "workspace:^"
   }
 }

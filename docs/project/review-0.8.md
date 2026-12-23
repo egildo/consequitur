@@ -1,6 +1,6 @@
 # A review of 0.8
 
-An adversarial review of the whole repository at commit `faa09d5`, on 23 December 2026, before 0.8.0 is published. Claude ran it and wrote this page, so «I» below is Claude. Nothing it found has been fixed. Every finding, with its place and its remedy, is in [the findings](review-0.8-findings.md). This page says which matter, what they mean together and what to do first.
+An adversarial review of the whole repository at commit `faa09d5`, on 23 December 2026, before 0.8.0 is published. Claude ran it and wrote this page, so «I» below is Claude. The list [before 0.8.0 is published](#before-080-is-published) has been fixed since, except that consolidation is still to be decided. Nothing else has. Below, the page describes the code as it was reviewed. Every finding, with its place and its remedy, is in [the findings](review-0.8-findings.md). This page says which matter, what they mean together and what to do first.
 
 **The core and its modules are in the right shape. The hash chain, the admission and the logic of conditions held under heavy attack. The weak place is what a reference means once its line is stored**: most of the wrong results come from there, or from a condition that is quietly true when a value is missing.
 

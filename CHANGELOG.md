@@ -32,6 +32,19 @@ The engine is a core that stands alone, and what is built on it is a package you
 
 - `consequitur` no longer exports the base kit, the scenarios or consolidation. Each name keeps its spelling and moves to one package.
 - The handles `value` and `set` stay in `consequitur`.
+- The modules take `consequitur` as a peer dependency, so a host and its modules share one copy of the core. `consequitur-kdl` and `consequitur-render` had it as an ordinary one.
+- When a kit has two kinds of one name, the problem also says that a package may be installed twice.
+
+### Removed
+
+- From `consequitur`: `guardsProblems`, `holds`, `payloadProblem`, `readGists`, `readLaws` and `resolveCheck`. From `consequitur-render`: `changes`, `keyOf`, `keyOfCheck` and the type `ReadingChange`. Nothing we know of used them.
+
+### Fixed
+
+- A drill saved as JSON and restored asks the conflicts still open. It took each `null` for an answer and derived the schema with choices nobody had made.
+- `stepsOf` makes placeholders of the ids inside a `$find` too. An old thread's id stayed there, and the step found no line in the new thread.
+- The [advice for «at least» and «on or before»](docs/reference/conditions.md#comparisons). The forms given before also hold when a value is missing, so a guard written with them lets such a draft through. **Check your schemas for a `not` around a comparison.**
+- The quickstart let any user set a goal, and so mark the draft ready without the approvals.
 
 ### Upgrading from 0.7.0
 
@@ -43,7 +56,11 @@ Install the modules you use and import each name from its package.
 | `consequitur-scenarios` | `playScenario`, `readScenarios`, `resolve`, `draftOf`, `prune`, `stepsOf`, `holed`, `replayed`, `checkKit`, and the types `Io`, `Labels`, `Played`, `Pruned`, `Scenario`, `Step` |
 | `consequitur-consolidation` | `deriveSchema`, `consolidate`, `startDrill`, `stepDrill`, and the types `Answer`, `DerivedSchema`, `SchemaConflict`, `Consolidation`, `Source`, `Choice`, `Drill`, `Stop` |
 
-Threads, ids, fingerprints and readings do not change, and no stored thread or schema needs a change.
+**If you used a name that is gone.** `readSchema` reads the gists, laws and guards of a schema and names their problems, `whenHolds` answers what `holds` did, and `admit` says why a payload does not fit. `resolvePayload` replaces the references of a check's payload as `resolveCheck` did, but leaves out a key it cannot resolve where `resolveCheck` gave nothing. For `changes`, compare the two readings, as [the preview guide](docs/how-to/preview-a-draft.md) shows. For `keyOf` and `keyOfCheck`, make a key of your own: `canonical` of the parts that name the denunciation, or the goal's line id and the node's path.
+
+**If you record which version read a thread, record the base kit's too.** The rules and laws were in `consequitur`, whose version named them. They now have a package of their own: see [what to keep](docs/how-to/be-the-authority.md#what-to-keep-so-that-an-old-thread-can-be-read).
+
+Threads, ids, fingerprints and readings do not change, and every stored thread and schema still reads. Check a guard that puts `not` around a comparison: see «Fixed» above.
 
 ## [0.7.0] — 2026-12-23
 

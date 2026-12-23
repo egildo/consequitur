@@ -7,10 +7,10 @@ The machinery as it is, one page per area, in the order a reader meets them. Eac
 - [Conditions](conditions.md): the condition language, its references, its three-valued answer, named guards, checks and the trace.
 - [The reading](reading.md): `consequitur`, in force and revoked, expectations, goals, holes and denunciations.
 - [Posting](posting.md): `admit`, `dryRun`, [the reviewed post](posting.md#the-reviewed-post), `settle`, laws and verdicts, the policy, `diff`, and the refusal codes.
-- [Offers](offers.md): `offers`, `whenHolds` and `holds`.
+- [Offers](offers.md): `offers` and `whenHolds`.
 - [consequitur-scenarios](scenarios.md): `playScenario`, placeholders, `prune`, `stepsOf`, `holed` and `replayed`.
 - [consequitur-consolidation](consolidation.md): `consolidate`, `deriveSchema` and its conflicts, the seals, the drill.
-- [consequitur-render](render.md): `lineFacts`, `changes`, `keyed`, `previewer` and `band`.
+- [consequitur-render](render.md): `lineFacts`, `keyed`, `previewer` and `band`.
 - [consequitur-kdl](kdl.md): `fromKdl`, `toKdl`, and the KDL form of a schema.
 - [Glossary](glossary.md): every name the project uses, and what it means.
 

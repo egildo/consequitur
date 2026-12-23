@@ -2,7 +2,7 @@
 
 **Package:** `consequitur`.
 
-This page covers what a [writer](glossary.md) may post to a thread as it stands: `offers`, the menu a screen draws from, and `whenHolds` and `holds`, the one question the menu and admission both ask of a gist's [`when`](glossary.md).
+This page covers what a [writer](glossary.md) may post to a thread as it stands: `offers`, the menu a screen draws from, and `whenHolds`, the one question the menu and admission both ask of a gist's [`when`](glossary.md).
 
 ## Types
 
@@ -61,11 +61,3 @@ Whether a gist's `when` lets this writer write it on this thread. A gist with no
 - **Without a payload**, it is the menu's question: `now` is not read, a node that reads `$draft` or `$now` is unknown, and the answer is false only when the `when` is false.
 
 It throws what `inOrder` throws, and a `RangeError` when it is given a payload and a `now` that is not a date.
-
-## `holds`
-
-```ts
-function holds(expected: Expectations, writer: Writer, when: Condition, schema: Schema, payload?: Payload, now?: string): boolean;
-```
-
-The same question as `whenHolds`, of a condition, against [expectations](reading.md#expectations) already read. `offers` and `admit` ask it, so the expectations are read once for many questions.

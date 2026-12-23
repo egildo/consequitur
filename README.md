@@ -31,7 +31,7 @@ const { schema, problems } = readSchema({
       { rule: 'value', key: 'version', from: 'version', required: true },
       { rule: 'value', key: 'status', value: 'in_review' },
     ] },
-    { gist: 'set_goal', writers: ['user'], rules: [{ rule: 'goal' }] },
+    { gist: 'set_goal', writers: ['system'], rules: [{ rule: 'goal' }] },
     { gist: 'approve', writers: ['user'], rules: [] },
     { gist: 'ready', writers: ['goal'], rules: [{ rule: 'value', key: 'status', value: 'ready' }] },
     { gist: 'value_set', writers: ['system'], rules: [] },
@@ -54,7 +54,7 @@ const now = new Date().toISOString();
 let state = emptyState(schema);
 for (const draft of [
   { gist: 'submit', writer: 'user::editor', payload: { version: 2 } },
-  { gist: 'set_goal', writer: 'user::editor', payload: goal },
+  { gist: 'set_goal', writer: 'system::review', payload: goal },
   { gist: 'approve', writer: 'user::ana', payload: { version: 2 } },
 ]) {
   const result = await post(state, draft, schema, now);
@@ -75,7 +75,7 @@ state = result.state;
 console.log(state.handles.value.status); // ready
 ```
 
-The `gist` names what happened on each line. Here `approve` is Bruno’s action, `ready` is the goal’s outcome, and `value_set` records the change to `status`. `$value` makes the goal match approvals against the current version. The full editorial case also covers revisions, withdrawn approvals, and deadlines. [Editorial review scenarios](cases/editorial-review/scenarios.json)
+The `gist` names what happened on each line. Here `approve` is Bruno’s action, `ready` is the goal’s outcome, and `value_set` records the change to `status`. `$value` makes the goal match approvals against the current version. Only the application, `system::review`, may set a goal: a user who could set one could make the draft `ready` without the approvals. The full editorial case also covers revisions, withdrawn approvals, and deadlines. [Editorial review scenarios](cases/editorial-review/scenarios.json)
 
 ## Playground
 

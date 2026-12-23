@@ -4,7 +4,9 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { admit, combineKits, canonical, compare, dryRun, emptyState, inForce, goalWriter, inOrder, keysAre, lockedBy, offers, payloadProblem, post, readGists, readLaws, readSchema, reconcile, consequitur, settle, stamp, validCheck, verify, whenHolds, type Check, type Condition, type Denunciation, type EventLine, type GistSchema, type HandleDenunciation, type HandleKind, type Handles, type Json, type Kit, type LineDraft, type Operand, type Offer, type Payload, type Reading, type Refusal, type RuleKind, type Schema, type SchemaHead, type ThreadState, type Writer } from '../src/index.ts';
+import { admit, combineKits, canonical, compare, dryRun, emptyState, inForce, goalWriter, inOrder, keysAre, lockedBy, offers, post, readSchema, reconcile, consequitur, settle, stamp, validCheck, verify, whenHolds, type Check, type Condition, type Denunciation, type EventLine, type GistSchema, type HandleDenunciation, type HandleKind, type Handles, type Json, type Kit, type LineDraft, type Operand, type Offer, type Payload, type Reading, type Refusal, type RuleKind, type Schema, type SchemaHead, type ThreadState, type Writer } from '../src/index.ts';
+import { readGists, readLaws } from '../src/schema.ts';
+import { payloadProblem } from '../src/settle.ts';
 import { BASE_KIT } from 'consequitur-base-kit';
 import { prune } from 'consequitur-scenarios';
 import { HEAD, PLAIN, RECORD_GISTS, SIBAR, SIBAR_JSON, SYSTEM_WRITER, allOf, custom, emptyHandles, hold, lineNodes, membersOf, sibar, strict, unchecked, valuesOf } from './helpers.ts';

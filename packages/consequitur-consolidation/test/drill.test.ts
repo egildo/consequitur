@@ -592,6 +592,18 @@ describe('schema answers that read only together', () => {
     expect(schemaOf(drill).authority).toBe('service::review');
   });
 
+  it('a drill saved as JSON and restored asks the conflicts still open, though JSON writes them as null', async () => {
+    let drill = await stepDrill(await drillOf(), NOW, { do: 'second' });
+    for (const index of [1, 2, 3]) {
+      // the schemas and the labels are the host's to restore; the answers are the drill's own
+      const { answers } = JSON.parse(JSON.stringify(drill)) as Drill;
+      expect(answers).toContain(null);
+      drill = await stepDrill({ ...drill, answers }, NOW, { do: 'second' });
+      if (index < 3) expect(stopOf(drill)).toMatchObject({ at: 'schema', index: index + 1 });
+    }
+    expect(schemaOf(drill).authority).toBe('service::review');
+  });
+
   it('a combination that does not read is refused at its last answer, with the reader\'s problems, and can be answered again', async () => {
     let drill = await drillOf();
     for (const answer of ['second', 'second', 'second'] as const) drill = await stepDrill(drill, NOW, { do: answer });

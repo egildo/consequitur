@@ -2,7 +2,7 @@
 
 **Package:** `consequitur`. The base laws and rules it mentions are in `consequitur-base-kit`.
 
-This page covers how a line joins a [thread](glossary.md): admission, the [dry run](glossary.md) and the post, [reconciliation](glossary.md) and its rounds, the [laws](glossary.md) and their [verdicts](glossary.md), the [policy](glossary.md), the diff of two handles, and the [refusals](glossary.md) and their codes. Its functions are `emptyState`, `admit`, `payloadProblem`, `dryRun`, `post`, `settle`, `reconcile`, `answer`, `readPolicy` and `diff`.
+This page covers how a line joins a [thread](glossary.md): admission, the [dry run](glossary.md) and the post, [reconciliation](glossary.md) and its rounds, the [laws](glossary.md) and their [verdicts](glossary.md), the [policy](glossary.md), the diff of two handles, and the [refusals](glossary.md) and their codes. Its functions are `emptyState`, `admit`, `dryRun`, `post`, `settle`, `reconcile`, `answer`, `readPolicy` and `diff`.
 
 `now` is always an argument: the engine reads no clock. It is the instant the lines are stamped at, and the instant a gist's `when` reads as `$now`. One that does not parse as a date is the caller's mistake and not a refusal: the function throws the platform's `RangeError` when it comes to stamp a line or read a `when`, and the state given is unchanged.
 
@@ -121,14 +121,6 @@ A draft of a gist with a `goal` binding is refused as `invalid-payload` unless i
 - a `with` the gist `then` names can carry, by its rule bindings and its [contract](schema.md#payload-contracts), when it has one. Its `when` is not asked: the engine writes the outcome.
 
 The lines the engine writes, a goal's and the records, never come through `admit`.
-
-## `payloadProblem`
-
-```ts
-function payloadProblem(schema: Schema, gist: GistSchema, payload: Payload, values?: Payload): string | undefined;
-```
-
-Why a payload does not fit what a gist's rule bindings read, as an English sentence that ends with the gist, or nothing. Each reference in the payload is read against `values`: one that resolves is checked as its value, one that does not counts as present. `admit` asks it of a draft and of a goal's `with`.
 
 ## `dryRun`
 

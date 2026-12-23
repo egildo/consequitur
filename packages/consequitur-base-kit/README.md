@@ -17,7 +17,7 @@ const { schema, problems } = readSchema(json, BASE_KIT);
 
 A module that adds kinds of its own is put together with this one by `combineKits`, from `consequitur`.
 
-Dependencies: `consequitur`.
+Peer dependency: `consequitur`, so that this package and yours share one copy.
 
 ## Documents
 

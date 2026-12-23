@@ -41,20 +41,20 @@ importers:
         version: 4.11.0
 
   packages/consequitur-base-kit:
-    dependencies:
+    devDependencies:
       consequitur:
         specifier: workspace:^
         version: link:../consequitur
 
   packages/consequitur-consolidation:
     dependencies:
-      consequitur:
-        specifier: workspace:^
-        version: link:../consequitur
       consequitur-scenarios:
         specifier: workspace:^
         version: link:../consequitur-scenarios
     devDependencies:
+      consequitur:
+        specifier: workspace:^
+        version: link:../consequitur
       consequitur-base-kit:
         specifier: workspace:^
         version: link:../consequitur-base-kit
@@ -64,36 +64,31 @@ importers:
       '@bgotink/kdl':
         specifier: ^0.4.0
         version: 0.4.0
-      consequitur:
-        specifier: workspace:^
-        version: link:../consequitur
       kdlet-guards:
         specifier: ^0.3.0
         version: 0.3.0(@bgotink/kdl@0.4.0)
     devDependencies:
+      consequitur:
+        specifier: workspace:^
+        version: link:../consequitur
       consequitur-base-kit:
         specifier: workspace:^
         version: link:../consequitur-base-kit
 
   packages/consequitur-render:
-    dependencies:
+    devDependencies:
       consequitur:
         specifier: workspace:^
         version: link:../consequitur
-    devDependencies:
       consequitur-base-kit:
         specifier: workspace:^
         version: link:../consequitur-base-kit
-      consequitur-scenarios:
-        specifier: workspace:^
-        version: link:../consequitur-scenarios
 
   packages/consequitur-scenarios:
-    dependencies:
+    devDependencies:
       consequitur:
         specifier: workspace:^
         version: link:../consequitur
-    devDependencies:
       consequitur-base-kit:
         specifier: workspace:^
         version: link:../consequitur-base-kit

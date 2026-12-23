@@ -54,7 +54,7 @@ consequitur ◄── consequitur-base-kit
             ◄── consequitur-render
 ```
 
-The core imports no module, and `consequitur-consolidation` is the only module that imports another. Modules use the public exports only, so a package of your own can do what they do. A part is in the core when every reader of a thread must agree on it, or when the core itself reads it ([the core holds what every reader must agree on](decisions/the-core-holds-what-every-reader-must-agree-on.md)).
+The core imports no module, and `consequitur-consolidation` is the only module that imports another. Modules use the public exports only, so a package of your own can do what they do. A part is in the core when every reader of every thread must agree on it, whatever its kit, or when the core itself reads it ([the core holds what every reader must agree on](decisions/the-core-holds-what-every-reader-must-agree-on.md)).
 
 The core has one runtime dependency, `kdlet-guards`: kdlet's condition language. It evaluates a
 condition node by node, with Kleene's three values where the host says a reference is not yet known, and
@@ -72,6 +72,16 @@ fixed while the program changes. The [old histories](../../packages/consequitur/
 The six packages are built to a git-ignored `dist` by `tsc` alone, which emits per-file ESM and declarations with `rewriteRelativeImportExtensions`; a small script rewrites the `./x.ts` specifiers that remain in the declarations. Development reads the sources instead: each `package.json` keeps `exports` at `./src/index.ts`, so the playground and the tests resolve the workspace without a build. `publishConfig` points `exports`, `main` and `types` at `dist`, and `files` is `["dist"]`, so a tarball holds the built files, the README, the licence and the manifest. The six versions move together. The core has the base kit, scenarios and consolidation among its development dependencies, for the tests of the engine that use them. That is a cycle pnpm warns of. Nobody who installs the packages meets it, since development dependencies are not installed with them.
 
 The publish workflow has never published a new name. `consequitur-base-kit`, `consequitur-scenarios` and `consequitur-consolidation` need their first version and trusted publishing set up before the `v0.8.0` tag is pushed, and that first version is 0.8.0 or later. A module packed at an earlier one asks npm for a core that lacks the names it imports.
+
+Publish that first version by hand, from the root, with pnpm:
+
+```sh
+pnpm --filter <name> publish --access public
+```
+
+`npm publish` in a package's folder does not rewrite `workspace:^` or apply `publishConfig`, so it would use up the version with a package nobody can install. A `prepublishOnly` script in each package stops it. Until the tag publishes the core, a new module asks for a core that npm does not have yet, and cannot be installed.
+
+The five modules take `consequitur` as a peer dependency, so a host and its modules share one copy of the core. A kind is an object, and a second copy would bring a second `value` handle.
 
 ## The cases and their scenarios
 
@@ -151,15 +161,14 @@ check live in `line.ts`. Ordering lines does not verify their hashes. Use
 
 ```
 facts.ts       lineFacts: each line's facts (pure)
-changes.ts     changes, keyOf, keyOfCheck: what a reading changed into, and keys for what has no id (pure)
 keyed.ts       keyed: nodes kept by line id
 previewer.ts   previewer: the dry run while composing
 band.ts        band: the pointer line over a layer
 ```
 
-Its one dependency is `consequitur`. It owns no markup and no style: the application builds every node and
+It takes `consequitur` as a peer dependency and has no other. It owns no markup and no style: the application builds every node and
 paints the band's classes. The screen is a deduction from the thread, its reading and the draft; nothing is
-read back from the DOM. The facts and changes are pure. The previewer uses timers and callbacks.
+read back from the DOM. The facts are pure. The previewer uses timers and callbacks.
 Only the keyed nodes and the band need a DOM.
 
 ## The files of `consequitur-kdl`
@@ -168,7 +177,7 @@ Only the keyed nodes and the band need a DOM.
 schema.ts      fromKdl, toKdl
 ```
 
-Its runtime dependencies are `consequitur` (the condition's two forms), `kdlet-guards` (its `kdl` entry reads
+It takes `consequitur` (the condition's two forms) as a peer dependency. Its runtime dependencies are `kdlet-guards` (its `kdl` entry reads
 and writes a condition's nodes, the way kdlet's files write a guard) and `@bgotink/kdl` (kdlet-guards' optional
 peer: it parses and formats KDL, keeping each node's position). The text is checked for its shape; `readSchema`
 then reads the object as it reads `schema.json`. JSON stays the model, since a goal is a line and payloads are

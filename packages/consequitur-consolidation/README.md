@@ -17,7 +17,7 @@ while (drill.status === 'going') drill = await stepDrill(drill, now, drill.stop 
 
 `first` and `second` are sources: the lines of a thread and the schema it is read by.
 
-Dependencies: `consequitur` and `consequitur-scenarios`.
+Dependency: `consequitur-scenarios`. Peer dependency: `consequitur`, so that these packages and yours share one copy.
 
 ## Documents
 

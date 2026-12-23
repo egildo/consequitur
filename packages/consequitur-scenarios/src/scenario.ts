@@ -207,7 +207,7 @@ export function replayed(lines: EventLine[], schema: Schema): EventLine[] {
  * The steps of the lines a person kept, in reading order, with every id in a payload made a placeholder:
  * the id of an earlier kept line, a `$line` of that step's label, and `goal::` and such an id a `$goal`;
  * the id of a line of `all` that was not kept, a `$find` of the check the line states (its gist and its
- * payload), since that line will be awaited and not replayed; when a kept goal wrote it, the check's writer
+ * payload, its own ids made placeholders too), since that line will be awaited and not replayed; when a kept goal wrote it, the check's writer
  * is that goal's `$goal`, so the line is found by its cause and not mistaken for another goal's. A step is labelled, by its position among
  * the kept lines from "1", when a later step points at it. `prefix` goes in front of every label, so the
  * labels of two sources stay apart when a consolidation plays both. A step carries no `confirmed` and no
@@ -238,7 +238,7 @@ export function stepsOf(kept: EventLine[], all: EventLine[], prefix = ''): Step[
         $find: {
           gist: line.gist,
           ...(typeof writer === 'object' ? { writer } : {}),
-          ...(Object.keys(line.payload).length > 0 ? { payload: line.payload } : {}),
+          ...(Object.keys(line.payload).length > 0 ? { payload: replace(line.payload) } : {}),
         },
       };
     }

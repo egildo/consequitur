@@ -19,7 +19,7 @@ for (const { id, steps } of readScenarios(text)) {
 
 `playScenario` plays the steps on a thread of yours, and `prune` and `stepsOf` save one from a thread.
 
-Dependencies: `consequitur`.
+Peer dependency: `consequitur`, so that this package and yours share one copy.
 
 ## Documents
 

@@ -42,6 +42,8 @@ Head: `opening: "submit"`, `authority: "system::clock"`, `sets: ["team", "review
 | `value_set`, `joined`, `left` | system | — | — |
 | `goal_warning` | goal | — | — |
 
+**The deadline of `revision` holds only when it is an instant.** The condition is `not` of `after`, which is also true when the deadline is unset or a plain date, so a revision then passes at any time. The case is frozen and keeps it. A schema of your own uses [the forms in the reference](../../reference/conditions.md#comparisons).
+
 Each «in …» of the table is a named guard of the head (`member`, `reviewer`, `editor`, and `reviewing`
 for a reviewer while the article is in review), and each status a `$value` reference read by `is`.
 

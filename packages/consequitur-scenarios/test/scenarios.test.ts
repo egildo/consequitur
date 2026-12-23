@@ -208,6 +208,10 @@ describe('saving a scenario from a thread', () => {
     const plain = line('1', 'x', 'user::a');
     const asking = line('2', 'y', 'user::a', { about: plain.id, list: [plain.id], other: 'z' });
     expect(stepsOf([asking], [plain, asking])[0].payload).toEqual({ about: { $find: { gist: 'x' } }, list: [{ $find: { gist: 'x' } }], other: 'z' });
+    // the check of a line that names another keeps no id of the old thread
+    const about = line('2', 'y', 'user::a', { about: plain.id });
+    const last = line('3', 'z', 'user::a', { target: about.id });
+    expect(stepsOf([plain, last], [plain, about, last])[1].payload).toEqual({ target: { $find: { gist: 'y', payload: { about: { $line: '1' } } } } });
     // a string that is no line's id is left alone
     expect(stepsOf([asking], [{ ...asking, previous: null }])[0].payload).toEqual({ about: plain.id, list: [plain.id], other: 'z' });
   });

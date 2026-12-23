@@ -80,19 +80,17 @@ npm install consequitur consequitur-render
 
    What changes often and costs nothing to redraw, such as selected, is a class you set on `cards.node(id)` after each `update`, outside the key.
 
-5. **Animate what changed.** After a post that is not refused, keep the reading before and compare. `changes` lists what changed from one reading to another, each with a key: a line newly in force, a goal met, a denunciation raised or answered, a hole filled.
+5. **Animate what changed.** After a post that is not refused, keep the reading before and compare. A reading lists the ids of the lines in force, and its goals with whether each is met.
 
    ```ts
-   import { changes } from 'consequitur-render';
-
    const before = reading;
    reading = result.reading;
    state = result.state;
    inputsChanged();
    cards.update(lineFacts(state.lines, reading, schema));
-   for (const change of changes(before, reading)) {
-     if (change.of === 'line' && change.change === 'in-force') cards.node(change.key)?.classList.add('arrived');
-     if (change.of === 'goal' && change.change === 'met') cards.node(change.key)?.classList.add('met');
+   for (const id of reading.inForce) if (!before.inForce.includes(id)) cards.node(id)?.classList.add('arrived');
+   for (const { line, met } of reading.goals) {
+     if (met && !before.goals.some((goal) => goal.line === line && goal.met)) cards.node(line)?.classList.add('met');
    }
    ```
 
@@ -116,7 +114,6 @@ npm install consequitur consequitur-render
 ## Variations
 
 - **A different delay.** `previewer({ delay: 500, … })`.
-- **Keys for what has no id.** A denunciation or a check has no id of its own: `keyOf(denunciation)` and `keyOfCheck(goal, path)` give a key for a node you keep.
 - **The domain's own facts.** `lineFacts` knows no gist. A document a line refers to, or a person, is yours to add to a card. In the playground, [`deduce.ts`](../../playground/src/deduce.ts) does it.
 
 ## See also

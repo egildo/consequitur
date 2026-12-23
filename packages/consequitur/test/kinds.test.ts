@@ -350,9 +350,9 @@ describe('an ambiguous kit is a problem of the schema read against it (#8)', () 
   const silent: RuleKind = { ...rules[0], expect: () => undefined };
 
   it.each<[string, Partial<Kit>, string]>([
-    ['two rule kinds of one name', { rules: [silent, ...rules] }, 'The kit has the rule kind "value" more than once.'],
-    ['two handle kinds of one name', { handles: [...handles, handles[0]] }, 'The kit has the handle kind "value" more than once.'],
-    ['two law kinds of one name', { laws: [...laws, laws[0]] }, `The kit has the law kind "${laws[0].law}" more than once.`],
+    ['two rule kinds of one name', { rules: [silent, ...rules] }, 'The kit has the rule kind "value" more than once: two kinds share the name, or a package is installed twice.'],
+    ['two handle kinds of one name', { handles: [...handles, handles[0]] }, 'The kit has the handle kind "value" more than once: two kinds share the name, or a package is installed twice.'],
+    ['two law kinds of one name', { laws: [...laws, laws[0]] }, `The kit has the law kind "${laws[0].law}" more than once: two kinds share the name, or a package is installed twice.`],
     ['a rule kind named revoke', { rules: [...rules, { ...silent, rule: 'revoke' }] }, 'The kit has a rule kind "revoke", which is a mechanic of the engine.'],
     ['a rule kind named goal', { rules: [...rules, { ...silent, rule: 'goal' }] }, 'The kit has a rule kind "goal", which is a mechanic of the engine.'],
     ['a handle kind that answers as a warning', { handles: [...handles, { ...handles[0], kind: 'other', roles: ['warning'] }] }, 'The handle kind "other" answers with the role "warning", which is the engine\'s.'],

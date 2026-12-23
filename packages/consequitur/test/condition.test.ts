@@ -3,8 +3,8 @@
 // read for what can no longer hold.
 
 import { describe, expect, it } from 'vitest';
-import { conditionHolds, conditionProblem, evaluateCondition, fromModuleForm, lostAt, nodes, resolveCheck, toModuleForm, type Condition, type EventLine, type Names, type Scope, type Trace } from '../src/index.ts';
-import { guardsProblems, markLost } from '../src/condition.ts';
+import { conditionHolds, conditionProblem, evaluateCondition, fromModuleForm, lostAt, nodes, toModuleForm, type Condition, type EventLine, type Names, type Scope, type Trace } from '../src/index.ts';
+import { guardsProblems, markLost, resolveCheck } from '../src/condition.ts';
 
 const line = (id: string, gist: string, writer: EventLine['writer'], payload: EventLine['payload'] = {}): EventLine => ({ id, previous: null, gist, writer, timestamp: `2026-10-06T10:00:0${id}.000Z`, payload });
 
