@@ -72,6 +72,6 @@ These observations were reproduced against 0.6.0. Each can be pursued independen
 ## Evidence still missing
 
 - **Checks before a release.** Only tags trigger the mirror workflow. Establish which proposed changes can reach a runner. Keep verification separate from the job with publishing credentials. Exercise a failing change before claiming coverage.
-- **A real host.** The two example hosts and registry simulate interruptions in one process. Run the existing checks through a real application's transaction and restart boundaries before relying on its retry or delivery guarantees. Keep the library storage-agnostic.
+- **A real host.** The two example hosts and registry simulate interruptions in one process. Run the existing checks through a real application's transaction and restart boundaries before relying on its retry or delivery guarantees. Keep the library storage-agnostic. The plan: [a real host](plan-a-real-host.md).
 - **Breadth.** Generated histories cover editorial review. The browser evidence in #7 and #8 is a manual Chromium run for each exercise. Firefox and Safari remain untested. The [cost measurements](cost.md) predate 0.6. Repeat them before deciding on incremental reading.
 - **Older proposals.** [The extraction plan](plan.md) parked handle recovery and old versions. Recovery is conditional, and [succession](../how-to/change-a-kit.md) keeps the old thread readable under its original interpretation. Automatic upcasting, two-parent histories, valid time, erasure and a general replacement for diagnostic sentences have no scheduled round.

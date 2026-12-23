@@ -1,6 +1,6 @@
 # Project
 
-Start with [the next work](next.md). The three architectural plans on Codeberg are closed. The last release is [0.7.0](https://codeberg.org/egildo/consequitur/src/tag/v0.7.0), on 23 December 2026. The next work is a proposal, with no release assigned. A plan drawn from it, [the facts of a decision belong together](plan-facts-belong-together.md), is complete: its first part is in 0.6.1, and the other two are in 0.7.0.
+Start with [the next work](next.md). The three architectural plans on Codeberg are closed. The last release is [0.7.0](https://codeberg.org/egildo/consequitur/src/tag/v0.7.0), on 23 December 2026. The next work is a proposal, with no release assigned. A plan drawn from it, [the facts of a decision belong together](plan-facts-belong-together.md), is complete: its first part is in 0.6.1, and the other two are in 0.7.0. The next one, [a real host](plan-a-real-host.md), is being built.
 
 ## What the three plans established
 
