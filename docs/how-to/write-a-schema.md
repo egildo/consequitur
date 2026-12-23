@@ -6,10 +6,10 @@ The example is a review request: someone opens it and names the reviewers, a rev
 
 ## Before you begin
 
-Install the engine, and the KDL package if you want the second half:
+Install the engine and the base kit, and the KDL package if you want the second half:
 
 ```sh
-npm install consequitur consequitur-kdl
+npm install consequitur consequitur-base-kit consequitur-kdl
 ```
 
 ## Steps
@@ -48,7 +48,8 @@ npm install consequitur consequitur-kdl
 
    ```ts
    import { readFileSync } from 'node:fs';
-   import { BASE_KIT, readSchema } from 'consequitur';
+   import { readSchema } from 'consequitur';
+   import { BASE_KIT } from 'consequitur-base-kit';
 
    const { schema, problems } = readSchema(JSON.parse(readFileSync('review.json', 'utf8')), BASE_KIT);
    if (problems.length > 0) throw new Error(problems.join('\n'));

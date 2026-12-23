@@ -2,7 +2,18 @@
 
 We will build the record of a book club choosing its next book. It is a [schema](../reference/glossary.md) of three [gists](../reference/glossary.md) and a [thread](../reference/glossary.md) written against it, line by line. At the end the thread will hold a month, a set of readers, two votes and a vote closed by itself, and we will have seen a dry run, a refused line and a [goal](../reference/glossary.md) that waits and then fires.
 
-Every step runs as a test, [`tutorial.test.ts`](../../packages/consequitur/test/tutorial.test.ts), so what the page shows is what the library does. The code of each step is dedented from that file. You need `consequitur` from npm and a place to run TypeScript.
+Every step runs as a test, [`tutorial.test.ts`](../../packages/consequitur/test/tutorial.test.ts), so what the page shows is what the library does. The code of each step is dedented from that file. You need `consequitur` and `consequitur-base-kit` from npm and a place to run TypeScript.
+
+```sh
+npm install consequitur consequitur-base-kit
+```
+
+The steps use these names:
+
+```ts
+import { consequitur, dryRun, emptyState, offers, post, readSchema } from 'consequitur';
+import { BASE_KIT } from 'consequitur-base-kit';
+```
 
 ## Step 1: read the schema
 

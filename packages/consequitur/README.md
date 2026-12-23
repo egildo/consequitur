@@ -77,8 +77,10 @@ The `gist` names what happened on each line. Here `approve` is Bruno’s action,
 
 ## What is in it
 
+This package is the core. It holds the thread, conditions, schemas, the reading, posting, offers and verification, the handles `value` and `set`, and the types a kind is written against. Everything built on it is a [module](#what-the-modules-add) you add when you need it.
+
 - [the line](https://codeberg.org/egildo/consequitur/src/branch/main/docs/reference/thread.md), its id (`sha256:` and the hash, in RFC 8785's canonical form), the chain that is the reading order, and the first line's **declaration** (a nonce, and the name and version of the schema that reads it);
-- [`readSchema`](https://codeberg.org/egildo/consequitur/src/branch/main/docs/reference/schema.md), with **kinds** registered in a kit (`BASE_KIT` has the base handle, rule and law kinds): a domain is data, and a new kind of consequence is registered, not forked in;
+- [`readSchema`](https://codeberg.org/egildo/consequitur/src/branch/main/docs/reference/schema.md), with **kinds** registered in a kit: a domain is data, and a new kind of consequence is registered, not forked in. `combineKits` puts kits together;
 - [`fingerprint`](https://codeberg.org/egildo/consequitur/src/branch/main/docs/reference/schema.md#fingerprint) identifies the schema data. The host supplies the kit and any payload contracts separately.
 - [`verifyThread`](https://codeberg.org/egildo/consequitur/src/branch/main/docs/reference/thread.md#verifythread) checks consistency, checkpoint, declaration and projection.
 - [conditions](https://codeberg.org/egildo/consequitur/src/branch/main/docs/reference/conditions.md) (`when`, goals, laws) written in the condition language of [`kdlet-guards`](https://www.npmjs.com/package/kdlet-guards), the one runtime dependency;
@@ -86,10 +88,14 @@ The `gist` names what happened on each line. Here `approve` is Bruno’s action,
 - [`post`, `dryRun`, `settle`, `diff`](https://codeberg.org/egildo/consequitur/src/branch/main/docs/reference/posting.md) and a policy for what the authority leaves unanswered;
 - [Reviewed decisions](https://codeberg.org/egildo/consequitur/src/branch/main/docs/how-to/commit-a-reviewed-decision.md) show how to check the writer's confirmation and answer a retry after a lost response.
 - [`offers`](https://codeberg.org/egildo/consequitur/src/branch/main/docs/reference/offers.md): what a writer may post on the thread as it stands;
-- [**scenarios**](https://codeberg.org/egildo/consequitur/src/branch/main/docs/reference/scenarios.md) (`playScenario`, `prune`, `stepsOf`, `holed`): a domain's stories as data, and templates saved from a thread;
-- [**consolidation**](https://codeberg.org/egildo/consequitur/src/branch/main/docs/reference/consolidation.md): two threads made one by replay, never by merge. `consolidate`, `deriveSchema`, and a **drill** (`startDrill`, `stepDrill`) that walks the replay one step at a time and stops where a schema conflict or a refused step needs a choice.
 
-A schema can also be written in KDL with [`consequitur-kdl`](https://www.npmjs.com/package/consequitur-kdl) ([reference](https://codeberg.org/egildo/consequitur/src/branch/main/docs/reference/kdl.md)), and a reading drawn into the DOM with [`consequitur-render`](https://www.npmjs.com/package/consequitur-render) ([reference](https://codeberg.org/egildo/consequitur/src/branch/main/docs/reference/render.md)).
+## What the modules add
+
+- [`consequitur-base-kit`](https://www.npmjs.com/package/consequitur-base-kit): `BASE_KIT`, the rules and laws most schemas start from.
+- [`consequitur-scenarios`](https://www.npmjs.com/package/consequitur-scenarios): [scenarios](https://codeberg.org/egildo/consequitur/src/branch/main/docs/reference/scenarios.md) (`playScenario`, `prune`, `stepsOf`, `holed`), a domain's stories as data and templates saved from a thread, and `checkKit`.
+- [`consequitur-consolidation`](https://www.npmjs.com/package/consequitur-consolidation): [two threads made one](https://codeberg.org/egildo/consequitur/src/branch/main/docs/reference/consolidation.md) by replay, never by merge. `consolidate`, `deriveSchema`, and a **drill** (`startDrill`, `stepDrill`) that walks the replay one step at a time and stops where a schema conflict or a refused step needs a choice.
+- [`consequitur-kdl`](https://www.npmjs.com/package/consequitur-kdl): a schema written in KDL ([reference](https://codeberg.org/egildo/consequitur/src/branch/main/docs/reference/kdl.md)).
+- [`consequitur-render`](https://www.npmjs.com/package/consequitur-render): a reading drawn into the DOM ([reference](https://codeberg.org/egildo/consequitur/src/branch/main/docs/reference/render.md)).
 
 ## Documents
 

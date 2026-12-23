@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to consequitur are written here, in the form of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The three packages, `consequitur`, `consequitur-kdl` and `consequitur-render`, share one version.
+All notable changes to consequitur are written here, in the form of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The six packages, `consequitur`, `consequitur-base-kit`, `consequitur-scenarios`, `consequitur-consolidation`, `consequitur-kdl` and `consequitur-render`, share one version.
 
 ## What a version number says
 
@@ -14,6 +14,34 @@ A new kind in the base kit is an addition, though a kit that already has its own
 **A stored thread is not tied to the number.** Read with the same schema and the same kit, it keeps its ids and its reading in every release. `test/baseline` checks this on histories written by 0.3.2. A release may stop reading a schema, as 0.6.0 did with a few, and then the second number moves. Ids, [fingerprints](docs/reference/schema.md#fingerprint) and schemas each carry a version of their own.
 
 ## [Unreleased]
+
+The engine is a core that stands alone, and what is built on it is a package you add when you need it. A host must change its imports and install the modules it uses: see [Upgrading from 0.7.0](#upgrading-from-070). Threads, ids, fingerprints and readings do not change.
+
+### Added
+
+- [`consequitur-base-kit`](packages/consequitur-base-kit/README.md): `BASE_KIT`, the rules and laws most schemas start from.
+- [`consequitur-scenarios`](packages/consequitur-scenarios/README.md): scenarios and `checkKit`.
+- [`consequitur-consolidation`](packages/consequitur-consolidation/README.md): the derived schema, the replay and the drill.
+- `combineKits`, from `consequitur`, puts kits together. A module exports a kit, whole or partial, and a host joins the ones it needs.
+- `consequitur` exports `has`, `isRecord` and `revokeOf`, so a module of your own can be written with public exports only.
+- The guide to adding a kind shows [how to publish it as a module](docs/how-to/add-a-kind.md).
+
+### Changed
+
+- `consequitur` no longer exports the base kit, the scenarios or consolidation. Each name keeps its spelling and moves to one package.
+- The handles `value` and `set` stay in `consequitur`.
+
+### Upgrading from 0.7.0
+
+Install the modules you use and import each name from its package.
+
+| Import from | Names |
+|---|---|
+| `consequitur-base-kit` | `BASE_KIT`, `valueRule`, `collectWriterRule`, `joinRule`, `leaveRule`, `keepsSet`, `keepsGoals`, `matchesTarget`, `settles` |
+| `consequitur-scenarios` | `playScenario`, `readScenarios`, `resolve`, `draftOf`, `prune`, `stepsOf`, `holed`, `replayed`, `checkKit`, and the types `Io`, `Labels`, `Played`, `Pruned`, `Scenario`, `Step` |
+| `consequitur-consolidation` | `deriveSchema`, `consolidate`, `startDrill`, `stepDrill`, and the types `Answer`, `DerivedSchema`, `SchemaConflict`, `Consolidation`, `Source`, `Choice`, `Drill`, `Stop` |
+
+Threads, ids, fingerprints and readings do not change, and no stored thread or schema needs a change.
 
 ## [0.7.0] — 2026-12-23
 

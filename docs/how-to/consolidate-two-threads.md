@@ -6,6 +6,12 @@ A [consolidation](../reference/glossary.md) is never a merge. Each [source](../r
 
 ## Before you begin
 
+Install the module beside the engine:
+
+```sh
+npm install consequitur consequitur-consolidation
+```
+
 You need the lines of both threads and the schema each is read by (a `Source` is `{ lines, schema }`), and the host's `now`. For each source recover [the interpretation you kept](be-the-authority.md#what-to-keep-so-that-an-old-thread-can-be-read). Check its lines with [`verifyThread`](../reference/thread.md#verifythread) against a checkpoint you trust. Require consistency, the intended revision and agreement with the declaration before replay. `consolidate` checks order and declaration only.
 
 ## Steps
@@ -13,7 +19,7 @@ You need the lines of both threads and the schema each is read by (a `Source` is
 1. **Prepare the consolidation.** `consolidate` posts nothing. It throws an `Error` that begins «The first source» or «The second source» when a source has no lines, is not one chain, or is declared for another schema, so catch it and say so.
 
    ```ts
-   import { consolidate, type Source } from 'consequitur';
+   import { consolidate, type Source } from 'consequitur-consolidation';
 
    const first: Source = { lines: await store.lines(firstId), schema: firstSchema };
    const second: Source = { lines: await store.lines(secondId), schema: secondSchema };
@@ -33,7 +39,7 @@ You need the lines of both threads and the schema each is read by (a `Source` is
 3. **Try the answers before you start.** `deriveSchema` is what the drill calls. Give it an answer for each conflict, by index, and a name for the new schema (lower kebab case, which it takes at version 1).
 
    ```ts
-   import { deriveSchema } from 'consequitur';
+   import { deriveSchema } from 'consequitur-consolidation';
 
    const derived = deriveSchema(firstSchema, secondSchema, { answers: ['second', 'keep'], name: 'review-merged' });
    console.log(derived.problems, derived.schema?.name); // [] 'review-merged'
@@ -44,7 +50,7 @@ You need the lines of both threads and the schema each is read by (a `Source` is
 4. **Start the drill.** `startDrill` makes a value that waits for your choice. It throws before any step when the derived schema would not read even with every conflict answered the easy way: usually, a missing or ill-formed `name` when the schemas differ.
 
    ```ts
-   import { startDrill } from 'consequitur';
+   import { startDrill } from 'consequitur-consolidation';
 
    let drill = startDrill(c, { name: 'review-merged', policy, contracts });
    ```
@@ -56,7 +62,7 @@ You need the lines of both threads and the schema each is read by (a `Source` is
 5. **Walk it, and answer each stop.** `stepDrill` plays one step a call, or takes your `choice` at a stop. A drill is never changed: keep the one it returns. A stop is a schema conflict, a law only one source has, or a step that was refused.
 
    ```ts
-   import { stepDrill, type Choice, type Stop } from 'consequitur';
+   import { stepDrill, type Choice, type Stop } from 'consequitur-consolidation';
 
    const now = new Date().toISOString();
    while (drill.status === 'going') {

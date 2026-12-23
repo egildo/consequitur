@@ -141,7 +141,7 @@ The lines say what was written, and the declaration names the schema. No line sa
 | --- | --- |
 | The first and last line ids: the checkpoint of step 7 | The history |
 | The schema as JSON, and its [`fingerprint`](../reference/schema.md#fingerprint) | The conf |
-| A name of yours for the code that read it, a release tag for example, and that code | The interpretation: the version of `consequitur`, the [kit](../reference/schema.md#the-kit) with its kinds in their order, the [contracts](../reference/schema.md#payload-contracts) attached to the schema, and everything these import |
+| A name of yours for the code that read it, a release tag for example, and that code | The interpretation: the version of `consequitur` and of each module you use, the [kit](../reference/schema.md#the-kit) with its kinds in their order, the [contracts](../reference/schema.md#payload-contracts) attached to the schema, and everything these import |
 
 The contracts count. They are in neither the schema's JSON nor the kit, and a stricter one refuses today what was admitted then.
 

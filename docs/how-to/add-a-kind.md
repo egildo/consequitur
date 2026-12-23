@@ -6,7 +6,7 @@ The example is `stamped`: a rule that states, under a key, the timestamp of the 
 
 ## Before you begin
 
-You need `consequitur` and a schema that reads without a problem: see [How to write a schema](write-a-schema.md). The shipped rule kinds are a model; [`collect-writer`](../../packages/consequitur/src/rules/collect-writer.ts) is the shortest.
+You need `consequitur`, `consequitur-base-kit` and a schema that reads without a problem: see [How to write a schema](write-a-schema.md). The kind itself needs only `consequitur`, which holds the handles `value` and `set`. The rule kinds of the base kit are a model; [`collect-writer`](../../packages/consequitur-base-kit/src/rules/collect-writer.ts) is the shortest.
 
 ## Steps
 
@@ -38,15 +38,16 @@ You need `consequitur` and a schema that reads without a problem: see [How to wr
 
    The rule states and never compares: the handle kind compares what the thread expects with the handle. The lines reach `expect` in reading order, so the latest line of the gist wins. The members are on the [schema](../reference/schema.md#rule-kinds) page.
 
-2. **Put it in a kit.** A kit is three lists. Add to the base kit's list and leave the rest:
+2. **Put it in a kit.** A kit is three lists. `combineKits` joins the base kit and yours:
 
    ```ts
-   import { BASE_KIT, type Kit } from 'consequitur';
+   import { combineKits, type Kit } from 'consequitur';
+   import { BASE_KIT } from 'consequitur-base-kit';
 
-   export const kit: Kit = { ...BASE_KIT, rules: [...BASE_KIT.rules, stampedRule] };
+   export const kit: Kit = combineKits(BASE_KIT, { rules: [stampedRule] });
    ```
 
-   Give the kind a name no other rule of the kit has: `readSchema` refuses a kit with [two kinds of one name](../reference/schema.md#the-kit). To replace a base kind, leave it out of the list.
+   Give the kind a name no other rule of the kit has: `readSchema` refuses a kit with [two kinds of one name](../reference/schema.md#the-kit). To replace a base kind, leave it out of the base kit's list before you combine: `{ ...BASE_KIT, rules: BASE_KIT.rules.filter((r) => r.rule !== 'value') }`.
 
 3. **Bind it in a schema.** Replace the `rules` of `approve` with this binding. Keep its reviewer guard if present. The example shows the gist before the guard is added.
 
@@ -60,6 +61,7 @@ You need `consequitur` and a schema that reads without a problem: see [How to wr
 
    ```ts
    import { readSchema } from 'consequitur';
+   import { BASE_KIT } from 'consequitur-base-kit';
 
    console.log(readSchema(json, BASE_KIT).problems);
    // ['binding 0 of gist "approve": it names the rule "stamped", which the kit does not have.']
@@ -76,10 +78,10 @@ You need `consequitur` and a schema that reads without a problem: see [How to wr
 
    The schema keeps the kit it was read against, so reading, admission and the laws use `stampedRule` with no further step.
 
-6. **Check what the kind owes the engine.** A kind shares no object with a line, changes nothing it is handed, and reads nothing but its arguments ([the obligations](../reference/schema.md#what-a-kind-owes-the-engine)). `checkKit` plays steps through the schema and says where a kind breaks one. Put it in your tests, with steps that reach every binding of your kind:
+6. **Check what the kind owes the engine.** A kind shares no object with a line, changes nothing it is handed, and reads nothing but its arguments ([the obligations](../reference/schema.md#what-a-kind-owes-the-engine)). `checkKit`, from `consequitur-scenarios`, plays steps through the schema and says where a kind breaks one. Put it in your tests, with steps that reach every binding of your kind:
 
    ```ts
-   import { checkKit, type Step } from 'consequitur';
+   import { checkKit, type Step } from 'consequitur-scenarios';
 
    const steps: Step[] = [
      { writer: 'user::mrossi', gist: 'create', payload: { name: 'Review', assignTo: ['bgalli'] } },
@@ -92,6 +94,17 @@ You need `consequitur` and a schema that reads without a problem: see [How to wr
    `stampedRule` keeps a string, so it has nothing to copy. A rule that keeps an object or a list from a payload copies it first, with `structuredClone`.
 
 7. **Try the review at a later instant.** This rule makes the stamping time visible as `approvedAt` and in a record payload. Preview an approval, then [post with that review](../reference/posting.md#the-reviewed-post) one second later. The result is `stale-review` even if no other line was added. Repeating the preview while the clock advances will keep changing the decision. For an audit timestamp use the line's own timestamp. For a date the writer must approve, put the agreed date in the draft and validate it separately from the posting time.
+
+8. **Publish it as a module of your own, if others should have it.** A module exports a kit, whole or partial. Put the handle kinds its rules state into in it too: a kind that two kits bring counts once.
+
+   ```ts
+   import { valueHandle, type Kit } from 'consequitur';
+   import { stampedRule } from './stamped.ts';
+
+   export const STAMPED_KIT: Partial<Kit> = { handles: [valueHandle], rules: [stampedRule] };
+   ```
+
+   Its one dependency is `consequitur`. `consequitur-scenarios`, for `checkKit`, is a development dependency, and so is `consequitur-base-kit` if your tests read a schema with the usual rules. A host adds it as it adds the base kit: `combineKits(BASE_KIT, STAMPED_KIT)`. It names no register and no hook. A change of its code can change what old threads mean: see [How to change a kit](change-a-kit.md).
 
 ## Name a kind and its keys
 

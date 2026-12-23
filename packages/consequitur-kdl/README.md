@@ -5,11 +5,12 @@
 A schema is JSON; this package reads and writes it as [KDL](https://kdl.dev), the form a person writes: the head, each gist, the laws, and every condition as nodes. Problems come back at their line and column.
 
 ```sh
-npm install consequitur-kdl consequitur
+npm install consequitur-kdl consequitur consequitur-base-kit
 ```
 
 ```ts
-import { readSchema, BASE_KIT } from 'consequitur';
+import { readSchema } from 'consequitur';
+import { BASE_KIT } from 'consequitur-base-kit';
 import { fromKdl, toKdl } from 'consequitur-kdl';
 
 const { json, problems } = fromKdl(text);

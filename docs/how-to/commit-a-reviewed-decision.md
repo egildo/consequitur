@@ -13,7 +13,7 @@ node packages/consequitur/examples/host.ts            # every run
 node packages/consequitur/examples/host.ts race       # one run, by name
 ```
 
-The example is [packages/consequitur/examples/host.ts](../../packages/consequitur/examples/host.ts). In your own code, import from `consequitur` as the example does; its store is a variable, and yours is a database.
+The example is [packages/consequitur/examples/host.ts](../../packages/consequitur/examples/host.ts). In your own code, import from the packages as the example does; its store is a variable, and yours is a database.
 
 ## Steps
 

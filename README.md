@@ -83,9 +83,14 @@ From a checkout, run `pnpm install` and `pnpm dev`, then open <http://localhost:
 
 ## Packages
 
-- The workflow engine and its public API. [`consequitur`](packages/consequitur/README.md)
-- Read and write schemas in KDL. [`consequitur-kdl`](packages/consequitur-kdl/README.md)
-- Turn a reading or draft preview into DOM output. [`consequitur-render`](packages/consequitur-render/README.md)
+The core stands alone. Add a module when you need it.
+
+- The core: the thread, the schemas, the reading and posting. Always. [`consequitur`](packages/consequitur/README.md)
+- The rules and laws most schemas start from. Add it when you write a schema with the usual rules, as almost everybody does. [`consequitur-base-kit`](packages/consequitur-base-kit/README.md)
+- Scenarios and a check of a kit. Add it when you keep templates or test a schema or a kit. [`consequitur-scenarios`](packages/consequitur-scenarios/README.md)
+- Consolidation and the drill. Add it when you make one thread out of two. [`consequitur-consolidation`](packages/consequitur-consolidation/README.md)
+- Schemas in KDL. Add it when you write schemas by hand. [`consequitur-kdl`](packages/consequitur-kdl/README.md)
+- A reading in the DOM. Add it when you show a thread on a screen. [`consequitur-render`](packages/consequitur-render/README.md)
 
 ## Documentation
 
