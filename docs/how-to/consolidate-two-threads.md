@@ -22,7 +22,7 @@ You need the lines of both threads and the schema each is read by (a `Source` is
 
    Look at `c.steps` (the lines to replay, labels prefixed `1:` and `2:`), `c.taken` (how many each source gave), and `c.from` (the two seals).
 
-2. **See whether the schemas conflict.** If `c.derived.same` is true, the conf agrees. Check the code too. The drill uses the first kit and, for equal conf, only the first schema's contracts. If these are the intended rules, continue at step 4. For different conf, `c.derived.conflicts` lists the parts that need a choice. The [reference](../reference/consolidation.md#deriveschema) says what a conflict is, and which parts are added without a question.
+2. **See whether the schemas conflict.** If `c.derived.same` is true, the conf agrees. Check the code too, which is not compared. The drill uses the first source's kit, so stop if that kit cannot interpret the new thread. The contracts are yours to choose at step 4. If the conf agrees, continue there. For different conf, `c.derived.conflicts` lists the parts that need a choice. The [reference](../reference/consolidation.md#deriveschema) says what a conflict is, and which parts are added without a question.
 
    ```ts
    for (const [index, conflict] of c.derived.conflicts.entries()) {
@@ -46,24 +46,20 @@ You need the lines of both threads and the schema each is read by (a `Source` is
    ```ts
    import { startDrill } from 'consequitur';
 
-   let drill = startDrill(c, { name: 'review-merged', policy });
+   let drill = startDrill(c, { name: 'review-merged', policy, contracts });
    ```
 
    Pass a `nonce` to make the new thread's first line reproducible. Pass the `policy` your authority uses.
 
-   **Check the destination before the first replayed step.** Different conf produces a new schema without attached contracts. If the destination needs contracts, attach the chosen ones with [`withContracts`](../reference/schema.md#payload-contracts) once the schema is known. Stop if the first kit cannot interpret the destination. The source contracts can disagree, and the engine cannot choose which one should apply.
+   **Say which contracts the new thread applies.** `contracts` is a record from gist to [payload contract](../reference/schema.md#payload-contracts), and it takes the place of any the sources had. Pass `{}` for none. The contracts of the sources can disagree, and the engine cannot choose between them. If either source has contracts and you leave the option out, `startDrill` throws and names their gists. It also throws for a gist the new schema lacks and for one that either source uses as a record.
 
 5. **Walk it, and answer each stop.** `stepDrill` plays one step a call, or takes your `choice` at a stop. A drill is never changed: keep the one it returns. A stop is a schema conflict, a law only one source has, or a step that was refused.
 
    ```ts
-   import { stepDrill, withContracts, type Choice, type Stop } from 'consequitur';
+   import { stepDrill, type Choice, type Stop } from 'consequitur';
 
    const now = new Date().toISOString();
    while (drill.status === 'going') {
-     if (drill.schema && drill.next === 0 && !drill.stop) {
-       // Supply the contracts chosen for this schema, or {} to keep those already attached.
-       drill = { ...drill, schema: withContracts(drill.schema, destinationContracts) };
-     }
      const choice = drill.stop && (await ask(drill.stop)); // your code or your person
      drill = await stepDrill(drill, now, choice);
    }
@@ -114,7 +110,7 @@ You need the lines of both threads and the schema each is read by (a `Source` is
 ## Variations
 
 - **Always the same answer.** A host with no person can choose by rule: `'first'` for each conflict, `'keep'` for each one-sided law, `'skip'` for each refused step.
-- **Show it and take it up again.** Keep the drill in memory, show `drill.steps`, `drill.skipped` and `drill.edited`, and call `stepDrill` later. Across a restart, restore the labels as a map and the schemas with their code. A JSON round trip of the drill loses both.
+- **Show it and take it up again.** Keep the drill in memory, show `drill.steps`, `drill.skipped` and `drill.edited`, and call `stepDrill` later. Across a restart, restore the labels as a map, and the schemas and the contracts with their code. A JSON round trip of the drill loses all three.
 - **The playground.** Its «Consolida» tab is a working host: [`consolidation.ts`](../../playground/src/consolidation.ts) is the logic and [`consolidation-view.ts`](../../playground/src/consolidation-view.ts) the drawing.
 
 ## See also

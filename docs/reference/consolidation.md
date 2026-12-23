@@ -76,10 +76,12 @@ The schema of a consolidated thread, from its sources' two: what both share is k
 
 | Conf | Schema used by the drill | Contracts applied on replay |
 |---|---|---|
-| Equal | The first schema itself, including its kit | The first schema's contracts |
-| Different | A new schema named by `options.name`, at version 1, read with the first kit | None attached by derivation |
+| Equal | The first schema's conf and kit | Those given to [`startDrill`](#startdrill), or none |
+| Different | A new schema named by `options.name`, at version 1, read with the first kit | Those given to [`startDrill`](#startdrill), or none |
 
-Swapping sources can therefore change admission even when `same` is true. There is no conflict for a difference in code.
+`deriveSchema` chooses no contracts. For equal conf it gives the first schema as it is, with any contracts attached to it. For different conf the new schema has none.
+
+The kit is always the first source's. Two sources with different kits are not detected: swapping them can change what is admitted, even when `same` is true.
 
 The parts are compared by their canonical form, where key order does not count and list order does:
 
@@ -143,20 +145,31 @@ interface Drill {
   readonly name?: string;
   readonly nonce?: string;
   readonly policy?: Policy;
+  /** The payload contracts the new thread applies, by gist. */
+  readonly contracts?: Record<string, Contract>;
 }
 ```
 
-`stepDrill` returns the next drill and leaves the previous one intact. The labels are a map and the schemas contain executable kinds. Serializing the drill as JSON loses both. It plays the steps of a consolidation into the new thread, one step a call, and stops where it cannot go on, to wait for a choice.
+`stepDrill` returns the next drill and leaves the previous one intact. The labels are a map, the schemas contain executable kinds and a contract is code. Serializing the drill as JSON loses all three. It plays the steps of a consolidation into the new thread, one step a call, and stops where it cannot go on, to wait for a choice.
 
 ### `startDrill`
 
 ```ts
-function startDrill(c: Consolidation, options?: { name?: string; nonce?: string; policy?: Policy }): Drill;
+function startDrill(
+  c: Consolidation,
+  options?: { name?: string; nonce?: string; policy?: Policy; contracts?: Record<string, Contract> },
+): Drill;
 ```
 
 Starts the drill. `name` names the derived schema when the sources' schemas differ; `nonce` and `policy` are handed to every post. When the schemas are one, or differ with no conflict, the schema is known and the new thread is begun, empty; a consolidation with no steps is `done` at once. Otherwise the drill stops at the first schema conflict.
 
 When the schemas differ, it throws an `Error` before any step when the derived schema, with every conflict answered as it fits (`'first'`, or `'keep'` for a one-sided law), does not read: a missing name, a name that is not lower kebab case, or parts that do not fit.
+
+`contracts` says which [payload contracts](schema.md#payload-contracts) the new thread applies, as a record from gist to contract. It is the whole answer: its contracts take the place of any the sources had, and `{}` means none.
+
+- **Without it**, `startDrill` throws an `Error` before any step when either source has contracts, and names their gists: «The sources have contracts for approve, submit: say which the new thread applies.»
+- **A gist that takes no contract** is refused before any step, with the `TypeError` of [`withContracts`](schema.md#payload-contracts): one the derived schema lacks, or one that either source uses as a record.
+- **A part written by hand** can still take a contracted gist away or make it a record. That is known only once every conflict is answered, so the call to `stepDrill` that gives the last answer throws the same `TypeError`. The drill it was given is unchanged: answer again from it, or from an earlier one if the part was given before the last answer.
 
 ### `stepDrill`
 
@@ -186,7 +199,7 @@ A step is played with [`playScenario`](scenarios.md#playscenario) and `post`, at
 - `edit` replaces it with a step of another gist that states what the opening stated, such as a line that adds a reviewer, and plays it at once;
 - `again` is no way past: it plays the same step against the same thread, and is refused the same way.
 
-It throws an `Error` when the drill is `done` or `aborted`, when a choice is given where the drill does not stop, and when the choice does not fit the stop.
+It throws an `Error` when the drill is `done` or `aborted`, when a choice is given where the drill does not stop, and when the choice does not fit the stop. It throws a `TypeError` when [the contracts](#startdrill) do not fit the schema the answers give.
 
 ```ts
 const choose = (stop: Stop): Choice =>

@@ -5,8 +5,9 @@
 import type { Consolidation } from './consolidate.ts';
 import { deriveSchema, type Answer, type SchemaConflict } from './derive.ts';
 import { playScenario, type Io, type Labels, type Step } from './scenario.ts';
+import { withContracts } from './schema.ts';
 import { emptyState, post } from './settle.ts';
-import type { Json, LineId, Policy, Refusal, Schema, ThreadState } from './types.ts';
+import type { Contract, Json, LineId, Policy, Refusal, Schema, ThreadState } from './types.ts';
 
 type Played = Awaited<ReturnType<typeof playScenario>>;
 type SchemaStop = Extract<Stop, { at: 'schema' }>;
@@ -53,14 +54,23 @@ export interface Drill {
   readonly name?: string;
   readonly nonce?: string;
   readonly policy?: Policy;
+  /** The payload contracts the new thread applies, by gist: kept here, since the schema may be known only after the conflicts are answered. */
+  readonly contracts?: Record<string, Contract>;
 }
 
 /**
  * Starts the drill of a consolidation. When the sources are read by different schemas, the derived schema is
  * named here, and the name must read: a missing or bad one throws, before any step. The drill stops at the
  * first schema conflict; with none, the new thread is begun.
+ *
+ * `contracts` are the new thread's, in place of any the sources had, and `{}` means none. When a source has
+ * contracts and the option is absent, it throws: which source goes first must not decide what is admitted.
  */
-export function startDrill(c: Consolidation, options: { name?: string; nonce?: string; policy?: Policy } = {}): Drill {
+export function startDrill(c: Consolidation, options: { name?: string; nonce?: string; policy?: Policy; contracts?: Record<string, Contract> } = {}): Drill {
+  const had = [...new Set(c.schemas.flatMap((s) => Object.keys(s.contracts ?? {})))].sort();
+  if (options.contracts === undefined && had.length > 0) {
+    throw new Error(`The sources have contracts for ${had.join(', ')}: say which the new thread applies.`);
+  }
   const base: Drill = {
     status: 'going',
     steps: c.steps,
@@ -73,12 +83,18 @@ export function startDrill(c: Consolidation, options: { name?: string; nonce?: s
     ...(options.name === undefined ? {} : { name: options.name }),
     ...(options.nonce === undefined ? {} : { nonce: options.nonce }),
     ...(options.policy === undefined ? {} : { policy: options.policy }),
+    ...(options.contracts === undefined ? {} : { contracts: options.contracts }),
   };
   const known = c.derived.same ? c.derived.schema : undefined;
   if (known !== undefined) return withSchema(base, known);
   // a probe with every conflict answered as it fits: it finds a missing or bad name before any step
   const probe = deriveSchema(c.schemas[0], c.schemas[1], { answers: c.derived.conflicts.map(fitting), name: options.name });
   if (probe.schema === undefined) throw new Error(probe.problems.join(' '));
+  if (options.contracts !== undefined) {
+    // the probe has one record a role: with those of both sources, a contract for either is found now, not when a person picks it
+    const records = Object.fromEntries(c.schemas.flatMap((s) => Object.values(s.records)).map((gist) => [gist, gist]));
+    withContracts({ ...probe.schema, records }, options.contracts);
+  }
   if (c.derived.conflicts.length === 0) return withSchema(base, probe.schema);
   return { ...base, stop: { at: 'schema', index: 0, conflict: c.derived.conflicts[0], problems: [] } };
 }
@@ -96,8 +112,12 @@ export async function stepDrill(drill: Drill, now: string, choice?: Choice): Pro
   return play(drill, drill.next, drill.steps[drill.next], now);
 }
 
-/** The drill with its schema known: the new thread is empty, and a drill with no steps is over. */
-function withSchema(drill: Drill, schema: Schema): Drill {
+/**
+ * The drill with its schema known: the new thread is empty, and a drill with no steps is over. The contracts the
+ * drill was given replace the schema's own, which are the first source's when both are read by one.
+ */
+function withSchema(drill: Drill, derived: Schema): Drill {
+  const schema = drill.contracts === undefined ? derived : withContracts({ ...derived, contracts: undefined }, drill.contracts);
   const state = emptyState(schema);
   return drill.steps.length === 0 ? { ...drill, schema, state, status: 'done' } : { ...drill, schema, state };
 }
