@@ -8,6 +8,8 @@ The host is the [authority](../reference/glossary.md): the engine trusts the wri
 
 You need a schema that reads without a problem (see [How to write a schema](write-a-schema.md)), here as `schema`, and somewhere to keep lines. `store` below stands for yours.
 
+**Decide what can stay on the thread before the first post.** The writer and payload are covered by the line id. Revocation leaves the original bytes in every copy. Use opaque writer ids, keep names and private text in a store where you can correct or delete them, and put a random reference on the line. Use [payload contracts](../reference/schema.md#payload-contracts) to limit what can enter. Consider reviews, rejected requests and backups too. A person may still be identifiable from the remaining facts.
+
 ## Steps
 
 1. **State the writer from the identity you authenticated.** A writer is `KIN::ID`. Build it on the server from the session, never from the request body, since the engine cannot tell who is really speaking. The kin must be one the gist lists.
@@ -77,7 +79,7 @@ You need a schema that reads without a problem (see [How to write a schema](writ
 
    A policy with a problem reads as the empty policy. Stop on any problem before posting. The entries are on the [posting](../reference/posting.md#the-policy) page.
 
-7. **Verify a stored thread, against a checkpoint you keep apart.** After each commit, keep the thread's first and last line ids somewhere the store's writers cannot reach. When you load lines from a place you do not control, or on a schedule, hand them to `verifyThread` with that checkpoint, the schema and the handles.
+7. **Verify a stored thread, against a checkpoint you keep apart.** Check the stored history against the previous checkpoint before allowing a new write. Otherwise the next successful post could cover up a rollback. After each commit, keep the thread's first and last line ids somewhere the store's writers cannot reach. When you load lines from a place you do not control, or on a schedule, hand them to `verifyThread` with that checkpoint, the schema and the handles.
 
    ```ts
    import { inOrder, verifyThread, type Seal } from 'consequitur';
@@ -211,7 +213,7 @@ A gist whose schema has an [`expect`](../reference/schema.md#expected-lines) is 
    // [{ sort: 'line', gist: 'published', kin: 'system' }]
    ```
 
-   The denunciation names the gist, not its payload. Take what the work needs from `reading.expected`, as the condition read it.
+   The denunciation names the gist. Take what the work needs from `reading.expected` and the lines in force at that revision. In the release case, identify the build the approver saw, even if a newer build now has the same tag. Recheck outstanding work after each commit and on restart. [A new approval](../project/review-after-0.8.md#which-approval-did-the-failure-answer) can replace the old one while `review.owed` stays empty.
 
 3. **Ask the world before you do the work, and again before you write what came of it.** The worker may stop after the work and before the line is posted. While the condition holds, the next reading still asks for the gist. It cannot say whether the work was done. So name the work by what it acts on, a tag and what was built for a publication, and ask for it by that name where it is done:
 
@@ -222,7 +224,7 @@ A gist whose schema has an [`expect`](../reference/schema.md#expected-lines) is 
    | Something else is there | It is not this work | posts nothing, and tells a person |
    | Nothing: no answer | Nobody knows | posts nothing, and tells a person or tries later |
 
-   An error from the work itself is not a failure until the world says it is not there: the response may be what was lost. If the world cannot be asked, as with a message sent, do the work again only if twice does no harm; otherwise a person decides.
+   Treat absence as conclusive only when the outside service guarantees it. A registry can take time to show a package it has accepted. After a timeout, wait for a definitive answer or ask a person. Repeat work with an unknown outcome only if doing it twice does no harm.
 
 4. **Post the line, as your kin, through steps 3 to 5 above.** Give it the writer of your kin that does the work, `system::tabularium` for example, and store what the post adds. The line is admitted as any line is, so its gist's `when` must hold: on refusal, reload the thread and check whether the same work is still expected. The approval may have changed. If the obligation persists, check the writer, payload and schema before retrying.
 

@@ -128,7 +128,7 @@ Real Safari and iOS, screen readers, Postgres, memory, threads of 10,000 lines o
 
 15. Run the tests on every push. Today they run on release tags only.
 16. Add the missing tests, first those of the review. Its payload and its writer can be dropped from the comparison and all 1,130 tests still pass.
-17. Rewrite [the next work](next.md), which opens with a job settled in 0.6.1.
+17. Rewrite [the next work](review-0.6.md), which opens with a job settled in 0.6.1.
 
 ## What only the owner can decide
 

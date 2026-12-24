@@ -177,6 +177,8 @@ A key of the value handle takes the value of the latest line in force that state
 - `where` is an object of at least one key: the binding applies only to a line whose payload holds every key it names, with an equal value. A binding whose `where` does not match is not asked for its `required` either.
 - The fill has no `required`. Admission refuses it, as `invalid-payload`, when the payload holds something other than a string under `keyFrom`, when that string is a key some binding of the schema states (any binding with a `key`), or when the value under `from` holds a reference at any depth. The fill is judged as written: a reference in it is no key and no value. A fill whose `where` does not match is not asked.
 
+**On 0.8, prefer a fill without `where`.** Admission checks the fill's `where` on the written payload. The reading checks it after substitution. A later fill can therefore activate an earlier one that skipped the reserved-key check. If you need `where`, use a [payload contract](#payload-contracts) to reject references at any depth in the fields it names. Check existing lines separately. See [the warehouse example](../project/review-after-0.8.md#a-fill-can-change-who-controls-a-key).
+
 ### `collect-writer`
 
 Adds the id of the line's writer, the part after `::`, to the list under `key`, once. It reads the envelope, so nobody can write it in another's name. Its binding has only `key`, and it admits any payload.

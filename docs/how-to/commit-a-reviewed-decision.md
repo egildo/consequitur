@@ -37,6 +37,8 @@ The example is [packages/consequitur/examples/host.ts](../../packages/consequitu
 
 3. **Post with the review and your clock now.** The engine judges the thread as it stands. A current refusal takes precedence. For example, a deadline that passed can cause `not-now`. Otherwise, a change to the [reviewed fields](../reference/posting.md#the-reviewed-post) gives `stale-review`. Preview again for a new reference and show the new consequences.
 
+   Never resubmit automatically after comparing just the changes and work owed. A rebuild of the same tag can leave both lists unchanged while replacing the files a person inspected. Show the build from the reviewed revision and require a fresh decision if the head moved. See [two approvals of one tag](../project/review-after-0.8.md#which-approval-did-the-failure-answer).
+
    ```ts
    const read = seen(disk);
    const out = await post(read, kept.draft, schema, now, { reviewed: kept.review });

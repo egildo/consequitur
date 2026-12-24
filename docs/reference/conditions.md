@@ -54,6 +54,8 @@ interface Check {
 | `{ "line": Check }` | `line gist=… kin=… writer=… { payload key=value }` | A line in force matches the check. |
 | `{ "atLeast": n, "of": [C, …] }` | `at-least n { C … }` | At least n of the children hold. |
 
+**Use scalar values with `is` in 0.8.** If two references yield lists or objects, `is` tests whether they are the same object in memory. An [unrelated comment](../project/review-after-0.8.md#a-revoked-comment-changes-admission) can change the result. A list read through `$value` is one operand. For membership use `$set`.
+
 In KDL, a body that holds several conditions holds all of them. A reference in KDL is a tagged value, `(value)status`; a date or an instant is quoted text, `"2026-10-13"`. KDL writes a reference as the left operand of `is` and of a comparison; JSON may hold a plain value there too.
 
 ```json
@@ -134,7 +136,9 @@ Two things are unknown, and only where they are not given: the draft, for the me
 
 A `line` node holds when some line in force matches its check. A goal's own line never meets it. In a gist's `when` and in a goal, each line is read with its references replaced, as the rules read it; in a `keeps-set` law's `while`, each line is read as it is written.
 
-A check states at least one of `gist`, `kin`, `writer` (strings) and `payload` (an object with at least one key), and nothing else. A line matches when it equals every part stated: its gist, the kin of its writer, its writer, and, for each key of `payload`, the payload's value under that key compared by its canonical form. A payload value of the check may be a `$value` reference; an object holding `$value` beside other keys is refused. Before the check is matched, each reference in its payload is replaced by the value handle's value; a reference to a key the handle lacks makes the node false.
+A check states at least one of `gist`, `kin`, `writer` (strings) and `payload` (an object with at least one key), and nothing else. A line matches when it equals every part stated: its gist, the kin of its writer, its writer, and, for each key of `payload`, the payload's value under that key compared by its canonical form. A payload field of the check may be a `$value` reference. An object directly under that field holding `$value` beside other keys is refused. A missing value for a reference that occupies the whole field makes the node false.
+
+**Keep references at the top level of the check's payload in 0.8.** A missing reference nested in a list or object is dropped. The shorter value can match and [fire a goal](../project/review-after-0.8.md#two-goals-fire-with-a-hole-in-their-own-check). Only `$value` is substituted. JSON accepts forms such as `{ "$writer": "id" }` here as literal data. A `not` around that check may admit the very writer you wanted to exclude.
 
 In KDL, a check's payload is a child node of properties, and a reference is a tagged property:
 

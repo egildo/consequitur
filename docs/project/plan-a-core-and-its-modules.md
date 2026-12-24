@@ -1,8 +1,8 @@
 # Plan: a core and its modules
 
-Status: built on 23 December 2026 for 0.8.0, not yet released. It moves code between packages. The line format, ids, fingerprints, schemas and readings do not change.
+Built on 23 December 2026 and released in [0.8.0](../../CHANGELOG.md#080--2026-12-24) on 24 December. It moves code between packages. The line format, ids, fingerprints, schemas and readings do not change.
 
-You install `consequitur` and get everything: the engine, the rules most schemas start from, a scenario player and the replay that consolidates two threads. You cannot see where the engine ends, and neither can someone writing a kit. **This plan makes the engine a core that stands alone, and everything built on it a package you add when you need it**, as [ProseMirror](https://prosemirror.net/docs/guide/) does.
+In 0.7 you install `consequitur` and get everything: the engine, the rules most schemas start from, a scenario player and the replay that consolidates two threads. You cannot see where the engine ends, and neither can someone writing a kit. **This plan makes the engine a core that stands alone, and everything built on it a package you add when you need it**, as [ProseMirror](https://prosemirror.net/docs/guide/) does.
 
 ## 1. What is core
 

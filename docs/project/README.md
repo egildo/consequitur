@@ -1,6 +1,10 @@
 # Project
 
-Start with [the next work](next.md). The three architectural plans on Codeberg are closed. The last release is [0.7.0](https://codeberg.org/egildo/consequitur/src/tag/v0.7.0), on 23 December 2026. The next work is a proposal, with no release assigned. A plan drawn from it, [the facts of a decision belong together](plan-facts-belong-together.md), is complete: its first part is in 0.6.1, and the other two are in 0.7.0. Another, [a real host](plan-a-real-host.md), has its first step built and waits for a real release to watch. The current plan is [a core and its modules](plan-a-core-and-its-modules.md), built for 0.8.0 and not yet released. [A review of 0.8](review-0.8.md) says what to correct before it goes out, and what to discuss.
+Start with [the road to 0.9](next.md) and [the review after 0.8](review-after-0.8.md). The latest release is [0.8.0](https://codeberg.org/egildo/consequitur/src/tag/v0.8.0), on 24 December 2026. The work proposed for 0.9 is open for discussion.
+
+- [The facts of a decision belong together](plan-facts-belong-together.md) shipped in 0.6.1 and 0.7.0. It covers retractions, contracts on consolidation and a course with its own rule.
+- [A core and its modules](plan-a-core-and-its-modules.md) shipped in 0.8.0. The six packages share a version. See [the upgrade instructions](../../CHANGELOG.md#upgrading-from-070).
+- [A real host](plan-a-real-host.md) is in progress. The SQLite store is built. The next evidence is a real release watched by `imprimatur`.
 
 ## What the three plans established
 
@@ -35,6 +39,8 @@ pnpm build
 
 ## Archive
 
+- [The assessment after 0.6](review-0.6.md) includes the original retraction and course experiments.
+- [The pre-release review of 0.8](review-0.8.md) and [its findings](review-0.8-findings.md) distinguish the changes made before publication from the remaining proposals.
 - [Extraction plan](plan.md) covers rounds 1–24 and the founding decisions.
 - [Specs](specs/) record what each round proposed and built. They stay as written.
 - [What a post costs](cost.md) compares the 0.4 development build with 0.3.2 on editorial histories up to 10,000 lines.

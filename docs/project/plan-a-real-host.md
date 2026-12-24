@@ -1,10 +1,10 @@
 # Plan: a real host
 
-Status: approved on 23 December 2026. Step 1 is built and the tool for step 2 is ready: it waits for a real release to watch. It takes up «A real host» from [the evidence still missing](next.md#evidence-still-missing).
+Status: approved on 23 December 2026. Step 1 is built and the tool for step 2 is ready: it waits for a real release to watch. It takes up «A real host» from [the evidence still missing](review-0.6.md#evidence-still-missing).
 
-A release goes out like this today. The tests pass and a person says go. A tag is pushed and a workflow publishes three packages to npm. It works. But the go is said in a conversation, nothing ties it to the build that was tested, and if the work stops between the tag and npm, whoever comes next must work out what happened.
+The tests pass and a person says go. A tag is pushed and a workflow publishes the packages to npm, three when the plan began and six since 0.8.0. The go is said in a conversation. Nothing ties it to the build that was tested. If the work stops between the tag and npm, whoever comes next must work out what happened.
 
-consequitur has a [case for exactly this](../../cases/release-2/schema.kdl). It has only ever been played against a pretend registry, by hosts that keep their thread in memory. **This plan puts the releases of our own packages on real threads: a real database, a process that can really die, and the real npm.**
+consequitur has a [case for exactly this](../../cases/release-2/schema.kdl). When the plan began, the example hosts kept their threads in memory and played against a pretend registry. **This plan puts the releases of our own packages on real threads: a real database, a process that can really die, and the real npm.**
 
 ## Which host
 
@@ -117,8 +117,8 @@ On 23 December 2026:
 - **An approval could not be taken back.** In version 2 of the release case, a tag that is approved and never published stops every later approval. A repository published by hand could not even record a failure to get past it. No scenario of the case shows this. The library could already say it, so version 3 of the tool's schema has a gist `withdrawn` that revokes the approval in force: open to any approver, with a reason, until the tag is published. Before it takes one, the tool asks npm, the forge and GitHub whether the packages are out or on their way. It was added on 23 December, before any real thread existed, because a thread stays under the schema it was opened with.
 - **A withdrawal gives back the approval before it.** If an earlier tag was approved and failed, its approval stands again and is owed an answer. That is what revoking means, and a person has to be told.
 - **`publish_failed` is admitted any number of times, even after `published`.** The tool holds itself to one for each approval.
-- **A second approval of the same tag has an empty review.** Nothing in `changes` or `owed` says that the build beneath it is another one. A host that shows only the review hides what matters, so the tool shows the build too.
-- **The guide leaves out two things a host needs:** check a thread before copying it, and copy after every line.
+- **A second approval of the same tag can leave both `changes` and `owed` empty.** The review includes the new approval in `actions`, but the tag alone cannot identify the build. A host that shows only the review hides what matters, so the tool shows the build too. See the [trial with two approvals](review-after-0.8.md#which-approval-did-the-failure-answer).
+- **The host needs to check a thread before copying it** and keep the copy up to date after each committed batch. See [the checkpoint guidance](../how-to/be-the-authority.md#steps).
 - **`consequitur` does not export its version**, though the guide tells a host to keep it with each thread.
 - **A preview gives a review even when a law will refuse the post.** A host has to look at `verdicts` as well.
 

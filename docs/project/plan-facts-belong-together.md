@@ -1,6 +1,6 @@
 # Plan: the facts of a decision belong together
 
-Status: complete on 23 December 2026. The first part is in 0.6.1 and the other two are in 0.7.0. [How it gets built](#4-how-it-gets-built) says who did what. It builds on [the next work after 0.6](next.md), which holds the reproductions. The plan has no number: each release takes its own from [what it changes](../../CHANGELOG.md#what-a-version-number-says).
+Status: complete on 23 December 2026. The first part is in 0.6.1 and the other two are in 0.7.0. [How it gets built](#4-how-it-gets-built) says who did what. It builds on [the next work after 0.6](review-0.6.md), which holds the reproductions. The plan has no number: each release takes its own from [what it changes](../../CHANGELOG.md#what-a-version-number-says).
 
 An approver retracts a release. The line says R2.0 and points at the publication of R1.0. Every check passes, the review shows exactly what will happen, the thread verifies, and the wrong release is withdrawn.
 
@@ -29,7 +29,7 @@ Two other ways were weighed:
 
 | Way | Why not |
 |---|---|
-| A rule that records the current publication's id, with a guard on it, as [the next work](next.md) tried | It works, for any kin. It adds a record each time the current publication changes, and needs a kit of its own. |
+| A rule that records the current publication's id, with a guard on it, as [the next work](review-0.6.md) tried | It works, for any kin. It adds a record each time the current publication changes, and needs a kit of its own. |
 | A new key on the `revoke` binding | It would change a mechanic of the engine. A need that a kind can meet [is no change to the engine](misfits.md). |
 
 ### Version 2 of the release
@@ -184,4 +184,4 @@ Not tried: the playground with either part. It attaches no contracts, and it doe
 - **Two tests from the next work:** recovery of handles under a policy, and a review of a rule that keeps the time. Both behaviours are documented.
 - **A threshold that is not a number.** `value` takes whatever the enrolment states, so the course accepts text, which no total ever meets, or a reference. A payload contract would refuse both.
 - **Detecting two different kits** in a consolidation. Kits are code and carry no version, so there is nothing sound to compare yet.
-- **Checks on proposed changes, Firefox and Safari, and a real host.** They stay in [the evidence still missing](next.md#evidence-still-missing).
+- **Checks on proposed changes, Firefox and Safari, and a real host.** They stay in [the evidence still missing](review-0.6.md#evidence-still-missing).
