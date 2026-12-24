@@ -15,7 +15,7 @@ A new kind in the base kit is an addition, though a kit that already has its own
 
 ## [Unreleased]
 
-## [0.8.0] — 2026-12-23
+## [0.8.0] — 2026-12-24
 
 The engine is a core that stands alone, and what is built on it is a package you add when you need it. A host must change its imports and install the modules it uses: see [Upgrading from 0.7.0](#upgrading-from-070). Threads, ids, fingerprints and readings do not change.
 

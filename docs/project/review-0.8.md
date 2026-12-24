@@ -1,6 +1,6 @@
 # A review of 0.8
 
-An adversarial review of the whole repository at commit `faa09d5`, on 23 December 2026, before 0.8.0 is published. Claude ran it and wrote this page, so «I» below is Claude. The list [before 0.8.0 is published](#before-080-is-published) has been fixed since, except that consolidation is still to be decided. Nothing else has. Below, the page describes the code as it was reviewed. Every finding, with its place and its remedy, is in [the findings](review-0.8-findings.md). This page says which matter, what they mean together and what to do first.
+An adversarial review of the whole repository at commit `faa09d5`, on 23 December 2026, before 0.8.0 is published. Claude ran it and wrote this page, so «I» below is Claude. The list [before 0.8.0 is published](#before-080-is-published) has been fixed since, and Egildo decided on 24 December 2026 that consolidation is published with 0.8.0. Nothing else has been changed. Below, the page describes the code as it was reviewed. Every finding, with its place and its remedy, is in [the findings](review-0.8-findings.md). This page says which matter, what they mean together and what to do first.
 
 **The core and its modules are in the right shape. The hash chain, the admission and the logic of conditions held under heavy attack. The weak place is what a reference means once its line is stored**: most of the wrong results come from there, or from a condition that is quietly true when a value is missing.
 
@@ -133,7 +133,7 @@ Real Safari and iOS, screen readers, Postgres, memory, threads of 10,000 lines o
 ## What only the owner can decide
 
 - Is the promise about stored readings spent once, now?
-- Is consolidation published with 0.8.0, or when somebody needs it?
+- Is consolidation published with 0.8.0, or when somebody needs it? Decided: with 0.8.0.
 - Should a goal that has already fired still be reported as lost?
 - Should `keeps-set` read what the lines expect, so that a policy cannot switch it off?
 - Is a direct `publish` by an editor, in the editorial case, an override? If so it could be a gist of its own, so that the record shows it.
