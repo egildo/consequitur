@@ -22,7 +22,7 @@ authority publishes the whole batch and its result together
              approve → ready → value_set
 ```
 
-The [quickstart](../../README.md#quickstart) shows the three lines. The [reviewed decision](../how-to/commit-a-reviewed-decision.md) shows what happens when another writer goes first or the reply never arrives. Three questions about the same approval need different evidence.
+The [quickstart](../../README.md#quick-start) shows the three lines. The [reviewed decision](../how-to/commit-a-reviewed-decision.md) shows what happens when another writer goes first or the reply never arrives. Three questions about the same approval need different evidence.
 
 | Question | What answers it | What can still differ |
 |---|---|---|
