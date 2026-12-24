@@ -57,11 +57,11 @@ exports[`a broken host is found out > one that reviews again by itself when the 
 
 exports[`a broken host is found out > one that shows each line as it is written 1`] = `
 [
-  "Of two decisions on one head, none that is accepted is lost: A decision the writer was told is accepted is not on the thread.",
-  "Of two openings of one case, one is the thread: 2 of the two were accepted.",
+  "Of two decisions on one head, none that is accepted is lost: The stored thread does not reach its checkpoint.",
+  "Of two openings of one case, one is the thread: The stored thread does not reach its checkpoint.",
   "Stopped at any write, a reader finds the decision whole or not at all: Stopped after 1 writes: A reader finds handles that do not agree with the lines.",
   "Stopped at any write, the request sent again is told the truth: Stopped after 1 writes: the decision is on the thread, and the writer is told {"refused":"stale-review"}.",
-  "Two copies of one request get one answer: The writer is told two different things.",
+  "Two copies of one request get one answer: The stored thread does not reach its checkpoint.",
 ]
 `;
 

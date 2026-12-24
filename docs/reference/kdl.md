@@ -78,12 +78,13 @@ law keeps-set set=assignees strength=refuse {
 law settles strength=refuse
 ```
 
-A schema's text is a list of top-level nodes, each one of `name`, `version`, `opening`, `authority`, `sets`, `records`, `judged`, `guard`, `gist` and `law`. Any other node is a problem.
+A schema's text is a list of top-level nodes, each one of `name`, `version`, `edition`, `opening`, `authority`, `sets`, `records`, `judged`, `guard`, `gist` and `law`. Any other node is a problem.
 
 | Node | Form | JSON |
 |---|---|---|
 | `name` | `name <word>` | `name` |
 | `version` | `version <number>` | `version` |
+| `edition` | `edition 2` | `edition` |
 | `opening` | `opening <word>` | `opening` |
 | `authority` | `authority <word>` | `authority` |
 | `sets` | `sets <word>…` | `sets` |
@@ -93,7 +94,7 @@ A schema's text is a list of top-level nodes, each one of `name`, `version`, `op
 | `gist` | `gist <name> <kin>… { <binding>… when { <condition> } expect kin=<kin> { <condition> } }` | one entry of `gists` |
 | `law` | `law <kind> <key>=<value>… { while { <condition> } }` | one entry of `laws` |
 
-`name`, `version`, `opening`, `authority`, `sets`, `records` and `judged` are written once each; a second is a problem, and so is a guard name written twice. `version` holds one number and nothing else; `records` holds properties only.
+`name`, `version`, `edition`, `opening`, `authority`, `sets`, `records` and `judged` are written once each; a second is a problem, and so is a guard name written twice. `version` and `edition` hold one number each and nothing else; `records` holds properties only.
 
 **A gist** is its name, then the kins of its writers, as arguments, and no properties. Its children are its rule bindings, in order, at most one `when`, which holds a condition in its body and nothing else, and at most one `expect`, whose one property is `kin` and whose body is the condition read as its `while`. `when` and `expect` are not bindings, so a rule kind of either name cannot be written in KDL.
 

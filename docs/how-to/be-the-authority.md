@@ -228,7 +228,7 @@ A gist whose schema has an [`expect`](../reference/schema.md#expected-lines) is 
 
 4. **Post the line, as your kin, through steps 3 to 5 above.** Give it the writer of your kin that does the work, `system::tabularium` for example, and store what the post adds. The line is admitted as any line is, so its gist's `when` must hold: on refusal, reload the thread and check whether the same work is still expected. The approval may have changed. If the obligation persists, check the writer, payload and schema before retrying.
 
-5. **Post a failure, if the schema has a gist for it** and the world says the work is not done. The line is still expected after a failure, so a retry needs nothing new: the next reading finds it. A line such as `publish_failed` keeps on the thread that the work was tried and why it failed.
+5. **Post a failure, if the schema has a gist for it** and the world refused the work. An error with no answer, or a tag not shown yet, is not a refusal. A refusal speaks for its own attempt: an earlier one that got no answer may still have gone through. The line is still expected after a failure, so a retry needs nothing new: the next reading finds it. A line such as `publish_failed` keeps on the thread that the work was tried and why it failed.
 
 6. **Look for work the thread has left behind.** A schema may stop expecting a line before it is posted. In the release case, approving R2.0 ends the wait for R1.0: if R1.0 went out and was not recorded, nothing on the thread asks for it any more, and it can no longer be posted. Compare the approvals with the publications, ask the world about those left without an answer, and tell a person.
 
@@ -272,7 +272,25 @@ lost-reply: Known: the registry takes the publication, and its response is lost
   worker    tried to publish R1.0: the registry did not answer
   worker    recorded published R1.0
   then      the registry has R1.0; the thread has published R1.0; nothing is owed
-  why       an error from the registry is not a failure until the registry says the tag is not there
+  why       an error from the registry is not a failure: asked again, it has the tag
+
+slow: Unknown: the registry takes the publication, its response is lost, and it does not show the tag yet; later it does
+  worker    tried to publish R1.0: the registry did not answer
+  worker    a person must look, or a later pass: whether R1.0 is out is unknown, and nothing is recorded
+  then      the registry has R1.0; the thread has nothing; the publication is owed
+  worker    tried to publish R1.0: R1.0 is already in the registry
+  worker    a person must look, or a later pass: whether R1.0 is out is unknown, and nothing is recorded
+  then      the registry has R1.0; the thread has nothing; the publication is owed
+  worker    found R1.0 in the registry, as approved
+  worker    recorded published R1.0
+  then      the registry has R1.0; the thread has published R1.0; nothing is owed
+  why       a tag not shown is not a tag refused, so no failure is recorded for work that was done
+
+refused: Failed: the registry refuses the publication, and does not have it
+  worker    tried to publish R1.0: the registry refused it
+  worker    recorded publish_failed R1.0
+  then      the registry has nothing; the thread has publish_failed R1.0; the publication is owed
+  why       it took nothing at this attempt and said so; the publication is still owed, so a later pass that finds the tag records it
 
 unknown: Unknown: after the stop, the registry does not answer; later it does
   worker    the worker stops just after publishing

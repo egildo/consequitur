@@ -115,9 +115,9 @@ The `when` reads the draft with each of its references replaced by the values th
 A draft of a gist with a `goal` binding is refused as `invalid-payload` unless its payload holds:
 
 - `name`, a string;
-- `when`, a condition a goal may hold: one that reads no `$writer`, `$draft` or `$now`, through a guard either;
+- `when`, a condition a goal may hold: one that reads no `$writer`, `$draft` or `$now`, and whose [checks](conditions.md#where-a-line-node-looks) name only gists with a gist schema and hold no reference but `$value`, through a guard either;
 - `with`, when present, an object, and `final`, when present, a boolean;
-- `then`, the name of a gist with a gist schema, which lists the kin `goal` among its writers, is not the `warning` record gist, and has no `revoke` or `goal` binding;
+- `then`, the name of a gist with a gist schema, which lists the kin `goal` among its writers, is not a record gist nor the opening, and has no `revoke` or `goal` binding;
 - a `with` the gist `then` names can carry, by its rule bindings and its [contract](schema.md#payload-contracts), when it has one. Its `when` is not asked: the engine writes the outcome.
 
 The lines the engine writes, a goal's and the records, never come through `admit`.

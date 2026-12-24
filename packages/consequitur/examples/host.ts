@@ -70,6 +70,9 @@ export function host(disk: Disk, { conditionalWrite = true, record = true, headL
     if (stop === out.added.length) throw new Stopped();
     // the conditional write: the head moves only from the line the post read, as If-Match does
     if (conditionalWrite && disk.head !== basis) return false;
+    // a thread put back to before the checkpoint: writing on it would move the checkpoint, the one thing that shows it
+    const { checkpoint } = disk;
+    if (checkpoint && !seen(disk).lines.some((l) => l.id === checkpoint.last)) throw new Error('The stored thread does not reach its checkpoint.');
     // one step: the head, the handles and the answer all change, or none does
     disk = { ...disk, head: head(out.state), handles: out.state.handles, checkpoint: sealOf(out.state), ...also };
     if (stop === out.added.length + 1) throw new Stopped();

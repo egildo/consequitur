@@ -19,6 +19,22 @@ export function referencesOf(value: Json): string[] {
 }
 
 /**
+ * The references a value holds, at any depth, to a key `values` lacks: each with its key and where it stands, the
+ * keys and the indexes from the value down. What `resolvePayload` leaves out, before it is left out.
+ */
+export function holesOf(value: Json, values: Payload, path: Array<string | number> = []): Array<{ key: string; path: Array<string | number> }> {
+  if (isValueReference(value)) return has(values, value.$value) ? [] : [{ key: value.$value, path }];
+  // loops and no callbacks: a stored line nested as deep as 0.8.0 took must not run out of stack here
+  const holes: Array<{ key: string; path: Array<string | number> }> = [];
+  if (Array.isArray(value)) {
+    for (let i = 0; i < value.length; i++) for (const hole of holesOf(value[i], values, [...path, i])) holes.push(hole);
+  } else if (isObject(value)) {
+    for (const key of Object.keys(value)) for (const hole of holesOf(value[key] as Json, values, [...path, key])) holes.push(hole);
+  }
+  return holes;
+}
+
+/**
  * A value with each reference replaced by what `values` holds under its key. A reference to a key `values` lacks
  * is left out, as a key of its object or an item of its list, and so states nothing; with `keep` it stays as it
  * is, which is how admission treats it: present, and not yet checked.
@@ -56,6 +72,28 @@ export function validCheck(check: unknown): check is Check {
     const payload = check[k];
     return isObject(payload) && Object.keys(payload).length > 0 && Object.values(payload).every((v) => !has(v, '$value') || isValueReference(v));
   });
+}
+
+/** The references a condition reads elsewhere: in a check they would be compared as plain objects, and match nobody. */
+const ELSEWHERE = ['$writer', '$draft', '$now', '$set'];
+
+/** The first thing at any depth of a check's payload that looks like an operand and is not one a check reads. */
+function operandProblem(value: Json, at: string): string | undefined {
+  if (Array.isArray(value)) return value.map((item) => operandProblem(item, at)).find((p) => p !== undefined);
+  if (!isObject(value) || isValueReference(value)) return undefined;
+  const keys = Object.keys(value);
+  if (has(value, '$value')) return `line: the payload key "${at}" holds a $value that is not a reference: a reference has that one key, naming a string.`;
+  if (keys.length === 1 && ELSEWHERE.includes(keys[0]) && typeof value[keys[0]] === 'string') return `line: the payload key "${at}" holds ${keys[0]}: a check takes plain values and $value.`;
+  return Object.values(value).map((item) => operandProblem(item as Json, at)).find((p) => p !== undefined);
+}
+
+/**
+ * What makes a check one nobody could have meant: a gist that has no schema, or an operand it does not read. Asked
+ * of what is written from now on. `validCheck` does not ask it, since it also reads the goals already stored.
+ */
+export function checkProblem(check: Check, gists: string[]): string | undefined {
+  if (check.gist !== undefined && !gists.includes(check.gist)) return `line names the gist "${check.gist}", which has no schema.`;
+  return Object.entries(check.payload ?? {}).map(([key, value]) => operandProblem(value, key)).find((p) => p !== undefined);
 }
 
 /** Whether a line equals every part a check states. */

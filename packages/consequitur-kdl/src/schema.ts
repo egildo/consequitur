@@ -6,6 +6,7 @@
 //
 //     name sibar-activity
 //     version 1
+//     edition 2
 //     opening create
 //     authority "system::sibardoc"
 //     sets assignees
@@ -295,7 +296,7 @@ function readExpect(sink: Sink, node: Node, gist: Record<string, Json>): void {
   if (typeof kin === 'string' && condition !== undefined) gist.expect = { kin, while: condition as unknown as Json };
 }
 
-const TOP = ['name', 'version', 'opening', 'authority', 'sets', 'records', 'judged', 'guard', 'gist', 'law'];
+const TOP = ['name', 'version', 'edition', 'opening', 'authority', 'sets', 'records', 'judged', 'guard', 'gist', 'law'];
 
 /**
  * Reads a schema written in KDL into the schema object, which `readSchema` then reads against a kit. Never
@@ -321,18 +322,18 @@ export function fromKdl(text: string): { json: Record<string, Json>; problems: P
       problem(sink, `a schema takes ${TOP.join(', ')}, not "${name}"`, node);
       continue;
     }
-    if (['name', 'version', 'opening', 'authority', 'sets', 'records', 'judged'].includes(name) && name in json) {
+    if (['name', 'version', 'edition', 'opening', 'authority', 'sets', 'records', 'judged'].includes(name) && name in json) {
       problem(sink, `"${name}" is written twice`, node);
       continue;
     }
     if (name === 'name' || name === 'opening' || name === 'authority') {
       const value = word(sink, node);
       if (value !== undefined) json[name] = value;
-    } else if (name === 'version') {
+    } else if (name === 'version' || name === 'edition') {
       const [entry, ...more] = entriesOf(node).args;
-      const value = entry === undefined ? undefined : plain(sink, entry, '"version"');
-      if (typeof value !== 'number' || more.length > 0 || node.hasProperties() || node.hasChildren()) problem(sink, '"version" takes one number', node);
-      else json.version = value;
+      const value = entry === undefined ? undefined : plain(sink, entry, `"${name}"`);
+      if (typeof value !== 'number' || more.length > 0 || node.hasProperties() || node.hasChildren()) problem(sink, `"${name}" takes one number`, node);
+      else json[name] = value;
     } else if (name === 'sets' || name === 'judged') json[name] = words(sink, node);
     else if (name === 'records') {
       if (node.hasArguments() || node.hasChildren()) problem(sink, '"records" takes properties only', node);
@@ -385,11 +386,11 @@ export function fromKdl(text: string): { json: Record<string, Json>; problems: P
 export function toKdl(json: Record<string, Json>): string {
   const document = new Document();
   const put = (node: Node) => document.appendNode(node);
-  for (const key of ['name', 'version', 'opening', 'authority'] as const) {
+  for (const key of ['name', 'version', 'edition', 'opening', 'authority'] as const) {
     const value = json[key];
-    // a version is a number, the others are words
+    // a version and an edition are numbers, the others are words
     if (typeof value !== 'string' && typeof value !== 'number') continue;
-    if ((key === 'version') !== (typeof value === 'number')) continue;
+    if ((key === 'version' || key === 'edition') !== (typeof value === 'number')) continue;
     const node = Node.create(key);
     node.addArgument(value);
     put(node);

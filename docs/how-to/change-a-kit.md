@@ -102,6 +102,23 @@ The poll has no goals. Where a schema has them, a changed rule can part the read
 
 The reading says that the goal is not met and shows its outcome beside it. It cannot say that the outcome would not have been written, nor that the certificate would have been refused: only the rehearsal does. [The test](../../packages/consequitur/test/course.test.ts) holds the changed rule and both checks. That rule must remember which sessions it has counted, and it keeps them with the accumulator of one reading, never in the module: a kind [reads nothing but its arguments](../reference/schema.md#what-a-kind-owes-the-engine).
 
+## Find the lines admission would refuse today
+
+A release or a kit can start to refuse a draft it used to take. The lines it already took are still there, are read as before and can still act. In the warehouse with a [conditional fill](../project/review-after-0.8.md#a-fill-can-change-who-controls-a-key), a stored fill sets a reserved key once a later line states its selector.
+
+[refused-today.ts](../../packages/consequitur/examples/refused-today.ts) puts each submitted line to admission again, on the lines before it and at its own instant:
+
+```ts
+const found = refusedToday(lines, schema);
+// [{ line: 'sha256:821b…', refusal: { code: 'invalid-payload', detail: 'The key "use" selects whether …' } }]
+```
+
+1. **Run it over your threads before you take more posts** with the new release. A goal that would write such a line is found too, by its `with`.
+2. **Read what each line does now.** `consequitur` still reads it as it did, and the preview of the next post shows what that post would set off.
+3. **Decide as the authority.** Revoke the line, if its schema lets somebody do so. Otherwise [open a new thread](#steps) in the place of the old one. Never edit a stored line: its id would no longer be its hash. A revoked line is still listed, because it is still on the thread: `inForce` says whether it acts.
+
+It says nothing of laws, contracts attached since or your own checks: attach the contracts first, and [rehearse](#steps) the requests for the rest.
+
 ## See also
 
 - [The schema and the kit](../reference/schema.md#what-a-kind-owes-the-engine): what a kind owes the engine. A kind that reads the clock or a calendar outside the thread changes its answer with no change of code.

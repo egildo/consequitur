@@ -1,9 +1,9 @@
 // `matches-target { from }`: broken when the line revokes another and states the payload key `from`, and the line it
 // revokes, its target, does not state the same. The target is the one the gist's own `revoke` binding names. Both
-// payloads are read with their references replaced by the values the thread held before the line: the line's own
-// effect on those values is not yet there to agree with.
+// payloads are read as they stood just before the line, whose own effect is not yet there to agree with: in the second
+// edition with the values a payload reads, in the first with the expected ones, which a reference may have stated.
 
-import { resolvePayload, canonical, revokeOf, type EventLine, type Json, type LawBinding, type LawKind, has, isRecord, keysAre } from 'consequitur';
+import { expectations, holesOf, resolvePayload, canonical, revokeOf, type EventLine, type Json, type LawBinding, type LawKind, type Payload, has, isRecord, keysAre } from 'consequitur';
 
 export const matchesTarget: LawKind = {
   law: 'matches-target',
@@ -13,8 +13,10 @@ export const matchesTarget: LawKind = {
   judge(binding, before, after, schema) {
     const from = binding.from as string;
     const { value } = before.reading.expected;
-    const values = isRecord(value) ? value : {};
+    const second = schema.edition === 2;
+    const values = second ? expectations(before.lines, schema).values : isRecord(value) ? (value as Payload) : {};
     const stated = (line: EventLine): Json | undefined => {
+      if (second && has(line.payload, from) && holesOf(line.payload[from], values).length > 0) return undefined;
       const payload = resolvePayload(line.payload, values);
       return has(payload, from) ? payload[from] : undefined;
     };

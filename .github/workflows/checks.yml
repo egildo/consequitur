@@ -1,0 +1,44 @@
+# Runs every check on the GitHub mirror for a branch or a proposed change. It may
+# only read: it has no id token, so nothing here can publish. A release tag runs
+# publish.yml instead, which repeats these checks before it publishes.
+name: checks
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+# a newer push makes the run before it pointless
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
+      # the oldest Node the packages' engines allow, kept for the consumer check below
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+      - run: echo "NODE20=$(which node)" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm build:packages
+      - run: pnpm test
+      - run: pnpm build
+      - name: Install the packed packages into an empty folder and run the quickstart, on Node 20 and 24
+        run: node scripts/consumer.mjs "$NODE20" "$(which node)"

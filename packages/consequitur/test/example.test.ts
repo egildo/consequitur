@@ -4,6 +4,8 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
+import { APPROVE, COMMENT, fresh, host, opened, schema } from '../examples/host.ts';
+import { verifyThread } from '../src/index.ts';
 
 const root = join(import.meta.dirname, '..', '..', '..');
 
@@ -16,6 +18,19 @@ it.each([
   const shown = page.split(`<!-- ${name}-example-output -->\n\`\`\`text\n`)[1].split('```')[0];
   const printed = execFileSync(process.execPath, [join(root, 'packages', 'consequitur', 'examples', example)], { encoding: 'utf8' });
   expect(printed.trimEnd()).toBe(shown.trimEnd());
+});
+
+it('the host writes nothing on a thread rolled back to before its checkpoint, so one more post does not hide the rollback', async () => {
+  const before = await opened();
+  const h = host(fresh(before));
+  await h.write(APPROVE, '2026-10-02T10:20:00.000Z');
+  const { checkpoint } = h;
+  h.tamper(before);
+  await expect(h.write(COMMENT, '2026-10-02T10:21:00.000Z')).rejects.toThrow(/checkpoint/);
+  expect(h.checkpoint).toEqual(checkpoint);
+  expect(h.stored.lines).toHaveLength(before.lines.length);
+  const { claims } = await verifyThread(h.stored.lines, { schema, handles: h.stored.handles, checkpoint });
+  expect(claims.revision).not.toMatch(/matches|extends/);
 });
 
 // the quickstart is in two READMEs: `scripts/consumer.mjs` runs the first against the packed packages

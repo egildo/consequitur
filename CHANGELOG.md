@@ -15,6 +15,38 @@ A new kind in the base kit is an addition, though a kit that already has its own
 
 ## [Unreleased]
 
+A schema can say how its references are read, and admission refuses a few drafts it used to take. A host must look for lines it already holds that would be refused today: see [Upgrading from 0.8.0](#upgrading-from-080). Threads, ids, fingerprints and readings do not change for a schema that does not ask.
+
+### Added
+
+- [`edition: 2`](docs/reference/schema.md#the-edition) in a schema's head. [One table](docs/reference/conditions.md#what-a-reference-reads) says what each use of a reference reads and what a missing value does. In the second edition a check that lacks a value is false at any depth, `is` compares lists and objects by content, a goal's hole is a value its check did not find, `matches-target` reads what a payload reads, and `keeps-set` meets lines as the rules read them.
+- In the second edition `readSchema` names a check for a gist the schema lacks, and one that holds `$writer`, `$draft`, `$now`, `$set` or a malformed `$value`.
+- `holesOf`, from `consequitur`: the references a value holds to keys nobody states, each with its path.
+- An example that [finds the stored lines admission would refuse today](docs/how-to/change-a-kit.md#find-the-lines-admission-would-refuse-today).
+- What 0.8.0 did with 23 histories, kept in `packages/consequitur/test/histories` and held against the code at every head.
+- Every check runs on a pushed branch and a proposed change, with no right to publish.
+
+### Changed
+
+- **A fill may not hold a reference in a field its `where` names.** A later line could state the value and make the fill set a reserved key.
+- **A submitted goal** may not check for a gist the schema lacks, nor for `$writer`, `$draft`, `$now`, `$set` or a malformed `$value` at any depth, through a guard either. It may not write the opening or a record.
+- **`readSchema` refuses an opening nobody can write**: a record, a revoke or a gist only goals write.
+- The union `SchemaConflict['part']` has a new member, `edition`.
+
+### Fixed
+
+- The host example wrote on a thread rolled back to before its checkpoint, and so moved the one thing that showed it.
+- The release worker example recorded a failure when a registry had taken the package, gave no answer and did not show it yet.
+
+### Upgrading from 0.8.0
+
+1. **Look at the lines you hold.** Run [`refusedToday`](docs/how-to/change-a-kit.md#find-the-lines-admission-would-refuse-today) over your threads before you take more posts. A line admitted by 0.8 stays in force, and a goal already set still fires.
+2. **Expect new refusals**, all `invalid-payload`: the fills and goals under «Changed». A review made by 0.8.0 can be posted after the upgrade. If its draft is one of these it is refused, with no new review to show. A draft that breaks two rules may now be refused for the other one, with its code. A request you had already answered keeps its answer, since you give it back without asking the engine.
+   `readSchema` also refuses an opening nobody can write. A thread whose first line you wrote under such a schema without `post` loses it: keep 0.8.0 to read that thread.
+3. **A drill can stop at a step that used to play**, if the old thread holds one of these lines. Edit the step or skip it.
+4. **If you switch over `SchemaConflict['part']`**, add `edition`.
+5. **Move a schema to the second edition when you like**, never because of the upgrade. Add `edition: 2` and give the schema a new `version`. Its old threads go on with the old version. A law of your own that evaluates a condition must then pass the edition: see [how to add a kind](docs/how-to/add-a-kind.md).
+
 ## [0.8.0] — 2026-12-24
 
 The engine is a core that stands alone, and what is built on it is a package you add when you need it. A host must change its imports and install the modules it uses: see [Upgrading from 0.7.0](#upgrading-from-070). Threads, ids, fingerprints and readings do not change.

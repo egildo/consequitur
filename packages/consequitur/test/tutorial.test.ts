@@ -15,6 +15,7 @@ describe('your first thread', () => {
       {
         name: 'book-club',
         version: 1,
+        edition: 2,
         opening: 'start',
         authority: 'system::club',
         sets: ['readers'],

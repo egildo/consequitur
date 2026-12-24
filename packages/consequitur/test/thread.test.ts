@@ -2578,7 +2578,7 @@ describe('posting to a thread', () => {
         { gist: 'revokes', writers: ['goal'], rules: [{ rule: 'revoke', from: 'target', gists: ['memo'] }] },
         { gist: 'goals', writers: ['goal'], rules: [{ rule: 'goal' }] },
       ] });
-      const goal = (then: string) => mrossi('set_goal', { name: 'g', then, when: allOf([{ gist: 'x' }]) });
+      const goal = (then: string) => mrossi('set_goal', { name: 'g', then, when: allOf([{ gist: 'memo' }]) });
       for (const then of ['needs_key', 'needs_user', 'needs_doc', 'revokes', 'goals']) expect(admit(lines, goal(then), gists)?.code).toBe('invalid-payload');
       expect(admit(lines, goal('optional_key'), gists)).toBeUndefined();
       expect(admit(lines, goal('optional_doc'), gists)).toBeUndefined();

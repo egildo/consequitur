@@ -1,6 +1,6 @@
 # The road to 0.9
 
-Proposal after [0.8.0](../../CHANGELOG.md#080--2026-12-24), 24 December 2026. No change to the compatibility promise has been agreed.
+Proposal after [0.8.0](../../CHANGELOG.md#080--2026-12-24), 24 December 2026. No change to the compatibility promise has been agreed, and none was made: [the plan that carries this out](plan-what-a-reference-reads.md) keeps it. What the work «in parallel» found is in [how far a post runs](settling-and-limits.md). The host's part is still open.
 
 **Start with a fill that sets a reserved key.** In a variation of the warehouse, a member can set `status` to `closed` in two ordinary fills. Admission refuses the same change made directly. The second review shows the change, the history verifies and the projection agrees. [The review](review-after-0.8.md) shows why, along with four more observations and a trial on the release case.
 
@@ -11,7 +11,7 @@ The aim for 0.9 is that a schema author can predict which values a decision depe
 From the repository root, with the [development dependencies installed](README.md#run-the-evidence) and Node 24, run the observations and the existing baselines.
 
 ```sh
-node scripts/review-0.8.mjs
+node scripts/review-0.8.mjs <checkout of v0.8.0>
 pnpm --filter consequitur exec vitest run test/baseline.test.ts test/review.test.ts test/release.test.ts
 ```
 

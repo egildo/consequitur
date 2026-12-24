@@ -5,12 +5,13 @@
 // refuses them, and a goal's lines, from anyone else.
 
 import { referencesOf, resolvePayload } from './check.ts';
-import { conditionProblem } from './condition.ts';
+import { checksProblem, conditionProblem } from './condition.ts';
 import { asStored, canonical, inOrder, lockedBy, revokeOf, stamp } from './line.ts';
 import { consequitur, expectations, holds } from './reading.ts';
 import { hasHandle } from './schema.ts';
 import type {
   Change,
+  Condition,
   Denunciation,
   DryRun,
   EventLine,
@@ -143,7 +144,8 @@ export function admit(lines: EventLine[], draft: LineDraft, schema: Schema, now?
   if (gist.rules.some((r) => r.rule === 'goal')) {
     const { name, when, then } = payload;
     if (typeof name !== 'string') return invalid('The key "name" must hold a string');
-    const unfit = conditionProblem(when, schema, false);
+    // a goal already stored is read without the second question
+    const unfit = conditionProblem(when, schema, false) ?? checksProblem(when as unknown as Condition, gists.map((g) => g.gist), schema.guards);
     if (unfit !== undefined) return invalid(`The key "when" must hold a condition a goal may hold (${unfit.slice(0, -1)})`);
     // as in a schema: a goal that reads a value no handle holds would wait for ever
     if (!hasHandle(schema.kit, 'value') && referencesOf(when as Json).length > 0) return invalid('The key "when" reads a value, and the kit has no handle kind value');
@@ -152,8 +154,9 @@ export function admit(lines: EventLine[], draft: LineDraft, schema: Schema, now?
     const outcome = typeof then === 'string' ? gists.find((g) => g.gist === then) : undefined;
     if (!outcome) return invalid('The key "then" must name a gist that has a schema');
     if (!outcome.writers.includes('goal')) return invalid(`The gist "${outcome.gist}" named by "then" does not list the kin goal among its writers`);
-    // the warning is the engine's own line
-    if (outcome.gist === schema.records.warning) return invalid(`The gist "${outcome.gist}" named by "then" is written by the engine only`);
+    if (outcome.gist === schema.opening) return invalid(`The gist "${outcome.gist}" named by "then" is the opening, and a thread has one`);
+    // the records are the engine's own lines
+    if (Object.values(schema.records).includes(outcome.gist)) return invalid(`The gist "${outcome.gist}" named by "then" is written by the engine only`);
     if (outcome.rules.some((r) => r.rule === 'revoke' || r.rule === 'goal')) {
       return invalid(`The gist "${outcome.gist}" named by "then" revokes or sets a goal, which a goal's line cannot`);
     }

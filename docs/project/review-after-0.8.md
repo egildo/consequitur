@@ -8,7 +8,7 @@ Review of [v0.8.0](https://codeberg.org/egildo/consequitur/src/tag/v0.8.0) (`bcb
 
 ## What happens on the released code
 
-Run `node scripts/review-0.8.mjs` with Node 24. [The script](../../scripts/review-0.8.mjs) uses the local sources, a fixed instant and nonce, and in-memory copies of the cases. Its assertions describe 0.8.0. They are evidence for comparing interpretations, so keep them separate from tests of the behaviour we want. The [pre-release findings](review-0.8-findings.md) identified the underlying faults. These runs look at their consequences across admission, reading and review.
+Run `node scripts/review-0.8.mjs <checkout of v0.8.0>` with Node 24. [The script](../../scripts/review-0.8.mjs) uses the sources of that checkout, a fixed instant and nonce, and in-memory copies of the cases. Its assertions describe 0.8.0. They are evidence for comparing interpretations, so keep them separate from tests of the behaviour we want. The [pre-release findings](review-0.8-findings.md) identified the underlying faults. These runs look at their consequences across admission, reading and review.
 
 At this revision typechecking, all 1,116 tests, the six package builds and the playground build passed. The [packed consumer](../../scripts/consumer.mjs) passed on Node 20.17 and 24.7. The [baseline](../../packages/consequitur/test/baseline.test.ts) protects four cases written by 0.3.2. It predates release 2 and course credit and does not exercise the histories below.
 

@@ -42,6 +42,18 @@ describe('the name and the version', () => {
     expect(fromKdl(text)).toEqual({ json: { name: 'editorial-review', version: 3, opening: 'submit', gists: [] }, problems: [] });
   });
 
+  it('are followed by the edition, a number, which moves the fingerprint alike in both forms', async () => {
+    const text = 'name editorial-review\nversion 4\nedition 2\nopening submit\n';
+    const json = { name: 'editorial-review', version: 4, edition: 2, opening: 'submit' };
+    expect(toKdl(json)).toBe(text);
+    expect(fromKdl(text)).toEqual({ json: { ...json, gists: [] }, problems: [] });
+    expect(fromKdl('edition two\n').problems).toEqual([{ message: '"edition" takes one number', line: 1, column: 1 }]);
+    const whole = { ...(JSON.parse(readFileSync(casePath('editorial-review', 'schema.json'), 'utf8')) as Record<string, Json>), version: 4 };
+    const marks = await Promise.all([whole, { ...whole, edition: 2 }, fromKdl(toKdl({ ...whole, edition: 2 })).json].map((form) => fingerprint(readSchema(form, BASE_KIT).schema)));
+    expect(marks[1]).not.toBe(marks[0]);
+    expect(marks[2]).toBe(marks[1]);
+  });
+
   it('are left out where the object has none', () => {
     expect(toKdl({ opening: 'submit' })).toBe('opening submit\n');
   });

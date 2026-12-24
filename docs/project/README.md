@@ -4,6 +4,8 @@ Start with [the road to 0.9](next.md) and [the review after 0.8](review-after-0.
 
 - [The facts of a decision belong together](plan-facts-belong-together.md) shipped in 0.6.1 and 0.7.0. It covers retractions, contracts on consolidation and a course with its own rule.
 - [A core and its modules](plan-a-core-and-its-modules.md) shipped in 0.8.0. The six packages share a version. See [the upgrade instructions](../../CHANGELOG.md#upgrading-from-070).
+- [What a reference reads](plan-what-a-reference-reads.md) is built and not released. It adds `edition: 2` and a stricter admission.
+- [How far a post runs](settling-and-limits.md) investigates the bound on settling, deep nesting and the key `__proto__`. It changes nothing and asks for decisions.
 - [A real host](plan-a-real-host.md) is in progress. The SQLite store is built. The next evidence is a real release watched by `imprimatur`.
 
 ## What the three plans established
@@ -20,7 +22,7 @@ For the design, see [how it works](../explanation/how-it-works.md). For the publ
 
 ## Run the evidence
 
-From the repository root use pnpm 10 and Node 24 for development. The [publish workflow](../../.github/workflows/publish.yml) also runs the packed consumer on Node 20. The TypeScript examples need a Node with type stripping enabled.
+From the repository root use pnpm 10 and Node 24 for development. The [checks](../../.github/workflows/checks.yml) run on every pushed branch and proposed change, and the [publish workflow](../../.github/workflows/publish.yml) repeats them on a tag. Both also run the packed consumer on Node 20. The TypeScript examples need a Node with type stripping enabled.
 
 ```sh
 pnpm install --frozen-lockfile

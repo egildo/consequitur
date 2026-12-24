@@ -316,6 +316,8 @@ export interface SchemaHead {
   name?: string;
   /** A whole number from 1. */
   version?: number;
+  /** How the references of a stored line are read: 2, or left out for the first edition, which reads as 0.8 does. It goes with `name` and `version`. */
+  edition?: 2;
   /** The gist a thread starts with; exactly one line of it is in force. */
   opening: string;
   /** The writer of the lines that record a reconciliation. */

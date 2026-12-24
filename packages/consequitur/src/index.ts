@@ -3,7 +3,7 @@ export { canonical, inForce, inOrder, lockedBy, revokeOf, stamp, verify } from '
 export type { ChainBreak } from './line.ts';
 export { verifyThread } from './verify.ts';
 export type { Finding, Verification } from './verify.ts';
-export { isValueReference, matches, referencesOf, resolvePayload, validCheck, whereMatches } from './check.ts';
+export { holesOf, isValueReference, matches, referencesOf, resolvePayload, validCheck, whereMatches } from './check.ts';
 export { conditionHolds, conditionProblem, evaluateCondition, fromModuleForm, lostAt, nodes, toModuleForm } from './condition.ts';
 export type { Names, Scope } from './condition.ts';
 export { compare, has, idOf, isJson, isRecord, keysAre, kinOf, optionalFlag } from './util.ts';

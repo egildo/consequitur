@@ -11,7 +11,8 @@
 // is neither true nor false. No clock is read here: `$now` is the instant admission is handed.
 
 import { check, evaluate, problems, UNKNOWN, type Condition as ModuleCondition, type Host, type Operand as ModuleOperand, type Ref, type Trace as ModuleTrace, type Word } from 'kdlet-guards';
-import { matches, resolvePayload, validCheck } from './check.ts';
+import { checkProblem, holesOf, matches, resolvePayload, validCheck } from './check.ts';
+import { canonical } from './line.ts';
 import type { Check, Condition, EventLine, Handles, Json, LineId, Operand, Payload, Reference, Trace, Writer } from './types.ts';
 import { has, idOf, isObject, isRecord, kinOf } from './util.ts';
 
@@ -114,6 +115,19 @@ export function conditionProblem(value: unknown, names: Names, inWhen: boolean):
     return 'a condition has exactly one of is (with values), has, before and after (with days or not), less, more, not, all, any, guard, line and atLeast (with of).';
   };
   return visit(value);
+}
+
+/**
+ * The first check of a valid condition that nobody could have meant (`checkProblem`), or undefined. A guard is entered
+ * when `guards` are given: a submitted goal is asked through the guards it names, which a schema of the first edition
+ * never was; the reader of a schema asks each where it is written. Guards of a schema that reads have no cycle.
+ * `conditionProblem` does not ask this, since it also reads stored goals.
+ */
+export function checksProblem(condition: Condition, gists: string[], guards: Record<string, Condition> = {}): string | undefined {
+  if ('guard' in condition) return Object.hasOwn(guards, condition.guard) ? checksProblem(guards[condition.guard], gists, guards) : undefined;
+  if ('line' in condition) return checkProblem(condition.line, gists);
+  const children = 'not' in condition ? [condition.not] : 'all' in condition ? condition.all : 'any' in condition ? condition.any : 'atLeast' in condition ? condition.of : [];
+  return children.map((child) => checksProblem(child, gists, guards)).find((p) => p !== undefined);
 }
 
 /** The words consequitur registers: `line` and `at-least`. `problems` asks only that they exist; the reader above checks their use. */
@@ -233,10 +247,14 @@ export interface Scope {
   self?: LineId;
   /** The writer of the line being written, which `$writer` reads. */
   writer?: Writer;
-  /** The payload of the line being written, which `$draft` reads; `unknown` for a menu, drawn before there is a draft. */
+  /** The payload of the line being written, its references already replaced (`resolvePayload`), which `$draft` reads; `unknown` for a menu, drawn before there is a draft. */
   draft?: Payload | 'unknown';
+  /** The keys of the draft where `holesOf` finds a missing value: in the second edition nothing equals them. Left out, the draft is taken as whole. */
+  incomplete?: string[];
   /** The instant the line is admitted at, which `$now` reads, as `stamp` writes it; without one, `$now` is unknown. */
   now?: string;
+  /** The schema's edition: in the second, lists and objects are compared by content, and a check that lacks a value at any depth is false. */
+  edition?: 2;
 }
 
 /** The members a set handle holds in one set; anything that is not a list of names holds none. */
@@ -246,10 +264,15 @@ const membersOf = (handles: Handles, set: string): string[] => {
   return Array.isArray(list) ? list.filter((n): n is string => typeof n === 'string') : [];
 };
 
-/** The check with each `$value` in its payload replaced by what the value handle holds, or nothing when a key is not held. */
-export function resolveCheck(line: Check, handles: Handles): Check | undefined {
+/**
+ * The check with each `$value` in its payload replaced by what the value handle holds, or nothing when a key is not
+ * held. The first edition sees only a key missing from the top of the payload, and drops one missing below it.
+ */
+export function resolveCheck(line: Check, handles: Handles, edition?: 2): Check | undefined {
   if (line.payload === undefined) return line;
-  const payload = resolvePayload(line.payload, isRecord(handles.value) ? handles.value : {});
+  const values = (isRecord(handles.value) ? handles.value : {}) as Payload;
+  if (edition === 2 && holesOf(line.payload, values).length > 0) return undefined;
+  const payload = resolvePayload(line.payload, values);
   return Object.keys(payload).length === Object.keys(line.payload).length ? { ...line, payload } : undefined;
 }
 
@@ -267,10 +290,18 @@ const atLeastWord: Word = {
 /** The host of one evaluation: the references resolved from the scope, the guards translated, the two words. */
 function hostOf(scope: Scope): Host {
   const members = (set: string) => membersOf(scope.handles, set);
+  // the module compares with `===`: in the second edition one object stands for every value of its content
+  const alike = new Map<string, Json>();
+  const operand = (value: Json): Json => {
+    if (scope.edition !== 2 || typeof value !== 'object' || value === null) return value;
+    const form = canonical(value);
+    if (!alike.has(form)) alike.set(form, value);
+    return alike.get(form)!;
+  };
   const line: Word = {
     test(args): ReturnType<Word['test']> {
       if (!validCheck(args)) return { holds: false };
-      const resolved = resolveCheck(args, scope.handles);
+      const resolved = resolveCheck(args, scope.handles, scope.edition);
       if (resolved === undefined) return { holds: false, detail: {} };
       const hit = scope.lines.find((l) => l.id !== scope.self && matches(resolved, l));
       return hit ? { holds: true, detail: { check: asJson(resolved), foundIn: hit.id } } : { holds: false, detail: { check: asJson(resolved) } };
@@ -280,11 +311,17 @@ function hostOf(scope: Scope): Host {
     resolve(ref) {
       if (ref.from === 'value') {
         const values = isRecord(scope.handles.value) ? scope.handles.value : {};
-        return has(values, ref.field) ? values[ref.field] : undefined;
+        return has(values, ref.field) ? operand(values[ref.field] as Json) : undefined;
       }
       if (ref.from === 'set') return isRecord(scope.handles.set) && has(scope.handles.set, ref.field) ? members(ref.field) : undefined;
       if (ref.from === 'writer') return ref.field === 'id' ? idOf(scope.writer) : ref.field === 'kin' ? kinOf(scope.writer) : undefined;
-      if (ref.from === 'draft') return scope.draft === 'unknown' ? UNKNOWN : has(scope.draft, ref.field) ? scope.draft![ref.field] : undefined;
+      if (ref.from === 'draft') {
+        if (scope.draft === 'unknown') return UNKNOWN;
+        if (!has(scope.draft, ref.field)) return undefined;
+        const value = (scope.draft as Payload)[ref.field];
+        // a new copy at each asking equals nothing, and `has` still sees what is there
+        return scope.edition === 2 && scope.incomplete?.includes(ref.field) ? structuredClone(value) : operand(value);
+      }
       if (ref.from === 'now') return scope.now ?? UNKNOWN;
       return undefined;
     },

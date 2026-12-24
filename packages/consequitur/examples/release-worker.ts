@@ -18,6 +18,9 @@ const STEPS = readScenarios(file('scenarios.json')).find((s) => s.id === 'two-re
 const NOW = '2026-10-02T10:00:00.000Z';
 const WORKER = 'system::tabularium';
 
+/** The registry took nothing, and said so: the only error that is a failure. Any other leaves the outcome unknown. */
+class Refused extends Error {}
+
 /** The world outside: it keeps one artifact for each tag and, as npm does, never takes a tag twice. */
 function registry() {
   const out = new Map<string, string>();
@@ -27,11 +30,16 @@ function registry() {
     silent: false,
     /** It takes the publication, and its response is lost. */
     dropsReply: false,
+    /** It has taken a publication and does not show it yet. */
+    slow: false,
+    /** It takes nothing, and says why. */
+    refuses: false,
     async find(tag: string): Promise<string | undefined> {
       if (this.silent) throw new Error('the registry did not answer');
-      return out.get(tag);
+      return this.slow ? undefined : out.get(tag);
     },
     async publish(tag: string, artifact: string): Promise<void> {
+      if (this.refuses) throw new Refused('the registry refused it');
       if (out.has(tag)) throw new Error(`${tag} is already in the registry`);
       out.set(tag, artifact);
       if (this.dropsReply) throw new Error('the registry did not answer');
@@ -89,7 +97,8 @@ async function work(host: Authority, world: Registry, { stop, ask = true, record
 
   if (recordFirst) said.push(await record('published', { tag }));
   let found = ask ? await look(tag) : 'absent';
-  let why = 'it is not in the registry';
+  let why = '';
+  let refused = false;
   if (found === 'absent') {
     if (stop === 'before') throw new Stopped();
     try {
@@ -98,11 +107,13 @@ async function work(host: Authority, world: Registry, { stop, ask = true, record
       if (!ask) found = 'there';
     } catch (e) {
       why = (e as Error).message;
+      refused = e instanceof Refused;
       said.push(`tried to publish ${tag}: ${why}`);
     }
     if (stop === 'after') throw new Stopped();
-    // whatever it answered, the registry says what is there
+    // whatever it answered, the registry says what is there; it may not show yet what it took, so only a refusal makes absence a failure
     if (ask) found = await look(tag);
+    if (ask && found === 'absent' && !refused) found = 'unknown';
   } else if (found === 'there') said.push(`found ${tag} in the registry, as approved`);
 
   if (recordFirst) return said;
@@ -177,7 +188,28 @@ const RUNS: Record<string, { title: string; run(): Promise<void> }> = {
       const [host, world] = [await until('approve-r1'), registry()];
       world.dropsReply = true;
       await pass(host, world);
-      say('why', 'an error from the registry is not a failure until the registry says the tag is not there');
+      say('why', 'an error from the registry is not a failure: asked again, it has the tag');
+    },
+  },
+  slow: {
+    title: 'Unknown: the registry takes the publication, its response is lost, and it does not show the tag yet; later it does',
+    async run() {
+      const [host, world] = [await until('approve-r1'), registry()];
+      Object.assign(world, { dropsReply: true, slow: true });
+      await pass(host, world);
+      await pass(host, world);
+      world.slow = false;
+      await pass(host, world);
+      say('why', 'a tag not shown is not a tag refused, so no failure is recorded for work that was done');
+    },
+  },
+  refused: {
+    title: 'Failed: the registry refuses the publication, and does not have it',
+    async run() {
+      const [host, world] = [await until('approve-r1'), registry()];
+      world.refuses = true;
+      await pass(host, world);
+      say('why', 'it took nothing at this attempt and said so; the publication is still owed, so a later pass that finds the tag records it');
     },
   },
   unknown: {

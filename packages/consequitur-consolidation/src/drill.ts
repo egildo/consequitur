@@ -131,8 +131,12 @@ function misfit(where: string, choice: Choice | undefined, takes: string): Error
   return new Error(`The drill waits at ${where}, where it takes ${takes}: ${choice === undefined ? 'no choice was given' : `the choice "${choice.do}" does not fit`}.`);
 }
 
-/** The answer that fits a conflict, for the conflicts a probe fills: `keep` for a law only one source has, `first` for the rest. */
-const fitting = (conflict: SchemaConflict): Answer => (conflict.part === 'one-sided-law' ? 'keep' : 'first');
+/**
+ * The answer that fits a conflict, for the conflicts a probe fills: `keep` for a law only one source has, the first
+ * edition whichever source has it, since it reads every schema the second does, and `first` for the rest.
+ */
+const fitting = (conflict: SchemaConflict): Answer =>
+  conflict.part === 'one-sided-law' ? 'keep' : conflict.part === 'edition' && conflict.first !== null ? 'second' : 'first';
 
 /** As `fitting`, with `second` for the rest: the other side a probe tries. */
 const fittingSecond = (conflict: SchemaConflict): Answer => (conflict.part === 'one-sided-law' ? 'keep' : 'second');

@@ -14,6 +14,13 @@ const whereOf = (binding: RuleBinding): Payload | undefined => binding.where as 
 const whereFits = (binding: Record<string, unknown>): boolean =>
   !('where' in binding) || (isRecord(binding.where) && Object.keys(binding.where).length > 0 && isJson(binding.where));
 
+/** The first key of a `where` that holds a reference, when the values written outright all match: the line may come to apply. */
+const openSelector = (where: Payload | undefined, written: Payload): string | undefined => {
+  const keys = Object.keys(where ?? {});
+  const open = keys.filter((key) => has(written, key) && referencesOf(written[key]).length > 0);
+  return keys.every((key) => open.includes(key) || whereMatches({ [key]: where![key] }, { payload: written })) ? open[0] : undefined;
+};
+
 /** The keys some binding of the schema states: any binding with a `key`, whatever its rule. */
 const statedKeys = (schema: Schema): Set<string> =>
   new Set(schema.gists.flatMap((g) => g.rules.flatMap((r) => (typeof r.key === 'string' ? [r.key] : []))));
@@ -43,7 +50,10 @@ export const valueRule: RuleKind = {
 
   admit(binding, payload, written, schema) {
     if ('keyFrom' in binding) {
-      // a fill is judged as it was written: a reference in it is no key and no value, whatever it would resolve to
+      // a fill is judged as it was written: a reference in it is no key and no value, whatever it would resolve to.
+      // nor is one a selector: a later line could state its value, and make the fill apply with nobody asking about its key
+      const selector = openSelector(whereOf(binding), written);
+      if (selector !== undefined) return `The key "${selector}" selects whether the fill applies, so it must not hold a reference`;
       if (!whereMatches(whereOf(binding), { payload: written })) return undefined;
       const keyFrom = binding.keyFrom as string;
       const from = binding.from as string;

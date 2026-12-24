@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { dryRun, emptyState, inOrder, post, readPolicy, type EventLine, type LineDraft, type Refusal, type Review, type ThreadState } from '../src/index.ts';
+import { dryRun, emptyState, inOrder, post, readPolicy, type EventLine, type LineDraft, type Refusal, type Review, type Seal, type ThreadState } from '../src/index.ts';
 import { playScenario, readScenarios, type Step } from 'consequitur-scenarios';
 import { strict } from './helpers.ts';
 
@@ -168,6 +168,31 @@ describe('the reviewed post', () => {
     const out = await post(state, final, SCHEMA, T0, { reviewed: { ...review, actions: review.actions.slice(0, 1) } });
     expect(out.refusal?.code).toBe('stale-review');
     expect(out.state).toBe(state);
+  });
+
+  it('does not carry another decision: the same review with another payload or another writer is stale', async () => {
+    const state = await playedTo('published', 'bgalli-v2');
+    const shown = draft('aconti', 'comment', { text: 'Pronto?' });
+    const review = (await dryRun(state, shown, SCHEMA, T0)).review!;
+    // both would be admitted if they were what the writer had reviewed
+    for (const sent of [draft('aconti', 'comment', { text: 'Ritirate tutto.' }), draft('bgalli', 'comment', { text: 'Pronto?' })]) {
+      expect((await dryRun(state, sent, SCHEMA, T0)).refusal).toBeUndefined();
+      const out = await post(state, sent, SCHEMA, T0, { reviewed: review });
+      expect(out.refusal).toMatchObject({ code: 'stale-review' });
+      expect(out.state).toBe(state);
+    }
+    expect((await post(state, shown, SCHEMA, T0, { reviewed: review })).refusal).toBeUndefined();
+  });
+
+  it('of an opening names the threads it comes from: with another `from`, or none, it is stale', async () => {
+    const opening = draft('aconti', 'submit', { title: 'T', version: 'v1', authors: ['aconti'], editor: 'drusso' });
+    const seal = (n: number): Seal => ({ first: `sha256:${'0'.repeat(63)}${n}`, last: `sha256:${'1'.repeat(63)}${n}` });
+    const state = emptyState(SCHEMA);
+    const review = (await dryRun(state, opening, SCHEMA, T0, { nonce: NONCE, from: [seal(1)] })).review!;
+    for (const from of [[seal(2)], undefined]) {
+      expect((await post(state, opening, SCHEMA, T0, { nonce: NONCE, from, reviewed: review })).refusal).toMatchObject({ code: 'stale-review' });
+    }
+    expect((await post(state, opening, SCHEMA, T0, { nonce: NONCE, from: [seal(1)], reviewed: review })).refusal).toBeUndefined();
   });
 });
 

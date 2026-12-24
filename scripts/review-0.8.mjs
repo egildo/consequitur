@@ -1,11 +1,21 @@
-// Observations at v0.8.0. Run with Node 24 against the original reader.
+// Observations at v0.8.0. Run with Node 24 against the original reader, given as another checkout: later code refuses
+// the first of them (`packages/consequitur/test/histories.test.ts`).
+//
+//   mkdir old && git archive v0.8.0 | tar -x -C old && (cd old && pnpm install --frozen-lockfile)
+//   node scripts/review-0.8.mjs old
+//
 // All threads and schema variations live in memory. See docs/project/next.md.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { admit, dryRun, emptyState, post, readSchema, verifyThread, withContracts } from '../packages/consequitur/src/index.ts';
-import { BASE_KIT } from '../packages/consequitur-base-kit/src/index.ts';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
-const json = path => JSON.parse(readFileSync(new URL('../cases/' + path, import.meta.url), 'utf8'));
+if (!process.argv[2]) throw new Error('Name a checkout of v0.8.0: node scripts/review-0.8.mjs <folder>.');
+const root = pathToFileURL(`${resolve(process.argv[2])}/`);
+const { admit, dryRun, emptyState, post, readSchema, verifyThread, withContracts } = await import(new URL('packages/consequitur/src/index.ts', root).href);
+const { BASE_KIT } = await import(new URL('packages/consequitur-base-kit/src/index.ts', root).href);
+
+const json = path => JSON.parse(readFileSync(new URL('cases/' + path, root), 'utf8'));
 const warehouse = () => json('warehouse-arrival/schema.json');
 const now = '2026-12-24T10:00:00.000Z';
 const draft = (gist, payload) => ({ gist, writer: 'user::ana', payload });

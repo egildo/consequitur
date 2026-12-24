@@ -91,10 +91,12 @@ interface Expectations {
 
 The first two steps of the reading, without the handles. [`whenHolds`](offers.md#whenholds), [`offers`](offers.md#offers) and [`admit`](posting.md#admit) ask it, since a `when` reads what the thread expects and needs no handles to compare with.
 
-What the lines expect is read in reading order, the later line winning, by each rule kind's `expect`. In 0.8 a `$value` reference in any non-goal line, even a revoked one, selects two passes. Only lines in force contribute to the accumulators.
+What the lines expect is read in reading order, the later line winning, by each rule kind's `expect`. A `$value` reference in any non-goal line, even a revoked one, selects two passes. Only lines in force contribute to the accumulators.
 
 1. Read the lines whose payload holds no reference, plus goal lines, into temporary accumulators. The value handle's expectation is `values`, the source for payload substitution.
 2. Read every line in force. In ordinary payloads replace each reference from `values`. Omit a missing key from its object or a missing item from its list. Leave goal lines as written.
+
+In the second [edition](conditions.md#what-a-reference-reads) only a goal's `when` and `with` are left as written. Its other keys are read as an ordinary payload, in both steps.
 
 A value stated through a reference cannot supply another payload substitution. Even an unrelated reference in a note excludes the whole line from the first pass. For a fill that another payload needs, keep the note on a separate line. With no references outside goals, one pass supplies both `values` and `handles`. The stored line always keeps its references, and its id covers them.
 
@@ -120,7 +122,7 @@ interface Hole {
 }
 ```
 
-Each key some line in force refers to by `{ "$value": key }` and the first pass does not state, sorted by key, with the lines that hold the reference. A goal's line holds the references of its `when` and its `with`. A hole is awaited, never denounced: it leaves `denunciations` and `settled` as they are. A [fill](schema.md#value) that contributes the value in the first pass closes the hole. Revoking the only such fill opens it again. In 0.8 a goal's check reads the final expected values, while `holes` uses the first pass even for that check. [A goal can be met while its line still lists a hole](../project/review-after-0.8.md#two-goals-fire-with-a-hole-in-their-own-check). A reference in the schema, in a guard or a gist's `when`, is no line's and is not a hole.
+Each key some line in force refers to by `{ "$value": key }` and the first pass does not state, sorted by key, with the lines that hold the reference. A goal's line holds the references of its `when` and its `with`. A hole is awaited, never denounced: it leaves `denunciations` and `settled` as they are. A [fill](schema.md#value) that contributes the value in the first pass closes the hole. Revoking the only such fill opens it again. A goal's check reads the final expected values. In the second [edition](conditions.md#what-a-reference-reads) a reference in a goal's `when` is a hole only while those values lack it. In the first, `holes` uses the first pass even there, so [a goal can be met while its line still lists a hole](../project/review-after-0.8.md#two-goals-fire-with-a-hole-in-their-own-check). A reference in the schema, in a guard or a gist's `when`, is no line's and is not a hole.
 
 ## Goals
 

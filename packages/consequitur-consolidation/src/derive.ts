@@ -11,8 +11,8 @@ import { type Json, type Schema, canonical, readSchema, schemaJson } from 'conse
  * derived schema exists.
  */
 export interface SchemaConflict {
-  part: 'opening' | 'authority' | 'record' | 'guard' | 'gist' | 'law' | 'one-sided-law';
-  /** The record's role, the guard's or the gist's name, the law's identity; empty for opening and authority. */
+  part: 'edition' | 'opening' | 'authority' | 'record' | 'guard' | 'gist' | 'law' | 'one-sided-law';
+  /** The record's role, the guard's or the gist's name, the law's identity; empty for edition, opening and authority. */
   name: string;
   /** The first source's part, null when the first source has none. */
   first: Json;
@@ -109,6 +109,11 @@ export function deriveSchema(first: Schema, second: Schema, options: { answers?:
     setters.push((answer) => set(chosen(conflict, answer)));
   };
 
+  // null stands for the first edition, which a schema says by leaving the key out
+  differ('edition', '', fj.edition ?? null, sj.edition ?? null, (v) => {
+    if (v === null) delete merged.edition;
+    else merged.edition = v;
+  });
   differ('opening', '', fj.opening, sj.opening, (v) => {
     merged.opening = v;
   });
