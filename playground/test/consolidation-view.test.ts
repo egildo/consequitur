@@ -174,7 +174,7 @@ describe('the consolidation panel', () => {
     expect(button('Togli')).toBeUndefined();
   });
 
-  it('stops at a step refused with «unreconcilable», and «Salta» then «Fino al prossimo arresto» ends with the new thread', async () => {
+  it('stops at a step refused with «unreconcilable», and «Salta» and «Sostituisci» lead to the new thread', async () => {
     await pickExample('first', editorial.id, 'late');
     await pickExample('second', editorial.id, 'late');
     click('Avvia');
@@ -183,7 +183,14 @@ describe('the consolidation panel', () => {
     await settled();
     expect(q('.consolidation-stop')?.textContent).toContain('unreconcilable');
 
+    expect(q('.consolidation-stop')?.textContent).toContain('Passo rifiutato');
+    expect(button('Sostituisci')).toBeUndefined();
     click('Salta');
+    await settled();
+    click('Fino al prossimo arresto');
+    await settled();
+    expect(q('.consolidation-stop')?.textContent).toContain('Traguardo con lo stesso nome');
+    click('Sostituisci');
     await settled();
     click('Fino al prossimo arresto');
     await settled();
@@ -201,6 +208,10 @@ describe('the consolidation panel', () => {
     click('Fino al prossimo arresto');
     await settled();
     click('Salta');
+    await settled();
+    click('Fino al prossimo arresto');
+    await settled();
+    click('Sostituisci');
     await settled();
     click('Fino al prossimo arresto');
     await settled();

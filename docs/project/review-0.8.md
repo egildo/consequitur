@@ -134,7 +134,8 @@ Real Safari and iOS, screen readers, Postgres, memory, threads of 10,000 lines o
 
 - Is the promise about stored readings spent once, now?
 - Is consolidation published with 0.8.0, or when somebody needs it? Decided: with 0.8.0.
-- Should a goal that has already fired still be reported as lost?
-- Should `keeps-set` read what the lines expect, so that a policy cannot switch it off?
-- Is a direct `publish` by an editor, in the editorial case, an override? If so it could be a gist of its own, so that the record shows it.
+- Should a goal that has already fired still be reported as lost? Decided on 25 December 2026: no.
+- Should `keeps-set` read what the lines expect, so that a policy cannot switch it off? Decided the same day: yes.
+- Is a direct `publish` by an editor, in the editorial case, an override? If so it could be a gist of its own, so that the record shows it. Decided the same day: yes, `publish_override`, with a reason.
+- What does a consolidation do with two goals of one name? Decided the same day: the drill stops and asks.
 - Who is the first person, other than the owner, whose data will be on a thread? The answer dates the work on personal data better than any argument here.

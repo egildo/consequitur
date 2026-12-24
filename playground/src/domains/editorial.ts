@@ -70,7 +70,14 @@ const ui: GistUi[] = [
     says: '{writer} ha annullato il traguardo',
     compose: { refer: { key: 'target', gists: ['set_goal'] }, body: NOTE, bodyOptional: true },
   },
-  { gist: 'publish', label: 'Pubblica', card: 'mark', says: "{writer} ha pubblicato l'articolo", compose: { body: NOTE, bodyOptional: true } },
+  { gist: 'publish', label: 'Pubblica', card: 'mark', says: "{writer} ha pubblicato l'articolo", compose: {} },
+  {
+    gist: 'publish_override',
+    label: 'Pubblica in deroga',
+    card: 'mark',
+    says: '{writer} ha pubblicato in deroga: {reason}',
+    compose: { fields: [{ key: 'reason', label: 'Motivo' }], body: NOTE, bodyOptional: true },
+  },
   {
     gist: 'deadline',
     label: 'Scadenza',
@@ -178,12 +185,13 @@ export const editorial = defineDomain({
   },
   goals: {
     most: 1,
-    empty: "Nessun traguardo: l'articolo si pubblica a mano",
+    empty: "Nessun traguardo: l'articolo si pubblica solo in deroga",
     outcomes: [{ then: 'publish', label: "pubblica l'articolo", sentence: "→ pubblica l'articolo" }],
   },
   examples: [
     { id: 'published', label: 'Esempio: pubblicato', steps: steps('published') },
     { id: 'late', label: 'Esempio: scadenza passata', steps: steps('late') },
     { id: 'left-alone', label: 'Esempio: un revisore se ne va', steps: steps('left-alone') },
+    { id: 'override', label: 'Esempio: pubblicato in deroga', steps: steps('override') },
   ],
 });

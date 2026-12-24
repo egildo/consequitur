@@ -12,7 +12,8 @@ const fixture = (name: string, id: string): { lines: EventLine[]; handles: Handl
   JSON.parse(readFileSync(join(import.meta.dirname, 'baseline', `${name}.json`), 'utf8')).scenarios[id];
 const schemaOf = (name: string) => strict(JSON.parse(readFileSync(join(root, 'cases', name, 'schema.json'), 'utf8')));
 
-const EDITORIAL = schemaOf('editorial-review');
+// the case as the baseline's lines were written under it
+const EDITORIAL = schemaOf('../packages/consequitur/test/baseline/cases/editorial-review');
 const { lines, handles } = fixture('editorial-review', 'published');
 const sealOf = (ls: EventLine[], last = ls.length - 1): Seal => ({ first: ls[0].id, last: ls[last].id });
 const copy = <T>(value: T): T => JSON.parse(JSON.stringify(value));

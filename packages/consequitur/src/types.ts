@@ -125,7 +125,7 @@ export interface Trace {
   foundIn?: LineId;
   /** A `line` node: the check as matched, each reference replaced; absent when a reference names a key the thread does not hold. */
   check?: Check;
-  /** The node can no longer hold: read only where warnings are. */
+  /** The node can no longer hold: read only where warnings are, and until the goal has its outcome. */
   lost?: true;
 }
 
@@ -169,7 +169,7 @@ export interface GoalReading {
   line: LineId;
   name: string;
   then: string;
-  /** Its condition, node by node: each node with `holds`, a `line` node with the line that met it and the check as matched, and, where warnings are, `lost` on a node that can no longer hold. */
+  /** Its condition, node by node: each node with `holds`, a `line` node with the line that met it and the check as matched, and, where warnings are and until the goal has its outcome, `lost` on a node that can no longer hold. */
   trace: Trace;
   /** The root of the trace holds. */
   met: boolean;

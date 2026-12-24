@@ -211,6 +211,26 @@ describe('the editorial review: «late»', () => {
   });
 });
 
+describe('the editorial review: «override»', () => {
+  it('lets the editor publish before the approvals, in a line of its own that says why', async () => {
+    const t = thread();
+    const played = await t.play(stepsOf('override'));
+    expect(played.failed).toBeUndefined();
+    expect(played.refused.map(({ step, refusal }) => [step.label, refusal.code])).toEqual([['as-the-goal', 'writer-not-allowed'], ['no-reason', 'not-now']]);
+    expect(t.values.status).toBe('published');
+    // the reason stays on the line it explains, and does not outlive it in the thread's values
+    expect(t.line('override').payload).toEqual({ reason: 'Carla Neri è in ferie e il numero va in stampa' });
+    expect(t.state.lines.some((l) => l.gist === 'publish')).toBe(false);
+    // only the editor is offered it, and only during a review
+    const reviewing = thread();
+    await reviewing.play(until('override', 'request'));
+    expect(reviewing.offered('drusso')).toEqual(['set_goal', 'publish_override', 'deadline']);
+    expect(reviewing.offered('bgalli')).not.toContain('publish_override');
+    for (const payload of [{}, { reason: null }, { reason: '' }] as LineDraft['payload'][]) expect(await reviewing.say(draft('drusso', 'publish_override', payload))).toMatchObject({ code: 'not-now' });
+    expect(t.offered('drusso')).not.toContain('publish_override');
+  });
+});
+
 describe('the editorial review: «left alone»', () => {
   it('lets one reviewer leave, and refuses the last, by the law on the reviewers', async () => {
     const t = thread();

@@ -35,14 +35,15 @@ Head: `opening: "submit"`, `authority: "system::clock"`, `sets: ["team", "review
 | `comment` | user | — | in `team` |
 | `set_goal` | user | goal | in `editors` |
 | `set_goal_revoke` | user | revoke `set_goal` from `target` | in `editors` |
-| `publish` | goal, user | value `status` = `published` | in `editors`; status `in_review` |
+| `publish` | goal | value `status` = `published` | — |
+| `publish_override` | user | value `status` = `published` | in `editors`; status `in_review`; the draft has a `reason` |
 | `deadline` | user | value `deadline` from `date` (r), an instant | in `editors` |
 | `deadline_passed` | system | value `late` = `true` | — |
 | `leave_team` | user | leave `team`; leave `reviewers` | in `team` |
 | `value_set`, `joined`, `left` | system | — | — |
 | `goal_warning` | goal | — | — |
 
-**The deadline of `revision` holds only when it is an instant.** The condition is `not` of `after`, which is also true when the deadline is unset or a plain date, so a revision then passes at any time. The case is frozen and keeps it. A schema of your own uses [the forms in the reference](../../reference/conditions.md#comparisons).
+**The deadline of `revision` holds only when it is an instant.** The condition is `not` of `after`, which is also true when the deadline is unset or a plain date, so a revision then passes at any time. The case keeps it. A schema of your own uses [the forms in the reference](../../reference/conditions.md#comparisons).
 
 Each «in …» of the table is a named guard of the head (`member`, `reviewer`, `editor`, and `reviewing`
 for a reviewer while the article is in review), and each status a `$value` reference read by `is`.
@@ -69,6 +70,9 @@ line is in force (a draft given a new version goes in review before anyone is as
    *(round «Comparisons»)*.
 3. **Left alone**: bgalli leaves the team during the review while cneri stays: allowed; then cneri
    tries to leave: refused by `keeps-set` on reviewers.
+4. **Override**: bgalli approves and cneri does not. The editor cannot write `publish`, which is the goal's, and publishes with `publish_override`, which asks for a reason and keeps it on its line. The record tells the two publications apart. `publish` says that a goal's condition was met: whether that condition waits for approvals is the editor's to write, and the goal's line shows it.
+
+The editor's own gist is version 2 of the schema (25 December 2026). In version 1 the editor wrote `publish` too, and only the writer of the line showed that no approval was behind it. Version 1 stays with the [histories written under it](../../../packages/consequitur/test/baseline/cases/editorial-review/schema.json).
 
 ## 4 · What is expected not to fit
 

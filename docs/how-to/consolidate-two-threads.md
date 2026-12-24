@@ -26,7 +26,7 @@ You need the lines of both threads and the schema each is read by (a `Source` is
    const c = consolidate(first, second); // the order of the arguments is the order of the replay
    ```
 
-   **Check the names the two threads share.** Of two goals with one name only the later is read, and a reference reads the latest value of its key. Two threads opened from one template share all these names. The second's goals then silence the first's, its fills change what the first's lines refer to, and the thread can still say it is settled. No stop tells you. Compare the names of the goals in force on both sides, and rename the second's in `c.steps` before you start the drill. A goal answers any line of the new thread, whichever side it came from: if both sides fill the same keys, or their goals wait for the same lines, leave the threads apart.
+   **Check the names the two threads share.** A reference reads the latest value of its key, and two threads opened from one template share all their keys. The second's fills then change what the first's lines refer to, and the thread can still say it is settled. No stop tells you. Of two goals with one name only the later is read, and there the drill stops and asks. A goal answers any line of the new thread, whichever side it came from: if both sides fill the same keys, or their goals wait for the same lines, leave the threads apart.
 
    Look at `c.steps` (the lines to replay, labels prefixed `1:` and `2:`), `c.taken` (how many each source gave), and `c.from` (the two seals).
 
@@ -61,7 +61,7 @@ You need the lines of both threads and the schema each is read by (a `Source` is
 
    **Say which contracts the new thread applies.** `contracts` is a record from gist to [payload contract](../reference/schema.md#payload-contracts), and it takes the place of any the sources had. Pass `{}` for none. The contracts of the sources can disagree, and the engine cannot choose between them. If either source has contracts and you leave the option out, `startDrill` throws and names their gists. It also throws for a gist the new schema lacks and for one that either source uses as a record.
 
-5. **Walk it, and answer each stop.** `stepDrill` plays one step a call, or takes your `choice` at a stop. A drill is never changed: keep the one it returns. A stop is a schema conflict, a law only one source has, or a step that was refused.
+5. **Walk it, and answer each stop.** `stepDrill` plays one step a call, or takes your `choice` at a stop. A drill is never changed: keep the one it returns. A stop is a schema conflict, a law only one source has, a step that was refused or a goal that would take the place of another of its name.
 
    ```ts
    import { stepDrill, type Choice, type Stop } from 'consequitur-consolidation';
@@ -80,6 +80,7 @@ You need the lines of both threads and the schema each is read by (a `Source` is
    | a schema conflict | `{ do: 'first' }`, `{ do: 'second' }`, `{ do: 'by-hand', part }` |
    | a law only one source has | `{ do: 'keep' }`, `{ do: 'drop' }` |
    | a step | `{ do: 'skip' }`, `{ do: 'edit', step }`, `{ do: 'again' }` |
+   | a goal that would take another's place, `stop.replaces` | those of a step, and `{ do: 'replace' }` |
    | any | `{ do: 'abort' }` |
 
    The usual step stop is the second source's opening line: the new thread already has one, so it is refused as `unreconcilable`. `stop.why` says so, and `stop.refusal` has the refusal. Skip the step, or edit it into a line that states what it stated (here, in the review domain, a `memo` by the first thread's reviewer):
@@ -117,7 +118,7 @@ You need the lines of both threads and the schema each is read by (a `Source` is
 
 ## Variations
 
-- **Always the same answer.** A host with no person can choose by rule: `'first'` for each conflict, `'keep'` for each one-sided law, `'skip'` for each refused step.
+- **Always the same answer.** A host with no person can choose by rule: `'first'` for each conflict, `'keep'` for each one-sided law, `'skip'` for each refused step. For a goal whose name is taken, `'skip'` loses the second's and `'replace'` the first's: an `edit` with a new name keeps both.
 - **Show it and take it up again.** Keep the drill in memory, show `drill.steps`, `drill.skipped` and `drill.edited`, and call `stepDrill` later. Across a restart, restore the labels as a map, and the schemas and the contracts with their code. A JSON round trip of the drill loses all three. It also writes each unanswered conflict as `null`, which the drill still counts as unanswered.
 - **The playground.** Its «Consolida» tab is a working host: [`consolidation.ts`](../../playground/src/consolidation.ts) is the logic and [`consolidation-view.ts`](../../playground/src/consolidation-view.ts) the drawing.
 

@@ -64,13 +64,16 @@ describe('the consolidation panel', () => {
     expect(begun.drill?.stop).toMatchObject({ at: 'schema', index: 0 });
   });
 
-  it('stops at a step when the second source of one domain opens a thread that is not empty, and ends done once that step is skipped', async () => {
+  it('stops at a step when the second source of one domain opens a thread that is not empty, asks about the goal both name, and ends done', async () => {
     const bench = await picked([editorial, editorialLate], [editorial, editorialLate]);
     const stopped = await run(begin(bench), NOW);
     expect(stopped.drill?.stop).toMatchObject({ at: 'step', refusal: { code: 'unreconcilable' } });
-    const skipped = await run(await advance(stopped, NOW, { do: 'skip' }), NOW);
-    expect(skipped.drill?.status).toBe('done');
-    const declaration = skipped.drill?.state?.lines[0].thread;
+    // both threads were opened from one example, so their goals share a name: the drill asks before one takes the other's place
+    const named = await run(await advance(stopped, NOW, { do: 'skip' }), NOW);
+    expect(named.drill?.stop).toMatchObject({ at: 'step', step: { gist: 'set_goal' }, replaces: [expect.any(String)] });
+    const done = await run(await advance(named, NOW, { do: 'replace' }), NOW);
+    expect(done.drill?.status).toBe('done');
+    const declaration = done.drill?.state?.lines[0].thread;
     expect(declaration?.from).toHaveLength(2);
   });
 

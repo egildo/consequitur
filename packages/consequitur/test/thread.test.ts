@@ -4,7 +4,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { admit, combineKits, canonical, compare, dryRun, emptyState, inForce, goalWriter, inOrder, keysAre, lockedBy, offers, post, readSchema, reconcile, consequitur, settle, stamp, validCheck, verify, whenHolds, type Check, type Condition, type Denunciation, type EventLine, type GistSchema, type HandleDenunciation, type HandleKind, type Handles, type Json, type Kit, type LineDraft, type Operand, type Offer, type Payload, type Reading, type Refusal, type RuleKind, type Schema, type SchemaHead, type ThreadState, type Writer } from '../src/index.ts';
+import { admit, combineKits, canonical, compare, dryRun, emptyState, inForce, goalWriter, inOrder, keysAre, lockedBy, nodes, offers, post, readPolicy, readSchema, reconcile, consequitur, settle, stamp, validCheck, verify, whenHolds, type Check, type Condition, type Denunciation, type EventLine, type GistSchema, type HandleDenunciation, type HandleKind, type Handles, type Json, type Kit, type LineDraft, type Operand, type Offer, type Payload, type Reading, type Refusal, type RuleKind, type Schema, type SchemaHead, type ThreadState, type Writer } from '../src/index.ts';
 import { readGists, readLaws } from '../src/schema.ts';
 import { payloadProblem } from '../src/settle.ts';
 import { BASE_KIT } from 'consequitur-base-kit';
@@ -1696,6 +1696,33 @@ describe('posting to a thread', () => {
           expect(orphanedAgain.reading.settled).toBe(true);
         });
 
+        it('a goal that has fired is lost no more: what it rested on may go, and nobody is asked or warned', async () => {
+          const reference = mrossi('doc_ref', { document: 'D7', direction: 'outbound' });
+          const rested = mrossi('set_goal', { name: 'g', then: 'closed', when: allOf([{ gist: 'doc_ref', payload: { document: 'D7' } }]) });
+          const fired = (await run([...opening, reference, rested])).at(-1)!;
+          const goal = fired.reading.goals[0];
+          expect(goal.outcome).toBeDefined();
+          const withdrawn = mrossi('doc_ref_revoke', { target: gistNamed(fired.state.lines, 'doc_ref')[0].id });
+          // the reference may be withdrawn from a closed activity
+          const free: GistSchema = { gist: 'doc_ref_revoke', writers: ['user'], rules: [{ rule: 'revoke', from: 'target', gists: ['doc_ref'] }] };
+          const schema = sibar({ drop: ['doc_ref_revoke'], add: [free], laws: [{ law: 'keeps-goals', strength: 'confirm' }] });
+          const dry = await dryRun(fired.state, withdrawn, schema, NOW);
+          expect(dry.refusal).toBeUndefined();
+          expect(dry.verdicts).toEqual([]);
+          expect(dry.reading.goals[0]).toMatchObject({ met: false, outcome: goal.outcome });
+          expect(nodes(dry.reading.goals[0].trace).some(({ node }) => 'lost' in node)).toBe(false);
+          expect(warningsOf(dry.state.lines)).toEqual([]);
+          expect(dry.reading.settled).toBe(true);
+
+          // nor when the outcome itself was revoked first: a goal writes it once
+          const reopened = await post(fired.state, mrossi('closed_revoke', { target: goal.outcome! }), schema, NOW);
+          const after = await dryRun(reopened.state, withdrawn, schema, NOW);
+          expect(after.verdicts).toEqual([]);
+          expect(after.reading.goals[0]).toMatchObject({ met: false, outcomeRevoked: true });
+          expect(after.reading.goals[0].trace).not.toHaveProperty('lost');
+          expect(warningsOf(after.state.lines)).toEqual([]);
+        });
+
         it('a revoked warning is still written once: nothing writes it again', async () => {
           const state = await afterGoal();
           const reference = gistNamed(state.lines, 'doc_ref')[0];
@@ -1876,6 +1903,31 @@ describe('posting to a thread', () => {
           expect(out.rounds).toEqual([]);
           // a refusal that is not confirmable stays one when confirmed
           expect((await post(state, quit, SIBAR, NOW, { confirmed: true })).refusal?.code).toBe('law');
+        });
+
+        it('reads what the thread expects, so a policy that leaves the set alone does not switch it off', async () => {
+          const state = await afterQuit();
+          const { policy } = readPolicy([{ leave: { kind: 'set', key: 'assignees' } }], SIBAR);
+          const out = await post(state, quit, SIBAR, NOW, { policy });
+          expect(out.refusal?.verdicts).toMatchObject([{ law: 'keeps-set', set: 'assignees' }]);
+        });
+
+        it('nor does it refuse a line for what the policy has not let the handles hold yet', async () => {
+          const { policy } = readPolicy([{ leave: { kind: 'set', key: 'assignees' } }], SIBAR);
+          const out = await post(emptyState(SIBAR), mrossi('create', { name: 'A', assignTo: ['mrossi'] }), SIBAR, NOW, { policy });
+          expect(out.refusal).toBeUndefined();
+          expect(membersOf(out.state.handles)).toEqual([]);
+          expect(out.reading.expected.set).toMatchObject({ assignees: expect.arrayContaining([expect.any(String)]) });
+        });
+
+        it('reads its `while` there too', async () => {
+          const state = await afterQuit();
+          // the handle still says open when the policy leaves the status alone; the thread expects closed
+          const { policy } = readPolicy([{ leave: { kind: 'value', key: 'status' } }], SIBAR);
+          const closed = await post(state, mrossi('closed', {}), SIBAR, NOW, { policy, confirmed: true });
+          expect(closed.refusal).toBeUndefined();
+          expect([valuesOf(closed.state.handles).status, valuesOf(closed.reading.expected).status]).toEqual(['open', 'closed']);
+          expect((await post(closed.state, quit, SIBAR, NOW, { policy, confirmed: true })).refusal).toBeUndefined();
         });
 
         it('passes without laws, as before', async () => {

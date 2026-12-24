@@ -24,13 +24,13 @@ const VERSIONS = ['v1', 'v2', 'v3'];
 const REVIEWERS = ['bgalli', 'cneri'];
 const PLAUSIBLE: Record<string, string[]> = {
   approve: REVIEWERS, approve_revoke: REVIEWERS, request_changes: REVIEWERS, leave_team: REVIEWERS,
-  set_goal: ['drusso'], set_goal_revoke: ['drusso'], publish: ['drusso'], deadline: ['drusso'],
+  set_goal: ['drusso'], set_goal_revoke: ['drusso'], publish: ['drusso'], publish_override: ['drusso'], deadline: ['drusso'],
   submit: ['aconti'], revision: ['aconti'], request_review: ['aconti'], comment: ['aconti', 'drusso'],
 };
 
 /** What a draft will be, before the thread it is written to is known: `pick` chooses among what is there then. */
 const intent = fc.record({
-  gist: fc.constantFrom('submit', 'revision', 'request_review', 'request_review', 'approve', 'approve', 'approve', 'approve_revoke', 'approve_revoke', 'request_changes', 'comment', 'set_goal', 'set_goal_revoke', 'publish', 'deadline', 'deadline_passed', 'leave_team'),
+  gist: fc.constantFrom('submit', 'revision', 'request_review', 'request_review', 'approve', 'approve', 'approve', 'approve_revoke', 'approve_revoke', 'request_changes', 'comment', 'set_goal', 'set_goal_revoke', 'publish', 'publish_override', 'deadline', 'deadline_passed', 'leave_team'),
   who: fc.nat({ max: WHO.length - 1 }),
   // one draft in five from anyone, the others from a writer who may plausibly write the gist
   stray: fc.nat({ max: 4 }).map((n) => n === 0),
@@ -64,6 +64,7 @@ function draftOf({ gist, who, stray, pick, flag }: Intent, state: ThreadState): 
     },
     set_goal_revoke: { target: target('set_goal') },
     publish: {},
+    publish_override: flag ? { reason: 'il numero va in stampa' } : {},
     deadline: { date: `2026-10-0${1 + (pick % 3)}` },
     deadline_passed: {},
     leave_team: {},

@@ -206,12 +206,12 @@ A law binding names its kind and its `strength`, `refuse` or `confirm`, and the 
 
 | Binding | Broken when |
 |---|---|
-| `{ law: 'keeps-set', set, strength, while? }` | Once the line has settled, the set is empty, and `while`, when there is one, holds. |
-| `{ law: 'keeps-goals', strength }` | The line makes a goal in force lost, through a node it was not lost through before. One verdict for each goal. |
+| `{ law: 'keeps-set', set, strength, while? }` | Once the line has settled, the thread expects the set to be empty, and `while`, when there is one, holds. |
+| `{ law: 'keeps-goals', strength }` | The line makes a goal in force that has not fired lost, through a node it was not lost through before. One verdict for each goal. |
 | `{ law: 'matches-target', from, strength }` | The line revokes another and states the payload key `from`, and its [target](glossary.md) does not state the same. |
 | `{ law: 'settles', strength }` | The thread, once the line and its reconciliations are read, is still not settled. A line a kin is expected to write leaves it settled. |
 
-`keeps-set` names a set the head declares. Its `while` is a condition that may not read the writer, the draft or the instant; it is read on the handles after the line settles and on the lines then in force, with the schema's guards. The lines are read as the rules read them. Its verdict carries `set`. `keeps-goals`' verdict carries `goal`, the goal's line, and `path`, the node that would make it lost.
+`keeps-set` names a set the head declares. Its `while` is a condition that may not read the writer, the draft or the instant; it is read with the schema's guards on what the thread expects once the line has settled, as every other condition is. The law does not look at the handles held, so a [policy](posting.md) that leaves a difference there does not switch it off. The lines are read as the rules read them. Its verdict carries `set`. `keeps-goals`' verdict carries `goal`, the goal's line, and `path`, the node that would make it lost.
 
 `matches-target` keeps a line that names its target twice, by id and by a word a person reads, from saying two things: a retraction of R2.0 cannot point at the publication of R1.0. Databases do this with a composite foreign key. The target is the one the gist's own `revoke` binding names. References in both payloads are replaced as in [any payload](conditions.md#what-a-reference-reads), by the values the thread had just before the line, while the target still stood. One that reads nothing agrees with nothing. A line that does not state the key is left alone, so a misspelt `from` judges nothing: post a wrong target once in a test. Its verdict carries only the `detail`, with both values.
 

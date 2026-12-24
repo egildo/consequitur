@@ -556,6 +556,129 @@ describe('a revoke of a goal outcome replays onto the outcome of the same goal',
   });
 });
 
+// Of two goals of one name the later is read, and a template gives every thread the same names: the second source's
+// goal silenced the first's, and nothing said so.
+describe('two sources with a goal of one name', () => {
+  const REVIEW = strict({
+    name: 'review',
+    version: 1,
+    opening: 'submit',
+    authority: 'system::review',
+    records: { value: 'value_set', join: 'joined', leave: 'left' },
+    gists: [
+      { gist: 'submit', writers: ['user'], rules: [] },
+      { gist: 'set_goal', writers: ['user'], rules: [{ rule: 'goal' }] },
+      { gist: 'drop_goal', writers: ['user'], rules: [{ rule: 'revoke', from: 'target', gists: ['set_goal'] }] },
+      // sets a goal in the place of the one it names
+      { gist: 'replan', writers: ['user'], rules: [{ rule: 'goal' }, { rule: 'revoke', from: 'of', gists: ['set_goal', 'replan'] }] },
+      { gist: 'approve', writers: ['user'], rules: [] },
+      { gist: 'ready', writers: ['goal'], rules: [] },
+      { gist: 'value_set', writers: ['system'], rules: [] },
+      { gist: 'joined', writers: ['system'], rules: [] },
+      { gist: 'left', writers: ['system'], rules: [] },
+    ],
+  });
+  const submit: Step = { writer: 'user::ed', gist: 'submit', payload: {} };
+  const goal = (name: string, by = 'ana'): Step => ({ writer: 'user::ed', gist: 'set_goal', payload: { name, then: 'ready', when: { line: { gist: 'approve', writer: `user::${by}` } } } });
+  const approve = (by: string): Step => ({ writer: `user::${by}`, gist: 'approve', payload: {} });
+  const drillOf = async (first: Step[], second: Step[]) => {
+    const c = consolidate(sourceOf(await finished(first, REVIEW), REVIEW), sourceOf(await finished(second, REVIEW, [], NONCE_SECOND), REVIEW));
+    return startDrill(c, { nonce: NONCE_DRILL });
+  };
+  /** Skips the second opening, and walks to the next stop or the end. */
+  const walk = async (from: Drill): Promise<Drill> => {
+    let drill = from;
+    while (drill.status === 'going') {
+      if (drill.stop?.at === 'step' && drill.stop.step.gist !== 'submit') return drill;
+      drill = await stepDrill(drill, NOW, drill.stop ? { do: 'skip' } : undefined);
+    }
+    return drill;
+  };
+  const goalsOf = (drill: Drill) => consequitur(threadOf(drill).lines, threadOf(drill).handles, REVIEW).goals.map((g) => [g.name, JSON.stringify(g.trace.condition)]);
+
+  it('stops where the second would silence the first, says which, and leaves the thread as it was', async () => {
+    const stopped = await walk(await drillOf([submit, goal('done')], [submit, goal('done', 'zoe')]));
+    const line = threadOf(stopped).lines.find((l) => l.gist === 'set_goal')!;
+    expect(stopped.stop).toEqual({ at: 'step', index: 3, step: goal('done', 'zoe'), why: 'Another goal of the same name would take the place of one that has not fired yet: "done".', replaces: [line.id] });
+    expect(threadOf(stopped).lines).toHaveLength(2);
+    // nothing has changed, so the same step stops again
+    expect((await stepDrill(stopped, NOW, { do: 'again' })).stop).toEqual(stopped.stop);
+  });
+
+  it('goes on with another name, with the step left out, or with the first goal replaced', async () => {
+    const stopped = await walk(await drillOf([submit, goal('done')], [submit, goal('done', 'zoe')]));
+    const [ana, zoe] = ['ana', 'zoe'].map((by) => JSON.stringify((goal('', by).payload as { when: unknown }).when));
+    expect(goalsOf(await stepDrill(stopped, NOW, { do: 'edit', step: goal('done-2', 'zoe') }))).toEqual([['done', ana], ['done-2', zoe]]);
+    expect(goalsOf(await stepDrill(stopped, NOW, { do: 'skip' }))).toEqual([['done', ana]]);
+    const replaced = await stepDrill(stopped, NOW, { do: 'replace' });
+    expect(replaced.status).toBe('done');
+    expect(goalsOf(replaced)).toEqual([['done', zoe]]);
+  });
+
+  it('asks again when the other name is taken too', async () => {
+    const stopped = await walk(await drillOf([submit, goal('done'), goal('other')], [submit, goal('done', 'zoe')]));
+    expect((await stepDrill(stopped, NOW, { do: 'edit', step: goal('other', 'zoe') })).stop).toMatchObject({ at: 'step', why: expect.stringContaining('"other"') });
+  });
+
+  it('does not ask about a goal a source replaced itself, nor one that has fired', async () => {
+    expect((await walk(await drillOf([submit, goal('done'), goal('done', 'zoe')], [submit]))).status).toBe('done');
+    expect((await walk(await drillOf([submit], [submit, goal('done'), goal('done', 'zoe')]))).status).toBe('done');
+    // with another step between the two
+    expect((await walk(await drillOf([submit], [submit, goal('done'), approve('leo'), goal('done', 'zoe')]))).status).toBe('done');
+    expect((await walk(await drillOf([submit, goal('done'), approve('ana')], [submit, goal('done', 'zoe')]))).status).toBe('done');
+  });
+
+  it('asks once: a goal the second put in place is its own to replace', async () => {
+    const stopped = await walk(await drillOf([submit, goal('done')], [submit, goal('done', 'zoe'), goal('done', 'leo')]));
+    expect((await walk(await stepDrill(stopped, NOW, { do: 'replace' }))).status).toBe('done');
+    // the first of the two left out, the other one asks
+    expect((await walk(await stepDrill(stopped, NOW, { do: 'skip' }))).stop).toMatchObject({ index: 4, replaces: [expect.any(String)] });
+  });
+
+  it('asks once for a step that would leave two unread, and `replace` lets both go', async () => {
+    const replan = (name: string, of: string): Step => ({ ...goal(name, 'zoe'), gist: 'replan', payload: { ...goal(name, 'zoe').payload, of: { $line: of } } });
+    // the last step takes the name "b", and gives "a" back to the second's first goal, whose replan it undoes
+    const second = [submit, { label: 'one', ...goal('a', 'zoe') }, { label: 'two', ...replan('c', 'one') }, replan('b', 'two')];
+    let drill = await walk(await drillOf([submit, goal('a'), goal('b')], second));
+    expect(drill.stop).toMatchObject({ index: 4, replaces: [expect.any(String)] });
+    drill = await walk(await stepDrill(drill, NOW, { do: 'replace' }));
+    expect(drill.stop).toMatchObject({ index: 6, why: expect.stringContaining('"a", "b"'), replaces: [expect.any(String), expect.any(String)] });
+    expect((await stepDrill(drill, NOW, { do: 'replace' })).status).toBe('done');
+  });
+
+  it('asks about the first step of the second source too, and not about a goal the step revokes', async () => {
+    let drill = await drillOf([submit, goal('done')], [submit, approve('leo')]);
+    while (drill.stop === undefined) drill = await stepDrill(drill, NOW);
+    expect(drill.stop).toMatchObject({ index: 2, refusal: { code: 'unreconcilable' } });
+    const line = threadOf(drill).lines.find((l) => l.gist === 'set_goal')!.id;
+    expect((await stepDrill(drill, NOW, { do: 'edit', step: goal('done', 'zoe') })).stop).toMatchObject({ index: 2, replaces: [line] });
+    expect((await stepDrill(drill, NOW, { do: 'edit', step: { writer: 'user::ed', gist: 'drop_goal', payload: { target: line } } })).stop).toBeUndefined();
+  });
+
+  it('lets go only the goal it named, though the host has posted another since', async () => {
+    const stopped = await walk(await drillOf([submit, goal('done')], [submit, goal('done', 'zoe')]));
+    const { state } = await post(threadOf(stopped), goal('done', 'leo') as LineDraft, REVIEW, NOW);
+    const again = await stepDrill({ ...stopped, state }, NOW, { do: 'replace' });
+    expect(again.stop).toMatchObject({ replaces: [state.lines.at(-1)!.id] });
+  });
+
+  it('leaves the labels as they were, so a step that points at a goal left out finds no line', async () => {
+    const second: Step[] = [submit, { label: 'mine', ...goal('done', 'zoe') }, { writer: 'user::ed', gist: 'drop_goal', payload: { target: { $line: 'mine' } } }];
+    const stopped = await walk(await drillOf([submit, goal('done')], second));
+    const { stop } = await walk(await stepDrill(stopped, NOW, { do: 'skip' }));
+    expect(stop).toMatchObject({ index: 4 });
+    expect(stop).not.toHaveProperty('refusal');
+  });
+
+  it('takes `replace` nowhere else, and says what each stop takes', async () => {
+    let drill = await drillOf([submit], [submit]);
+    while (drill.stop === undefined) drill = await stepDrill(drill, NOW);
+    await expect(stepDrill(drill, NOW, { do: 'replace' })).rejects.toThrow('takes again, edit, skip or abort: the choice "replace" does not fit');
+    const stopped = await walk(await drillOf([submit, goal('done')], [submit, goal('done', 'zoe')]));
+    await expect(stepDrill(stopped, NOW, { do: 'first' })).rejects.toThrow('takes again, edit, replace, skip or abort');
+  });
+});
+
 // #2: an answer was checked with every open conflict answered first, so a choice that only reads together with a
 // later one was refused before the later one could be given.
 describe('schema answers that read only together', () => {

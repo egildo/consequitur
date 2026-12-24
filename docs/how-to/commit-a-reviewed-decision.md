@@ -91,92 +91,92 @@ Each run stops at one boundary: 2 is between preview and submit, 3 between the e
 <!-- host-example-output -->
 ```text
 quiet: Nothing happens between preview and submit
-  preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
-  submit    committed: approve, publish, value_set, value_set; head ac0d1041
+  preview   cneri sees approve, publish, value_set, value_set on head 7ca69825
+  submit    committed: approve, publish, value_set, value_set; head e7bf91d6
   why       the head is the one reviewed, the batch is the one shown, and the write landed on that head
 
 gap: Boundary 2: aconti comments between preview and submit
-  preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
+  preview   cneri sees approve, publish, value_set, value_set on head 7ca69825
   between   aconti comments
   submit    refused, stale-review: What the line would do is no longer what the writer reviewed: show the review again.
   why       the head moved, so the approval is not what cneri reviewed: further evidence, a new review, is required
-  preview   cneri sees approve, publish, value_set, value_set on head 4e2f6817
-  submit    committed: approve, publish, value_set, value_set; head 3b74b5dd
+  preview   cneri sees approve, publish, value_set, value_set on head 35f5a66f
+  submit    committed: approve, publish, value_set, value_set; head 467e258a
 
 changes: Boundary 2: bgalli asks for changes between preview and submit
-  preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
+  preview   cneri sees approve, publish, value_set, value_set on head 7ca69825
   between   bgalli asks for changes
   submit    refused, not-now: The gist "approve" may not be written by "user::cneri" on the thread as it stands.
   why       a refusal of now wins over a stale review: the review is moot, the thread no longer takes an approval
 
 race: Boundary 3: aconti's comment lands after the engine's check and before the host's write
-  preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
+  preview   cneri sees approve, publish, value_set, value_set on head 7ca69825
   between   aconti comments
   submit    conflict: the head moved, nothing appended
   why       the engine judged a head that is no longer the last; the conditional write refuses, and cneri must review again
 
 stopped: Boundary 3: the host stops while it writes, after each write in turn, and cneri sends again
-  preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
+  preview   cneri sees approve, publish, value_set, value_set on head 7ca69825
   stop 0    a reader finds the thread as it was; unseen lines 0; consistent true, revision unknown, projection agrees
-  again     committed: approve, publish, value_set, value_set; head f4af02a3
+  again     committed: approve, publish, value_set, value_set; head f25e0d29
   stop 1    a reader finds the thread as it was; unseen lines 1; consistent true, revision unknown, projection agrees
-  again     committed: approve, publish, value_set, value_set; head f4af02a3
+  again     committed: approve, publish, value_set, value_set; head f25e0d29
   stop 2    a reader finds the thread as it was; unseen lines 2; consistent true, revision unknown, projection agrees
-  again     committed: approve, publish, value_set, value_set; head f4af02a3
+  again     committed: approve, publish, value_set, value_set; head f25e0d29
   stop 3    a reader finds the thread as it was; unseen lines 3; consistent true, revision unknown, projection agrees
-  again     committed: approve, publish, value_set, value_set; head f4af02a3
+  again     committed: approve, publish, value_set, value_set; head f25e0d29
   stop 4    a reader finds the thread as it was; unseen lines 4; consistent true, revision unknown, projection agrees
-  again     committed: approve, publish, value_set, value_set; head f4af02a3
+  again     committed: approve, publish, value_set, value_set; head f25e0d29
   stop 5    a reader finds the whole approval; unseen lines 0; consistent true, revision unknown, projection agrees
-  again     already committed: approve, publish, value_set, value_set; head ac0d1041; the thread is now at ac0d1041
+  again     already committed: approve, publish, value_set, value_set; head e7bf91d6; the thread is now at e7bf91d6
   why       the lines are written first and the head moves last, so a reader finds the approval whole or not at all, and the request is judged again or answered
 
 lost: Boundary 4: the response is lost after the commit, the host restarts, the thread goes on, and cneri sends again
-  preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
-  submit    committed: approve, publish, value_set, value_set; head ac0d1041 (cneri never hears)
+  preview   cneri sees approve, publish, value_set, value_set on head 7ca69825
+  submit    committed: approve, publish, value_set, value_set; head e7bf91d6 (cneri never hears)
   between   the host restarts; aconti comments
-  again     already committed: approve, publish, value_set, value_set; head ac0d1041; the thread is now at 88e6317b
+  again     already committed: approve, publish, value_set, value_set; head e7bf91d6; the thread is now at 4769fb49
   stored    approvals of v2 by cneri: 1
   why       the answer was kept in the same write as the lines, so it outlives the process and is given back as it was
 
 copies: Boundary 4: two copies of one request arrive at once
-  preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
-  one       committed: approve, publish, value_set, value_set; head ac0d1041
-  two       already committed: approve, publish, value_set, value_set; head ac0d1041; the thread is now at ac0d1041
+  preview   cneri sees approve, publish, value_set, value_set on head 7ca69825
+  one       committed: approve, publish, value_set, value_set; head e7bf91d6
+  two       already committed: approve, publish, value_set, value_set; head e7bf91d6; the thread is now at e7bf91d6
   stored    approvals of v2 by cneri: 1
   why       neither found an answer at first; the conditional write let one commit, and the other looked again before saying no
 
 reused: Boundary 4: the same request name is sent for another decision
-  preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
-  submit    committed: approve, publish, value_set, value_set; head ac0d1041
-  preview   cneri sees comment on head ac0d1041
+  preview   cneri sees approve, publish, value_set, value_set on head 7ca69825
+  submit    committed: approve, publish, value_set, value_set; head e7bf91d6
+  preview   cneri sees comment on head e7bf91d6
   reused    refused, request-reused: The request "request-1" was for another review.
   why       the old answer would be about something else, and committing would leave one name for two decisions
 
 same: The same decision is sent twice on purpose, each under its own name
-  preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
-  preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
-  submit    committed: approve, publish, value_set, value_set; head ac0d1041
+  preview   cneri sees approve, publish, value_set, value_set on head 7ca69825
+  preview   cneri sees approve, publish, value_set, value_set on head 7ca69825
+  submit    committed: approve, publish, value_set, value_set; head e7bf91d6
   second    refused, not-now: The gist "approve" may not be written by "user::cneri" on the thread as it stands.
-  preview   cneri sees comment on head ac0d1041
-  submit    committed: comment; head 85c06952
-  preview   cneri sees comment on head 85c06952
-  submit    committed: comment; head 76ca11d6
+  preview   cneri sees comment on head e7bf91d6
+  submit    committed: comment; head cd15f3f9
+  preview   cneri sees comment on head cd15f3f9
+  submit    committed: comment; head db5760dc
   why       a new name is a new request, so the schema decides: it takes no second approval, and it takes the same comment twice
 
 no-conditional-write: Without the conditional write: the race again, and the host stores the batch anyway
-  preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
+  preview   cneri sees approve, publish, value_set, value_set on head 7ca69825
   between   aconti comments, and the host's checkpoint records it
-  submit    committed: approve, publish, value_set, value_set; head ac0d1041
+  submit    committed: approve, publish, value_set, value_set; head e7bf91d6
   stored    comments on the thread: 0
   alone     consistent true, revision unknown, projection agrees
   checked   consistent true, revision differs (last-not-found), projection agrees
   why       the batch was written on the old head, over aconti's comment: the lines alone are consistent and say nothing; only a checkpoint taken after the comment shows it gone
 
 no-head-last: Without moving the head last: each line is shown as it is written, and the host stops again
-  preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
+  preview   cneri sees approve, publish, value_set, value_set on head 7ca69825
   stop 0    a reader finds the thread as it was; unseen lines 0; consistent true, revision unknown, projection agrees
-  again     committed: approve, publish, value_set, value_set; head f4af02a3
+  again     committed: approve, publish, value_set, value_set; head f25e0d29
   stop 1    a reader finds part of it: approve; unseen lines 0; consistent true, revision unknown, projection differs
   again     refused, stale-review: What the line would do is no longer what the writer reviewed: show the review again.
   stop 2    a reader finds part of it: approve, publish; unseen lines 0; consistent true, revision unknown, projection differs
@@ -186,19 +186,19 @@ no-head-last: Without moving the head last: each line is shown as it is written,
   stop 4    a reader finds the whole approval; unseen lines 0; consistent true, revision unknown, projection differs
   again     refused, not-now: The gist "approve" may not be written by "user::cneri" on the thread as it stands.
   stop 5    a reader finds the whole approval; unseen lines 0; consistent true, revision unknown, projection agrees
-  again     already committed: approve, publish, value_set, value_set; head ac0d1041; the thread is now at ac0d1041
+  again     already committed: approve, publish, value_set, value_set; head e7bf91d6; the thread is now at e7bf91d6
   why       the lines are one chain at every stop, so alone they hide it; only the handles, left behind, show it, and from the first line on cneri is refused an approval that is already on the thread
 
 no-record: Without the record of requests, or after it expires: the lost response again
-  preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
-  submit    committed: approve, publish, value_set, value_set; head ac0d1041 (cneri never hears)
+  preview   cneri sees approve, publish, value_set, value_set on head 7ca69825
+  submit    committed: approve, publish, value_set, value_set; head e7bf91d6 (cneri never hears)
   again     unknown: the host holds neither this request nor its review
   stored    approvals of v2 by cneri: 1
   why       the used reference still keeps a second approval out, but cneri cannot tell whether the first went through: unknown is not a refusal, and the thread must be read
 
 no-checkpoint: Without a trusted checkpoint: the store is rolled back to before the approval
-  preview   cneri sees approve, publish, value_set, value_set on head 58b029d0
-  submit    committed: approve, publish, value_set, value_set; head ac0d1041
+  preview   cneri sees approve, publish, value_set, value_set on head 7ca69825
+  submit    committed: approve, publish, value_set, value_set; head e7bf91d6
   tamper    someone with access to the store puts back the lines and handles of before
   alone     consistent true, revision unknown, projection agrees
   checked   consistent true, revision differs (last-not-found), projection agrees

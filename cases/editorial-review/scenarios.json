@@ -48,5 +48,17 @@
       {"label": "aconti-approves", "writer": "user::aconti", "gist": "approve", "payload": {"version": "v1"}, "refused": "not-now"},
       {"label": "cneri-v1", "writer": "user::cneri", "gist": "approve", "payload": {"version": "v1"}}
     ]
+  },
+  {
+    "id": "override",
+    "title": "The editor publishes before both reviewers approve: the line is not the goal's, and it says why",
+    "steps": [
+      {"label": "submit", "writer": "user::aconti", "gist": "submit", "payload": {"title": "Le biblioteche civiche nel 2030", "version": "v1", "authors": ["aconti"], "editor": "drusso"}},
+      {"label": "request", "writer": "user::aconti", "gist": "request_review", "payload": {"reviewers": ["bgalli", "cneri"]}},
+      {"label": "bgalli-v1", "writer": "user::bgalli", "gist": "approve", "payload": {"version": "v1"}},
+      {"label": "as-the-goal", "writer": "user::drusso", "gist": "publish", "payload": {}, "refused": "writer-not-allowed"},
+      {"label": "no-reason", "writer": "user::drusso", "gist": "publish_override", "payload": {"reason": ""}, "refused": "not-now"},
+      {"label": "override", "writer": "user::drusso", "gist": "publish_override", "payload": {"reason": "Carla Neri è in ferie e il numero va in stampa"}}
+    ]
   }
 ]

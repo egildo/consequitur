@@ -27,6 +27,10 @@ References are read one way, admission refuses what nobody could have meant, and
 ### Changed
 
 - **References are read as [one table](docs/reference/conditions.md#what-a-reference-reads) says.** A check that lacks a value is false at any depth. `is` compares lists and objects by content. The keys of a goal's line other than `when` and `with` are read as any payload. A hole in a goal's `when` is a value its check did not find. `matches-target` reads what a payload reads, and `keeps-set` meets lines as the rules read them.
+- **A goal that has fired is lost no more.** What it rested on may be withdrawn: `keeps-goals` asks nothing and the goal writes no warning.
+- **`keeps-set` reads what the thread expects**, and not the handles held. A policy that leaves the set alone no longer switches the law off, nor makes it refuse a line that fills the set.
+- **A drill stops at a goal of the second source that would take the place of another of its name**, unless that one has fired. The stop holds `replaces`, and `{ do: 'replace' }` is a new choice.
+- The editorial case is at version 2: only the goal writes `publish`, and the editor writes `publish_override`, with a reason.
 - **A fill may not hold a reference in a field its `where` names.** A later line could state the value and make the fill set a reserved key.
 - **A check may not name a gist the schema lacks**, nor hold `$writer`, `$draft`, `$now`, `$set` or a malformed `$value`, in a schema or in a submitted goal.
 - **A goal may not write the opening or a record.**
@@ -48,8 +52,9 @@ References are read one way, admission refuses what nobody could have meant, and
 1. **Read your schemas.** `readSchema` names every check and opening it now refuses.
 2. **Read your threads again.** One that relied on what changed gets another reading, and its next post may fire a goal or change a handle. A line already stored is not refused, whatever admission says today.
 3. **Expect other refusals.** The drafts under «Changed» that admission now refuses get `invalid-payload`. A `when` or a law that reads references may answer differently, so `not-now` and `law` can appear where a draft used to pass, and the reverse.
-4. **A law of your own that evaluates a condition** takes its lines from `expectations(after.lines, schema).read`. See [how to add a kind](docs/how-to/add-a-kind.md).
+4. **A law of your own that evaluates a condition** takes its lines and its handles from `expectations(after.lines, schema)`. See [how to add a kind](docs/how-to/add-a-kind.md).
 5. **A handle kind of your own** must make equal the part it answers. One that needed several rounds is now left unsettled after the first.
+6. **A host that walks a drill** answers one more stop: a step with `replaces` and no refusal.
 
 ## [0.8.0] — 2026-12-24
 

@@ -1,6 +1,6 @@
-// `keeps-set { set, while? }`: broken when, once the line has settled, the set is
-// empty while the condition `while` holds, read on the handles the thread has then. Its `line` nodes look among
-// the lines in force, as the rules read them.
+// `keeps-set { set, while? }`: broken when, once the line has settled, the thread expects the set to be empty while
+// the condition `while` holds. Both are read on what the thread expects and not on the handles held, so a policy that
+// leaves a difference there does not switch the law off.
 
 import { conditionHolds, expectations, conditionProblem, type Condition, type LawBinding, type LawKind, isRecord, keysAre } from 'consequitur';
 
@@ -16,12 +16,10 @@ export const keepsSet: LawKind = {
 
   judge(binding, _before, after, schema) {
     const set = binding.set as string;
-    const sets = isRecord(after.handles.set) ? after.handles.set : {};
+    const { handles, read: lines } = expectations(after.lines, schema);
+    const sets = isRecord(handles.set) ? handles.set : {};
     if (Array.isArray(sets[set]) && sets[set].length > 0) return [];
-    if (binding.while !== undefined) {
-      const scope = { handles: after.handles, lines: expectations(after.lines, schema).read, guards: schema.guards };
-      if (conditionHolds(binding.while as unknown as Condition, scope) !== true) return [];
-    }
+    if (binding.while !== undefined && conditionHolds(binding.while as unknown as Condition, { handles, lines, guards: schema.guards }) !== true) return [];
     return [{ set, detail: `The set "${set}" would be empty${binding.while === undefined ? '' : ' while its condition holds'}.` }];
   },
 };

@@ -136,7 +136,7 @@ A schema author meets these names in KDL, in problems and in refusals, often wit
 
   `read` receives the binding with `strength` among its keys: pass `strength` to `keysAre` as a required key, and return it in the binding.
 
-  A law that evaluates a condition with `conditionHolds` takes its lines from `expectations(after.lines, schema).read`, as `keeps-set` does, so a check meets each line as the rules read it.
+  A law that evaluates a condition with `conditionHolds` takes its lines and its handles from `expectations(after.lines, schema)`, its `read` and its `handles`, as `keeps-set` does. A check then meets each line as the rules read it, and a policy cannot switch the law off.
 - **A smaller kit.** Leave kinds out: `{ handles: [valueHandle], rules: [valueRule], laws: [] }`. The kinds are exported alone. A schema that needs a kind you left out does not read, and the problem names it.
 
 ## See also

@@ -114,7 +114,7 @@ A reference is an object with one key, `$` and the place it reads from, naming a
 
 `$writer`, `$draft` and `$now` stand only in a gist's `when`, and in a guard that only a `when` uses: a goal, an `expect` and a law that use such a guard are refused.
 
-`$value` and `$set` read the handles the condition is read with. In a gist's `when`, an `expect` and a goal, those are what the thread expects, [`Reading.expected`](reading.md#consequitur). In a `keeps-set` law's `while`, they are the handles as the line leaves them, settled.
+In a condition, `$value` and `$set` read what the thread expects, [`Reading.expected`](reading.md#consequitur). In a `keeps-set` law's `while`, that is what it expects once the line has settled.
 
 ### What a reference reads
 
@@ -124,8 +124,8 @@ Two sources of values are not the same. A value is **stated outright** when a li
 |---|---|---|
 | A payload, and a goal's `with` | Values stated outright. | It is left out. `assignTo: ['ana', { $value: 'lead' }]` assigns Ana now, and the lead once somebody states one. |
 | A key of a goal's line other than `when` and `with` | As any payload. | As any payload. |
-| A `line` check | Expected values. In the `while` of `keeps-set`, the handles as the line leaves them. It meets each line as the rules read it. | The check is false, at whatever depth the value is missing. |
-| `$value` and `$set` in `is`, `has` and the comparisons | Expected values. In the `while` of `keeps-set`, the handles as the line leaves them. | `is`, `has` and a comparison are false. |
+| A `line` check | Expected values. It meets each line as the rules read it. | The check is false, at whatever depth the value is missing. |
+| `$value` and `$set` in `is`, `has` and the comparisons | Expected values. | `is`, `has` and a comparison are false. |
 | `$draft` | The draft's key, its references replaced as in a payload. | `is` finds it equal to nothing. `has` still sees what is there. |
 | A [hole](reading.md#holes) | In a goal's `when`, a value its check does not find. Elsewhere, a value not stated outright. | It is listed, and awaited. |
 | `matches-target` | Values stated outright, just before the line. | The two lines do not agree. |
@@ -198,7 +198,7 @@ interface Trace {
   foundIn?: LineId;
   /** A `line` node: the check as matched, each reference replaced; absent when a reference names a key the thread does not hold. */
   check?: Check;
-  /** The node cannot hold: read only where warnings are. */
+  /** The node can no longer hold: read only where warnings are, and until the goal has its outcome. */
   lost?: true;
 }
 ```

@@ -206,7 +206,8 @@ export function expectations(lines: EventLine[], schema: Schema): Expectations {
     }
     goalReadings.push(reading);
     if (met && !outcome) missing.push({ sort: 'line', gist: goal.then, writer, line: goal.line.id, payload: structuredClone(goal.with ?? {}) });
-    if (warning === undefined || !warns) continue;
+    // a goal fires once: with its outcome written it has nothing left to lose
+    if (outcome || warning === undefined || !warns) continue;
     // a `line` node is lost when the check it resolved to names what the thread lost; one whose reference
     // names a key the thread does not hold is awaited, not lost
     const others = candidates.filter((l) => l.id !== goal.line.id);

@@ -113,8 +113,8 @@ While some conflict is unanswered there is no schema and no problem. Once all ar
 type Stop =
   /** A schema conflict, by its index among the conflicts. `problems` says why a by-hand part did not read. */
   | { at: 'schema'; index: number; conflict: SchemaConflict; problems: string[] }
-  /** A step that was refused, with the refusal; or one whose placeholder found no line, with `why` and no refusal. */
-  | { at: 'step'; index: number; step: Step; why: string; refusal?: Refusal };
+  /** A step that was refused, with the refusal; or one whose placeholder found no line, with `why` and no refusal; or one of the second source that would leave goals unread, another taking their place by its name, with their lines. */
+  | { at: 'step'; index: number; step: Step; why: string; refusal?: Refusal; replaces?: LineId[] };
 
 /** What a host chooses where a drill stops. */
 type Choice =
@@ -125,6 +125,7 @@ type Choice =
   | { do: 'by-hand'; part: Json }
   | { do: 'again' }
   | { do: 'edit'; step: Step }
+  | { do: 'replace' }
   | { do: 'skip' }
   | { do: 'abort' };
 
@@ -141,6 +142,8 @@ interface Drill {
   readonly next: number;
   readonly skipped: readonly number[];
   readonly edited: readonly number[];
+  /** The goals the second source has set, which its own later ones replace as they did there. */
+  readonly goals: readonly LineId[];
   readonly consolidation: Consolidation;
   readonly answers: ReadonlyArray<Answer | undefined>;
   readonly labels: ReadonlyMap<string, LineId>;
@@ -187,14 +190,18 @@ The drill's next state. Without a stop, it plays the next step, with no choice. 
 | a schema conflict | `first`, `second`, `by-hand` with the part, or `abort` |
 | a law only one source has | `keep`, `drop`, or `abort` |
 | a step | `again`, `edit` with a whole replacement step, `skip`, or `abort` |
+| a goal that would take another's place | those of a step, or `replace` |
 
 - **A schema answer** is recorded, and the drill stops at the next unanswered conflict. Once every conflict is answered the schema is derived and the new thread begun. An answer that cannot read is not kept: the drill stops again at the same conflict, with the reader's `problems`. An answer can read when the schema reads with the conflicts still open all answered `first`, or all `second`, so a choice that reads only together with a later one, such as an authority and the writers of its records, is kept until that one is given. These probes keep one-sided laws. An answer that requires a mix of later first and second choices, or dropping a later law, can be rejected early. Once none is open, the answers are tried together and the last one is refused when they do not read together.
 - **`again`** plays the step again against the thread as it stands. A host answers the cause by posting a line to `drill.state` itself, and handing the drill back as `{ ...drill, state }`.
 - **`edit`** replaces the step and plays it; the new step keeps the old label when it has none. Its index joins `edited`.
 - **`skip`** leaves the step out and moves on; its index joins `skipped`. A later step that points at it stops at a placeholder that finds no line.
+- **`replace`** plays the step, and lets go every goal `stop.replaces` names.
 - **`abort`** ends the drill, `aborted`.
 
 A step is played with [`playScenario`](scenarios.md#playscenario) and `post`, at `now`, as its own writer, with the labels so far, the drill's nonce and policy, and the consolidation's seals: the first line posted declares the thread with them. A step refused, one whose placeholder finds no line, and one whose `$find` matches more than one line, stops the drill at the step with the state and the labels as they were: the drill plays with `unique`, so a target it cannot tell apart is a choice, never a guess. The drill is `done` once the last step is played or skipped.
+
+**A goal of the second source stops when it would take the place of another of its name.** Of two goals of one name [only the later is read](reading.md#goals), and two threads opened from one template name their goals alike. The step is not posted, `stop.replaces` has the lines of the goals that would go unread, usually one, and there is no refusal. Give the goal another name with `edit`, leave it out with `skip`, or let it win with `replace`. The drill does not ask about a goal that has fired, nor about one the second source replaces itself.
 
 **The usual step stop is the second source's opening line.** The new thread already holds the first source's opening line in force, so posting the second's would leave two. The post is refused as `unreconcilable`, and the drill stops at that step with the refusal. A drill reaches it whenever both sources begin with the opening gist, and gets past it by a choice:
 
@@ -214,4 +221,4 @@ let drill = startDrill(consolidate(first, second), { name: 'arrivals', nonce });
 while (drill.status === 'going') drill = await stepDrill(drill, now, drill.stop && choose(drill.stop));
 ```
 
-This host keeps every law, takes the first source's part of every other conflict and skips every refused step. A host that has a person asks them.
+This host keeps every law, takes the first source's part of every other conflict and skips every refused step. It also leaves out each goal of the second source whose name is taken: an `edit` that renames it keeps both. A host that has a person asks them.

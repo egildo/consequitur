@@ -4,7 +4,7 @@
 
 import type { Consolidation } from './consolidate.ts';
 import { deriveSchema, type Answer, type SchemaConflict } from './derive.ts';
-import { withContracts, emptyState, post, type Contract, type Json, type LineId, type Policy, type Refusal, type Schema, type ThreadState } from 'consequitur';
+import { withContracts, consequitur, emptyState, post, type Contract, type Json, type LineId, type Policy, type Refusal, type Schema, type ThreadState } from 'consequitur';
 import { playScenario, type Io, type Labels, type Step } from 'consequitur-scenarios';
 
 type Played = Awaited<ReturnType<typeof playScenario>>;
@@ -15,8 +15,11 @@ type StepStop = Extract<Stop, { at: 'step' }>;
 export type Stop =
   /** A schema conflict, by its index among the conflicts. `problems` says why a by-hand part did not read. */
   | { at: 'schema'; index: number; conflict: SchemaConflict; problems: string[] }
-  /** A step that was refused, with the refusal; or one whose placeholder found no line, with `why` and no refusal. */
-  | { at: 'step'; index: number; step: Step; why: string; refusal?: Refusal };
+  /**
+   * A step that was refused, with the refusal; or one whose placeholder found no line, with `why` and no refusal; or
+   * one of the second source that would leave goals unread, another taking their place by its name, with their lines.
+   */
+  | { at: 'step'; index: number; step: Step; why: string; refusal?: Refusal; replaces?: LineId[] };
 
 /** What a host chooses where a drill stops. */
 export type Choice =
@@ -30,6 +33,8 @@ export type Choice =
   | { do: 'again' }
   /** A whole replacement for the step; it keeps the old step's label when it has none. */
   | { do: 'edit'; step: Step }
+  /** Where a goal would take another's place: it does, for every goal `replaces` names. */
+  | { do: 'replace' }
   | { do: 'skip' }
   | { do: 'abort' };
 
@@ -46,6 +51,8 @@ export interface Drill {
   readonly next: number;
   readonly skipped: readonly number[];
   readonly edited: readonly number[];
+  /** The goals the second source has set, which its own later ones replace as they did there. */
+  readonly goals: readonly LineId[];
   readonly consolidation: Consolidation;
   readonly answers: ReadonlyArray<Answer | undefined>;
   readonly labels: ReadonlyMap<string, LineId>;
@@ -75,6 +82,7 @@ export function startDrill(c: Consolidation, options: { name?: string; nonce?: s
     next: 0,
     skipped: [],
     edited: [],
+    goals: [],
     consolidation: c,
     answers: c.derived.conflicts.map(() => undefined),
     labels: new Map<string, LineId>(),
@@ -186,7 +194,7 @@ function answered(drill: Drill, stop: SchemaStop, answer: Answer): Drill {
   return withSchema({ ...unstopped(drill), answers }, tried.schema);
 }
 
-/** A step's choice: the step is played again, edited, skipped, or the drill is aborted. */
+/** A step's choice: the step is played again, edited, skipped, let take another goal's place, or the drill is aborted. */
 async function answerStep(drill: Drill, stop: StepStop, now: string, choice: Choice | undefined): Promise<Drill> {
   if (choice?.do === 'abort') return { ...unstopped(drill), status: 'aborted' };
   if (choice?.do === 'skip') {
@@ -194,6 +202,7 @@ async function answerStep(drill: Drill, stop: StepStop, now: string, choice: Cho
     return { ...unstopped(drill), skipped: [...drill.skipped, stop.index], next, status: next === drill.steps.length ? 'done' : 'going' };
   }
   if (choice?.do === 'again') return play(drill, stop.index, drill.steps[stop.index], now);
+  if (choice?.do === 'replace' && stop.replaces !== undefined) return play(drill, stop.index, drill.steps[stop.index], now, stop.replaces);
   if (choice?.do === 'edit') {
     const old = drill.steps[stop.index];
     const step = choice.step.label === undefined && old.label !== undefined ? { ...choice.step, label: old.label } : choice.step;
@@ -201,14 +210,15 @@ async function answerStep(drill: Drill, stop: StepStop, now: string, choice: Cho
     const edited = drill.edited.includes(stop.index) ? drill.edited : [...drill.edited, stop.index];
     return play({ ...unstopped(drill), steps, edited }, stop.index, step, now);
   }
-  throw misfit(`step ${stop.index}`, choice, 'again, edit, skip or abort');
+  throw misfit(`step ${stop.index}`, choice, `again, edit, ${stop.replaces === undefined ? '' : 'replace, '}skip or abort`);
 }
 
 /**
- * Plays one step into the thread as it stands, with the labels so far. A refusal, or a placeholder that finds no
- * line, stops the drill at the step and leaves its state and labels as they were; otherwise the step is done.
+ * Plays one step into the thread as it stands, with the labels so far. A refusal, a placeholder that finds no line, or
+ * a goal that would take the place of one not the second source's own stops the drill at the step and leaves its state
+ * and labels as they were; otherwise the step is done. `replacing` are the goals a person let go.
  */
-async function play(drill: Drill, index: number, step: Step, now: string): Promise<Drill> {
+async function play(drill: Drill, index: number, step: Step, now: string, replacing: readonly LineId[] = []): Promise<Drill> {
   const { consolidation, schema, state: start } = drill;
   if (schema === undefined || start === undefined) throw new Error('The drill has no schema yet, so no step can be played.');
   let state: ThreadState = start;
@@ -235,5 +245,18 @@ async function play(drill: Drill, index: number, step: Step, now: string): Promi
     return { ...drill, stop: { at: 'step', index, step, why: played.failed.why, ...(refusal === undefined ? {} : { refusal }) } };
   }
   const next = index + 1;
-  return { ...unstopped(drill), state, labels, next, status: next === drill.steps.length ? 'done' : 'going' };
+  let { goals } = drill;
+  if (index >= consolidation.taken[0]) {
+    const before = consequitur(start.lines, start.handles, schema).goals;
+    const after = consequitur(state.lines, state.handles, schema);
+    const read = new Set(after.goals.map((g) => g.line));
+    // of two goals of one name only the later is read, and a template gives every thread the same names
+    const silenced = before.filter((g) => g.outcome === undefined && !read.has(g.line) && after.inForce.includes(g.line) && !goals.includes(g.line) && !replacing.includes(g.line));
+    if (silenced.length > 0) {
+      const why = `Another goal of the same name would take the place of one that has not fired yet: ${silenced.map((g) => `"${g.name}"`).join(', ')}.`;
+      return { ...unstopped(drill), stop: { at: 'step', index, step, why, replaces: silenced.map((g) => g.line) } };
+    }
+    goals = [...goals, ...after.goals.map((g) => g.line).filter((line) => !start.lines.some((l) => l.id === line))];
+  }
+  return { ...unstopped(drill), state, labels, goals, next, status: next === drill.steps.length ? 'done' : 'going' };
 }

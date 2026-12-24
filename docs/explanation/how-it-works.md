@@ -111,7 +111,7 @@ Two threads are made one by replay, never by merge ([threads are consolidated, n
 merged](decisions/threads-are-consolidated-never-merged.md); [reference](../reference/consolidation.md)).
 It is in `consequitur-consolidation`. `consolidate` is pure: it prepares the steps, the derived schema and the two seals, and posts nothing.
 The drill then plays the steps into a new thread, one per call, through `playScenario` and `post`, and stops
-where a schema conflict or a refused step needs a choice. It is a value, never changed, so a host can keep it,
+where a schema conflict, a refused step or a goal that would take another's place needs a choice. It is a value, never changed, so a host can keep it,
 show it and take it up again. The new thread's first line names its sources, so it says where it came from.
 
 ## The files of `consequitur`

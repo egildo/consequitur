@@ -229,7 +229,7 @@ export function createConsolidation(): { el: HTMLElement } {
     return h(
       'div',
       { class: 'consolidation-stop' },
-      h('p', { class: 'panel-label' }, 'Passo rifiutato'),
+      h('p', { class: 'panel-label' }, stop.replaces ? 'Traguardo con lo stesso nome' : 'Passo rifiutato'),
       // the refusal's code and detail when the engine refused the step; otherwise the drill's own reason
       h('p', null, stop.refusal ? `${stop.refusal.code}: ${stop.refusal.detail}` : stop.why),
       h(
@@ -237,6 +237,7 @@ export function createConsolidation(): { el: HTMLElement } {
         { class: 'consolidation-choices' },
         button('Riprova', () => choose({ do: 'again' })),
         button('Modifica', () => revealed('edit')),
+        stop.replaces ? button('Sostituisci', () => choose({ do: 'replace' })) : null,
         button('Salta', () => choose({ do: 'skip' })),
         button('Interrompi', () => choose({ do: 'abort' })),
       ),

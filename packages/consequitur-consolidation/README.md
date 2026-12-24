@@ -15,7 +15,7 @@ let drill = startDrill(consolidate(first, second), {});
 while (drill.status === 'going') drill = await stepDrill(drill, now, drill.stop && { do: 'skip' });
 ```
 
-`first` and `second` are sources: the lines of a thread and the schema it is read by.
+`first` and `second` are sources: the lines of a thread and the schema it is read by. This loop skips whatever the drill stops at, a goal of `second` included when `first` has one of the same name.
 
 Dependency: `consequitur-scenarios`. Peer dependency: `consequitur`, so that these packages and yours share one copy.
 

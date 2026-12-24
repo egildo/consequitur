@@ -1,5 +1,5 @@
 name editorial-review
-version 1
+version 2
 opening submit
 authority system::clock
 sets team reviewers editors
@@ -97,12 +97,16 @@ gist set_goal_revoke user {
         guard editor
     }
 }
-gist publish goal user {
+gist publish goal {
+    value key=status value=published
+}
+gist publish_override user {
     value key=status value=published
     when {
         all {
             guard editor
             is (value)status in_review
+            has (draft)reason
         }
     }
 }
