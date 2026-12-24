@@ -54,7 +54,7 @@ interface Check {
 | `{ "line": Check }` | `line gist=… kin=… writer=… { payload key=value }` | A line in force matches the check. |
 | `{ "atLeast": n, "of": [C, …] }` | `at-least n { C … }` | At least n of the children hold. |
 
-**In the first [edition](#what-a-reference-reads), use `is` with scalar values only.** If two references yield lists or objects, it tests whether they are the same object in memory. An [unrelated comment](../project/review-after-0.8.md#a-revoked-comment-changes-admission) can change the result. The second edition compares them by content, by their [canonical](thread.md#canonical) form. In both, a list read through `$value` is one operand. For membership use `$set`.
+`is` compares lists and objects by content, by their [canonical](thread.md#canonical) form. A list read through `$value` is one operand. For membership use `$set`.
 
 In KDL, a body that holds several conditions holds all of them. A reference in KDL is a tagged value, `(value)status`; a date or an instant is quoted text, `"2026-10-13"`. KDL writes a reference as the left operand of `is` and of a comparison; JSON may hold a plain value there too.
 
@@ -118,33 +118,30 @@ A reference is an object with one key, `$` and the place it reads from, naming a
 
 ### What a reference reads
 
-A schema chooses how its references are read, with [`edition`](schema.md#the-edition) in its head. The first edition is what 0.8 and every release before it do. A new schema should say `edition: 2`.
-
 Two sources of values are not the same. A value is **stated outright** when a line in force that holds no reference states it. It is **expected** when it is what the whole thread comes to, [`Reading.expected`](reading.md#consequitur), references included.
 
-| Use | First edition | Second edition |
+| Use | What it reads | When a value is missing |
 |---|---|---|
-| A payload, and a goal's `with` | Values stated outright. What is missing is left out. | The same. `assignTo: ['ana', { $value: 'lead' }]` assigns Ana now, and the lead once somebody states one. |
-| A key of a goal's line other than `when` and `with` | The rule is handed the reference itself. | As any payload. |
-| A `line` check | Expected values. One missing below the top of the payload is dropped, and the shorter value can match. | Expected values. One missing at any depth makes the check false. |
-| `$value`, `$set` and `$draft` in `is`, `has` and the comparisons | Expected values, or the draft with its references replaced. `is` compares two lists or objects by identity. | The same values. `is` compares them by content. |
-| `$draft`, when that key of the draft holds a missing reference | The value without what is missing. | `is` finds it equal to nothing. `has` still sees what is there. |
-| A [hole](reading.md#holes) in a goal's `when` | A value not stated outright, though the check may find it. | A value the check does not find. |
-| `matches-target` | Expected values, just before the line. | Values stated outright, just before the line. One missing at any depth agrees with nothing. |
-| A `line` check in the `while` of `keeps-set` | Lines as they are written. | Lines as the rules read them. |
+| A payload, and a goal's `with` | Values stated outright. | It is left out. `assignTo: ['ana', { $value: 'lead' }]` assigns Ana now, and the lead once somebody states one. |
+| A key of a goal's line other than `when` and `with` | As any payload. | As any payload. |
+| A `line` check | Expected values. In the `while` of `keeps-set`, the handles as the line leaves them. It meets each line as the rules read it. | The check is false, at whatever depth the value is missing. |
+| `$value` and `$set` in `is`, `has` and the comparisons | Expected values. In the `while` of `keeps-set`, the handles as the line leaves them. | `is`, `has` and a comparison are false. |
+| `$draft` | The draft's key, its references replaced as in a payload. | `is` finds it equal to nothing. `has` still sees what is there. |
+| A [hole](reading.md#holes) | In a goal's `when`, a value its check does not find. Elsewhere, a value not stated outright. | It is listed, and awaited. |
+| `matches-target` | Values stated outright, just before the line. | The two lines do not agree. |
 
-Four things hold in both editions, and surprise at first:
+Four things surprise at first:
 
 - **A payload can read an earlier value than a condition does.** `tag` is `one`, and a later line states `two` through a reference. A memo that says `{ $value: 'tag' }` reads `one`, and `is` of `{ $value: 'tag' }` and `two` holds.
-- **A line that holds a reference states nothing to other references**, not even in its other keys. A goal's `when` and `with` do not count, nor, in the first edition, does any other key of a goal's line.
-- **`not` holds around what is missing.** A `not` around a check that lacks a value is true, and so is a `not` around an `is` that has nothing to compare. To say «another value, and a whole one», ask for the value too: `all` of `has` and `not`. For a `$draft` key that is not enough, since `has` sees what is there. In the second edition ask that the key equal itself, `{ "is": { "$draft": "who" }, "values": [{ "$draft": "who" }] }`, which a key with a missing value does not.
+- **A line that holds a reference states nothing to other references**, not even in its other keys. A goal's `when` and `with` do not count.
+- **`not` holds around what is missing.** A `not` around a check that lacks a value is true, and so is a `not` around an `is` that has nothing to compare. To say «another value, and a whole one», ask for the value too: `all` of `has` and `not`. For a `$draft` key that is not enough, since `has` sees what is there. Ask that the key equal itself, `{ "is": { "$draft": "who" }, "values": [{ "$draft": "who" }] }`, which a key with a missing value does not.
 - **A check meets a stored line as the thread reads it now.** A memo to `['ana', { $value: 'lead' }]` meets a check for `['ana']` while nobody has stated the lead, and stops meeting it afterwards. So does the value a `$value` reads: a `tag` stated as `['ana', { $value: 'lead' }]` is read as `['ana']` until then, and a check or an `is` that names `tag` can hold on it.
 
 A [fill](schema.md#value) is judged as it is written, and a [policy](posting.md#the-policy) names plain values.
 
 ## The answer
 
-The reading is closed-world: what no line in force says is not so. A reference to something no line states is absent, and an absent operand makes `is` and a comparison false, and `has` false. A `line` node whose check holds a `$value` reference to a key nobody states is false: at any depth in the second edition, as the whole field in the first.
+The reading is closed-world: what no line in force says is not so. A reference to something no line states is absent, and an absent operand makes `is` and a comparison false, and `has` false. A `line` node whose check holds a `$value` reference to a key nobody states is false, at whatever depth the reference stands.
 
 Two things are unknown, and only where they are not given: the draft, for the menu drawn before there is one, and the instant, when admission is not handed one. A node that reads `$draft` or `$now` there is neither true nor false, and the answer spreads by Kleene's strong tables:
 
@@ -160,13 +157,11 @@ Two things are unknown, and only where they are not given: the draft, for the me
 
 ## Where a `line` node looks
 
-A `line` node holds when some line in force matches its check. A goal's own line never meets it. In a gist's `when` and in a goal, each line is read with its references replaced, as the rules read it; in a `keeps-set` law's `while`, the second edition does the same and the first reads each line as it is written.
+A `line` node holds when some line in force matches its check. A goal's own line never meets it. In a gist's `when` and in a goal, each line is read with its references replaced, as the rules read it. A `keeps-set` law's `while` does the same.
 
-A check states at least one of `gist`, `kin`, `writer` (strings) and `payload` (an object with at least one key), and nothing else. A line matches when it equals every part stated: its gist, the kin of its writer, its writer, and, for each key of `payload`, the payload's value under that key compared by its canonical form. A payload field of the check may be a `$value` reference. An object directly under that field holding `$value` beside other keys is refused. Deeper down it is refused in a submitted goal and in a schema of the second edition.
+A check states at least one of `gist`, `kin`, `writer` (strings) and `payload` (an object with at least one key), and nothing else. A line matches when it equals every part stated: its gist, the kin of its writer, its writer, and, for each key of `payload`, the payload's value under that key compared by its canonical form. A payload field of the check may be a `$value` reference. An object holding `$value` beside other keys is refused, at any depth.
 
-**In the first edition, keep references at the top level of the check's payload.** A missing reference nested in a list or object is dropped. The shorter value can match and [fire a goal](../project/review-after-0.8.md#two-goals-fire-with-a-hole-in-their-own-check).
-
-**A check takes plain values and `$value`, nothing else.** `{ "$writer": "id" }` in a payload would be compared as a plain object and match nobody, so a `not` around it would admit the very writer you wanted to exclude. Nor can a check name a gist the schema lacks. Both are refused in a goal when it is submitted, through a guard either, and in a schema of the second edition when it is read. A schema of the first edition that holds one still reads, since its threads need it: look for them yourself. A goal already stored is read as it was.
+**A check takes plain values and `$value`, nothing else.** `{ "$writer": "id" }` in a payload would be compared as a plain object and match nobody, so a `not` around it would admit the very writer you wanted to exclude. Nor can a check name a gist the schema lacks. Both are refused in a schema when it is read, and in a goal when it is submitted.
 
 In KDL, a check's payload is a child node of properties, and a reference is a tagged property:
 
@@ -178,7 +173,7 @@ line gist=approve {
 
 ## Named guards
 
-A guard is a condition the schema's head names, used by `{ "guard": name }`. A guard is read as a `when` is: it may read `$writer`, `$draft` and `$now`, and then only a `when` may use it. A guard may use other guards. The head is refused when a guard has no name, names a guard the head lacks, or depends on itself.
+A guard is a condition the schema's head names, used by `{ "guard": name }`. A guard is read as a `when` is: it may read `$writer`, `$draft` and `$now`, and then only a `when` may use it. A guard may use other guards. The head is refused when a guard has no name, names a guard the head lacks, or depends on itself. Written out with the guards it uses, a guard may be nested 100 deep and hold 1,000 parts, lists and objects together.
 
 ```kdl
 guard assignee {
@@ -232,7 +227,7 @@ The first thing wrong with a condition, as an English sentence, or `undefined`. 
 - a comparison holds two operands, neither a `$set` nor a `$writer`; `days` stands only on `before` and `after`, and is a whole number; a plain operand is of a kind the comparison reads;
 - an operand is a string, a finite number, a boolean, `null` or a reference; a reference names its field with text, not `""`, which KDL could not read back; `$set` names a set of `names`, `$writer` reads `id` or `kin`, `$now` reads `instant`;
 - `$writer`, `$draft` and `$now` stand only where `inWhen` is true, and, where it is false, not in a guard the condition uses either;
-- `line` holds a check (not that its gist has a schema, or that its payload holds no `$writer`: a stored goal is read without those two questions);
+- `line` holds a check (not that its gist has a schema, nor what stands below the top of its payload: `readSchema` and admission ask that);
 - `guard` names a guard of `names`.
 
 ### `conditionHolds`
@@ -253,9 +248,7 @@ interface Scope {
   draft?: Payload | 'unknown';
   /** The instant the line is admitted at, which `$now` reads; without one, `$now` is unknown. */
   now?: string;
-  /** The schema's edition: in the second, `is` compares by content and a check needs every value. */
-  edition?: 2;
-  /** The keys of the draft where `holesOf` finds a missing value: in the second edition nothing equals them. Left out, the draft is taken as whole. */
+  /** The keys of the draft where `holesOf` finds a missing value: nothing equals them. Left out, the draft is taken as whole. */
   incomplete?: string[];
 }
 
@@ -288,7 +281,7 @@ function validCheck(check: unknown): check is Check;
 function matches(check: Check, line: EventLine): boolean;
 ```
 
-`validCheck` says whether a value can be read as a check, as above. `matches` says whether a line equals every part a check states; it does not resolve references.
+`validCheck` says whether a value has the shape of a check: its keys, their types, and a whole reference wherever a payload field holds `$value`. `matches` says whether a line equals every part a check states; it does not resolve references.
 
 ### `whereMatches`
 

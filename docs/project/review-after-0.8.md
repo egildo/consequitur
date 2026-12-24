@@ -1,6 +1,6 @@
 # What can still change after a decision?
 
-Review of [v0.8.0](https://codeberg.org/egildo/consequitur/src/tag/v0.8.0) (`bcbc471`), 24 December 2026. See [the road to 0.9](next.md) for the proposed order of work.
+Review of [v0.8.0](https://codeberg.org/egildo/consequitur/src/tag/v0.8.0) (`bcbc471`), 24 December 2026. It describes 0.8.0 and stays as written. The faults it shows are corrected since, for every schema: see [the road to 0.9](next.md).
 
 [The three Codeberg plans](README.md#what-the-three-plans-established) gave a host a way to show what a post will do, commit it once and read it again. [The course](plan-facts-belong-together.md#3-a-course-that-grants-a-certificate) showed that a new domain can contribute a rule. [The split](plan-a-core-and-its-modules.md) made that boundary available to other packages. Keep it. The hardest remaining question is what a writer commits to when some of the values on a line can change later.
 

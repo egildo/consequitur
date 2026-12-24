@@ -42,18 +42,6 @@ describe('the name and the version', () => {
     expect(fromKdl(text)).toEqual({ json: { name: 'editorial-review', version: 3, opening: 'submit', gists: [] }, problems: [] });
   });
 
-  it('are followed by the edition, a number, which moves the fingerprint alike in both forms', async () => {
-    const text = 'name editorial-review\nversion 4\nedition 2\nopening submit\n';
-    const json = { name: 'editorial-review', version: 4, edition: 2, opening: 'submit' };
-    expect(toKdl(json)).toBe(text);
-    expect(fromKdl(text)).toEqual({ json: { ...json, gists: [] }, problems: [] });
-    expect(fromKdl('edition two\n').problems).toEqual([{ message: '"edition" takes one number', line: 1, column: 1 }]);
-    const whole = { ...(JSON.parse(readFileSync(casePath('editorial-review', 'schema.json'), 'utf8')) as Record<string, Json>), version: 4 };
-    const marks = await Promise.all([whole, { ...whole, edition: 2 }, fromKdl(toKdl({ ...whole, edition: 2 })).json].map((form) => fingerprint(readSchema(form, BASE_KIT).schema)));
-    expect(marks[1]).not.toBe(marks[0]);
-    expect(marks[2]).toBe(marks[1]);
-  });
-
   it('are left out where the object has none', () => {
     expect(toKdl({ opening: 'submit' })).toBe('opening submit\n');
   });
@@ -62,6 +50,24 @@ describe('the name and the version', () => {
 describe('conditions', () => {
   /** A schema of one guard holding the condition, written and read back. */
   const roundTrip = (condition: Condition) => fromKdl(toKdl({ guards: { probe: condition as unknown as Json } }));
+
+  it('of a guard may have a name every object inherits', () => {
+    const { json, problems } = fromKdl('guard constructor {\n  has (value)a\n}\nguard __proto__ {\n  has (value)b\n}\n');
+    expect(problems).toEqual([]);
+    expect(Object.keys(json.guards as object)).toEqual(['constructor', '__proto__']);
+  });
+
+  it('of a check may name such a key too', () => {
+    const { json, problems } = fromKdl('guard g {\n  line gist=say { payload __proto__=1 a=2 }\n}\n');
+    expect(problems).toEqual([]);
+    expect(JSON.stringify(json.guards)).toContain('{"__proto__":1,"a":2}');
+  });
+
+  it('nested too deep are a problem, not a throw', () => {
+    for (const times of [101, 1500, 2500, 6000]) {
+      expect(fromKdl(`guard g {${'not {'.repeat(times)}has (value)a${'}'.repeat(times)}}`).problems).toHaveLength(1);
+    }
+  });
 
   it('come back as they went, every node and every reference', () => {
     const every: Condition = {
@@ -269,6 +275,8 @@ describe('an expect', () => {
 describe('what the writer refuses', () => {
   it('a value inside a value of a binding, and a list in a check\'s payload, with a RangeError', () => {
     expect(() => toKdl({ gists: [{ gist: 'a', writers: ['user'], rules: [{ rule: 'value', key: 'k', value: { deep: [1] } }] }] })).toThrow(RangeError);
+    // it would read back as an empty list
+    expect(() => toKdl({ gists: [{ gist: 'a', writers: ['user'], rules: [{ rule: 'value', key: 'k', value: {} }] }] })).toThrow(RangeError);
     expect(() => toKdl({ guards: { g: { line: { payload: { list: [1, 2] } } } } })).toThrow(RangeError);
   });
 });

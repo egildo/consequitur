@@ -44,6 +44,8 @@ async function play(schema: Schema, steps: Step[], now: string, policy: Policy |
         const agree = out.refusal?.code === expected && canonical(out.added as unknown as Json) === canonical(expected ? [] : (run.added as unknown as Json));
         if (!agree) problems.push(`${at}, the preview and the post differ: a kind reads something besides its arguments.`);
         if (out.refusal) return out.refusal;
+        // a post settles whatever goals and policy do, so what is left is a handle its kind did not make equal
+        if (!out.reading.settled) problems.push(`${at}, the thread did not settle: a handle kind's answer does not make the handle equal.`);
 
         // the host keeps its own copy and edits all it was given back; no line may change with it
         const next = structuredClone(out.state);
@@ -68,8 +70,8 @@ async function play(schema: Schema, steps: Step[], now: string, policy: Policy |
 
 /**
  * Plays the steps on a new thread under the schema, twice, and says in English where a kind of its kit breaks what
- * the engine relies on: it changed what it was handed, shared an object with a line, or read something besides its
- * arguments. An empty list when none was seen. Never throws: a kind that throws is a problem too.
+ * the engine relies on: it changed what it was handed, shared an object with a line, read something besides its
+ * arguments, or answered a difference and left it there. An empty list when none was seen. Never throws: a kind that throws is a problem too.
  */
 export async function checkKit(schema: Schema, steps: Step[], now: string, options: { policy?: Policy } = {}): Promise<string[]> {
   try {

@@ -39,6 +39,19 @@ export const isJson = (value: unknown): value is Json => {
   return isObject(value) && Object.values(value).every(isJson);
 };
 
+/** How many lists and objects may stand one inside another in a draft's payload, a schema and a policy, the outermost counted. */
+export const MAX_DEPTH = 100;
+
+/**
+ * What a stored line and a review may reach: a payload, a value read in place of its deepest reference, and what is
+ * wrapped around them. Deeper than this, neither is one the engine wrote.
+ */
+export const MAX_STORED_DEPTH = 2 * MAX_DEPTH + 10;
+
+/** Whether a value is nested deeper than that. It stops there, so neither a deeper value nor a circular one runs out of stack. */
+export const tooDeep = (value: unknown, left = MAX_DEPTH): boolean =>
+  typeof value === 'object' && value !== null && (left === 0 || Object.values(value).some((item) => tooDeep(item, left - 1)));
+
 /**
  * Whether the keys of a binding are exactly `required` plus any of `optional`,
  * besides its `rule` or `law`. A mistyped word in conf would silently change what

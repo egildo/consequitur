@@ -614,38 +614,3 @@ describe('schema answers that read only together', () => {
     expect(schemaOf(await stepDrill(refused, NOW, { do: 'second' })).authority).toBe('service::review');
   });
 });
-
-describe('a source written by 0.8.0', () => {
-  it('stops the drill at the fill admission refuses today, and the walk goes on once it is skipped', async () => {
-    const at = join(import.meta.dirname, '..', '..', 'consequitur', 'test', 'histories', 'fill-reserved-key.json');
-    const old = JSON.parse(readFileSync(at, 'utf8')) as { schema: unknown; lines: ThreadState['lines'] };
-    const schema = strict(old.schema);
-    const second = await finished([{ gist: 'open', writer: 'user::ana', payload: { name: 'X', team: ['ana'] } }], schema, [], NONCE_SECOND);
-    const stopped = await run(startDrill(consolidate({ lines: old.lines, schema }, sourceOf(second, schema)), { nonce: NONCE_DRILL }));
-    const stop = stopOf(stopped);
-    if (stop.at !== 'step') throw new Error('The drill stopped at the schema.');
-    expect(stop.refusal).toMatchObject({ code: 'invalid-payload', detail: expect.stringContaining('The key "use" selects whether the fill applies') });
-    const done = await run(stopped, { do: 'skip' });
-    expect(done.status).toBe('done');
-    // the fill that was dormant is not in the new thread, so nothing sets the status
-    expect(threadOf(done).lines.some((l) => l.gist === 'fill' && l.payload.key === 'status')).toBe(false);
-    expect(threadOf(done).handles.value).not.toMatchObject({ status: 'closed' });
-  });
-});
-
-describe('two sources of different editions', () => {
-  it('stop the drill at the edition in either order, though only the first edition reads both', async () => {
-    const raw = JSON.parse(readFileSync(casePath('warehouse-arrival', 'schema.json'), 'utf8')) as { gists: unknown[] };
-    const second = strict({ ...raw, edition: 2 });
-    const first = strict({ ...raw, gists: [...raw.gists, { gist: 'odd', writers: ['user'], rules: [], when: { not: { line: { gist: 'mermo' } } } }] });
-    const opened = async (schema: Schema, nonce: string) => sourceOf(await finished(scenario('warehouse-arrival', 'tuesday').slice(0, 1), schema, [], nonce), schema);
-    const [a, b] = [await opened(second, NONCE), await opened(first, NONCE_SECOND)];
-    for (const [c, takesFirst, takesSecond] of [[consolidate(a, b), 'second', 'first'], [consolidate(b, a), 'first', 'second']] as const) {
-      const drill = startDrill(c, { name: 'joined', nonce: NONCE_DRILL });
-      expect(stopOf(drill)).toMatchObject({ at: 'schema', conflict: { part: 'edition' } });
-      const refused = stopOf(await stepDrill(drill, NOW, { do: takesSecond }));
-      expect(refused).toMatchObject({ at: 'schema', problems: [expect.stringContaining('mermo')] });
-      expect(schemaOf(await stepDrill(drill, NOW, { do: takesFirst })).edition).toBeUndefined();
-    }
-  });
-});

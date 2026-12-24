@@ -51,11 +51,13 @@ export const valueHandle: HandleKind = {
   },
 
   answer(d, found) {
-    const handle = { ...(isRecord(found) ? found : {}) };
+    const held = isRecord(found) ? found : {};
     if ('expected' in d) {
-      handle[d.key] = d.expected as Json;
+      // a computed key and no assignment, which would lose a key named `__proto__`
+      const handle = { ...held, [d.key]: d.expected as Json };
       return { handle, role: 'value', payload: { key: d.key, value: d.expected as Json } };
     }
+    const handle = { ...held };
     delete handle[d.key];
     const payload: Payload = { key: d.key };
     return { handle, role: 'value', payload };

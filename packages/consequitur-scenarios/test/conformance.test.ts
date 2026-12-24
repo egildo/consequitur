@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { kitOf } from '../../../cases/kits.ts';
 import { checkKit, readScenarios, type Step } from '../src/index.ts';
-import { combineKits, type Json, type Kit, type LawKind, type RuleKind } from 'consequitur';
+import { combineKits, type HandleKind, type Json, type Kit, type LawKind, type RuleKind } from 'consequitur';
 import { BASE_KIT } from 'consequitur-base-kit';
 import { strict } from '../../consequitur/test/helpers.ts';
 
@@ -87,6 +87,20 @@ describe('a kind that breaks an obligation', () => {
     const fickle: LawKind = { law: 'fickle', read: () => ({ law: 'fickle', strength: 'confirm' }), judge: () => (++calls % 2 === 1 ? [{ detail: 'Odd.' }] : []) };
     const problems = await checkKit(planted({ law: fickle }), PUBLISHED, NOW);
     expect(problems).toContain('At "submit" by user::aconti, the preview and the post differ: a kind reads something besides its arguments.');
+  });
+
+  it('leaves a difference where it was: a handle kind whose answer does not make the handle equal', async () => {
+    const stuck: HandleKind = {
+      kind: 'stuck', roles: ['stuck'], empty: () => 0, start: () => null, expected: () => 1, diff: () => [],
+      compare: () => [{ sort: 'handle', kind: 'stuck', key: 'k', expected: true }],
+      answer: (_d, found) => ({ handle: found, role: 'stuck', payload: { key: 'k' } }),
+    };
+    const json = structuredClone(EDITORIAL) as typeof EDITORIAL & { records: Record<string, string> };
+    json.records.stuck = 'stuck_set';
+    json.gists.push({ gist: 'stuck_set', writers: ['system'], rules: [] } as never);
+    json.laws = [];
+    const problems = await checkKit(strict(json, combineKits(BASE_KIT, { handles: [stuck], rules: [] })), PUBLISHED.slice(0, 1), NOW);
+    expect(problems).toEqual(['At "submit" by user::aconti, the thread did not settle: a handle kind\'s answer does not make the handle equal.']);
   });
 
   it('throws: the check says so, and does not throw itself', async () => {

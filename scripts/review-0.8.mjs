@@ -1,5 +1,5 @@
 // Observations at v0.8.0. Run with Node 24 against the original reader, given as another checkout: later code refuses
-// the first of them (`packages/consequitur/test/histories.test.ts`).
+// the first of them (`packages/consequitur/test/references.test.ts`).
 //
 //   mkdir old && git archive v0.8.0 | tar -x -C old && (cd old && pnpm install --frozen-lockfile)
 //   node scripts/review-0.8.mjs old

@@ -11,8 +11,8 @@ import { type Json, type Schema, canonical, readSchema, schemaJson } from 'conse
  * derived schema exists.
  */
 export interface SchemaConflict {
-  part: 'edition' | 'opening' | 'authority' | 'record' | 'guard' | 'gist' | 'law' | 'one-sided-law';
-  /** The record's role, the guard's or the gist's name, the law's identity; empty for edition, opening and authority. */
+  part: 'opening' | 'authority' | 'record' | 'guard' | 'gist' | 'law' | 'one-sided-law';
+  /** The record's role, the guard's or the gist's name, the law's identity; empty for opening and authority. */
   name: string;
   /** The first source's part, null when the first source has none. */
   first: Json;
@@ -109,11 +109,6 @@ export function deriveSchema(first: Schema, second: Schema, options: { answers?:
     setters.push((answer) => set(chosen(conflict, answer)));
   };
 
-  // null stands for the first edition, which a schema says by leaving the key out
-  differ('edition', '', fj.edition ?? null, sj.edition ?? null, (v) => {
-    if (v === null) delete merged.edition;
-    else merged.edition = v;
-  });
   differ('opening', '', fj.opening, sj.opening, (v) => {
     merged.opening = v;
   });
@@ -136,14 +131,16 @@ export function deriveSchema(first: Schema, second: Schema, options: { answers?:
   }
 
   const guards = objectOf(merged.guards);
+  // defined and not assigned, which would lose a guard named `__proto__`
+  const setGuard = (name: string, value: Json) => Object.defineProperty(guards, name, { value, enumerable: true, writable: true, configurable: true });
   const firstGuards = objectOf(fj.guards);
   for (const [name, condition] of Object.entries(objectOf(sj.guards))) {
     if (!Object.hasOwn(firstGuards, name)) {
-      guards[name] = condition;
+      setGuard(name, condition);
       continue;
     }
     differ('guard', name, firstGuards[name], condition, (v) => {
-      guards[name] = v;
+      setGuard(name, v);
     });
   }
 

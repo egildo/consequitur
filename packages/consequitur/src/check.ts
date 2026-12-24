@@ -24,14 +24,8 @@ export function referencesOf(value: Json): string[] {
  */
 export function holesOf(value: Json, values: Payload, path: Array<string | number> = []): Array<{ key: string; path: Array<string | number> }> {
   if (isValueReference(value)) return has(values, value.$value) ? [] : [{ key: value.$value, path }];
-  // loops and no callbacks: a stored line nested as deep as 0.8.0 took must not run out of stack here
-  const holes: Array<{ key: string; path: Array<string | number> }> = [];
-  if (Array.isArray(value)) {
-    for (let i = 0; i < value.length; i++) for (const hole of holesOf(value[i], values, [...path, i])) holes.push(hole);
-  } else if (isObject(value)) {
-    for (const key of Object.keys(value)) for (const hole of holesOf(value[key] as Json, values, [...path, key])) holes.push(hole);
-  }
-  return holes;
+  if (Array.isArray(value)) return value.flatMap((item, i) => holesOf(item, values, [...path, i]));
+  return isObject(value) ? Object.entries(value).flatMap(([key, item]) => holesOf(item as Json, values, [...path, key])) : [];
 }
 
 /**
@@ -50,12 +44,11 @@ function resolveValue(value: Json, values: Payload, keep: boolean): Json | undef
 
 /** A payload read against `values`, each reference replaced as `resolveValue` says; it is a new payload, the line's own is not touched. */
 export function resolvePayload(payload: Payload, values: Payload, keep = false): Payload {
-  const out: Payload = {};
-  for (const [key, value] of Object.entries(payload)) {
+  // from entries, not by assignment, which would lose a key named `__proto__`
+  return Object.fromEntries(Object.entries(payload).flatMap(([key, value]) => {
     const resolved = resolveValue(value, values, keep);
-    if (resolved !== undefined) out[key] = resolved;
-  }
-  return out;
+    return resolved === undefined ? [] : [[key, resolved]];
+  }));
 }
 
 /**
@@ -88,8 +81,8 @@ function operandProblem(value: Json, at: string): string | undefined {
 }
 
 /**
- * What makes a check one nobody could have meant: a gist that has no schema, or an operand it does not read. Asked
- * of what is written from now on. `validCheck` does not ask it, since it also reads the goals already stored.
+ * What makes a check one nobody could have meant: a gist that has no schema, or an operand it does not read. `validCheck`
+ * asks only the shape, before the gists are known.
  */
 export function checkProblem(check: Check, gists: string[]): string | undefined {
   if (check.gist !== undefined && !gists.includes(check.gist)) return `line names the gist "${check.gist}", which has no schema.`;

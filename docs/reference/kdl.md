@@ -18,7 +18,7 @@ interface Problem {
 function fromKdl(text: string): { json: Record<string, Json>; problems: Problem[] };
 ```
 
-Reads a schema written in KDL into the schema object. It never throws. What is wrong with the text is in `problems`, each with its line and column, one-based; text that is not KDL gives one problem, at line 1, column 1, and an empty object. `json` holds what could be read, so `problems` is checked before it is trusted. `fromKdl` checks the text's shape; what the schema means is `readSchema`'s to check.
+Reads a schema written in KDL into the schema object. It never throws. What is wrong with the text is in `problems`, each with its line and column, one-based; text that is not KDL gives one problem, at line 1, column 1, and an empty object. A node nested more than 100 deep is a problem too. `json` holds what could be read, so `problems` is checked before it is trusted. `fromKdl` checks the text's shape; what the schema means is `readSchema`'s to check.
 
 `gists` is always in `json`; `guards` and `laws` only when the text has one.
 
@@ -40,7 +40,7 @@ function toKdl(json: Record<string, Json>): string;
 
 Writes a schema object as KDL, in the order the reader reads it: the head, the guards, the gists, the laws. It writes only the parts the object has, so a part of a schema, such as one guard, writes alone. Indentation is four spaces, and the text ends with a newline. What `toKdl` writes reads back with `fromKdl` to the same object, but for an empty `guards` or `laws`, which it leaves out, and a condition KDL cannot say (see [conditions](#conditions)).
 
-It throws a `RangeError` for a value this form cannot hold: a value inside a value of a binding (a list of lists, an object in an object), and a list or an object in a check's payload.
+It throws a `RangeError` for a value this form cannot hold: a value inside a value of a binding (a list of lists, an object in an object), an empty object in a binding, and a list or an object in a check's payload.
 
 ## The form
 
@@ -78,13 +78,12 @@ law keeps-set set=assignees strength=refuse {
 law settles strength=refuse
 ```
 
-A schema's text is a list of top-level nodes, each one of `name`, `version`, `edition`, `opening`, `authority`, `sets`, `records`, `judged`, `guard`, `gist` and `law`. Any other node is a problem.
+A schema's text is a list of top-level nodes, each one of `name`, `version`, `opening`, `authority`, `sets`, `records`, `judged`, `guard`, `gist` and `law`. Any other node is a problem.
 
 | Node | Form | JSON |
 |---|---|---|
 | `name` | `name <word>` | `name` |
 | `version` | `version <number>` | `version` |
-| `edition` | `edition 2` | `edition` |
 | `opening` | `opening <word>` | `opening` |
 | `authority` | `authority <word>` | `authority` |
 | `sets` | `sets <word>…` | `sets` |
@@ -94,7 +93,7 @@ A schema's text is a list of top-level nodes, each one of `name`, `version`, `ed
 | `gist` | `gist <name> <kin>… { <binding>… when { <condition> } expect kin=<kin> { <condition> } }` | one entry of `gists` |
 | `law` | `law <kind> <key>=<value>… { while { <condition> } }` | one entry of `laws` |
 
-`name`, `version`, `edition`, `opening`, `authority`, `sets`, `records` and `judged` are written once each; a second is a problem, and so is a guard name written twice. `version` and `edition` hold one number each and nothing else; `records` holds properties only.
+`name`, `version`, `opening`, `authority`, `sets`, `records` and `judged` are written once each; a second is a problem, and so is a guard name written twice. `version` holds one number and nothing else; `records` holds properties only.
 
 **A gist** is its name, then the kins of its writers, as arguments, and no properties. Its children are its rule bindings, in order, at most one `when`, which holds a condition in its body and nothing else, and at most one `expect`, whose one property is `kin` and whose body is the condition read as its `while`. `when` and `expect` are not bindings, so a rule kind of either name cannot be written in KDL.
 

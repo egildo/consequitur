@@ -1,11 +1,9 @@
 # Project
 
-Start with [the road to 0.9](next.md) and [the review after 0.8](review-after-0.8.md). The latest release is [0.8.0](https://codeberg.org/egildo/consequitur/src/tag/v0.8.0), on 24 December 2026. The work proposed for 0.9 is open for discussion.
+Start with [the road to 0.9](next.md): what is built since [0.8.0](https://codeberg.org/egildo/consequitur/src/tag/v0.8.0), the latest release, and what is left. [The review after 0.8](review-after-0.8.md) gives the reasons.
 
 - [The facts of a decision belong together](plan-facts-belong-together.md) shipped in 0.6.1 and 0.7.0. It covers retractions, contracts on consolidation and a course with its own rule.
 - [A core and its modules](plan-a-core-and-its-modules.md) shipped in 0.8.0. The six packages share a version. See [the upgrade instructions](../../CHANGELOG.md#upgrading-from-070).
-- [What a reference reads](plan-what-a-reference-reads.md) is built and not released. It adds `edition: 2` and a stricter admission.
-- [How far a post runs](settling-and-limits.md) investigates the bound on settling, deep nesting and the key `__proto__`. It changes nothing and asks for decisions.
 - [A real host](plan-a-real-host.md) is in progress. The SQLite store is built. The next evidence is a real release watched by `imprimatur`.
 
 ## What the three plans established

@@ -1980,8 +1980,7 @@ describe('posting to a thread', () => {
         const wish = mrossi('wish', {});
         const dry = await dryRun(state, wish, withLaws, NOW);
         expect(dry.reading.settled).toBe(false);
-        // the bound: one goal that has not written its outcome, plus two
-        expect(dry.rounds).toHaveLength(3);
+        expect(dry.rounds).toHaveLength(1);
         expect(dry.verdicts).toEqual([{ law: 'settles', strength: 'refuse', detail: 'The thread would not settle.' }]);
         expect((await post(state, wish, withLaws, NOW)).refusal?.code).toBe('law');
         expect((await post(state, wish, withoutLaws, NOW)).reading.settled).toBe(false);
@@ -2321,7 +2320,7 @@ describe('posting to a thread', () => {
     });
   });
 
-  describe('the bound', () => {
+  describe('settling', () => {
     const STEPS: GistSchema[] = [
       { gist: 'start', writers: ['user'], rules: [] },
       { gist: 'step_a', writers: ['goal'], rules: [] },
@@ -2397,32 +2396,29 @@ describe('posting to a thread', () => {
       expect(out.reading.goals.map((g) => g.name)).toEqual(['alpha', 'zeta']);
     });
 
-    it('a post that only a kind that does not cure can leave unsettled pauses at the bound: the goals that have not fired, plus two', async () => {
+    it('only a kind that does not cure leaves a post unsettled: it answers once, and once more after a goal\'s outcome', async () => {
       const schema = stuckSchema();
       let state = (await post(emptyState(schema), mrossi('create', { name: 'Bloccato', assignTo: ['mrossi'] }), schema, NOW)).state;
       const wish = await post(state, mrossi('wish', {}), schema, NOW);
       expect(wish.refusal).toBeUndefined();
       expect(wish.reading.settled).toBe(false);
-      expect(wish.rounds).toHaveLength(2);
-      expect(gistsOf(wish.added)).toEqual(['wish', 'noted', 'noted']);
+      expect(wish.rounds).toHaveLength(1);
+      expect(gistsOf(wish.added)).toEqual(['wish', 'noted']);
       expect(wish.reading.denunciations).toEqual([{ sort: 'handle', kind: 'stuck', key: 'never granted', expected: true }]);
       await chainIsWhole(wish.state.lines);
 
-      // a goal that waits for a line that never comes is one more round
-      state = (await post(state, mrossi('set_goal', { name: 'waiting', then: 'reply', when: allOf([{ gist: 'comment' }]) }), schema, NOW)).state;
-      expect((await post(state, mrossi('wish', {}), schema, NOW)).rounds).toHaveLength(3);
-      // and a goal that has fired is not counted
-      state = (await post(state, mrossi('comment', {}), schema, NOW)).state;
-      expect(gistNamed(state.lines, 'reply')).toHaveLength(1);
-      expect((await post(state, mrossi('wish', {}), schema, NOW)).rounds).toHaveLength(2);
+      // an outcome may change what the thread expects, so what differs after it is asked again
+      state = (await post(wish.state, mrossi('set_goal', { name: 'waiting', then: 'reply', when: allOf([{ gist: 'comment' }]) }), schema, NOW)).state;
+      const fired = await post(state, mrossi('comment', {}), schema, NOW);
+      expect(gistsOf(fired.added)).toEqual(['comment', 'reply', 'noted', 'noted']);
     });
 
-    it('a pause is resumed by the next settle, which is again a pause', async () => {
+    it('the next settle tries the fault again, once', async () => {
       const schema = stuckSchema();
       const first = await post((await post(emptyState(schema), mrossi('create', { name: 'Bloccato', assignTo: ['mrossi'] }), schema, NOW)).state, mrossi('wish', {}), schema, NOW);
       const again = await settle(first.state, schema, NOW);
       expect(again.reading.settled).toBe(false);
-      expect(again.rounds).toHaveLength(2);
+      expect(again.rounds).toHaveLength(1);
     });
   });
 

@@ -11,7 +11,6 @@ This page covers the [schema](glossary.md) a domain is written in and how it is 
 interface SchemaHead {
   name?: string;
   version?: number;
-  edition?: 2;
   opening: string;
   authority: Writer;
   sets: string[];
@@ -73,9 +72,9 @@ Reads a schema from JSON against a kit. It never throws. It names every problem 
 
 The problems come in three groups, and a head with a problem is reported alone:
 
-1. an [ambiguous kit](#the-kit), the head's own faults, and a key the schema may not have;
+1. a schema nested more than 100 deep or that JSON cannot write, an [ambiguous kit](#the-kit), the head's own faults, and a key the schema may not have;
 2. each gist schema and each law that does not read;
-3. how the head fits the gists: an opening gist or a record gist with no schema, a record gist with rules, a record gist whose writers do not fit, an opening gist or a record gist with an `expect`, an opening gist nobody can write, and in the second edition a [check nobody could have meant](conditions.md#where-a-line-node-looks).
+3. how the head fits the gists: an opening gist or a record gist with no schema, a record gist with rules, a record gist whose writers do not fit, an opening gist or a record gist with an `expect`, an opening gist nobody can write, and a [check nobody could have meant](conditions.md#where-a-line-node-looks).
 
 The schema keeps the kit, since the reading, admission and the laws ask it.
 
@@ -96,13 +95,12 @@ A problem is a sentence for a developer, and two of them say less than a reader 
 
 ## The head
 
-The keys a schema object may have are `name`, `version`, `edition`, `opening`, `authority`, `sets`, `records`, `judged`, `guards`, `gists` and `laws`. Any other is a problem.
+The keys a schema object may have are `name`, `version`, `opening`, `authority`, `sets`, `records`, `judged`, `guards`, `gists` and `laws`. Any other is a problem.
 
 | Key | What it holds | Required |
 |---|---|---|
 | `name` | The schema's name, in lower kebab case (`sibar-activity`). | With `version`: both or neither. |
 | `version` | A whole number from 1. | With `name`. |
-| `edition` | `2`, or left out for the first [edition](#the-edition). | No. With `name` and `version`. |
 | `opening` | The [opening gist](glossary.md): a gist name, which must have a gist schema somebody can write: not a record nor a `revoke`, with a writer other than `goal`. | Yes. |
 | `authority` | The [authority](glossary.md): a writer, `KIN::ID`, both parts not empty. | Yes. |
 | `sets` | The names of the sets of the set handle: distinct, not empty. | No; none when left out. |
@@ -111,16 +109,6 @@ The keys a schema object may have are `name`, `version`, `edition`, `opening`, `
 | `guards` | The named [guards](glossary.md): an object of [conditions](conditions.md#named-guards) by name. | No; none when left out. |
 | `gists` | The gist schemas, a list. | Yes. |
 | `laws` | The law bindings, a list. | No; none when left out. |
-
-### The edition
-
-`edition: 2` chooses the second way of reading [references](conditions.md#what-a-reference-reads). Without the key a schema is read as 0.8 reads it, so an old schema and its threads keep their meaning.
-
-- **Write it in a new schema.** A check that lacks a value no longer matches, `is` compares lists and objects by content, and a [check that nobody could have meant](conditions.md#where-a-line-node-looks) is a problem when the schema is read.
-- **To move an old schema, give it a new `version` too.** A thread declares the name and the version, not the edition. Version 1 threads are then refused by version 2 and go on being read by version 1. [How to change a kit](../how-to/change-a-kit.md) shows how to open a thread in the place of an old one.
-- **It is not the version of your domain.** `version` is yours and moves when you like. `edition` is the library's, and has one value today.
-
-The key is part of the [fingerprint](#fingerprint). A release before this one refuses it by name.
 
 ### Records
 
@@ -192,8 +180,6 @@ A key of the value handle takes the value of the latest line in force that state
 - The fill has no `required`. Admission refuses it, as `invalid-payload`, when the payload holds something other than a string under `keyFrom`, when that string is a key some binding of the schema states (any binding with a `key`), or when the value under `from` holds a reference at any depth. The fill is judged as written: a reference in it is no key and no value. A fill whose `where` does not match is not asked.
 - A field named by a fill's `where` may not hold a reference, at any depth, when the other fields match. A later line could state its value and make the fill apply with nobody asking about its key.
 
-**A fill that 0.8 admitted with such a reference is still read, and can still set a reserved key.** See [the warehouse example](../project/review-after-0.8.md#a-fill-can-change-who-controls-a-key), and [find those lines](../how-to/change-a-kit.md#find-the-lines-admission-would-refuse-today) before you take more posts.
-
 ### `collect-writer`
 
 Adds the id of the line's writer, the part after `::`, to the list under `key`, once. It reads the envelope, so nobody can write it in another's name. Its binding has only `key`, and it admits any payload.
@@ -225,9 +211,9 @@ A law binding names its kind and its `strength`, `refuse` or `confirm`, and the 
 | `{ law: 'matches-target', from, strength }` | The line revokes another and states the payload key `from`, and its [target](glossary.md) does not state the same. |
 | `{ law: 'settles', strength }` | The thread, once the line and its reconciliations are read, is still not settled. A line a kin is expected to write leaves it settled. |
 
-`keeps-set` names a set the head declares. Its `while` is a condition that may not read the writer, the draft or the instant; it is read on the handles after the line settles and on the lines then in force, with the schema's guards. The lines are read as the rules read them in the second [edition](#the-edition), and as they are written in the first. Its verdict carries `set`. `keeps-goals`' verdict carries `goal`, the goal's line, and `path`, the node that would make it lost.
+`keeps-set` names a set the head declares. Its `while` is a condition that may not read the writer, the draft or the instant; it is read on the handles after the line settles and on the lines then in force, with the schema's guards. The lines are read as the rules read them. Its verdict carries `set`. `keeps-goals`' verdict carries `goal`, the goal's line, and `path`, the node that would make it lost.
 
-`matches-target` keeps a line that names its target twice, by id and by a word a person reads, from saying two things: a retraction of R2.0 cannot point at the publication of R1.0. Databases do this with a composite foreign key. The target is the one the gist's own `revoke` binding names. References in both payloads are replaced by the values the thread had just before the line, while the target still stood: those a payload reads in the second [edition](#the-edition), the expected ones in the first. One that reads nothing agrees with nothing. A line that does not state the key is left alone, so a misspelt `from` judges nothing: post a wrong target once in a test. Its verdict carries only the `detail`, with both values.
+`matches-target` keeps a line that names its target twice, by id and by a word a person reads, from saying two things: a retraction of R2.0 cannot point at the publication of R1.0. Databases do this with a composite foreign key. The target is the one the gist's own `revoke` binding names. References in both payloads are replaced as in [any payload](conditions.md#what-a-reference-reads), by the values the thread had just before the line, while the target still stood. One that reads nothing agrees with nothing. A line that does not state the key is left alone, so a misspelt `from` judges nothing: post a wrong target once in a test. Its verdict carries only the `detail`, with both values.
 
 ## `schemaJson`
 
@@ -235,7 +221,7 @@ A law binding names its kind and its `strength`, `refuse` or `confirm`, and the 
 function schemaJson(schema: Schema): { [key: string]: Json };
 ```
 
-Returns the conf as a JSON object. It includes `name`, `version` and `edition` when present and always includes `sets`, `judged`, `guards` and `laws`, even when empty. Nested objects and arrays are shared with the schema. Copy them before editing.
+Returns the conf as a JSON object. It includes `name` and `version` when present and always includes `sets`, `judged`, `guards` and `laws`, even when empty. Nested objects and arrays are shared with the schema. Copy them before editing.
 
 `readSchema(schemaJson(schema), schema.kit)` restores the conf with the supplied kit. Reattach [payload contracts](#payload-contracts) separately. Neither kind of code travels in JSON.
 
@@ -256,7 +242,7 @@ await fingerprint(schema); // 'schema-v1:1c6180eb2ee41ec5…', then 48 more hex 
 | It does not tell apart | It tells apart |
 |---|---|
 | The order of an object's keys, and spacing. | The order of a list: gists, bindings and laws are read in order. |
-| The same conf in KDL and in JSON. | A name, a version or an edition, with all the rest the same. |
+| The same conf in KDL and in JSON. | A name or a version, with all the rest the same. |
 | An empty `sets`, `judged`, `guards` or `laws`, and none. | Two ways to write one binding: `required: false`, and no `required`. What a key of a binding means is its kind's to say, not the engine's. |
 
 So two equal fingerprints are the same conf, and two different ones may still behave alike.
@@ -429,6 +415,8 @@ The engine trusts its kinds with what it hands them. Every handle, rule and law 
 1. **It shares no object with a line.** An object or list taken from a payload is copied before it is kept: in an accumulator, a handle, or a record line's payload. A host edits its handles; a handle that shares an object with a stamped line would change the line, and its id would no longer be its hash.
 2. **It changes nothing it is handed**: the binding, the payload, the line, the handles, the readings and the schema.
 3. **It reads nothing but its arguments**: no clock, no randomness, no I/O and no state kept between calls. Two readers of one thread then agree, and a preview gives what the post does.
+
+A handle kind has one more: its `answer` makes the part it answers equal, and leaves the others alone. A part that still differs is [not answered again](posting.md#settle), and the thread stays unsettled.
 
 ### `checkKit`
 

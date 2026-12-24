@@ -103,8 +103,8 @@ export interface Expectations {
  * to compare it with. What they expect is read in two passes over the lines in force: the lines whose
  * payload holds no reference state their values; then every line is read with each reference replaced by
  * the value the first pass stated under its key, one that states nothing leaving the reference out. A
- * goal's `when` and `with` are read as they are written, since they carry references of their own. Its other
- * keys are too in the first edition; the second reads them as any payload.
+ * goal's `when` and `with` are read as they are written, since they carry references of their own; its other
+ * keys are read as any payload.
  */
 export function expectations(lines: EventLine[], schema: Schema): Expectations {
   const { gists, kit } = schema;
@@ -113,11 +113,9 @@ export function expectations(lines: EventLine[], schema: Schema): Expectations {
   // 1. which lines stand
   const standing = inForce(lines, gists);
   const isGoal = (l: EventLine) => gists.find((g) => g.gist === l.gist)?.rules.some((r) => r.rule === 'goal') === true;
-  const { edition } = schema;
-  /** The part of a line whose references are read: a goal's `when` and `with` are not, nor, in the first edition, the rest of it. */
+  /** The part of a line whose references are read: a goal's `when` and `with` are not. */
   const ordinary = (l: EventLine): Payload => {
-    if (!isGoal(l)) return l.payload;
-    if (edition !== 2 || !isRecord(l.payload)) return {};
+    if (!isGoal(l) || !isRecord(l.payload)) return l.payload;
     const { when: _when, with: _with, ...rest } = l.payload;
     return rest;
   };
@@ -168,10 +166,10 @@ export function expectations(lines: EventLine[], schema: Schema): Expectations {
   const handles = Object.fromEntries(kit.handles.map((h) => [h.kind, h.expected(accumulators.get(h.kind))] as const));
 
   // the values awaited: referred to by a line in force, a goal's `when` and `with` included, and stated by no line in
-  // the first pass; in the second edition a goal's `when` awaits what its condition does not find, the expected values
+  // the first pass; a goal's `when` awaits what its condition does not find, the expected values
   const expected = (isRecord(handles.value) ? handles.value : {}) as Payload;
   const awaitedBy = (l: EventLine): string[] => {
-    if (edition !== 2 || !isGoal(l) || !has(l.payload, 'when')) return holesOf(l.payload, values).map((h) => h.key);
+    if (!isGoal(l) || !has(l.payload, 'when')) return holesOf(l.payload, values).map((h) => h.key);
     const { when, ...rest } = l.payload;
     return [...holesOf(when, expected), ...holesOf(rest, values)].map((h) => h.key);
   };
@@ -195,7 +193,7 @@ export function expectations(lines: EventLine[], schema: Schema): Expectations {
     const goal = goals.get(name)!;
     // the goal never meets its own `line` node
     // the reading's own copy: its nodes carry parts of the goal's line and of the schema's guards, which a host may edit
-    const trace = structuredClone(evaluateCondition(goal.when, { handles, lines: resolved, guards: schema.guards, self: goal.line.id, edition }));
+    const trace = structuredClone(evaluateCondition(goal.when, { handles, lines: resolved, guards: schema.guards, self: goal.line.id }));
     const met = trace.holds;
     const writer = goalWriter(goal.line.id);
     // once: the goal's line anywhere in the thread, revoked or not, is its outcome
@@ -222,7 +220,7 @@ export function expectations(lines: EventLine[], schema: Schema): Expectations {
   // the lines a gist's `expect` asks of a kin, its `while` read as a goal's `when` is; the first schema of a gist is the one read
   const owed: Denunciation[] = gists.flatMap((gist, i) => {
     if (gist.expect === undefined || gists.findIndex((g) => g.gist === gist.gist) !== i) return [];
-    const due = conditionHolds(gist.expect.while, { handles, lines: resolved, guards: schema.guards, edition }) === true;
+    const due = conditionHolds(gist.expect.while, { handles, lines: resolved, guards: schema.guards }) === true;
     return due ? [{ sort: 'line' as const, gist: gist.gist, kin: gist.expect.kin }] : [];
   });
 
@@ -243,7 +241,7 @@ export function holds(expected: Expectations, writer: Writer, when: Condition, s
   // as `stamp` writes it; one that is no date is the caller's mistake, a `RangeError` as in `stamp`
   const instant = payload === undefined || now === undefined ? undefined : new Date(now).toISOString();
   const incomplete = Object.entries(payload ?? {}).flatMap(([key, value]) => (holesOf(value, expected.values).length > 0 ? [key] : []));
-  const scope = { handles: expected.handles, lines: expected.read, guards: schema.guards, writer, draft, incomplete, edition: schema.edition, ...(instant === undefined ? {} : { now: instant }) };
+  const scope = { handles: expected.handles, lines: expected.read, guards: schema.guards, writer, draft, incomplete, ...(instant === undefined ? {} : { now: instant }) };
   const answer = conditionHolds(when, scope);
   return payload === undefined ? answer !== false : answer === true;
 }

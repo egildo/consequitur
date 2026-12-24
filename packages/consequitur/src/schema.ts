@@ -13,7 +13,7 @@
 import { referencesOf } from './check.ts';
 import { checksProblem, conditionProblem, guardsProblems } from './condition.ts';
 import type { Condition, Contract, GistSchema, Json, Kit, LawBinding, Policy, Schema, SchemaHead, Writer } from './types.ts';
-import { idOf, isJson, isObject, isStrings, keysAre, kinOf } from './util.ts';
+import { idOf, isJson, isObject, isStrings, keysAre, kinOf, MAX_DEPTH, tooDeep } from './util.ts';
 import { asStored, canonical, digestOf } from './line.ts';
 
 const GIST_NAME = /^[a-z][a-z0-9_]{0,31}$/;
@@ -189,13 +189,11 @@ function valueProblems(head: SchemaHead, gists: GistSchema[], laws: LawBinding[]
 /** The head's own faults: what it states, before it is set beside the gists. */
 function headProblems(json: Record<string, unknown>, kit: Kit): string[] {
   const problems: string[] = kitProblems(kit);
-  const known = ['name', 'version', 'edition', 'opening', 'authority', 'sets', 'records', 'judged', 'guards', 'gists', 'laws'];
+  const known = ['name', 'version', 'opening', 'authority', 'sets', 'records', 'judged', 'guards', 'gists', 'laws'];
   for (const key of Object.keys(json)) if (!known.includes(key)) problems.push(`The schema has the key "${key}", which it may not.`);
   if ('name' in json !== 'version' in json) problems.push('name and version go together: the schema has one without the other.');
   if ('name' in json && !(typeof json.name === 'string' && SCHEMA_NAME.test(json.name))) problems.push('name must be in lower kebab case.');
   if ('version' in json && !(Number.isInteger(json.version) && (json.version as number) >= 1)) problems.push('version must be a whole number from 1.');
-  if ('edition' in json && json.edition !== 2) problems.push('edition must be 2, or left out for the first edition.');
-  if ('edition' in json && !('version' in json)) problems.push('edition goes with name and version: a thread declares those two, and nothing else on it says which edition reads it.');
   if (typeof json.opening !== 'string' || !GIST_NAME.test(json.opening)) problems.push('opening must name a gist, in lower snake case.');
   if (!kinOf(json.authority) || !idOf(json.authority)) problems.push('authority must be a writer, as KIN::ID.');
   if ('sets' in json && !(isStrings(json.sets) && json.sets.every((s) => s !== '') && new Set(json.sets).size === json.sets.length)) {
@@ -245,10 +243,7 @@ function fitProblems(head: SchemaHead, gists: GistSchema[]): string[] {
   return problems;
 }
 
-/**
- * The checks of a schema that nobody could have meant. Asked in the second edition only: a schema of the first may
- * hold one, and refusing it would leave its threads with no schema to read them.
- */
+/** The checks of a schema that nobody could have meant. */
 function checkProblems(head: SchemaHead, gists: GistSchema[], laws: LawBinding[], names: string[]): string[] {
   const parts: Array<[string, unknown]> = [
     ...Object.entries(head.guards).map(([name, body]): [string, unknown] => [`guard "${name}"`, body]),
@@ -264,7 +259,7 @@ function checkProblems(head: SchemaHead, gists: GistSchema[], laws: LawBinding[]
 
 /**
  * Reads a schema from JSON against a kit: the head (`name` and `version`, both or
- * neither, `edition`, `opening`, `authority`, `sets`, `records`, `judged`, `guards`), the gist schemas and the laws. Never throws. A
+ * neither, `opening`, `authority`, `sets`, `records`, `judged`, `guards`), the gist schemas and the laws. Never throws. A
  * schema with any problem is empty, and its problems say why: a head that fails,
  * a gist schema or a law that fails, or a head that names a gist that is not
  * there or does not fit. A rule or a law that names a kind the kit lacks is a
@@ -287,12 +282,18 @@ export function withContracts(schema: Schema, contracts: Record<string, Contract
 
 export function readSchema(json: unknown, kit: Kit): { schema: Schema; problems: string[] } {
   if (!isObject(json)) return { schema: emptySchema(kit), problems: ['The schema must be an object.'] };
+  if (tooDeep(json)) return { schema: emptySchema(kit), problems: [`The schema is nested more than ${MAX_DEPTH} deep.`] };
+  try {
+    asStored(json);
+  } catch (error) {
+    // what no line could hold: a rule that states it would make every post throw
+    return { schema: emptySchema(kit), problems: [`The schema cannot be written as JSON: ${error instanceof Error ? error.message : String(error)}`] };
+  }
   const faults = headProblems(json, kit);
   if (faults.length > 0) return { schema: emptySchema(kit), problems: faults };
 
   const head: SchemaHead = {
     ...('name' in json ? { name: json.name as string, version: json.version as number } : {}),
-    ...(json.edition === 2 ? { edition: 2 as const } : {}),
     opening: json.opening as string,
     authority: json.authority as Writer,
     sets: (json.sets as string[] | undefined) ?? [],
@@ -305,7 +306,7 @@ export function readSchema(json: unknown, kit: Kit): { schema: Schema; problems:
   problems.push(...lawProblems, ...(hasHandle(kit, 'value') ? [] : valueProblems(head, gists, laws)));
   // every gist written, one that did not read included: its own problem is already named
   const names = (json.gists as unknown[]).flatMap((g) => (isObject(g) && typeof g.gist === 'string' ? [g.gist] : []));
-  if (head.edition === 2) problems.push(...checkProblems(head, gists, laws, names));
+  problems.push(...checkProblems(head, gists, laws, names));
   const all = [...fitProblems(head, gists), ...problems];
   if (all.length > 0) return { schema: emptySchema(kit), problems: all };
   return { schema: { ...head, gists, laws, kit }, problems: [] };
@@ -316,11 +317,9 @@ export function readSchema(json: unknown, kit: Kit): { schema: Schema; problems:
  * write it, without its kit, since the kit is code and not data.
  */
 export function schemaJson(schema: Schema): { [key: string]: Json } {
-  const { kit: _kit, name, version, edition, opening, authority, sets, records, judged, guards, gists, laws } = schema;
+  const { kit: _kit, name, version, opening, authority, sets, records, judged, guards, gists, laws } = schema;
   const json = {
     ...(name === undefined ? {} : { name, version }),
-    // left out for the first edition, so its fingerprints are those of 0.6
-    ...(edition === undefined ? {} : { edition }),
     opening,
     authority,
     sets,
@@ -378,6 +377,7 @@ function entryProblem(entry: unknown, label: string, schema: Schema): string | u
  */
 export function readPolicy(json: unknown, schema: Schema): { policy: Policy; problems: string[] } {
   if (!Array.isArray(json)) return { policy: [], problems: ['The policy must be a list.'] };
+  if (tooDeep(json)) return { policy: [], problems: [`The policy is nested more than ${MAX_DEPTH} deep.`] };
   const problems = json.flatMap((entry, at) => entryProblem(entry, `entry ${at}`, schema) ?? []);
   return { policy: problems.length > 0 ? [] : (json as Policy), problems };
 }

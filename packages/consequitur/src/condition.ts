@@ -14,7 +14,7 @@ import { check, evaluate, problems, UNKNOWN, type Condition as ModuleCondition, 
 import { checkProblem, holesOf, matches, resolvePayload, validCheck } from './check.ts';
 import { canonical } from './line.ts';
 import type { Check, Condition, EventLine, Handles, Json, LineId, Operand, Payload, Reference, Trace, Writer } from './types.ts';
-import { has, idOf, isObject, isRecord, kinOf } from './util.ts';
+import { has, idOf, isObject, isRecord, kinOf, MAX_DEPTH } from './util.ts';
 
 /** What a condition may name: the schema's sets and its named guards. */
 export interface Names {
@@ -118,20 +118,40 @@ export function conditionProblem(value: unknown, names: Names, inWhen: boolean):
 }
 
 /**
- * The first check of a valid condition that nobody could have meant (`checkProblem`), or undefined. A guard is entered
- * when `guards` are given: a submitted goal is asked through the guards it names, which a schema of the first edition
- * never was; the reader of a schema asks each where it is written. Guards of a schema that reads have no cycle.
- * `conditionProblem` does not ask this, since it also reads stored goals.
+ * The first check of a valid condition that nobody could have meant (`checkProblem`), or undefined. A guard is not
+ * entered: the reader of a schema asks each where it is written.
  */
-export function checksProblem(condition: Condition, gists: string[], guards: Record<string, Condition> = {}): string | undefined {
-  if ('guard' in condition) return Object.hasOwn(guards, condition.guard) ? checksProblem(guards[condition.guard], gists, guards) : undefined;
+export function checksProblem(condition: Condition, gists: string[]): string | undefined {
   if ('line' in condition) return checkProblem(condition.line, gists);
   const children = 'not' in condition ? [condition.not] : 'all' in condition ? condition.all : 'any' in condition ? condition.any : 'atLeast' in condition ? condition.of : [];
-  return children.map((child) => checksProblem(child, gists, guards)).find((p) => p !== undefined);
+  return children.map((child) => checksProblem(child, gists)).find((p) => p !== undefined);
 }
 
 /** The words consequitur registers: `line` and `at-least`. `problems` asks only that they exist; the reader above checks their use. */
 const NO_WORDS: Record<string, Word> = { line: { test: () => ({ holds: false }) }, 'at-least': { test: () => ({ holds: false }) } };
+
+/** How many lists and objects a guard may hold, those of the guards it names counted at each mention. */
+const MAX_NODES = 1000;
+
+/** Whether a guard, with every guard it names written out in its place, passes `MAX_DEPTH` or `MAX_NODES`. One that names itself is not followed round: `problems` says it. */
+function tooLarge(name: string, guards: Record<string, unknown>): boolean {
+  let nodes = 0;
+  const on = new Set<string>();
+  const enter = (guard: string, left: number): boolean => {
+    if (on.has(guard) || !Object.hasOwn(guards, guard)) return false;
+    on.add(guard);
+    const large = visit(guards[guard], left);
+    on.delete(guard);
+    return large;
+  };
+  const visit = (value: unknown, left: number): boolean => {
+    if (typeof value !== 'object' || value === null) return false;
+    nodes += 1;
+    if (left === 0 || nodes > MAX_NODES) return true;
+    return Object.entries(value).some(([key, item]) => (key === 'guard' && typeof item === 'string' ? enter(item, left - 1) : visit(item, left - 1)));
+  };
+  return enter(name, MAX_DEPTH);
+}
 
 /**
  * The problems of a schema's named guards: an object of conditions, each read as a `when` reads (a guard
@@ -143,6 +163,9 @@ export function guardsProblems(value: unknown, sets: string[]): string[] {
   const guards = value as Record<string, Condition>;
   const names = { sets, guards };
   const out: string[] = [];
+  // before anything enters a guard through another: a chain of them nests, and one named twice doubles
+  for (const name of Object.keys(guards)) if (tooLarge(name, guards)) out.push(`guard "${name}": with the guards it names, it is nested more than ${MAX_DEPTH} deep or holds more than ${MAX_NODES} parts.`);
+  if (out.length > 0) return out;
   for (const [name, body] of Object.entries(guards)) {
     const problem = name === '' ? 'a guard has a name.' : conditionProblem(body, names, true);
     if (problem !== undefined) out.push(`guard "${name}": ${problem}`);
@@ -249,12 +272,10 @@ export interface Scope {
   writer?: Writer;
   /** The payload of the line being written, its references already replaced (`resolvePayload`), which `$draft` reads; `unknown` for a menu, drawn before there is a draft. */
   draft?: Payload | 'unknown';
-  /** The keys of the draft where `holesOf` finds a missing value: in the second edition nothing equals them. Left out, the draft is taken as whole. */
+  /** The keys of the draft where `holesOf` finds a missing value: nothing equals them. Left out, the draft is taken as whole. */
   incomplete?: string[];
   /** The instant the line is admitted at, which `$now` reads, as `stamp` writes it; without one, `$now` is unknown. */
   now?: string;
-  /** The schema's edition: in the second, lists and objects are compared by content, and a check that lacks a value at any depth is false. */
-  edition?: 2;
 }
 
 /** The members a set handle holds in one set; anything that is not a list of names holds none. */
@@ -264,16 +285,11 @@ const membersOf = (handles: Handles, set: string): string[] => {
   return Array.isArray(list) ? list.filter((n): n is string => typeof n === 'string') : [];
 };
 
-/**
- * The check with each `$value` in its payload replaced by what the value handle holds, or nothing when a key is not
- * held. The first edition sees only a key missing from the top of the payload, and drops one missing below it.
- */
-export function resolveCheck(line: Check, handles: Handles, edition?: 2): Check | undefined {
+/** The check with each `$value` in its payload replaced by what the value handle holds, or nothing when a key, at any depth, is not held. */
+export function resolveCheck(line: Check, handles: Handles): Check | undefined {
   if (line.payload === undefined) return line;
   const values = (isRecord(handles.value) ? handles.value : {}) as Payload;
-  if (edition === 2 && holesOf(line.payload, values).length > 0) return undefined;
-  const payload = resolvePayload(line.payload, values);
-  return Object.keys(payload).length === Object.keys(line.payload).length ? { ...line, payload } : undefined;
+  return holesOf(line.payload, values).length > 0 ? undefined : { ...line, payload: resolvePayload(line.payload, values) };
 }
 
 /** `at-least n`: true with n children true, false when fewer than n could still be, otherwise unknown. */
@@ -290,10 +306,10 @@ const atLeastWord: Word = {
 /** The host of one evaluation: the references resolved from the scope, the guards translated, the two words. */
 function hostOf(scope: Scope): Host {
   const members = (set: string) => membersOf(scope.handles, set);
-  // the module compares with `===`: in the second edition one object stands for every value of its content
+  // the module compares with `===`, so one object stands for every value of its content
   const alike = new Map<string, Json>();
   const operand = (value: Json): Json => {
-    if (scope.edition !== 2 || typeof value !== 'object' || value === null) return value;
+    if (typeof value !== 'object' || value === null) return value;
     const form = canonical(value);
     if (!alike.has(form)) alike.set(form, value);
     return alike.get(form)!;
@@ -301,7 +317,7 @@ function hostOf(scope: Scope): Host {
   const line: Word = {
     test(args): ReturnType<Word['test']> {
       if (!validCheck(args)) return { holds: false };
-      const resolved = resolveCheck(args, scope.handles, scope.edition);
+      const resolved = resolveCheck(args, scope.handles);
       if (resolved === undefined) return { holds: false, detail: {} };
       const hit = scope.lines.find((l) => l.id !== scope.self && matches(resolved, l));
       return hit ? { holds: true, detail: { check: asJson(resolved), foundIn: hit.id } } : { holds: false, detail: { check: asJson(resolved) } };
@@ -320,7 +336,7 @@ function hostOf(scope: Scope): Host {
         if (!has(scope.draft, ref.field)) return undefined;
         const value = (scope.draft as Payload)[ref.field];
         // a new copy at each asking equals nothing, and `has` still sees what is there
-        return scope.edition === 2 && scope.incomplete?.includes(ref.field) ? structuredClone(value) : operand(value);
+        return scope.incomplete?.includes(ref.field) ? structuredClone(value) : operand(value);
       }
       if (ref.from === 'now') return scope.now ?? UNKNOWN;
       return undefined;

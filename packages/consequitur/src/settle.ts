@@ -16,6 +16,7 @@ import type {
   DryRun,
   EventLine,
   GistSchema,
+  HandleDenunciation,
   Handles,
   Kit,
   LineDraft,
@@ -32,7 +33,7 @@ import type {
   Verdict,
   Writer,
 } from './types.ts';
-import { has, isObject, isRecord, kinOf } from './util.ts';
+import { has, isObject, isRecord, kinOf, MAX_DEPTH, MAX_STORED_DEPTH, tooDeep } from './util.ts';
 
 const refuse = (code: Refusal['code'], detail: string): Refusal => ({ code, detail });
 
@@ -103,6 +104,7 @@ export function admit(lines: EventLine[], draft: LineDraft, schema: Schema, now?
   const expected = expectations(lines, schema);
   // a draft comes from outside, so its type is a promise and not a fact
   if (!isObject(draft) || typeof draft.writer !== 'string' || !draft.writer.isWellFormed()) return refuse('writer-not-allowed', 'A draft must be an object whose writer is a well-formed string.');
+  if (typeof draft.gist !== 'string') return refuse('unknown-gist', 'A draft must name its gist with a string.');
   const gist = gists.find((g) => g.gist === draft.gist);
   if (!gist) return refuse('unknown-gist', `The gist "${draft.gist}" has no schema.`);
 
@@ -125,6 +127,9 @@ export function admit(lines: EventLine[], draft: LineDraft, schema: Schema, now?
     stored = undefined;
   }
 
+  // before the `when`, which reads the draft at every depth
+  if (tooDeep(draft.payload) || tooDeep(stored)) return refuse('invalid-payload', `The payload is nested more than ${MAX_DEPTH} deep in a "${draft.gist}" line.`);
+
   // the `when` reads the draft as it will be stored; one that is not an object has nothing to read
   if (gist.when !== undefined && !holds(expected, draft.writer, gist.when, schema, (isRecord(stored) ? stored : {}) as Payload, now)) {
     return refuse('not-now', `The gist "${draft.gist}" may not be written by "${draft.writer}" on the thread as it stands.`);
@@ -144,8 +149,7 @@ export function admit(lines: EventLine[], draft: LineDraft, schema: Schema, now?
   if (gist.rules.some((r) => r.rule === 'goal')) {
     const { name, when, then } = payload;
     if (typeof name !== 'string') return invalid('The key "name" must hold a string');
-    // a goal already stored is read without the second question
-    const unfit = conditionProblem(when, schema, false) ?? checksProblem(when as unknown as Condition, gists.map((g) => g.gist), schema.guards);
+    const unfit = conditionProblem(when, schema, false) ?? checksProblem(when as unknown as Condition, gists.map((g) => g.gist));
     if (unfit !== undefined) return invalid(`The key "when" must hold a condition a goal may hold (${unfit.slice(0, -1)})`);
     // as in a schema: a goal that reads a value no handle holds would wait for ever
     if (!hasHandle(schema.kit, 'value') && referencesOf(when as Json).length > 0) return invalid('The key "when" reads a value, and the kit has no handle kind value');
@@ -258,16 +262,23 @@ function nextRound(reading: Reading, handles: Handles, policy: Policy, lines: Ev
   return answered.filter((d) => !waiting.has(d));
 }
 
+/** The part of a handle a denunciation is about: its kind, its key and its member. */
+const partOf = (d: HandleDenunciation): string => canonical([d.kind, d.key, d.member ?? null]);
+
+/** The parts of the handles that differ from what the thread expects, those a policy leaves included. */
+const partsOf = (reading: Reading): Set<string> => new Set(reading.denunciations.flatMap((d) => (d.sort === 'handle' ? [partOf(d)] : [])));
+
 /**
- * Reads, and while the reading holds a denunciation the authority answers and
- * the bound has not been reached, reconciles and reads again: a post runs to its
- * end. The bound is the goals in force that have not written their outcome,
- * plus two, counted once when the loop starts; a goal cannot set a goal, so
- * nothing a round writes raises it. Each draft is stamped against the thread with the drafts
- * before it already appended, so the `previous` ids stay a chain. Reaching the
- * bound is a pause, not an error: `settled: false` in the result means the thread
- * is not settled yet, and the next `post` or `settle` resumes. `rounds` holds, for
- * each reconciliation that ran, the denunciations it answered.
+ * Reads, and while the reading holds a denunciation the authority answers, reconciles
+ * and reads again: a post runs to its end. Each draft is stamped against the thread with the
+ * drafts before it already appended, so the `previous` ids stay a chain. `rounds` holds,
+ * for each reconciliation that ran, the denunciations it answered.
+ *
+ * It always ends. A goal writes its outcome once and cannot set a goal, and each of its warnings
+ * once. Between two outcomes what the thread expects does not change, so each part of the
+ * handles that differs is answered once. A part that comes back, or that did not differ when
+ * the stretch began, is a fault of its handle kind, whose answer does not make the handle equal: it
+ * is not answered again, and the result has `settled: false`. The next `post` or `settle` tries it again.
  */
 export async function settle(
   state: ThreadState,
@@ -277,10 +288,10 @@ export async function settle(
 ): Promise<{ state: ThreadState; reading: Reading; rounds: Denunciation[][] }> {
   let { lines, handles } = state;
   let reading = consequitur(lines, handles, schema);
-  const bound = reading.goals.filter((g) => g.outcome === undefined).length + 2;
   const rounds: Denunciation[][] = [];
-  for (let round = 0; round < bound; round++) {
-    const answered = nextRound(reading, handles, policy, lines, schema);
+  let open = partsOf(reading);
+  for (;;) {
+    const answered = nextRound(reading, handles, policy, lines, schema).filter((d) => d.sort !== 'handle' || open.has(partOf(d)));
     if (answered.length === 0) break;
     rounds.push(answered);
     const out = reconcile({ ...reading, denunciations: answered }, handles, schema);
@@ -289,6 +300,9 @@ export async function settle(
     for (const draft of out.drafts) next.push(await stamp(draft, next, now, { schema }));
     lines = next;
     reading = consequitur(lines, handles, schema);
+    // an outcome may change what the thread expects, and a new stretch begins
+    if (answered.some((d) => d.sort === 'line' && d.gist !== schema.records.warning)) open = partsOf(reading);
+    else for (const d of answered) if (d.sort === 'handle') open.delete(partOf(d));
   }
   return { state: { lines, handles }, reading: counted(reading, handles, policy), rounds };
 }
@@ -405,7 +419,7 @@ export async function post(
   }
   if (options.reviewed !== undefined) {
     // the review came back from the writer, by way of the host: any value, compared as it is
-    if (canonical(run.review as unknown as Json) !== canonical(options.reviewed as unknown as Json)) {
+    if (tooDeep(options.reviewed, MAX_STORED_DEPTH) || canonical(run.review as unknown as Json) !== canonical(options.reviewed as unknown as Json)) {
       return refused({ code: 'stale-review', detail: 'What the line would do is no longer what the writer reviewed: show the review again.', review: run.review });
     }
   } else if (run.verdicts.length > 0 && options.confirmed !== true) {

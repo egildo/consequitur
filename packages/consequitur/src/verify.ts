@@ -10,7 +10,7 @@ import { chainOf, declares, verify, type ChainBreak } from './line.ts';
 import { consequitur } from './reading.ts';
 import { answer } from './settle.ts';
 import type { Denunciation, EventLine, Handles, LineId, Policy, Schema, Seal } from './types.ts';
-import { isJson, isObject } from './util.ts';
+import { isJson, isObject, MAX_STORED_DEPTH, tooDeep } from './util.ts';
 
 /** One piece of evidence against a claim. */
 export type Finding =
@@ -47,6 +47,7 @@ const ENVELOPE = ['id', 'previous', 'gist', 'writer', 'timestamp', 'payload', 't
 /** What is wrong with an entry as a stored line, or undefined. Keys past the envelope's are wrong too: the hash does not cover them. */
 function envelopeProblem(entry: unknown): string | undefined {
   if (!isObject(entry)) return 'it is not an object';
+  if (tooDeep(entry, MAX_STORED_DEPTH)) return `it is nested more than ${MAX_STORED_DEPTH} deep`;
   const extra = Object.keys(entry).filter((key) => !ENVELOPE.includes(key));
   if (extra.length > 0) return `it holds ${extra.map((k) => JSON.stringify(k)).join(', ')}, which the hash does not cover`;
   if (typeof entry.id !== 'string') return 'its id is not a string';

@@ -102,6 +102,7 @@ Why a draft cannot join the thread, or nothing. It reads the thread's [expectati
 | `writer-not-allowed` | The writer is of kin `goal`, whose lines the engine writes. |
 | `writer-not-allowed` | The gist is a record gist, which the engine writes. |
 | `writer-not-allowed` | The writer has no kin, or its kin is not among the gist's writers. |
+| `invalid-payload` | The payload is nested more than 100 deep: lists and objects one inside another, the payload counted. |
 | `not-now` | The gist's `when` is not true, read with the writer, the payload as it will be stored, and `now`. Without `now`, a `when` that reads `$now` is unknown, and the draft is refused. |
 | `invalid-payload` | The payload is not a plain object, or JSON cannot write it. |
 | `invalid-payload` | A rule binding's `admit` refuses it, in the order of the bindings; for a revoke, the key `from` does not hold a string. |
@@ -177,7 +178,7 @@ else state = result.state;
 One post can add several lines, in this order, which `added` holds:
 
 1. **The draft's line**, stamped as it was handed.
-2. **What each round of settling writes**, round after round, until nothing is left to answer or the bound is reached. In a round:
+2. **What each round of settling writes**, round after round, until nothing is left to answer. In a round:
    1. the lines goals owe, in the order of the [denunciations](reading.md#denunciations), goal by goal, by name, each goal's outcome before its warnings. A round writes the outcome of one goal at most;
    2. then the [records](glossary.md), one for each difference between what the thread expects and the handles: the value handle's keys in sorted order, then the set handle's sets in sorted order, each with its members in sorted order.
 
@@ -194,7 +195,7 @@ Besides its version, a review contains six fields.
 - `actions`: each line the batch writes, its gist, writer and payload, the draft's first. The first line of a thread keeps its declaration without its nonce.
 - `changes`: what the handles would become, as [`diff`](#diff) says it.
 - `verdicts`: the laws broken, without their `detail`.
-- `owed`: the line denunciations once the batch is written that were not there before it: lines a kin is now expected to write, or a goal's beyond the bound.
+- `owed`: the line denunciations once the batch is written that were not there before it: lines a kin is now expected to write, or a goal's that the policy leaves.
 
 The id of a line the batch writes is `{ "$batch": n }`, its place in the batch, and a writer `goal::` and such an id is `{ "$goal": n }`. Stamping times and the nonce are left out; ids of lines already in the thread, and every time a payload states, stay. A rule that [copies the timestamp into a handle](../how-to/add-a-kind.md) makes that time part of the decision. A later stamp can then change the review. A deadline crossing can also cause a refusal.
 
@@ -221,12 +222,12 @@ function settle(
 ): Promise<{ state: ThreadState; reading: Reading; rounds: Denunciation[][] }>;
 ```
 
-Reads the thread, and while the reading holds a denunciation the authority answers, reconciles and reads again, within a bound. A post runs it to its end.
+Reads the thread, and while the reading holds a denunciation the authority answers, reconciles and reads again. A post runs it to its end.
 
 - **A round** answers every denunciation [`answer`](#reconcile-and-answer) returns, but the [outcomes](glossary.md) of goals, and the outcome of one goal: among the goals met and not yet written, the one whose line comes first in reading order. The others wait for the next round, so a goal whose `when` reads what another goal wrote finds it.
-- **The bound** is the goals in the reading that have not written their outcome, plus two, counted once when `settle` starts. A goal cannot set a goal, so nothing a round writes raises it.
+- **It always ends.** A goal writes its outcome once, and each of its warnings once. Between two outcomes what the thread expects does not change, so each part of a handle, a key or a member, is answered once at most.
 - **Each line** a round writes is stamped at `now` against the thread with the lines before it appended, so the chain holds.
-- **Reaching the bound** is a pause, not an error: the reading is not settled, and the next `post` or `settle` goes on. The law `settles` refuses a line that leaves the thread so.
+- **A difference that comes back** after its answer is a fault of its [handle kind](schema.md#what-a-kind-owes-the-engine), and so is a new one that appears between two outcomes. It is not answered again, and the reading is not settled. The next `post` or `settle` tries once more. The law `settles` refuses a line that leaves the thread so.
 
 `rounds` holds, for each round that ran, the denunciations it answered. The reading returned counts as settled when its only denunciations are those `policy` leaves and those a kin answers.
 
@@ -275,9 +276,9 @@ function readPolicy(json: unknown, schema: Schema): { policy: Policy; problems: 
 
 Which denunciations the authority leaves unanswered. It is the authority's configuration, outside the thread: the thread says what is expected, the policy what the authority does not enforce. An entry leaves a denunciation when the denunciation equals every part of `leave` stated, `kind`, `key` and `member` read on a handle denunciation and `gist` on a line one; and, when there is a `while`, when each key of `while.values` is held by the value handle, as it stands at the start of each round, with an equal value. A thread denunciation is never left.
 
-A reading whose only denunciations a policy leaves counts as settled, with the denunciations still listed, so the bound is not reached and `settles` does not refuse the line. A denunciation that names a `kin` needs no policy: the authority never answers it, and it leaves the reading settled.
+A reading whose only denunciations a policy leaves counts as settled, with the denunciations still listed, so `settles` does not refuse the line. A denunciation that names a `kin` needs no policy: the authority never answers it, and it leaves the reading settled.
 
-`readPolicy` reads a policy from JSON against the schema it will be passed with. It never throws. Every key is checked at every level: an entry has `leave` and may have `while`; `leave` has only `sort` (`handle` or `line`), `kind` (a handle kind of the kit), `key` and `member` (strings) and `gist` (a gist of the schema); `while` has only `values`, an object of JSON with at least one key. A policy with any problem is read as the empty policy, and the problems say why.
+`readPolicy` reads a policy from JSON against the schema it will be passed with. It never throws. A policy may be nested 100 deep. Every key is checked at every level: an entry has `leave` and may have `while`; `leave` has only `sort` (`handle` or `line`), `kind` (a handle kind of the kit), `key` and `member` (strings) and `gist` (a gist of the schema); `while` has only `values`, an object of JSON with at least one key. A policy with any problem is read as the empty policy, and the problems say why.
 
 ```json
 [{ "leave": { "kind": "set", "key": "assignees" }, "while": { "values": { "status": "closed" } } }]
@@ -309,7 +310,7 @@ diff(state.handles, result.state.handles, schema.kit);
 | `unknown-gist` | `admit` | The gist has no gist schema. |
 | `writer-not-allowed` | `admit` | The writer may not write the gist: not a string, of kin `goal`, a record gist, or a kin the gist does not list. |
 | `not-now` | `admit` | The gist's `when` is not true for this writer, payload and instant. |
-| `invalid-payload` | `admit` | The payload does not fit the gist's rule bindings or its contract, or a goal's payload does not fit. |
+| `invalid-payload` | `admit` | The payload is nested too deep, does not fit the gist's rule bindings or its contract, or a goal's payload does not fit. |
 | `unknown-line` | `admit` | A revoke names a line the thread does not have. |
 | `not-revocable` | `admit` | A revoke names a line it may not take out of force. |
 | `unreconcilable` | `dryRun`, `post` | The line would break the opening rule. |

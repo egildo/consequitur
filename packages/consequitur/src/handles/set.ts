@@ -45,11 +45,12 @@ export const setHandle: HandleKind = {
 
   answer(d, found) {
     const member = d.member ?? '';
-    const handle = { ...setsOf(found) };
-    const names = new Set(namesIn(handle, d.key));
+    const held = setsOf(found);
+    const names = new Set(namesIn(held, d.key));
     if (d.expected === true) names.add(member);
     else names.delete(member);
-    handle[d.key] = [...names].sort(compare);
+    // a computed key and no assignment, which would lose a set named `__proto__`
+    const handle = { ...held, [d.key]: [...names].sort(compare) };
     const payload: Payload = { set: d.key, member };
     if (d.expected !== true) return { handle, role: 'leave', payload };
     if (d.line !== undefined) payload.line = d.line;

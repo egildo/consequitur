@@ -107,13 +107,10 @@ describe('deriveSchema', () => {
       ]);
     });
 
-    it('asks which edition reads the new thread, and says the first by leaving the key out', () => {
-      const [first, second] = [sibar(), sibar({ head: { edition: 2 } })];
-      expect(deriveSchema(first, second).conflicts).toEqual([{ part: 'edition', name: '', first: null, second: 2 }]);
-      const of = (a: Schema, b: Schema, answer: Answer) => schemaJson(schemaOf(deriveSchema(a, b, { answers: [answer], name: 'joined' }))).edition;
-      expect([of(first, second, 'first'), of(first, second, 'second')]).toEqual([undefined, 2]);
-      expect([of(second, first, 'first'), of(second, first, 'second')]).toEqual([2, undefined]);
-      expect(deriveSchema(first, second, { answers: [{ by: 3 }], name: 'joined' }).problems).toEqual(['edition must be 2, or left out for the first edition.']);
+    it('takes the second\'s guards whatever their names', () => {
+      const guards = JSON.parse(JSON.stringify(SIBAR_JSON.guards).replace('{', '{"__proto__":{"has":{"$value":"status"}},')) as typeof SIBAR_JSON.guards;
+      const joined = schemaOf(deriveSchema(sibar(), sibar({ head: { guards } }), { name: 'joined' }));
+      expect(JSON.stringify(schemaJson(joined).guards)).toContain('"__proto__"');
     });
 
     it('lists the conflicts of sibar-activity and warehouse-arrival, in order', () => {

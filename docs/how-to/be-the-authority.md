@@ -342,7 +342,7 @@ An empty list of current expectations says nothing about an earlier obligation w
 - **Answer a request sent again.** When a response is lost, the writer cannot tell whether the line was written. Record the answer in the same write as the lines, under a name the client gives the request. The same page shows it, steps 5 and 6.
 - **Check what your host promises.** Twelve checks run on any host through its own entry points, whatever it stores its lines in. See [Check your own host](commit-a-reviewed-decision.md#check-your-own-host).
 - **A line expected of a person.** An `expect` may name the kin `user`. The reading then lists what a person is expected to write, and your application decides whether to remind them, wait or ignore it.
-- **A thread that is not settled.** `settle(state, schema, now, policy)` goes on where a bound stopped it; the next `post` does the same.
+- **A thread that is not settled.** A handle kind did not make its handle equal. Correct the kind, then `settle(state, schema, now, policy)` answers what is left; the next `post` does the same.
 
 ## See also
 

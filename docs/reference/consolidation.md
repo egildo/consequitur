@@ -43,8 +43,8 @@ It throws an `Error` whose sentence begins «The first source» or «The second 
 
 ```ts
 interface SchemaConflict {
-  part: 'edition' | 'opening' | 'authority' | 'record' | 'guard' | 'gist' | 'law' | 'one-sided-law';
-  /** The record's role, the guard's or the gist's name, the law's identity; empty for edition, opening and authority. For the edition, null is the first. */
+  part: 'opening' | 'authority' | 'record' | 'guard' | 'gist' | 'law' | 'one-sided-law';
+  /** The record's role, the guard's or the gist's name, the law's identity; empty for opening and authority. */
   name: string;
   /** The first source's part, null when the first source has none. */
   first: Json;
@@ -89,7 +89,7 @@ The parts are compared by their canonical form, where key order does not count a
 
 | Part | Derived | A conflict when |
 |---|---|---|
-| `edition`, `opening`, `authority` | the one both state | the two differ |
+| `opening`, `authority` | the one both state | the two differ |
 | `sets`, `judged` | the first's, then the second's it lacks | never |
 | `records` | by role; a role only one names is added | both name a role, with another gist |
 | `guards` | by name; a guard only one has is added | both have a guard, with another condition |
@@ -99,7 +99,7 @@ The parts are compared by their canonical form, where key order does not count a
 
 A law only one source has is asked, since a law forbids: the new thread applies one set of laws, chosen by a person. Gists, guards, records and sets only allow more, and are added unasked.
 
-`conflicts` comes in this order: `edition`, `opening`, `authority`, then the records, guards and gists in the second schema's order, then the first's laws in its order and the second's that the first lacks in its order. An answer at each index answers that conflict:
+`conflicts` comes in this order: `opening`, `authority`, then the records, guards and gists in the second schema's order, then the first's laws in its order and the second's that the first lacks in its order. An answer at each index answers that conflict:
 
 - `'first'`, `'second'` or `{ by: part }`, a part written by hand, answer every conflict but a one-sided law;
 - `'keep'` (the law goes into the new schema) or `'drop'` (it does not) answer a one-sided law, and nothing else.
@@ -165,7 +165,7 @@ function startDrill(
 
 Starts the drill. `name` names the derived schema when the sources' schemas differ; `nonce` and `policy` are handed to every post. When the schemas are one, or differ with no conflict, the schema is known and the new thread is begun, empty; a consolidation with no steps is `done` at once. Otherwise the drill stops at the first schema conflict.
 
-When the schemas differ, it throws an `Error` before any step when the derived schema, with every conflict answered as it fits (`'first'`, `'keep'` for a one-sided law, or the first edition whichever source has it), does not read: a missing name, a name that is not lower kebab case, or parts that do not fit.
+When the schemas differ, it throws an `Error` before any step when the derived schema, with every conflict answered as it fits (`'first'`, or `'keep'` for a one-sided law), does not read: a missing name, a name that is not lower kebab case, or parts that do not fit.
 
 `contracts` says which [payload contracts](schema.md#payload-contracts) the new thread applies, as a record from gist to contract. It is the whole answer: its contracts take the place of any the sources had, and `{}` means none.
 

@@ -6,7 +6,6 @@
 //
 //     name sibar-activity
 //     version 1
-//     edition 2
 //     opening create
 //     authority "system::sibardoc"
 //     sets assignees
@@ -86,9 +85,16 @@ function word(sink: Sink, node: Node): string | undefined {
   return all.length === 1 ? all[0] : undefined;
 }
 
+/** An object with no prototype, so that a name such as `constructor` is not found in it before it is written, and `__proto__` is a key like any other. */
+const empty = <T>(): Record<string, T> => Object.create(null) as Record<string, T>;
+
+/** How deep a node's bodies may go: what `readSchema` takes, which no deeper text can read to. */
+const MAX_DEPTH = 100;
+const tooDeep = (node: Node, left = MAX_DEPTH): boolean => left === 0 || (node.children?.nodes ?? []).some((child) => tooDeep(child, left - 1));
+
 /** The properties of a node, as an object of plain values; the entries are read, not a map of them, so a property written twice is seen, and the first stands. */
 function propsOf(sink: Sink, node: Node, what: string): Record<string, Primitive> {
-  const out: Record<string, Primitive> = {};
+  const out = empty<Primitive>();
   const seen = new Set<string>();
   for (const entry of entriesOf(node).props) {
     const key = entry.getName()!;
@@ -122,7 +128,7 @@ function readCheck(sink: Sink, node: Node): Check {
       problem(sink, '"line" takes one "payload" in its body', child);
       continue;
     }
-    const payload: Payload = {};
+    const payload: Payload = empty<Json>();
     const written = new Set<string>();
     for (const entry of child.getPropertyEntries()) {
       if (written.has(entry.getName()!)) {
@@ -238,7 +244,7 @@ function conditionNode(name: string, condition: Condition): Node {
 
 /** A binding's keys from a node: its properties, and its children (a list as arguments, an object as properties). `condition` names the child that is a condition. */
 function readBinding(sink: Sink, node: Node, head: string, condition?: string): Record<string, Json> {
-  const binding: Record<string, Json> = { [head]: node.getName(), ...propsOf(sink, node, `"${node.getName()}"`) };
+  const binding: Record<string, Json> = Object.assign(empty<Json>(), { [head]: node.getName() }, propsOf(sink, node, `"${node.getName()}"`));
   for (const child of node.children?.nodes ?? []) {
     const key = child.getName();
     if (key in binding) problem(sink, `"${key}" is written twice on "${node.getName()}"`, child);
@@ -271,6 +277,8 @@ function bindingNode(binding: Record<string, Json>, head: string, condition?: st
       const child = Node.create(key);
       const fail = () => new RangeError(`"${key}" of "${binding[head]}" holds a value inside a value, which this form does not write`);
       if (Array.isArray(value)) for (const item of value) child.addArgument(isPlain(item) ? item : (() => { throw fail(); })());
+      // with no property to write it would read back as an empty list
+      else if (Object.keys(value).length === 0) throw new RangeError(`"${key}" of "${binding[head]}" holds an empty object, which this form does not write`);
       else for (const [k, v] of Object.entries(value)) child.setProperty(k, isPlain(v) ? v : (() => { throw fail(); })());
       node.appendNode(child);
     }
@@ -296,7 +304,7 @@ function readExpect(sink: Sink, node: Node, gist: Record<string, Json>): void {
   if (typeof kin === 'string' && condition !== undefined) gist.expect = { kin, while: condition as unknown as Json };
 }
 
-const TOP = ['name', 'version', 'edition', 'opening', 'authority', 'sets', 'records', 'judged', 'guard', 'gist', 'law'];
+const TOP = ['name', 'version', 'opening', 'authority', 'sets', 'records', 'judged', 'guard', 'gist', 'law'];
 
 /**
  * Reads a schema written in KDL into the schema object, which `readSchema` then reads against a kit. Never
@@ -313,23 +321,27 @@ export function fromKdl(text: string): { json: Record<string, Json>; problems: P
     return { json: {}, problems: [{ message, line: 1, column: 1 }] };
   }
   const json: Record<string, Json> = {};
-  const guards: Record<string, Json> = {};
+  const guards = empty<Json>();
   const gists: Json[] = [];
   const laws: Json[] = [];
   for (const node of document.nodes) {
     const name = node.getName();
+    if (tooDeep(node)) {
+      problem(sink, `"${name}" is nested more than ${MAX_DEPTH} deep`, node);
+      continue;
+    }
     if (!TOP.includes(name)) {
       problem(sink, `a schema takes ${TOP.join(', ')}, not "${name}"`, node);
       continue;
     }
-    if (['name', 'version', 'edition', 'opening', 'authority', 'sets', 'records', 'judged'].includes(name) && name in json) {
+    if (['name', 'version', 'opening', 'authority', 'sets', 'records', 'judged'].includes(name) && name in json) {
       problem(sink, `"${name}" is written twice`, node);
       continue;
     }
     if (name === 'name' || name === 'opening' || name === 'authority') {
       const value = word(sink, node);
       if (value !== undefined) json[name] = value;
-    } else if (name === 'version' || name === 'edition') {
+    } else if (name === 'version') {
       const [entry, ...more] = entriesOf(node).args;
       const value = entry === undefined ? undefined : plain(sink, entry, `"${name}"`);
       if (typeof value !== 'number' || more.length > 0 || node.hasProperties() || node.hasChildren()) problem(sink, `"${name}" takes one number`, node);
@@ -386,11 +398,11 @@ export function fromKdl(text: string): { json: Record<string, Json>; problems: P
 export function toKdl(json: Record<string, Json>): string {
   const document = new Document();
   const put = (node: Node) => document.appendNode(node);
-  for (const key of ['name', 'version', 'edition', 'opening', 'authority'] as const) {
+  for (const key of ['name', 'version', 'opening', 'authority'] as const) {
     const value = json[key];
-    // a version and an edition are numbers, the others are words
+    // a version is a number, the others are words
     if (typeof value !== 'string' && typeof value !== 'number') continue;
-    if ((key === 'version' || key === 'edition') !== (typeof value === 'number')) continue;
+    if ((key === 'version') !== (typeof value === 'number')) continue;
     const node = Node.create(key);
     node.addArgument(value);
     put(node);

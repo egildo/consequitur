@@ -14,13 +14,12 @@ npm install consequitur consequitur-base-kit consequitur-kdl
 
 ## Steps
 
-1. **Write the head and the opening gist.** Save this as `review.json`. The head says who the [authority](../reference/glossary.md) is, which [set](../reference/glossary.md) the thread keeps, and which gist opens it. `edition` chooses [how references are read](../reference/conditions.md#what-a-reference-reads): write it in every new schema. `records` names the gist of each [record](../reference/glossary.md) the authority writes, and each of those gists needs a schema with no rules.
+1. **Write the head and the opening gist.** Save this as `review.json`. The head says who the [authority](../reference/glossary.md) is, which [set](../reference/glossary.md) the thread keeps, and which gist opens it. `records` names the gist of each [record](../reference/glossary.md) the authority writes, and each of those gists needs a schema with no rules.
 
    ```json
    {
      "name": "review-request",
      "version": 1,
-     "edition": 2,
      "opening": "create",
      "authority": "system::reviews",
      "sets": ["reviewers"],
@@ -125,7 +124,6 @@ npm install consequitur consequitur-base-kit consequitur-kdl
    ```kdl
    name review-request
    version 1
-   edition 2
    opening create
    authority system::reviews
    sets reviewers

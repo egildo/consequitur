@@ -1,5 +1,5 @@
 // `settles`: broken when the thread, after the line and the reconciliations it
-// causes, would still hold a denunciation: the bound of rounds was reached.
+// causes, would still hold a denunciation: a handle kind's answer did not make its handle equal.
 
 import { type LawBinding, type LawKind, keysAre } from 'consequitur';
 

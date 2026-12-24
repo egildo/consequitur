@@ -71,7 +71,7 @@ fixed while the program changes. The [old histories](../../packages/consequitur/
 
 The six packages are built to a git-ignored `dist` by `tsc` alone, which emits per-file ESM and declarations with `rewriteRelativeImportExtensions`; a small script rewrites the `./x.ts` specifiers that remain in the declarations. Development reads the sources instead: each `package.json` keeps `exports` at `./src/index.ts`, so the playground and the tests resolve the workspace without a build. `publishConfig` points `exports`, `main` and `types` at `dist`, and `files` is `["dist"]`, so a tarball holds the built files, the README, the licence and the manifest. The six versions move together. The core has the base kit, scenarios and consolidation among its development dependencies, for the tests of the engine that use them. That is a cycle pnpm warns of. Nobody who installs the packages meets it, since development dependencies are not installed with them.
 
-The publish workflow has never published a new name. `consequitur-base-kit`, `consequitur-scenarios` and `consequitur-consolidation` need their first version and trusted publishing set up before the `v0.8.0` tag is pushed, and that first version is 0.8.0 or later. A module packed at an earlier one asks npm for a core that lacks the names it imports.
+The publish workflow cannot publish a new name. A new package needs its first version and trusted publishing set up before the tag that releases it is pushed.
 
 Publish that first version by hand, from the root, with pnpm:
 
@@ -211,7 +211,7 @@ packages know nothing of it.
 
 **Mechanics** are the thread's own and the engine reads them: the envelope and its hash, the
 declaration on the first line, reading order, **revoke** and **goal** (bindings the engine reads itself), the opening rule, `when`, `expect`, the
-three steps of the reading, the loop and bound of reconciliation, and where laws sit in a post.
+three steps of the reading, the loop of reconciliation, and where laws sit in a post.
 A schema names a mechanic and gives it its words; it cannot replace it.
 
 **Kinds** are everything a domain's words can mean beyond that, and each is registered by name in a
@@ -282,7 +282,7 @@ answers it, and the thread stays settled.
    if the opening rule would break, since no reconciliation could answer that.
 3. **Settle**: read; the handle kinds compare what the thread expects with the handles; the authority
    answers what its policy does not leave and no kin answers; each handle kind answers its own, and each record is written as
-   the authority; repeat, one goal's outcome a round in thread order, within the bound the goals give
+   the authority; repeat, one goal's outcome a round in thread order, until nothing is left
    ([goals fire in thread order](decisions/goals-fire-in-thread-order.md)).
 4. **Judge** the proposed transition against each law if the schema lists the writer's kin in `judged`.
    It can leave out a kin that reports facts that already happened.
@@ -299,7 +299,7 @@ A denunciation is a difference between what the thread expects and what is, and 
 ([a denunciation names who answers it](decisions/a-denunciation-names-who-answers-it.md)):
 
 - **the engine**, for the authority: a difference in a handle, answered by a record, and a line a goal owes,
-  written by the goal. A post answers them within the settlement bound, subject to policy;
+  written by the goal. A post answers them all, subject to policy;
 - **a kin**: a line the thread expects, by a gist's `expect`, while its condition holds. The denunciation
   names the kin, and the engine never writes the line;
 - **nobody**: the opening rule. No line can mend a thread with no opening, or two.
@@ -309,7 +309,7 @@ A hole is answered by a person too, but it is listed apart and not denounced
 
 The opening rule must hold for a reading to be settled. Work owed to a kin can remain.
 [`settle`](../reference/posting.md#settle) also counts what the policy leaves as settled.
-A successful post can reach the bound with work still to do. Check the reading separately.
+A handle kind that does not make its handle equal leaves a successful post unsettled. Check the reading separately.
 
 ## Around the engine
 

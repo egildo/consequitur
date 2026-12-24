@@ -24,7 +24,6 @@ const { schema, problems } = readSchema(
   {
     name: 'book-club',
     version: 1,
-    edition: 2,
     opening: 'start',
     authority: 'system::club',
     sets: ['readers'],
@@ -56,7 +55,7 @@ const { schema, problems } = readSchema(
 expect(problems).toEqual([]);
 ```
 
-We see no problems: `problems` is the empty list. A schema with any problem is read as an empty one, so this is the line to check first. `edition: 2` asks for the newer way of [reading references](../reference/conditions.md#what-a-reference-reads): write it in every new schema. The three gists are `start`, `join_club` and `vote`. `set_goal` and `close_vote` carry the goal and what it writes, and the last three are the [records](../reference/glossary.md) the [authority](../reference/glossary.md) writes when the thread changes what it holds. The head and the bindings are on the [schema page](../reference/schema.md).
+We see no problems: `problems` is the empty list. A schema with any problem is read as an empty one, so this is the line to check first. The three gists are `start`, `join_club` and `vote`. `set_goal` and `close_vote` carry the goal and what it writes, and the last three are the [records](../reference/glossary.md) the [authority](../reference/glossary.md) writes when the thread changes what it holds. The head and the bindings are on the [schema page](../reference/schema.md).
 
 ## Step 2: an empty thread
 
