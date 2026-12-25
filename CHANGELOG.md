@@ -13,11 +13,13 @@ A new kind in the base kit is an addition, though a kit that already has its own
 
 **A stored thread is not tied to the number.** Read with the same schema and the same kit, it keeps its ids and its reading in every release. `test/baseline` checks this on histories written by 0.3.2. A release may stop reading a schema, as 0.6.0 did with a few, and then the second number moves. Ids, [fingerprints](docs/reference/schema.md#fingerprint) and schemas each carry a version of their own.
 
-The promise is broken once, by the release after 0.8.0, while [nobody but the author has threads](docs/explanation/decisions/references-are-read-one-way.md). The histories of 0.3.2 still read as they did.
+The promise is broken once, by 0.9.0, while [nobody but the author has threads](docs/explanation/decisions/references-are-read-one-way.md). The histories of 0.3.2 still read as they did.
 
 ## [Unreleased]
 
-References are read one way, admission refuses what nobody could have meant, and a post settles to its end. Ids and fingerprints do not change. The reading of a few threads does: see [Upgrading from 0.8.0](#upgrading-from-080).
+## [0.9.0] — 2026-12-25
+
+References are read one way, admission refuses what nobody could have meant, a post settles to its end, and a store for Node comes as a module. Ids and fingerprints do not change. The reading of a few threads does: see [Upgrading from 0.8.0](#upgrading-from-080).
 
 ### Added
 
@@ -280,7 +282,8 @@ The first release.
 - `consequitur-render`: [`lineFacts`, `changes`, `keyed`, `previewer` and `band`](docs/reference/render.md) turn a reading into DOM, with no markup and no style of their own.
 - ESM packages for Node 20 and later, with their types.
 
-[Unreleased]: https://codeberg.org/egildo/consequitur/compare/v0.8.0...main
+[Unreleased]: https://codeberg.org/egildo/consequitur/compare/v0.9.0...main
+[0.9.0]: https://codeberg.org/egildo/consequitur/releases/tag/v0.9.0
 [0.8.0]: https://codeberg.org/egildo/consequitur/releases/tag/v0.8.0
 [0.7.0]: https://codeberg.org/egildo/consequitur/releases/tag/v0.7.0
 [0.6.1]: https://codeberg.org/egildo/consequitur/releases/tag/v0.6.1

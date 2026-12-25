@@ -1,6 +1,6 @@
 {
   "name": "consequitur",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "A ledger of what was said, and what follows from it: workflow rules over an append-only, hash-chained thread, with previews that commit only as reviewed.",
   "type": "module",
   "exports": {

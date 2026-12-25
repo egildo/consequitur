@@ -1,6 +1,6 @@
 {
   "name": "consequitur-consolidation",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "type": "module",
   "license": "MIT",
   "description": "Two consequitur threads made one: the derived schema, the replay and the drill.",
