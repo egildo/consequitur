@@ -1,4 +1,4 @@
-// Each package imports what the plan of 0.8 allows it, and no two export one name.
+// Each package imports what it is allowed, and no two export one name.
 // The engine runs where its host runs (#7): it needs one package, and reads no clock, network, file or process. What
 // it uses of the platform is Web Crypto, TextEncoder and structuredClone, which Node and browsers share.
 
@@ -16,7 +16,7 @@ const sourcesOf = (name: string): Array<[string, string]> =>
     return [f, text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')];
   });
 
-// what each package may import, and so declares (the plan of 0.8, section 1)
+// what each package may import, and so declares (docs/explanation/decisions/the-core-holds-what-every-reader-must-agree-on.md)
 it.each([
   ['consequitur', ['kdlet-guards']],
   ['consequitur-base-kit', ['consequitur']],
@@ -24,6 +24,7 @@ it.each([
   ['consequitur-consolidation', ['consequitur', 'consequitur-scenarios']],
   ['consequitur-kdl', ['@bgotink/kdl', 'consequitur', 'kdlet-guards']],
   ['consequitur-render', ['consequitur']],
+  ['consequitur-sqlite', ['consequitur']],
 ])('%s imports its own files and what it declares, and no other package', (name, allowed) => {
   const { dependencies = {}, peerDependencies = {} } = JSON.parse(readFileSync(join(packages, name, 'package.json'), 'utf8'));
   expect([...Object.keys(dependencies), ...Object.keys(peerDependencies)].sort()).toEqual(allowed);
@@ -35,6 +36,8 @@ it.each([
     ts.preProcessFile(text, true, true).importedFiles.map(({ fileName: to }) => {
       // a relative path that leaves src would reach another package by the back door
       if (to.startsWith('.')) return resolve(src, dirname(f), to).startsWith(src) ? undefined : to;
+      // the store alone reaches past the engine, for the file it keeps
+      if (name === 'consequitur-sqlite' && to.startsWith('node:')) return undefined;
       return to.split('/').slice(0, to.startsWith('@') ? 2 : 1).join('/');
     }),
   );
@@ -52,7 +55,7 @@ function exportedNames(names: string[]): Record<string, string[]> {
   }));
 }
 
-// section 4 of the plan: the names that left the core, and the one package each went to
+// 0.8.0: the names that left the core, and the one package each went to
 const MOVED = {
   'consequitur-base-kit': 'BASE_KIT valueRule collectWriterRule joinRule leaveRule keepsSet keepsGoals matchesTarget settles',
   'consequitur-scenarios': 'playScenario readScenarios resolve draftOf prune stepsOf holed replayed checkKit Io Labels Played Pruned Scenario Step',
@@ -60,7 +63,7 @@ const MOVED = {
 };
 
 it('no two packages export one name, and each moved name is in its new package and not in the core', () => {
-  const exported = exportedNames(['consequitur', ...Object.keys(MOVED), 'consequitur-kdl', 'consequitur-render']);
+  const exported = exportedNames(['consequitur', ...Object.keys(MOVED), 'consequitur-kdl', 'consequitur-render', 'consequitur-sqlite']);
   const all = Object.values(exported).flat();
   expect(all.filter((n, at) => all.indexOf(n) < at)).toEqual([]);
   for (const [name, moved] of Object.entries(MOVED)) expect(exported[name]).toEqual(moved.split(' ').sort());

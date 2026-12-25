@@ -258,14 +258,6 @@ function checkProblems(head: SchemaHead, gists: GistSchema[], laws: LawBinding[]
 }
 
 /**
- * Reads a schema from JSON against a kit: the head (`name` and `version`, both or
- * neither, `opening`, `authority`, `sets`, `records`, `judged`, `guards`), the gist schemas and the laws. Never throws. A
- * schema with any problem is empty, and its problems say why: a head that fails,
- * a gist schema or a law that fails, or a head that names a gist that is not
- * there or does not fit. A rule or a law that names a kind the kit lacks is a
- * problem.
- */
-/**
  * The schema with payload contracts attached, by gist, beside any it had. A contract for a gist the schema lacks, for a
  * record, which the engine writes, or that is not a Standard Schema is the caller's mistake: a `TypeError` is thrown,
  * so a misspelt name cannot leave a gist unguarded.
@@ -280,6 +272,14 @@ export function withContracts(schema: Schema, contracts: Record<string, Contract
   return { ...schema, contracts: { ...schema.contracts, ...contracts } };
 }
 
+/**
+ * Reads a schema from JSON against a kit: the head (`name` and `version`, both or
+ * neither, `opening`, `authority`, `sets`, `records`, `judged`, `guards`), the gist schemas and the laws. Never throws. A
+ * schema with any problem is empty, and its problems say why: a head that fails,
+ * a gist schema or a law that fails, or a head that names a gist that is not
+ * there or does not fit. A rule or a law that names a kind the kit lacks is a
+ * problem.
+ */
 export function readSchema(json: unknown, kit: Kit): { schema: Schema; problems: string[] } {
   if (!isObject(json)) return { schema: emptySchema(kit), problems: ['The schema must be an object.'] };
   if (tooDeep(json)) return { schema: emptySchema(kit), problems: [`The schema is nested more than ${MAX_DEPTH} deep.`] };

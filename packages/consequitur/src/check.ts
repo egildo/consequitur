@@ -18,6 +18,10 @@ export function referencesOf(value: Json): string[] {
   return isObject(value) ? Object.values(value).flatMap((item) => referencesOf(item as Json)) : [];
 }
 
+/** Whether a value holds a `$value` reference, at any depth. */
+export const hasReference = (value: Json): boolean =>
+  typeof value === 'object' && value !== null && (isValueReference(value) || (Array.isArray(value) ? value : Object.values(value)).some((item) => hasReference(item as Json)));
+
 /**
  * The references a value holds, at any depth, to a key `values` lacks: each with its key and where it stands, the
  * keys and the indexes from the value down. What `resolvePayload` leaves out, before it is left out.

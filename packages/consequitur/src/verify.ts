@@ -71,7 +71,7 @@ function envelopeProblem(entry: unknown): string | undefined {
 
 /**
  * Says what the lines show, given what the host trusts apart from them: a `checkpoint`, the schema that reads
- * the thread, its stored `handles` and the `policy` its authority applies. Never throws.
+ * the thread, its stored `handles` and the `policy` its authority applies. Bad lines are findings, never exceptions. What a custom kind throws propagates.
  */
 export async function verifyThread(
   lines: unknown[],

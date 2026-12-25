@@ -9,7 +9,7 @@
 // another shape, states nothing.
 
 import { conditionHolds, conditionProblem, evaluateCondition, lostAt, markLost } from './condition.ts';
-import { holesOf, referencesOf, resolvePayload } from './check.ts';
+import { holesOf, hasReference, resolvePayload } from './check.ts';
 import { canonical, inForce, inOrder } from './line.ts';
 import type {
   Check,
@@ -112,14 +112,17 @@ export function expectations(lines: EventLine[], schema: Schema): Expectations {
   const ordered = inOrder(lines, schema);
   // 1. which lines stand
   const standing = inForce(lines, gists);
-  const isGoal = (l: EventLine) => gists.find((g) => g.gist === l.gist)?.rules.some((r) => r.rule === 'goal') === true;
+  const goalGists = new Set(gists.filter((g, i) => g.rules.some((r) => r.rule === 'goal') && gists.findIndex((o) => o.gist === g.gist) === i).map((g) => g.gist));
+  const isGoal = (l: EventLine) => goalGists.has(l.gist);
   /** The part of a line whose references are read: a goal's `when` and `with` are not. */
   const ordinary = (l: EventLine): Payload => {
     if (!isGoal(l) || !isRecord(l.payload)) return l.payload;
     const { when: _when, with: _with, ...rest } = l.payload;
     return rest;
   };
-  const refers = (l: EventLine) => referencesOf(ordinary(l)).length > 0;
+  // asked once of each line: a long thread is mostly lines that refer to nothing
+  const referring = new Set(lines.filter((l) => hasReference(ordinary(l))));
+  const refers = (l: EventLine) => referring.has(l);
 
   // 2. what they expect, the later line winning: the lines that refer to nothing first, for the values a reference reads
   const start = () => new Map(kit.handles.map((h) => [h.kind, h.start(schema)] as const));
@@ -143,10 +146,10 @@ export function expectations(lines: EventLine[], schema: Schema): Expectations {
     const stated = kit.handles.find((h) => h.kind === 'value')?.expected(acc.get('value'));
     return isRecord(stated) ? stated : {};
   };
-  const references = lines.some(refers);
+  const references = referring.size > 0;
   let values: Payload = {};
   const read = (l: EventLine): EventLine => {
-    if (!references || !refers(l)) return l;
+    if (!refers(l)) return l;
     const payload = resolvePayload(ordinary(l), values);
     if (isGoal(l)) for (const key of ['when', 'with']) if (has(l.payload, key)) payload[key] = l.payload[key];
     return { ...l, payload };
@@ -169,6 +172,7 @@ export function expectations(lines: EventLine[], schema: Schema): Expectations {
   // the first pass; a goal's `when` awaits what its condition does not find, the expected values
   const expected = (isRecord(handles.value) ? handles.value : {}) as Payload;
   const awaitedBy = (l: EventLine): string[] => {
+    if (!isGoal(l) && !refers(l)) return [];
     if (!isGoal(l) || !has(l.payload, 'when')) return holesOf(l.payload, values).map((h) => h.key);
     const { when, ...rest } = l.payload;
     return [...holesOf(when, expected), ...holesOf(rest, values)].map((h) => h.key);
@@ -210,8 +214,7 @@ export function expectations(lines: EventLine[], schema: Schema): Expectations {
     if (outcome || warning === undefined || !warns) continue;
     // a `line` node is lost when the check it resolved to names what the thread lost; one whose reference
     // names a key the thread does not hold is awaited, not lost
-    const others = candidates.filter((l) => l.id !== goal.line.id);
-    markLost(trace, (node) => node.check !== undefined && !anchored(node.check, others, everHeld, ids));
+    markLost(trace, (node) => node.check !== undefined && !anchored(node.check, candidates, everHeld, ids));
     const path = lostAt(trace);
     if (path === undefined) continue;
     const written = lines.some((l) => l.gist === warning && l.writer === writer && has(l.payload, 'path') && l.payload.path === path);

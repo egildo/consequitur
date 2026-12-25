@@ -93,6 +93,15 @@ importers:
         specifier: workspace:^
         version: link:../consequitur-base-kit
 
+  packages/consequitur-sqlite:
+    devDependencies:
+      consequitur:
+        specifier: workspace:^
+        version: link:../consequitur
+      consequitur-base-kit:
+        specifier: workspace:^
+        version: link:../consequitur-base-kit
+
   playground:
     dependencies:
       '@types/markdown-it':

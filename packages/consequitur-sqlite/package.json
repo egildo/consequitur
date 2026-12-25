@@ -1,0 +1,57 @@
+{
+  "name": "consequitur-sqlite",
+  "version": "0.8.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Consequitur threads kept in one SQLite file: whole batches, saved reviews, safe retries and a second copy.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "build": "node ../../scripts/build-package.mjs",
+    "prepack": "pnpm run build",
+    "prepublishOnly": "node ../../scripts/pnpm-only.mjs"
+  },
+  "peerDependencies": {
+    "consequitur": "workspace:^"
+  },
+  "keywords": [
+    "consequitur",
+    "ledger",
+    "sqlite",
+    "storage"
+  ],
+  "author": "Egildo Tagliareni <egildo@tagliareni.it>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://codeberg.org/egildo/consequitur.git",
+    "directory": "packages/consequitur-sqlite"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "homepage": "https://codeberg.org/egildo/consequitur",
+  "bugs": {
+    "url": "https://codeberg.org/egildo/consequitur/issues"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      }
+    },
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts"
+  },
+  "devDependencies": {
+    "consequitur": "workspace:^",
+    "consequitur-base-kit": "workspace:^"
+  }
+}

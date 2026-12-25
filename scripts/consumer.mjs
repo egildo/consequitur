@@ -2,7 +2,8 @@
 // README's quickstart run there, on each Node given (paths to node binaries), or on this one. Each Node also takes the
 // fingerprint of every case, from its JSON and from its KDL, and must find the one in `cases/fingerprints.json`, plays the
 // course's scenarios with the example kit, and consolidates two of its threads, against the installed packages. A second
-// folder gets the core's tarball and nothing else, and runs a kit written by hand there.
+// folder gets the core's tarball and nothing else, and runs a kit written by hand there. The store runs only on a Node that
+// has `node:sqlite`, 22.13 or later.
 //   node scripts/consumer.mjs [node ...]
 
 import { execFile } from 'node:child_process';
@@ -19,7 +20,7 @@ const alone = join(tmp, 'core');
 // not the synchronous form, so that what does not wait on each other runs together
 const run = async (cmd, args, cwd) => (await promisify(execFile)(cmd, args, { cwd, encoding: 'utf8' })).stdout;
 
-const names = ['consequitur', 'consequitur-base-kit', 'consequitur-scenarios', 'consequitur-consolidation', 'consequitur-kdl', 'consequitur-render'];
+const names = ['consequitur', 'consequitur-base-kit', 'consequitur-scenarios', 'consequitur-consolidation', 'consequitur-kdl', 'consequitur-render', 'consequitur-sqlite'];
 await Promise.all(names.map((name) => run('pnpm', ['pack', '--pack-destination', tmp], join(root, 'packages', name))));
 const tarballs = readdirSync(tmp).filter((f) => f.endsWith('.tgz')).map((f) => join(tmp, f));
 const install = async (folder, packed) => {
@@ -94,13 +95,38 @@ if (drill.status !== 'done' || refused.join() !== 'session invalid-payload,enrol
 `,
 );
 
+writeFileSync(
+  join(dir, 'sqlite.mjs'),
+  `import { deepStrictEqual } from 'node:assert';
+import { mkdtempSync, readFileSync } from 'node:fs';
+import { readSchema } from 'consequitur';
+import { BASE_KIT } from 'consequitur-base-kit';
+import { openStore, threadsIn } from 'consequitur-sqlite';
+const copies = mkdtempSync('copies-');
+const { schema } = readSchema(JSON.parse(readFileSync(${JSON.stringify(join(root, 'cases/release-2/schema.json'))}, 'utf8')), BASE_KIT);
+const open = () => openStore(copies + '/threads.db', 'one', { schema, code: 'consumer', copies });
+let store = await open();
+const draft = { gist: 'opened', writer: 'user::ana', payload: { approvers: ['ana'] } };
+const { ref } = await store.preview(draft, '2026-12-23T10:00:00.000Z');
+const told = await store.submit('request', ref, draft.writer, '2026-12-23T10:00:00.000Z');
+await store.copy();
+store.close();
+store = await open();
+deepStrictEqual([store.read().lines.at(-1).id, store.copied(), await store.verify(), threadsIn(copies + '/threads.db')], [told.head, 'matches', { ok: true }, ['one']]);
+store.close();
+`,
+);
+
 // what the quickstart's own comments say it prints
 const expected = 'approve → ready → value_set\nin_review\nready\n';
 let failed = false;
 for (const node of process.argv.length > 2 ? process.argv.slice(2) : [process.execPath]) {
-  const [version, out] = await Promise.all([run(node, ['--version'], dir), run(node, ['quickstart.mjs'], dir), run(node, ['imports.mjs'], dir), run(node, ['cases.mjs'], dir), run(node, ['core.mjs'], alone)]);
+  const version = await run(node, ['--version'], dir);
+  const [major, minor] = version.slice(1).split('.').map(Number);
+  const sqlite = major > 22 || (major === 22 && minor >= 13);
+  const [out] = await Promise.all([run(node, ['quickstart.mjs'], dir), ...(sqlite ? [run(node, ['sqlite.mjs'], dir)] : []), run(node, ['imports.mjs'], dir), run(node, ['cases.mjs'], dir), run(node, ['core.mjs'], alone)]);
   const ok = out === expected;
   failed ||= !ok;
-  console.log(`${ok ? 'ok' : 'FAILED'}  node ${version.trim()}${ok ? '' : `\n${out}`}`);
+  console.log(`${ok ? 'ok' : 'FAILED'}  node ${version.trim()}${sqlite ? '' : ', without the store'}${ok ? '' : `\n${out}`}`);
 }
 process.exit(failed ? 1 : 0);

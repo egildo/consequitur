@@ -86,7 +86,7 @@ const takes = (conflict: SchemaConflict): string =>
 
 /**
  * Derives the schema of a thread from the schemas of its two sources. The derived
- * schema keeps the first source's kit. Never throws: an answer that does not fit its
+ * schema keeps the first source's kit. An answer that does not fit its
  * conflict is a problem, like a part that does not read.
  */
 export function deriveSchema(first: Schema, second: Schema, options: { answers?: Array<Answer | undefined>; name?: string } = {}): DerivedSchema {

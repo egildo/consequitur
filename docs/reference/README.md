@@ -12,6 +12,7 @@ The machinery as it is, one page per area, in the order a reader meets them. Eac
 - [consequitur-consolidation](consolidation.md): `consolidate`, `deriveSchema` and its conflicts, the seals, the drill.
 - [consequitur-render](render.md): `lineFacts`, `keyed`, `previewer` and `band`.
 - [consequitur-kdl](kdl.md): `fromKdl`, `toKdl`, and the KDL form of a schema.
+- [consequitur-sqlite](sqlite.md): `openStore` and its `Store`, what a post goes through, the second copy.
 - [Glossary](glossary.md): every name the project uses, and what it means.
 
 The pages from the thread to offers are those of `consequitur`, the [core](glossary.md). `consequitur-base-kit` has no page of its own: its kinds are on [the schema and the kit](schema.md#the-kit).
