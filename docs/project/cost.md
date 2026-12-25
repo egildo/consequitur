@@ -54,7 +54,7 @@ Apple M1 Max, 32 GB, Node v25.6.1, five warmups and thirty timed calls each.
 | 10,000 | verify each line | 0.3.2 | 81.1 ms | 93.0 ms | 97.2 ms | 88.6 MB | 47.8 MB |
 | 10,000 | verifyThread | 0.4-dev | 158.3 ms | 170.3 ms | 171.8 ms | 117.4 MB | 46.5 MB |
 
-- **No slower than 0.3.2.** Time and allocations are within a few per cent at every size: noise on one laptop. Peak rise varies from run to run by more than the two versions differ.
+- **No slower than 0.3.2.** Time and allocations are within a few per cent at every size: noise on one laptop. The table has not been run again since. On 25 December 2026, before 0.9, a preview of a comment on 1,000 lines allocated 8.8 MB against 8.3 MB in 0.8.0. The time was not compared, since the machine was busy. Peak rise varies from run to run by more than the two versions differ.
 - **A regression found, and undone.** The first run had 0.4-dev 20% slower at 10,000 lines (46 ms against 38 for a comment, 90 against 75 for the cascade). A profile put all of it in the chain walk, which since #3 built a set of every id on each call to find one held twice. The set is now built only once the walk has found something wrong: a walk that ends by itself having read every line read no id twice. The table is the run after.
 - **Linear in the lines**: from 1,000 to 10,000 lines, ten times the lines costs about nine times as much; below that a fixed cost weighs. A post reads the whole thread several times over, once a round; incremental reading stays out of scope (#6, scope).
 - **`verifyThread` costs about twice the hashes alone**: it hashes every line, walks the chain and reads the thread to compare the projection.

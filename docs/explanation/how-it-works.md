@@ -42,19 +42,23 @@ A **reading** starts with lines already written. A **rehearsal** starts with sub
 | `packages/consequitur-consolidation` | two threads made one: the derived schema, the replay and the drill ([reference](../reference/consolidation.md)) | you make one thread out of two |
 | `packages/consequitur-kdl` | a schema written in KDL, read into the schema object and written back ([reference](../reference/kdl.md)) | you write schemas by hand |
 | `packages/consequitur-render` | a reading made into DOM ([reference](../reference/render.md)) | you show a thread on a screen |
-| `playground/` | the sample application, with a domain picker: the SIBAR activity bench and the editorial review, and a panel to try a consolidation, built on the six packages and the cases; private, never published | |
+| `packages/consequitur-sqlite` | threads kept in one SQLite file, with their reviews, the answers to requests and a second copy ([reference](../reference/sqlite.md)) | your host runs on Node and has no store of its own |
+| `playground/` | the sample application, with a domain picker: the SIBAR activity bench and the editorial review, and a panel to try a consolidation, built on the packages and the cases; private, never published | |
 | `cases/<domain>/` | a domain's schema, in JSON and in KDL, its scenarios and, for SIBAR, its policy; not a package | |
 
-The first package is the **core** and the other five are its **modules**. You install the core and the modules you need. The arrows of their dependencies go one way:
+The first package is the **core** and the others are its **modules**. You install the core and the modules you need. The arrows of their dependencies go one way:
 
 ```text
 consequitur ◄── consequitur-base-kit
             ◄── consequitur-scenarios ◄── consequitur-consolidation
             ◄── consequitur-kdl
             ◄── consequitur-render
+            ◄── consequitur-sqlite
 ```
 
 The core imports no module, and `consequitur-consolidation` is the only module that imports another. Modules use the public exports only, so a package of your own can do what they do. A part is in the core when every reader of every thread must agree on it, whatever its kit, or when the core itself reads it ([the core holds what every reader must agree on](decisions/the-core-holds-what-every-reader-must-agree-on.md)).
+
+The core reads no clock, network, file or process, and neither do the base kit, scenarios and consolidation. `consequitur-sqlite` is the one that keeps something: it is a host's part ready made, and the engine never calls it.
 
 The core has one runtime dependency, `kdlet-guards`: kdlet's condition language. It evaluates a
 condition node by node, with Kleene's three values where the host says a reference is not yet known, and
@@ -69,7 +73,9 @@ fixed while the program changes. The [old histories](../../packages/consequitur/
 
 ## Publishing
 
-The six packages are built to a git-ignored `dist` by `tsc` alone, which emits per-file ESM and declarations with `rewriteRelativeImportExtensions`; a small script rewrites the `./x.ts` specifiers that remain in the declarations. Development reads the sources instead: each `package.json` keeps `exports` at `./src/index.ts`, so the playground and the tests resolve the workspace without a build. `publishConfig` points `exports`, `main` and `types` at `dist`, and `files` is `["dist"]`, so a tarball holds the built files, the README, the licence and the manifest. The six versions move together. The core has the base kit, scenarios and consolidation among its development dependencies, for the tests of the engine that use them. That is a cycle pnpm warns of. Nobody who installs the packages meets it, since development dependencies are not installed with them.
+The packages are built to a git-ignored `dist` by `tsc` alone, which emits per-file ESM and declarations with `rewriteRelativeImportExtensions`; a small script rewrites the `./x.ts` specifiers that remain in the declarations. Development reads the sources instead: each `package.json` keeps `exports` at `./src/index.ts`, so the playground and the tests resolve the workspace without a build. `publishConfig` points `exports`, `main` and `types` at `dist`, and `files` is `["dist"]`, so a tarball holds the built files, the README, the licence and the manifest. Their versions move together. The core has the base kit, scenarios and consolidation among its development dependencies, for the tests of the engine that use them. That is a cycle pnpm warns of. Nobody who installs the packages meets it, since development dependencies are not installed with them.
+
+To release, start from `main` with every check passing, the packed consumer on Node 20 and 24 included. Give every package the new version, date the changelog and commit. Tag the commit `vX.Y.Z` and push `main` and the tag together. The tag reaches the GitHub mirror, whose workflow publishes. One tag can start two runs, and one of them must pass; if both fail before the publish step, run one again. Never move a tag that is on the forge: a fault goes out as the next patch. The release is done when npm shows the version for every package and an empty folder installs them and runs the quickstart.
 
 The publish workflow cannot publish a new name. A new package needs its first version and trusted publishing set up before the tag that releases it is pushed.
 
@@ -81,7 +87,7 @@ pnpm --filter <name> publish --access public
 
 `npm publish` in a package's folder does not rewrite `workspace:^` or apply `publishConfig`, so it would use up the version with a package nobody can install. A `prepublishOnly` script in each package stops it. Until the tag publishes the core, a new module asks for a core that npm does not have yet, and cannot be installed.
 
-The five modules take `consequitur` as a peer dependency, so a host and its modules share one copy of the core. A kind is an object, and a second copy would bring a second `value` handle.
+The modules take `consequitur` as a peer dependency, so a host and its modules share one copy of the core. A kind is an object, and a second copy would bring a second `value` handle.
 
 ## The cases and their scenarios
 
@@ -94,9 +100,10 @@ cases/
   release-2/               version 2 of release: schema.json, schema.kdl, and the scenarios it adds
   course-credit/           schema.json, schema.kdl, scenarios.json, read with a kit of its own
   kits.ts                  which kit each case is read with, for the tests and the packed consumer
+  fingerprints.json        the fingerprint of each case, for a reader written elsewhere
 ```
 
-A [scenario](../reference/scenarios.md) is a domain's story as data: steps posted to an empty thread. The player
+[What each case is about](../../cases/README.md), and what it showed. A [scenario](../reference/scenarios.md) is a domain's story as data: steps posted to an empty thread. The player
 is in `consequitur-scenarios` and knows no gist. It posts each step through whatever its host's `send`
 is: the tests post with `post`, the playground with its own `send`, so both play the same files. A
 step points at an earlier line by a placeholder, since an id is a hash nobody can write down.
@@ -203,7 +210,7 @@ beyond data is two optional parts: `commands`, buttons for what the page does it
 around the thread (SIBAR signs and makes documents), and `documents`, what it knows beyond the thread.
 The screen is a deduction: `main.ts` holds one `PageState`; `update` makes the next and
 draws it, `previewer` runs the dry run of the open draft, and nothing is read back from the DOM but the
-composer's own inputs. It imports the six packages through their public entry and reads the case's file;
+composer's own inputs. It imports the packages through their public entry and reads the case's file;
 the inspector's «Schemi» and «Leggi» write it in KDL, with `toKdl`, or in JSON, as the person chooses. The
 packages know nothing of it.
 

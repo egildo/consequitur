@@ -15,7 +15,7 @@ let drill = startDrill(consolidate(first, second), {});
 while (drill.status === 'going') drill = await stepDrill(drill, now, drill.stop && { do: 'skip' });
 ```
 
-`first` and `second` are sources: the lines of a thread and the schema it is read by. This loop skips whatever the drill stops at, a goal of `second` included when `first` has one of the same name.
+`first` and `second` are sources: the lines of a thread and the schema it is read by. Here one schema reads both, and the loop skips every step the drill stops at, a goal of `second` included when `first` has one of the same name. When the schemas differ, name the new one and answer its conflicts: see [how to consolidate two threads](https://codeberg.org/egildo/consequitur/src/branch/main/docs/how-to/consolidate-two-threads.md).
 
 Dependency: `consequitur-scenarios`. Peer dependency: `consequitur`, so that these packages and yours share one copy.
 

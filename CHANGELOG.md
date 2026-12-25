@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to consequitur are written here, in the form of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The six packages, `consequitur`, `consequitur-base-kit`, `consequitur-scenarios`, `consequitur-consolidation`, `consequitur-kdl` and `consequitur-render`, share one version.
+All notable changes to consequitur are written here, in the form of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The packages, `consequitur`, `consequitur-base-kit`, `consequitur-scenarios`, `consequitur-consolidation`, `consequitur-kdl`, `consequitur-render` and `consequitur-sqlite`, share one version.
 
 ## What a version number says
 
@@ -21,6 +21,7 @@ References are read one way, admission refuses what nobody could have meant, and
 
 ### Added
 
+- [`consequitur-sqlite`](packages/consequitur-sqlite/README.md): threads kept in one SQLite file. A batch is written whole or not at all, only on the thread that was reviewed, an accepted request sent again gets the same answer, and a second copy finds out a file that was rolled back. It needs Node 22.13.
 - `holesOf`, from `consequitur`: the references a value holds to keys nobody states, each with its path.
 - Every check runs on a pushed branch and a proposed change, with no right to publish.
 

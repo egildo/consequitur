@@ -153,6 +153,8 @@ A goal is a line in force of a gist with a `goal` binding whose payload holds `n
 - **Lost.** Where the schema's `records` names a `warning` gist that has a gist schema, and until the goal has its outcome, the reading marks each node of the trace that cannot hold, with `lost`. A `line` node is lost when it is not met and the thread has lost something its check names: a value that is a line's id is held only by that line in force; any other value, once some line held it under the same key, must still be held by a line in force. The writer is not asked, since a later line can bring a writer back, and a value no line ever held is awaited, not lost. A `line` node whose reference names a key the thread does not hold is never lost. Above it, an `all` is lost when a child is, an `any` when every child is, an `atLeast n` when fewer than n children can still hold, a guard as its body; `not`, `is`, `has` and the comparisons never are.
 - **The warning.** A lost goal owes one warning for each path [`lostAt`](conditions.md#nodes-and-lostat) gives: a line of the `warning` gist, by the goal's writer, with the payload `{ path }`. A path it has written once it does not write again. A goal that has fired owes none: it writes its outcome once, and has nothing left to lose.
 
+A goal stays in force until it is revoked, even after its author has left the set that let them write it.
+
 ## Denunciations
 
 ```ts

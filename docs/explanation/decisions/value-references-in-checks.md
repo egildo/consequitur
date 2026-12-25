@@ -39,4 +39,4 @@ One goal waits for «both reviewers approved the current version» across revisi
 loses its step «goal-v2». The reading stays a function of the thread. `when` is untouched: a
 reference in `when.values` would compare a handle with a handle; what a schema would want there —
 «a reviewer may approve only the current version», comparing the draft's own payload — is a
-different feature, left open.
+different feature, left open here. It came with the [`$draft` reference](../../reference/conditions.md#references).

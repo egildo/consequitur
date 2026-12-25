@@ -1,6 +1,6 @@
 # The documents are four shelves and an archive
 
-Status: settled 2026-10-19 by Egildo («let's do all of this»), taking the three leans below. Built in the rounds 17 to 21 ([plan](../../project/plan.md) §4).
+Status: settled 2026-10-19 by Egildo («let's do all of this»), taking the three leans below. Built in the rounds 17 to 21. Amended on 2026-12-25: the plan, the specs, the reviews and the misfits left the tree, and [the history page](../../project/history.md) links each by commit.
 
 ## Context
 

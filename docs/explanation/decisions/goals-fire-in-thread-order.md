@@ -1,6 +1,6 @@
 # Goals fire in thread order
 
-Status: settled 2026-10-06, built in the round «Order and scenarios» ([plan](../../project/plan.md) §4). What ends the rounds was corrected 2026-12-24.
+Status: settled 2026-10-06, built in the round «Order and scenarios». What ends the rounds was corrected 2026-12-24.
 
 ## Context
 

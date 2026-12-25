@@ -40,7 +40,7 @@ offers(state.lines, 'user::mrossi', schema);
 // [{ gist: 'memo' }, { gist: 'quit' }, { gist: 'memo_revoke', targets: ['sha256:4be0…'] }]
 ```
 
-The menu and admission give one answer. The menu has no draft and no instant, so a node of a `when` that reads `$draft` or `$now` is unknown, and a gist is offered unless its `when` is false ([the answer](conditions.md#the-answer)). The menu may offer what [`admit`](posting.md#admit) then refuses for its payload or its instant, never the reverse.
+The menu and admission read a `when` in one way. The menu has no draft and no instant, so a node of a `when` that reads `$draft` or `$now` is unknown, and a gist is offered unless its `when` is false ([the answer](conditions.md#the-answer)). The menu may offer what [`admit`](posting.md#admit) then refuses for its payload or its instant. `admit` does not ask the opening rule, which the menu and [`dryRun` and `post`](posting.md) do, so it can take a draft that the menu leaves out and `post` refuses. The menu does not try the revokes: when a schema's revoke lists the opening gist, the opening line is offered as a target, and `post` refuses it as `unreconcilable`.
 
 ## `whenHolds`
 
@@ -60,4 +60,4 @@ Whether a gist's `when` lets this writer write it on this thread. A gist with no
 - **Given a payload**, it is admission's question: the `when` holds only when it is true, read with the payload, its references replaced by the values the thread states, and with `now` as [`stamp`](thread.md#stamp) writes it. Without `now`, a node that reads `$now` is unknown, and the answer is false.
 - **Without a payload**, it is the menu's question: `now` is not read, a node that reads `$draft` or `$now` is unknown, and the answer is false only when the `when` is false.
 
-It throws what `inOrder` throws, and a `RangeError` when it is given a payload and a `now` that is not a date.
+It throws what `inOrder` throws, and a `RangeError` when the gist has a `when` and it is given a payload and a `now` that is not a date.

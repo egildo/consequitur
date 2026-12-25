@@ -72,7 +72,7 @@ function deriveSchema(
 ): DerivedSchema;
 ```
 
-The schema of a consolidated thread, from its sources' two: what both share is kept once, what only one has is added. It never throws.
+The schema of a consolidated thread, from its sources' two: what both share is kept once, what only one has is added. Give it only the answers above: any other may throw or be read as `first`.
 
 `same` compares the canonical forms of [`schemaJson`](schema.md#schemajson), including name and version. Kits and attached payload contracts are outside that comparison.
 
@@ -83,14 +83,14 @@ The schema of a consolidated thread, from its sources' two: what both share is k
 
 `deriveSchema` chooses no contracts. For equal conf it gives the first schema as it is, with any contracts attached to it. For different conf the new schema has none.
 
-The kit is always the first source's. Two sources with different kits are not detected: swapping them can change what is admitted, even when `same` is true.
+The kit is always the first source's. Two threads that use different modules need one kit that holds both: give the first source a schema with `combineKits(first.schema.kit, second.schema.kit)`. Two sources with different kits are not detected, since a kit is code and carries no version to compare: swapping them can change what is admitted, even when `same` is true.
 
 The parts are compared by their canonical form, where key order does not count and list order does:
 
 | Part | Derived | A conflict when |
 |---|---|---|
 | `opening`, `authority` | the one both state | the two differ |
-| `sets`, `judged` | the first's, then the second's it lacks | never |
+| `sets`, `judged` | the first's, then the second's it lacks. One more judged kin means that its lines answer to the laws | never |
 | `records` | by role; a role only one names is added | both name a role, with another gist |
 | `guards` | by name; a guard only one has is added | both have a guard, with another condition |
 | gists | by gist name; a gist only one has is added | both have a gist, with another gist schema |

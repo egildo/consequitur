@@ -6,7 +6,7 @@ The host is the [authority](../reference/glossary.md): the engine trusts the wri
 
 ## Before you begin
 
-You need a schema that reads without a problem (see [How to write a schema](write-a-schema.md)), here as `schema`, and somewhere to keep lines. `store` below stands for yours.
+You need a schema that reads without a problem (see [How to write a schema](write-a-schema.md)), here as `schema`, and somewhere to keep lines. `store` below stands for yours. On Node 22.13 or later, [`consequitur-sqlite`](../reference/sqlite.md) does step 5 for you, with the review, the conditional write and the answers of [a reviewed decision](commit-a-reviewed-decision.md). For step 7 it has `verify` and `copy`, which you call yourself.
 
 **Decide what can stay on the thread before the first post.** The writer and payload are covered by the line id. Revocation leaves the original bytes in every copy. Use opaque writer ids, keep names and private text in a store where you can correct or delete them, and put a random reference on the line. Use [payload contracts](../reference/schema.md#payload-contracts) to limit what can enter. Consider reviews, rejected requests and backups too. A person may still be identifiable from the remaining facts.
 
@@ -23,7 +23,7 @@ You need a schema that reads without a problem (see [How to write a schema](writ
 
    A draft of kin `goal` or of a record gist is never admitted: the engine writes those.
 
-2. **Load the thread.** The state is the lines and the handles: your own copy of the record that the thread governs. Use `emptyState(schema)` only when the case is known to be new. A missing history for an existing case needs investigation. Before evaluating a draft, check the loaded revision and its governing inputs as described in step 7.
+2. **Load the thread.** The state is the lines and the handles: your own copy of the record that the thread governs. Use `emptyState(schema)` only when the case is known to be new. A missing history for an existing case needs investigation. Before evaluating a draft, check the loaded revision and its governing inputs as described in step 7. A value the case does not have is a missing key, not `null`: a `NULL` column read as `null` differs from what the thread expects.
 
    ```ts
    import { emptyState, type ThreadState } from 'consequitur';
@@ -31,7 +31,7 @@ You need a schema that reads without a problem (see [How to write a schema](writ
    const state: ThreadState = isNewCase ? emptyState(schema) : await store.loadExisting(threadId);
    ```
 
-3. **Post with your clock.** `now` is an argument of every call; give the same instant to everything you do for one request. An invalid `now` is your mistake, not a refusal: `post` throws a `RangeError`.
+3. **Post with your clock.** `now` is an argument of every call; give the same instant to everything you do for one request. An invalid `now` is your mistake, not a refusal: `post` throws a `RangeError`. End it with `Z` or an offset, since without one it names another instant on each machine. Refuse a request over a size of your own before you post it: the engine limits how deep a payload is and not how large, and many references to one large value are each replaced by the whole of it.
 
    ```ts
    import { post } from 'consequitur';
@@ -213,9 +213,9 @@ A gist whose schema has an [`expect`](../reference/schema.md#expected-lines) is 
    // [{ sort: 'line', gist: 'published', kin: 'system' }]
    ```
 
-   The denunciation names the gist. Take what the work needs from `reading.expected` and the lines in force at that revision. In the release case, identify the build the approver saw, even if a newer build now has the same tag. Recheck outstanding work after each commit and on restart. [A new approval](../project/review-after-0.8.md#which-approval-did-the-failure-answer) can replace the old one while `review.owed` stays empty.
+   The denunciation names the gist. Take what the work needs from `reading.expected` and the lines in force at that revision. In the release case, identify the build the approver saw, even if a newer build now has the same tag. Recheck outstanding work after each commit and on restart. [A new approval](../../cases/README.md#the-release) can replace the old one while `review.owed` stays empty.
 
-3. **Ask the world before you do the work, and again before you write what came of it.** The worker may stop after the work and before the line is posted. While the condition holds, the next reading still asks for the gist. It cannot say whether the work was done. So name the work by what it acts on, a tag and what was built for a publication, and ask for it by that name where it is done:
+3. **Ask the world before you do the work, and again before you write what came of it.** The worker may stop after the work and before the line is posted. While the condition holds, the next reading still asks for the gist. It cannot say whether the work was done. So name the work by what it acts on, a tag and what was built for a publication, and make it safe to repeat under that name: two workers can both find it undone, and the conditional write protects the thread and not the world. Ask for it by its name where it is done:
 
    | The world answers | So | The worker |
    | --- | --- | --- |

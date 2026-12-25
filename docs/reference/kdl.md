@@ -2,7 +2,7 @@
 
 **Package:** `consequitur-kdl`. `readSchema` is from `consequitur` and `BASE_KIT` from `consequitur-base-kit`.
 
-This page covers every export of `consequitur-kdl`, `fromKdl` and `toKdl`, and the KDL form of a [schema](glossary.md). JSON is the model: a goal is a line and payloads are JSON. KDL is how a person writes a schema. `fromKdl` reads the text into the schema object, which [`readSchema`](schema.md#readschema) then reads as it reads a schema written in JSON; `toKdl` writes the object back. A condition `readSchema` accepts comes back from `toKdl` and `fromKdl` with the same canonical form, so it decides as it did: the tests write and read every node, every reference, and strings and numbers a KDL reader could take for something else. The order of a check's payload keys is not kept, and means nothing.
+This page covers every export of `consequitur-kdl`, `fromKdl` and `toKdl`, and the KDL form of a [schema](glossary.md). JSON is the model: a goal is a line and payloads are JSON. KDL is how a person writes a schema. `fromKdl` reads the text into the schema object, which [`readSchema`](schema.md#readschema) then reads as it reads a schema written in JSON; `toKdl` writes the object back. A condition `readSchema` accepts comes back from `toKdl` and `fromKdl` with the same canonical form, so it decides as it did, but for the two that [KDL cannot say](#conditions): the tests write and read every node, every reference, and strings and numbers a KDL reader could take for something else. The order of a check's payload keys is not kept, and means nothing.
 
 Its dependencies are `kdlet-guards`, whose `kdlet-guards/kdl` entry reads and writes a condition's nodes, and `@bgotink/kdl`, which parses and formats KDL. `consequitur`, for the two forms of a condition, is a peer dependency.
 
@@ -137,6 +137,8 @@ Two words are read and written here, not by `kdlet-guards`:
 - `line`, whose `gist`, `kin` and `writer` are properties, and whose payload is one child node `payload` of properties; a payload value is plain, or a `$value` reference, `(value)key`.
 - `at-least <n> { <condition>… }`, with n as its one argument.
 
+A registered word in `kdlet-guards` takes plain arguments or plain properties only, and these two hold more.
+
 ```kdl
 gist publish user {
     when {
@@ -151,4 +153,4 @@ gist publish user {
 }
 ```
 
-The reader refuses what `kdlet-guards`' KDL reader refuses, with its line and column: a reference of another tag, a word consequitur does not register, a left operand of `is` or of a comparison that is not a reference, `(now)` that reads another field than `instant`. So a condition whose `is` compares a plain value on the left can be written in JSON and not in KDL.
+The reader refuses what `kdlet-guards`' KDL reader refuses, with its line and column: a reference of another tag, a word consequitur does not register, a left operand of `is` or of a comparison that is not a reference, `(now)` that reads another field than `instant`. So two conditions can be written in JSON and not in KDL: one whose `is` compares a plain value on the left, and one with a reference to a key that holds a dot. `toKdl` writes both without an error, and `fromKdl` refuses the text.

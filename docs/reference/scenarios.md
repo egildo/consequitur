@@ -179,6 +179,17 @@ import { holed } from 'consequitur-scenarios';
 holed(steps, { ddt: 'DDT-4471', unloader: 'gverdi' });
 ```
 
+## Check a saved scenario
+
+Play a saved scenario against the thread it came from before you offer it as a template. No function does it whole: use `playScenario`, `post` and `diff`.
+
+1. Play the steps into an empty thread you do not keep, with `as` set to the person who saves.
+2. Fill each hole with the value it replaced, by posting the fill lines as that person. Do this first: a person named by a hole is not on the team until the hole is filled, and could not write what follows.
+3. Post the lines `prune` left out as `found` or `outside`, and the lines the person turned into what a goal awaits, all in the reading order of the source.
+4. Compare the handles with `diff(source.handles, played.handles, schema.kit)`. The only differences should be the keys of the holes, which the fills state and the source never had.
+
+Compare the handles and not the lines, since a line a person wrote in the source may be written by a goal here. The check proves that the scenario reproduces this one history, and says nothing of the same events in another order. [The test of the warehouse case](../../packages/consequitur-scenarios/test/scenarios.test.ts) does it in full.
+
 ## `replayed`
 
 ```ts

@@ -93,11 +93,14 @@ This package is the core. It holds the thread, conditions, schemas, the reading,
 
 - [`consequitur-base-kit`](https://www.npmjs.com/package/consequitur-base-kit): `BASE_KIT`, the rules and laws most schemas start from.
 - [`consequitur-scenarios`](https://www.npmjs.com/package/consequitur-scenarios): [scenarios](https://codeberg.org/egildo/consequitur/src/branch/main/docs/reference/scenarios.md) (`playScenario`, `prune`, `stepsOf`, `holed`), a domain's stories as data and templates saved from a thread, and `checkKit`.
-- [`consequitur-consolidation`](https://www.npmjs.com/package/consequitur-consolidation): [two threads made one](https://codeberg.org/egildo/consequitur/src/branch/main/docs/reference/consolidation.md) by replay, never by merge. `consolidate`, `deriveSchema`, and a **drill** (`startDrill`, `stepDrill`) that walks the replay one step at a time and stops where a schema conflict or a refused step needs a choice.
+- [`consequitur-consolidation`](https://www.npmjs.com/package/consequitur-consolidation): [two threads made one](https://codeberg.org/egildo/consequitur/src/branch/main/docs/reference/consolidation.md) by replay, never by merge. `consolidate`, `deriveSchema`, and a **drill** (`startDrill`, `stepDrill`) that walks the replay one step at a time and stops where a schema conflict, a refused step or a goal that would take another's place needs a choice.
 - [`consequitur-kdl`](https://www.npmjs.com/package/consequitur-kdl): a schema written in KDL ([reference](https://codeberg.org/egildo/consequitur/src/branch/main/docs/reference/kdl.md)).
 - [`consequitur-render`](https://www.npmjs.com/package/consequitur-render): a reading drawn into the DOM ([reference](https://codeberg.org/egildo/consequitur/src/branch/main/docs/reference/render.md)).
+- [`consequitur-sqlite`](https://www.npmjs.com/package/consequitur-sqlite): threads kept in one SQLite file, on Node 22.13 or later ([reference](https://codeberg.org/egildo/consequitur/src/branch/main/docs/reference/sqlite.md)).
 
 ## Documents
+
+What changed, and how to upgrade: [changelog](https://codeberg.org/egildo/consequitur/src/branch/main/CHANGELOG.md).
 
 The documents are in five shelves: [tutorial](https://codeberg.org/egildo/consequitur/src/branch/main/docs/tutorial/), [how-to guides](https://codeberg.org/egildo/consequitur/src/branch/main/docs/how-to/), [reference](https://codeberg.org/egildo/consequitur/src/branch/main/docs/reference/), [explanation](https://codeberg.org/egildo/consequitur/src/branch/main/docs/explanation/) and [project](https://codeberg.org/egildo/consequitur/src/branch/main/docs/project/), all in [`docs/`](https://codeberg.org/egildo/consequitur/src/branch/main/docs/) of the repository.
 

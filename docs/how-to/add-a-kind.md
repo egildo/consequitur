@@ -10,7 +10,7 @@ You need `consequitur`, `consequitur-base-kit` and a schema that reads without a
 
 ## Steps
 
-1. **Write the kind.** A rule kind names itself and its handle kinds, and supplies three functions. `read` and `admit` return a sentence when something is wrong, `expect` states what a line expects.
+1. **Write the kind.** A rule kind names itself and its handle kinds, and supplies three functions. `read` returns a sentence when something is wrong. `admit` returns a fragment with no full stop, since the engine adds the gist after it. `expect` states what a line expects.
 
    ```ts
    import { keysAre, type RuleKind, type ValueAcc } from 'consequitur';
@@ -126,8 +126,8 @@ A schema author meets these names in KDL, in problems and in refusals, often wit
 
 ## Variations
 
-- **A rule that refuses a payload.** Return a sentence from `admit(binding, payload, written, schema)`. It becomes an `invalid-payload` refusal with the gist added. `payload` has each reference that resolves replaced; a reference that does not resolve counts as present.
-- **A handle kind.** Add it to `handles` of the kit. It owns one sort of handle, so it gives `empty`, `start`, `expected`, `compare`, `answer` and `diff`, and names its `roles`. The schema must then name a record gist for each role in `records`, or `readSchema` refuses it. The order of `handles` is the order of the [denunciations](../reference/reading.md#denunciations). A rule that states into it lists its name in `handles`, and reaches its accumulator with `acc('<kind>')`. `counterHandle` in [`counter-kit.ts`](../../packages/consequitur/examples/counter-kit.ts) is a small model, with a rule and a law that go with it.
+- **A rule that refuses a payload.** Return a fragment with no full stop from `admit(binding, payload, written, schema)`, such as `The key "to" is required`. It becomes an `invalid-payload` refusal with the gist added. `payload` has each reference that resolves replaced; a reference that does not resolve counts as present.
+- **A handle kind.** Add it to `handles` of the kit. It owns one sort of handle, so it gives `empty`, `start`, `expected`, `compare`, `answer` and `diff`, and names its `roles`. The schema must then name a record gist for each role in `records`, or `readSchema` refuses it. The order of `handles` is the order of the [denunciations](../reference/reading.md#denunciations). A rule that states into it lists its name in `handles`, and reaches its accumulator with `acc('<kind>')`. `counterHandle` in [`counter-kit.ts`](../../packages/consequitur/examples/counter-kit.ts) is a small model, with a rule and a law that go with it. Name a role after its handle kind, since two kinds that answer with one role leave records that look alike.
 - **A law kind.** Add it to `laws`. It gives `read` and `judge`; `judge` returns one entry, with a `detail` in English, for each breach. A schema binds it in `laws` with its `strength`:
 
   ```json

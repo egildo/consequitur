@@ -13,6 +13,9 @@ The steps use these names:
 ```ts
 import { consequitur, dryRun, emptyState, offers, post, readSchema } from 'consequitur';
 import { BASE_KIT } from 'consequitur-base-kit';
+import { expect } from 'vitest'; // or check the values your own way
+
+const NOW = '2026-11-02T18:00:00Z';
 ```
 
 ## Step 1: read the schema

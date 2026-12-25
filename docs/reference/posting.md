@@ -111,7 +111,7 @@ Why a draft cannot join the thread, or nothing. It reads the thread's [expectati
 | `unknown-line` | A revoke names an id no line of the thread has. |
 | `not-revocable` | A revoke names a line of a gist its binding does not list, one a final goal wrote, or one already out of force. |
 
-The `when` reads the draft with each of its references replaced by the values the thread states, and the instant as [`stamp`](thread.md#stamp) will write it. A reference in the payload that resolves is checked as its value; one that does not counts as present and is not checked, so a [hole](reading.md#holes) satisfies `required`.
+The `when` reads the draft with each of its references replaced by the values the thread states, and the instant as [`stamp`](thread.md#stamp) will write it. A reference in the payload that resolves is checked as its value; one that does not counts as present and is not checked, so a [hole](reading.md#holes) satisfies `required`. The `when` is read before the payload is checked, so a draft that lacks a key its `when` reads is usually refused as `not-now`, even if a binding makes the key `required`. `admit` does not ask the opening rule: `dryRun` and `post` do, and refuse with `unreconcilable`.
 
 A draft of a gist with a `goal` binding is refused as `invalid-payload` unless its payload holds:
 
@@ -203,13 +203,7 @@ The review compares consequences. It omits the fingerprint, kit, contracts, poli
 
 The order holds: a refusal the dry run finds now, by `admit`, the opening rule or a `refuse` verdict, comes before `stale-review`. `confirmed` is not read when `reviewed` is given; a host that binds confirmations its own way keeps using it.
 
-The engine keeps no review: it has no storage, keys or clock. The host does the rest, and the protocol holds only with it:
-
-1. Authenticate the writer, and load the thread. On an empty thread, reserve the nonce the opening line will declare, and hand it to the dry run and the post.
-2. Keep the review server-side, with the writer, the thread and the policy and kit revisions it was made under, and give the client an opaque reference to it, not the review to send back.
-3. On submit, find the review by its reference for that writer and thread, and post with it at the authority's `now`. A `stale-review` carries the review to show instead.
-4. Publish the entire batch and handles atomically on the head the post read. Check the revision of any governing inputs that can change independently in the same write.
-5. Consume the reference on success. To answer a retry after a lost reply, [keep the request and its answer](../how-to/commit-a-reviewed-decision.md) with the commit. A missing reference alone leaves the outcome unknown.
+The engine keeps no review: it has no storage, keys or clock. The protocol holds only with a host that keeps the review, writes on the head it read and records the answer: see [how to commit a reviewed decision](../how-to/commit-a-reviewed-decision.md), or use [`consequitur-sqlite`](sqlite.md), which does. On an empty thread the preview and the post draw different nonces, and the review still agrees. [Give one nonce to both](../how-to/be-the-authority.md#give-a-nonce-when-two-runs-must-agree) only when the ids must agree too, at one `now`.
 
 ## `settle`
 
@@ -259,7 +253,7 @@ interface Verdict {
 }
 ```
 
-The laws judge what a line would cause, once it has settled, and only a line whose writer is of a kin the head's `judged` lists: a line from outside states a fact that has already happened, so it is never judged. Each law of the schema is judged in its order, by its kind, with the thread before the line (its reading, its handles, its lines) and the thread after it, settled. Each breach is one verdict, with the law's name and strength. The base laws are on the [schema](schema.md#law-bindings) page. The binding of a law reaches its kind's `read` with its `strength` among the keys, and `read` returns it so: see [law kinds](schema.md#law-kinds).
+The laws judge what a line would cause, once it has settled, and only a line whose writer is of a kin the head's `judged` lists: a line from outside states a fact that has already happened, so it is never judged. Each law of the schema is judged in its order, by its kind, with the thread before the line (its reading, its handles, its lines) and the thread after it, settled. Each breach is one verdict, with the law's name and strength. The base laws are on the [schema](schema.md#law-bindings) page. The binding of a law reaches its kind's `read` with its `strength` among the keys, and `read` returns it so: see [law kinds](schema.md#law-kinds). What a goal writes after a line from outside is not judged either: repeat in the goal's `when` what the law protects.
 
 ## The policy
 

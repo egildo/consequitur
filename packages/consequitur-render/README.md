@@ -23,7 +23,7 @@ for (const facts of lineFacts(state.lines, reading, schema)) {
 }
 ```
 
-It has no dependency of its own, and `consequitur` is a peer dependency, so that this package and yours share one copy. `keyed`, `previewer` and `band` touch the DOM and take it as an argument or from `document`.
+It has no dependency of its own, and `consequitur` is a peer dependency, so that this package and yours share one copy. `keyed` and `band` touch the DOM and take it as an argument or from `document`. `lineFacts` and `previewer` do not.
 
 ## Documents
 

@@ -4,7 +4,7 @@ Status: settled 2026-12-24, built for the release after 0.8.0.
 
 ## Context
 
-A reference, `{ "$value": "lead" }`, was read in four ways: by admission, by the rules, by a condition and by a law. A goal could fire on a check with a hole in it, and two equal lists were equal only when they were one object in memory. [The review after 0.8](../../project/review-after-0.8.md) shows both.
+A reference, `{ "$value": "lead" }`, was read in four ways: by admission, by the rules, by a condition and by a law. A goal could fire on a check with a hole in it, and two equal lists were equal only when they were one object in memory.
 
 Correcting this changes what some stored lines mean. The library promises that a thread read with the same schema and kit keeps its reading in every release.
 

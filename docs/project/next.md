@@ -1,17 +1,8 @@
-# The road to 0.9
+# What is next
 
-After [0.8.0](../../CHANGELOG.md#080--2026-12-24). The aim is that a schema author can predict which values a decision depends on, whether they can still change and what happens if one is missing. Keep the six packages and the line format.
-
-**The engine's part is built and not released.** [The changelog](../../CHANGELOG.md#unreleased) lists it. Of [the review after 0.8](review-after-0.8.md):
-
-- References are [read one way](../explanation/decisions/references-are-read-one-way.md), for every schema. Nobody else has threads yet, so nothing is kept for old readings.
-- Admission, JSON, KDL and submitted goals refuse the same checks. A fill cannot be made to set a reserved key later.
-- A post [settles to its end](../explanation/decisions/goals-fire-in-thread-order.md) without counting rounds. A draft has a depth limit, and a key may be named `__proto__`.
-- Four questions left to the owner are [decided](review-0.8.md#what-only-the-owner-can-decide) and built: a goal that has fired is lost no more, `keeps-set` reads what the thread expects, an editor's override is a gist of its own, and a drill asks before one goal takes another's place.
-- The host and worker examples are corrected, and every check runs on every pushed branch.
-
-## What is left
-
-1. **Watch a real release** in [the host](plan-a-real-host.md), including a restart and an independent restore. Decide [which approval a failure answers](review-after-0.8.md#which-approval-did-the-failure-answer) before letting the worker act. Keep publishing under human control during the trial.
-2. **Cap the size of a request in the host.** Many references to one large value are each replaced by the whole value, so a small line can state a very large one. The engine limits depth, not size.
-3. **Before somebody else opens a thread**, decide how a later correction of the reading will treat it. Today's cost nothing. The next one will.
+1. **Move `imprimatur` to `consequitur-sqlite`**, once both are on npm. Tried on a copy: its store becomes a file of sixty lines, and its tests pass once they read `thread` where they read `repository`.
+2. **Watch a real release** with [the host](plan-a-real-host.md), including a restart and an independent restore. Keep publishing under human control during the trial.
+3. **Decide which approval a failure answers** before letting the worker act. [The release case](../../cases/README.md#the-release) shows the problem. The suggestion is to keep a publication unique for each tag, and to bind the approval to the build and the failure to the attempt. It takes ordinary rules, so the engine does not change.
+4. **Cap the size of a request in the host.** Many references to one large value are each replaced by the whole value, so a small line can state a very large one. The engine limits depth, not size.
+5. **Before somebody else opens a thread**, decide how a later correction of the reading will treat it. Those of 0.9 [cost nothing](../explanation/decisions/references-are-read-one-way.md). The next one will. Whose data comes first on a thread also dates the work on personal data.
+6. **Mend the [known faults](known-faults.md)**, the moderate ones first.

@@ -184,9 +184,13 @@ A key of the value handle takes the value of the latest line in force that state
 
 Adds the id of the line's writer, the part after `::`, to the list under `key`, once. It reads the envelope, so nobody can write it in another's name. Its binding has only `key`, and it admits any payload.
 
+A collected list, here and under `value`, is written whole into the thread at each addition, so the thread grows with the square of the list.
+
 ### `join` and `leave`
 
 Both name a set the head declares. `join` expects each name under `from` in the set, and remembers the first line that asked. Its draft must hold a string or a list of strings under `from`, a `$value` reference counting as a name; `required: true` refuses a draft that lacks it. A stored payload that holds a number or a mixed list states nothing. `leave` takes the writer's id out of what the thread expects of the set, until a later line asks for it again.
+
+A line whose hole is filled acts at its own place in the thread. Somebody who left after that line and before the fill is not assigned by it.
 
 ### `revoke`
 
@@ -211,7 +215,7 @@ A law binding names its kind and its `strength`, `refuse` or `confirm`, and the 
 | `{ law: 'matches-target', from, strength }` | The line revokes another and states the payload key `from`, and its [target](glossary.md) does not state the same. |
 | `{ law: 'settles', strength }` | The thread, once the line and its reconciliations are read, is still not settled. A line a kin is expected to write leaves it settled. |
 
-`keeps-set` names a set the head declares. Its `while` is a condition that may not read the writer, the draft or the instant; it is read with the schema's guards on what the thread expects once the line has settled, as every other condition is. The law does not look at the handles held, so a [policy](posting.md) that leaves a difference there does not switch it off. The lines are read as the rules read them. Its verdict carries `set`. `keeps-goals`' verdict carries `goal`, the goal's line, and `path`, the node that would make it lost.
+`keeps-set` names a set the head declares. Its `while` is a condition that may not read the writer, the draft or the instant; it is read with the schema's guards on what the thread expects once the line has settled, as every other condition is. The law does not look at the handles held, so a [policy](posting.md) that leaves a difference there does not switch it off. The lines are read as the rules read them. Its verdict carries `set`. `keeps-goals`' verdict carries `goal`, the goal's line, and `path`, the node that would make it lost. `keeps-set` judges the state and not the change: when a fact from outside empties the set, every judged line breaks the law until one fills the set, for as long as the `while` holds. Keep the gist that refills it open to a judged kin.
 
 `matches-target` keeps a line that names its target twice, by id and by a word a person reads, from saying two things: a retraction of R2.0 cannot point at the publication of R1.0. Databases do this with a composite foreign key. The target is the one the gist's own `revoke` binding names. References in both payloads are replaced as in [any payload](conditions.md#what-a-reference-reads), by the values the thread had just before the line, while the target still stood. One that reads nothing agrees with nothing. A line that does not state the key is left alone, so a misspelt `from` judges nothing: post a wrong target once in a test. Its verdict carries only the `detail`, with both values.
 
@@ -385,7 +389,7 @@ interface RuleKind {
 ```
 
 - `read` validates the binding when the schema is read. A string reports a problem. On success the schema keeps the original binding. Returning a new object with extra defaults leaves the binding passed to `admit` and `expect` unchanged.
-- `admit` is asked of a draft and of a goal's `with` alike. `payload` is the draft with each reference that resolves replaced by its value and each that does not left in place: a reference counts as present and is not checked. `written` is the payload as written. The sentence it returns is completed with the gist and becomes an `invalid-payload` refusal.
+- `admit` is asked of a draft and of a goal's `with` alike. `payload` is the draft with each reference that resolves replaced by its value and each that does not left in place: a reference counts as present and is not checked. `written` is the payload as written. It returns a fragment with no full stop, which is completed with the gist and becomes an `invalid-payload` refusal.
 - `expect` is asked of each line in force, with each reference in its payload replaced, one that resolves to nothing left out. `acc(kind)` gives the accumulator of a handle kind, or `undefined` when the kit lacks it.
 
 ### Law kinds

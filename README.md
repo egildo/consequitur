@@ -14,6 +14,8 @@ Nothing is written yet, and the draft is still in review. When Bruno posts, all 
 
 consequitur is a TypeScript library for workflows where the history matters. A schema describes who can act, when they can act and what follows. Each action becomes a line in an append-only, hash-linked thread. Your application authenticates writers, supplies timestamps and stores the result. The hashes show that the stored lines agree with one another; that they are the latest takes a checkpoint you keep apart. [Host integration guide](docs/how-to/be-the-authority.md)
 
+It governs one case at a time. It does not suit a rule that spans many cases, such as stock or credit, a stream of many events a second or records full of personal text that must one day be erased.
+
 ## Install
 
 The core and the base kit, with Node.js 20 or later.
@@ -101,6 +103,7 @@ The core stands alone. Add a module when you need it.
 - Consolidation and the drill. Add it when you make one thread out of two. [`consequitur-consolidation`](packages/consequitur-consolidation/README.md)
 - Schemas in KDL. Add it when you write schemas by hand. [`consequitur-kdl`](packages/consequitur-kdl/README.md)
 - A reading in the DOM. Add it when you show a thread on a screen. [`consequitur-render`](packages/consequitur-render/README.md)
+- Threads kept in one SQLite file. Add it when your host runs on Node and has no store of its own. [`consequitur-sqlite`](packages/consequitur-sqlite/README.md)
 
 ## Documentation
 

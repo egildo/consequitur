@@ -2,7 +2,7 @@
 
 **Package:** `consequitur-render`. The names of the thread, the reading and the schema are from `consequitur`.
 
-This page covers every export of `consequitur-render`: helpers that turn a [reading](glossary.md) into DOM, owning no markup and no style. `lineFacts` is pure and touches no DOM; `keyed`, `previewer` and `band` touch the DOM, which they take as an argument or from `document`. The application builds every node and paints every class.
+This page covers every export of `consequitur-render`: helpers that turn a [reading](glossary.md) into DOM, owning no markup and no style. `lineFacts` is pure. `previewer` uses timers and touches no DOM. `keyed` and `band` touch the DOM, which they take as an argument or from `document`. The application builds every node and paints every class.
 
 It has no dependency of its own, and `consequitur` is a peer dependency.
 
@@ -63,7 +63,7 @@ function keyed<T>(
 ): Keyed<T>;
 ```
 
-Nodes kept by id under `root`. `update` builds a node once for each id and builds it again only when its key changes. A new item's node is inserted at its place, a node whose item is gone is removed, and a node whose id and key are unchanged is not touched, so focus, scroll and hover stay where they are. `node` gives the node of an id; `clear` forgets every node and empties the root.
+Nodes kept by id under `root`. `update` builds a node once for each id and builds it again only when its key changes. A new item's node is inserted at its place, a node whose item is gone is removed, and a node whose id and key are unchanged is not built again. It keeps focus and scroll while it stays in its place; when the order changes it may be moved, and a moved node loses the focus. `node` gives the node of an id; `clear` forgets every node and empties the root.
 
 **The `key` must include everything the node shows.** `keyed` compares nothing but the key: a node whose key is unchanged is never built again, so a part of the item that the node shows and the key leaves out stays as it was drawn. Put every part of the item the node draws into `key`, as a string, for example with `JSON.stringify` of a list of those parts.
 

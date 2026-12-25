@@ -1,12 +1,14 @@
 # Project
 
-Start with [the road to 0.9](next.md): what is built since [0.8.0](https://codeberg.org/egildo/consequitur/src/tag/v0.8.0), the latest release, and what is left. [The review after 0.8](review-after-0.8.md) gives the reasons.
+For whoever works on consequitur. Whoever uses it needs the other four shelves.
 
-- [The facts of a decision belong together](plan-facts-belong-together.md) shipped in 0.6.1 and 0.7.0. It covers retractions, contracts on consolidation and a course with its own rule.
-- [A core and its modules](plan-a-core-and-its-modules.md) shipped in 0.8.0. The six packages share a version. See [the upgrade instructions](../../CHANGELOG.md#upgrading-from-070).
-- [A real host](plan-a-real-host.md) is in progress. The SQLite store is built. The next evidence is a real release watched by `imprimatur`.
+- [What is next](next.md), in order.
+- [Known faults](known-faults.md): what the reviews found and nobody has fixed.
+- [A real host](plan-a-real-host.md): the plan in progress. The next evidence is a real release watched by `imprimatur`.
+- [What a post costs](cost.md) compares the 0.4 development build with 0.3.2 on editorial histories up to 10,000 lines.
+- [How it got here](history.md): the plans, specs and reviews that are done, each linked at the commit that last held it.
 
-## What the three plans established
+## What the evidence rests on
 
 Read the closing comments as well as the proposals. In particular, [#7](https://codeberg.org/egildo/consequitur/issues/7) supersedes the durable runtime suggested in #6. The authority owns storage, concurrency and recovery.
 
@@ -20,7 +22,7 @@ For the design, see [how it works](../explanation/how-it-works.md). For the publ
 
 ## Run the evidence
 
-From the repository root use pnpm 10 and Node 24 for development. The [checks](../../.github/workflows/checks.yml) run on every pushed branch and proposed change, and the [publish workflow](../../.github/workflows/publish.yml) repeats them on a tag. Both also run the packed consumer on Node 20. The TypeScript examples need a Node with type stripping enabled.
+From the repository root use pnpm 10 and Node 24 for development. The [checks](../../.github/workflows/checks.yml) run on every pushed branch and proposed change, and the [publish workflow](../../.github/workflows/publish.yml) repeats them on a tag, except the playground build. Both also run the packed consumer on Node 20. The TypeScript examples need a Node with type stripping enabled.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -35,13 +37,4 @@ pnpm consumer
 pnpm build
 ```
 
-[The consumer check](../../scripts/consumer.mjs) packs all six packages, installs them in an empty directory and runs the imports, the quickstart, the case fingerprints, the course with its own kit and a consolidation on the current Node. It also installs the core alone and runs a kit written by hand there. To exercise both release runtimes, run `node scripts/consumer.mjs /path/to/node20 /path/to/node24` instead. The last build above is the playground.
-
-## Archive
-
-- [The assessment after 0.6](review-0.6.md) includes the original retraction and course experiments.
-- [The pre-release review of 0.8](review-0.8.md) and [its findings](review-0.8-findings.md) distinguish the changes made before publication from the remaining proposals.
-- [Extraction plan](plan.md) covers rounds 1–24 and the founding decisions.
-- [Specs](specs/) record what each round proposed and built. They stay as written.
-- [What a post costs](cost.md) compares the 0.4 development build with 0.3.2 on editorial histories up to 10,000 lines.
-- [What did not fit](misfits.md) records the five questions the editorial case raised. All five were answered.
+[The consumer check](../../scripts/consumer.mjs) packs every package, installs them in an empty directory and runs the imports, the quickstart, the case fingerprints, the course with its own kit and a consolidation on the current Node. Where Node has `node:sqlite`, it also opens, closes and verifies a stored thread. It also installs the core alone and runs a kit written by hand there. To exercise both release runtimes, run `node scripts/consumer.mjs /path/to/node20 /path/to/node24` instead. The last build above is the playground.

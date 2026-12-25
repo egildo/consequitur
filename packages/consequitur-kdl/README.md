@@ -20,7 +20,7 @@ const { schema, problems: more } = readSchema(json, BASE_KIT); // the same reade
 toKdl(json); // back to text
 ```
 
-`fromKdl` checks the text's shape; `readSchema` then reads the object exactly as it reads a `schema.json`. The text a schema is written to by `toKdl` reads back to the same object.
+`fromKdl` checks the text's shape; `readSchema` then reads the object exactly as it reads a `schema.json`. The text `toKdl` writes reads back to the same object, but for an empty `guards` or `laws`, which it leaves out, and what [KDL cannot say](https://codeberg.org/egildo/consequitur/src/branch/main/docs/reference/kdl.md#conditions).
 
 Dependencies: `kdlet-guards` (its `kdlet-guards/kdl` entry reads and writes a condition's nodes) and `@bgotink/kdl`, which parses and formats KDL. Peer dependency: `consequitur`, so that this package and yours share one copy.
 

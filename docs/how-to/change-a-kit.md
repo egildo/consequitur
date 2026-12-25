@@ -102,6 +102,14 @@ The poll has no goals. Where a schema has them, a changed rule can part the read
 
 The reading says that the goal is not met and shows its outcome beside it. It cannot say that the outcome would not have been written, nor that the certificate would have been refused: only the rehearsal does. [The test](../../packages/consequitur/test/course.test.ts) holds the changed rule and both checks. That rule must remember which sessions it has counted, and it keeps them with the accumulator of one reading, never in the module: a kind [reads nothing but its arguments](../reference/schema.md#what-a-kind-owes-the-engine).
 
+## When the change is the engine's
+
+Before a host moves to a new version of `consequitur`, run the old version and the new one in separate processes, each with its own installed packages.
+
+1. Read every stored thread at each committed revision, with the handles and the policy held there, and compare the whole readings. Equal fingerprints say nothing about the code.
+2. Post the original requests again and compare the answers, refusals included.
+3. On the day of the change, ask for a new preview of any review made before it. A request already committed must get its first answer back, without being judged again.
+
 ## See also
 
 - [The schema and the kit](../reference/schema.md#what-a-kind-owes-the-engine): what a kind owes the engine. A kind that reads the clock or a calendar outside the thread changes its answer with no change of code.

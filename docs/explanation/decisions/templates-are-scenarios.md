@@ -1,6 +1,6 @@
 # Templates are scenarios
 
-Status: settled 2026-10-06, built in the round «Order and scenarios» ([plan](../../project/plan.md) §4) without holes, and completed in the round «Holes»; the spec is [scenarios](../../project/specs/scenarios.md).
+Status: settled 2026-10-06, built in the round «Order and scenarios» without holes, and completed in the round «Holes»; the rules are on the [scenarios](../../reference/scenarios.md) page.
 
 ## Context
 

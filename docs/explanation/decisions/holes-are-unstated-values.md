@@ -1,6 +1,6 @@
 # Holes are unstated values
 
-Status: settled 2026-10-06, built in the round «Holes» ([plan](../../project/plan.md) §4); the spec is [conditions](../../project/specs/conditions.md) §7, and its §8 says where the build chose.
+Status: settled 2026-10-06, built in the round «Holes». The rules are in the reference: [holes](../../reference/reading.md#holes), [what a reference reads](../../reference/conditions.md#what-a-reference-reads) and [the fill](../../reference/schema.md#value).
 
 ## Context
 

@@ -1,8 +1,8 @@
 # Plan: a real host
 
-Status: approved on 23 December 2026. Step 1 is built and the tool for step 2 is ready: it waits for a real release to watch. It takes up «A real host» from [the evidence still missing](review-0.6.md#evidence-still-missing).
+Status: approved on 23 December 2026. Step 1 is built and the tool for step 2 is ready: it waits for a real release to watch. It takes up «A real host», which the assessment after 0.6 listed as evidence still missing.
 
-The tests pass and a person says go. A tag is pushed and a workflow publishes the packages to npm, three when the plan began and six since 0.8.0. The go is said in a conversation. Nothing ties it to the build that was tested. If the work stops between the tag and npm, whoever comes next must work out what happened.
+The tests pass and a person says go. A tag is pushed and a workflow publishes the packages to npm, three when the plan began and seven since 0.9.0. The go is said in a conversation. Nothing ties it to the build that was tested. If the work stops between the tag and npm, whoever comes next must work out what happened.
 
 consequitur has a [case for exactly this](../../cases/release-2/schema.kdl). When the plan began, the example hosts kept their threads in memory and played against a pretend registry. **This plan puts the releases of our own packages on real threads: a real database, a process that can really die, and the real npm.**
 
@@ -99,7 +99,7 @@ This is the evidence no test gives, so it needs releases and not code.
 
 ## What comes back to the library
 
-Nothing in `packages/` changes for this plan. What the host finds goes to [the next work](next.md), and each fix takes its version number from [what it changes](../../CHANGELOG.md#what-a-version-number-says). Two things are expected:
+The store has come back as a package, [`consequitur-sqlite`](../reference/sqlite.md): most of it had nothing to do with releases, and almost any host on Node needs it. `imprimatur` moves to it after the release that brings it out. What the host finds goes to [the next work](next.md), and each fix takes its version number from [what it changes](../../CHANGELOG.md#what-a-version-number-says). Two more things are expected:
 
 - A passage in [the authority's guide](../how-to/be-the-authority.md) on keeping a thread in a database, taken from code that runs.
 - Either proof that version 2 of the release case is enough, or the smallest example of what it cannot say.
@@ -110,16 +110,16 @@ On 23 December 2026:
 
 - **The host is the releases of our own packages.**
 - **The approval is a claim at first.** The tool says so in its README and in `status`. Real proof needs a gesture that only the person can make, such as a signature with a key that waits for a touch. It becomes necessary when a second person approves, or when an agent may run `approve` unattended.
-- **It has its own repository, called `imprimatur`.**
+- **It has its own repository, called `imprimatur`.** Weighed again on 25 December and kept: it is for any package that is released, and what approves releases stands outside what it approves. If it only ever watches consequitur, it can come in beside the playground, pinned to a published version.
 
 ## What the build found
 
 - **An approval could not be taken back.** In version 2 of the release case, a tag that is approved and never published stops every later approval. A repository published by hand could not even record a failure to get past it. No scenario of the case shows this. The library could already say it, so version 3 of the tool's schema has a gist `withdrawn` that revokes the approval in force: open to any approver, with a reason, until the tag is published. Before it takes one, the tool asks npm, the forge and GitHub whether the packages are out or on their way. It was added on 23 December, before any real thread existed, because a thread stays under the schema it was opened with.
 - **A withdrawal gives back the approval before it.** If an earlier tag was approved and failed, its approval stands again and is owed an answer. That is what revoking means, and a person has to be told.
 - **`publish_failed` is admitted any number of times, even after `published`.** The tool holds itself to one for each approval.
-- **A second approval of the same tag can leave both `changes` and `owed` empty.** The review includes the new approval in `actions`, but the tag alone cannot identify the build. A host that shows only the review hides what matters, so the tool shows the build too. See the [trial with two approvals](review-after-0.8.md#which-approval-did-the-failure-answer).
+- **A second approval of the same tag can leave both `changes` and `owed` empty.** The review includes the new approval in `actions`, but the tag alone cannot identify the build. A host that shows only the review hides what matters, so the tool shows the build too. See [the release case](../../cases/README.md#the-release).
 - **The host needs to check a thread before copying it** and keep the copy up to date after each committed batch. See [the checkpoint guidance](../how-to/be-the-authority.md#steps).
-- **`consequitur` does not export its version**, though the guide tells a host to keep it with each thread.
+- **`consequitur` does not export its version**, though the guide tells a host to keep it with each thread. The store asks the host for a name of the code, which can include the kit's.
 - **A preview gives a review even when a law will refuse the post.** A host has to look at `verdicts` as well.
 
 ## What was tried

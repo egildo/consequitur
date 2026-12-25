@@ -1,10 +1,10 @@
 # Conditions are kdlet's guards
 
-Status: settled 2026-10-05, built in the round «Conditions» ([plan](../../project/plan.md) §4; [conditions](../../project/specs/conditions.md) §8 says where the build chose).
+Status: settled 2026-10-05, built in the round «Conditions». The language is on the [conditions](../../reference/conditions.md) page. Comparisons came later, with [times are compared as stated](times-are-compared-as-stated.md).
 
 ## Context
 
-Four of the five [misfits](../../project/misfits.md) asked for conditions the engine could not say: a value
+Four of the five [questions the editorial case raised](../../../cases/README.md#the-editorial-review) asked for conditions the engine could not say: a value
 now held, «A or B», «not», «at least two of three». Answering each with a key of its own would add
 four mechanisms. Prior art agrees on one small shape — XState's guards (`and`, `or`, `not`, named
 guards), json-rules-engine (`all`, `any`, `not`, named conditions), and kdlet's guards (`is`, `has`,

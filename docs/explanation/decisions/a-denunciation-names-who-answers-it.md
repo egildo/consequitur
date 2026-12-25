@@ -1,6 +1,6 @@
 # A denunciation names who answers it
 
-Status: settled 2026-10-19 by Egildo, in the conversation on the release workflow: an expected line holds while its condition does, is expected of a kin, may fail by a line, carries no deadline, and is not a goal; it takes no word of its own, since it is an expectation, denounced, and the denunciation names who answers it; the binding is `expect`; the one who answers is a kin, with no name or plug of its own. The line a denunciation names was Claude's lean, which Egildo's «settled» took, and which the amendment of 2026-10-20 drops. To be built in the round «Expected lines» ([plan](../../project/plan.md) §4).
+Status: settled 2026-10-19 by Egildo, in the conversation on the release workflow: an expected line holds while its condition does, is expected of a kin, may fail by a line, carries no deadline, and is not a goal; it takes no word of its own, since it is an expectation, denounced, and the denunciation names who answers it; the binding is `expect`; the one who answers is a kin, with no name or plug of its own. The line a denunciation names was Claude's lean, which Egildo's «settled» took, and which the amendment of 2026-10-20 drops. Built in the round «Expected lines».
 
 ## Context
 

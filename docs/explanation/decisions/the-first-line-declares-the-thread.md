@@ -1,6 +1,6 @@
 # The first line declares the thread
 
-Status: settled 2026-10-08 by Egildo's answers to the three questions below (refuse another version for now; keep the nonce; the name optional for now), built in the round «The first line declares the thread» ([plan](../../project/plan.md) §4). It is the third of the three decisions that change ids for ever; [the id names its recipe](the-id-names-its-recipe.md) makes it postponable, and doing it before publishing spares carrying two recipes.
+Status: settled 2026-10-08 by Egildo's answers to the three questions below (refuse another version for now; keep the nonce; the name optional for now), built in the round «The first line declares the thread». It is the third of the three decisions that change ids for ever; [the id names its recipe](the-id-names-its-recipe.md) makes it postponable, and doing it before publishing spares carrying two recipes.
 
 ## Context
 

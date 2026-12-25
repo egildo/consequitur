@@ -30,7 +30,7 @@ You need the lines of both threads and the schema each is read by (a `Source` is
 
    Look at `c.steps` (the lines to replay, labels prefixed `1:` and `2:`), `c.taken` (how many each source gave), and `c.from` (the two seals).
 
-2. **See whether the schemas conflict.** If `c.derived.same` is true, the conf agrees. Check the code too, which is not compared. The drill uses the first source's kit, so stop if that kit cannot interpret the new thread. The contracts are yours to choose at step 4. If the conf agrees, continue there. For different conf, `c.derived.conflicts` lists the parts that need a choice. The [reference](../reference/consolidation.md#deriveschema) says what a conflict is, and which parts are added without a question.
+2. **See whether the schemas conflict.** If `c.derived.same` is true, the conf agrees. Check the code too, which is not compared. The drill uses the first source's kit. If that kit lacks a kind the second needs, [give the first source a kit that holds both](../reference/consolidation.md#deriveschema). The contracts are yours to choose at step 4. If the conf agrees, continue there. For different conf, `c.derived.conflicts` lists the parts that need a choice. The [reference](../reference/consolidation.md#deriveschema) says what a conflict is, and which parts are added without a question.
 
    ```ts
    for (const [index, conflict] of c.derived.conflicts.entries()) {
@@ -49,7 +49,7 @@ You need the lines of both threads and the schema each is read by (a `Source` is
 
    The answers: `'first'`, `'second'` or `{ by: part }` for a conflict; `'keep'` or `'drop'` for a one-sided law. With a conflict unanswered there is no `schema` and no problem; with all answered, `problems` says what does not fit.
 
-4. **Start the drill.** `startDrill` makes a value that waits for your choice. It throws before any step when the derived schema would not read even with every conflict answered the easy way: usually, a missing or ill-formed `name` when the schemas differ.
+4. **Start the drill.** `startDrill` makes a value that waits for your choice. It throws before any step when the derived schema would not read even with every conflict answered the easy way: usually, a missing or ill-formed `name` when the schemas differ. Give the new schema a name that none of yours has. It starts at version 1, and a thread declares its schema by name and version alone, so a name in use would let the new thread be read under the wrong schema without an error.
 
    ```ts
    import { startDrill } from 'consequitur-consolidation';
@@ -118,7 +118,7 @@ You need the lines of both threads and the schema each is read by (a `Source` is
 
 ## Variations
 
-- **Always the same answer.** A host with no person can choose by rule: `'first'` for each conflict, `'keep'` for each one-sided law, `'skip'` for each refused step. For a goal whose name is taken, `'skip'` loses the second's and `'replace'` the first's: an `edit` with a new name keeps both.
+- **Always the same answer.** A host with no person can choose by rule: `'first'` for each conflict, `'keep'` for each one-sided law, `'skip'` for each refused step. For a goal whose name is taken, `'skip'` loses the second's and `'replace'` the first's: an `edit` with a new name keeps both. Between two domains, `'keep'` for every one-sided law can stop every step, since a law of one source then judges the lines of the other. There, let a person answer for each law.
 - **Show it and take it up again.** Keep the drill in memory, show `drill.steps`, `drill.skipped` and `drill.edited`, and call `stepDrill` later. Across a restart, restore the labels as a map, and the schemas and the contracts with their code. A JSON round trip of the drill loses all three. It also writes each unanswered conflict as `null`, which the drill still counts as unanswered.
 - **The playground.** Its «Consolida» tab is a working host: [`consolidation.ts`](../../playground/src/consolidation.ts) is the logic and [`consolidation-view.ts`](../../playground/src/consolidation-view.ts) the drawing.
 

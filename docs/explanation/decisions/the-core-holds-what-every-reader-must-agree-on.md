@@ -1,6 +1,6 @@
 # The core holds what every reader must agree on
 
-Status: settled 2026-12-23, built for 0.8.0 ([plan](../../project/plan-a-core-and-its-modules.md)).
+Status: settled 2026-12-23, built for 0.8.0.
 
 ## Context
 
@@ -16,7 +16,7 @@ Installing `consequitur` brought everything: the engine, the rules most schemas 
 
 ## Nuance
 
-**The precedent is ProseMirror.** `prosemirror-model` requires a node type named `text`, since it reads it, and leaves paragraphs to `prosemirror-schema-basic`. tiptap ships a starter kit, one package that brings the usual extensions at once (both from memory, not re-read for this decision). We have no package that installs them all: it would hide the boundary this decision draws. `consequitur-base-kit` is rules and laws only.
+**The precedent is ProseMirror.** `prosemirror-model` requires a node type named `text`, since it reads it, and leaves paragraphs to `prosemirror-schema-basic`. tiptap ships a starter kit, one package that brings the usual extensions at once (tiptap from memory, not re-read for this decision). We have no package that installs them all: it would hide the boundary this decision draws. `consequitur-base-kit` is rules and laws only.
 
 **One package with subpath exports** was weighed. It moves less and publishes one name. It also installs everything for everybody, and the boundary is then a convention of paths, which no manifest states.
 
