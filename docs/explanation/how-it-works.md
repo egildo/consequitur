@@ -77,9 +77,9 @@ The packages are built to a git-ignored `dist` by `tsc` alone, which emits per-f
 
 To release, start from `main` with every check passing, the packed consumer on Node 20 and 24 included. Give every package the new version, date the changelog and commit. Tag the commit `vX.Y.Z` and push `main` and the tag together. The tag reaches the GitHub mirror, whose workflow publishes. One tag can start two runs, and one of them must pass; if both fail before the publish step, run one again. Never move a tag that is on the forge: a fault goes out as the next patch. The release is done when npm shows the version for every package and an empty folder installs them and runs the quickstart.
 
-The publish workflow cannot publish a new name. A new package needs its first version and trusted publishing set up before the tag that releases it is pushed.
+The publish workflow cannot publish a new name. Publish a new package's first version by hand before pushing the tag that releases it; the workflow then skips that version. Give the package a trusted publisher on npm on the day of its second release, before pushing that tag. npm wants a new publisher used within two days, so one added earlier may lapse.
 
-Publish that first version by hand, from the root, with pnpm:
+Publish that first version from the root, with pnpm:
 
 ```sh
 pnpm --filter <name> publish --access public
