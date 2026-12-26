@@ -99,7 +99,7 @@ This is the evidence no test gives, so it needs releases and not code.
 
 ## What comes back to the library
 
-The store has come back as a package, [`consequitur-sqlite`](../reference/sqlite.md): most of it had nothing to do with releases, and almost any host on Node needs it. `imprimatur` moves to it after the release that brings it out. What the host finds goes to [the next work](next.md), and each fix takes its version number from [what it changes](../../CHANGELOG.md#what-a-version-number-says). Two more things are expected:
+The store has come back as a package, [`consequitur-sqlite`](../reference/sqlite.md): most of it had nothing to do with releases, and almost any host on Node needs it. `imprimatur` keeps its threads with it. What the host finds goes to [the next work](next.md), and each fix takes its version number from [what it changes](../../CHANGELOG.md#what-a-version-number-says). Two more things are expected:
 
 - A passage in [the authority's guide](../how-to/be-the-authority.md) on keeping a thread in a database, taken from code that runs.
 - Either proof that version 2 of the release case is enough, or the smallest example of what it cannot say.
