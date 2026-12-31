@@ -31,6 +31,14 @@ const install = async (folder, packed) => {
 await Promise.all([install(dir, tarballs), install(alone, tarballs.filter((f) => /consequitur-\d[^/]*$/.test(f)))]);
 const others = names.slice(1).filter((name) => existsSync(join(alone, 'node_modules', name)));
 if (others.length > 0) throw new Error('the core alone brought ' + others.join(', '));
+// `.pnpmfile.cjs` sorts these, so that one source packs into one archive
+for (const name of names) {
+  const packed = JSON.parse(readFileSync(join(dir, 'node_modules', name, 'package.json'), 'utf8'));
+  for (const field of ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies']) {
+    const keys = Object.keys(packed[field] ?? {});
+    if (String(keys) !== String([...keys].sort())) throw new Error(`${name} is packed with its ${field} out of order, so it would not pack the same twice: ${keys.join(', ')}`);
+  }
+}
 
 const quickstart = /```js\n([\s\S]*?)```/.exec(readFileSync(join(root, 'README.md'), 'utf8'))[1];
 writeFileSync(join(dir, 'quickstart.mjs'), quickstart);

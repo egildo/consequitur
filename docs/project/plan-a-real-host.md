@@ -56,7 +56,7 @@ The [example worker](../../packages/consequitur/examples/release-worker.ts) assu
 | Something else under that version | Any | Records nothing and tells a person |
 | No answer | Any | Records nothing and looks again later |
 
-**Compare the unpacked archive.** In the trials below, the Mac and the workflow on Linux gave the same archive in two different compressions. npm's `shasum` covers the compressed file.
+**Compare the unpacked archive.** In the trials below, the Mac and the workflow on Linux gave the same archive in two different compressions. npm's `shasum` covers the compressed file. The unpacked archive did not repeat either until 0.9.1: pnpm wrote the names of our own packages in `package.json` in the order they happened to resolve. [`.pnpmfile.cjs`](../../.pnpmfile.cjs) now sorts them, and [the consumer check](../../scripts/consumer.mjs) fails if they are out of order.
 
 **A tag on the forge must point at the commit that was built.** Stop on a different commit, or if npm already has packages but the tag is absent. A missing workflow run, a timeout and an incomplete publication each need another look.
 
