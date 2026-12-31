@@ -13,7 +13,7 @@ It uses the `node:sqlite` module that comes with Node, so it needs Node 22.13 or
 ```ts
 import { openStore } from 'consequitur-sqlite';
 
-const store = await openStore('threads.db', 'review/42', { schema, code: 'consequitur@0.9.0', copies: 'copies' });
+const store = await openStore('threads.db', 'review/42', { schema, code: 'consequitur@0.9.1', copies: 'copies' });
 
 const shown = await store.preview(draft, now);
 if ('refused' in shown) throw new Error(shown.detail);

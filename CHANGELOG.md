@@ -17,6 +17,10 @@ The promise is broken once, by 0.9.0, while [nobody but the author has threads](
 
 ## [Unreleased]
 
+## [0.9.1] — 2026-12-31
+
+One person can record what another answered. Nothing else changes, and an upgrade asks nothing of you.
+
 ### Added
 
 - **`leave` takes an optional `from`**, the key `join` reads its names from, and with it an optional `required`. The names under that payload key leave the set, and the writer stays unless named, so one person can record [what another answered](https://codeberg.org/egildo/consequitur/issues/9). A schema without it reads as before and keeps its fingerprint. See [`join` and `leave`](docs/reference/schema.md#join-and-leave).
@@ -286,7 +290,8 @@ The first release.
 - `consequitur-render`: [`lineFacts`, `changes`, `keyed`, `previewer` and `band`](docs/reference/render.md) turn a reading into DOM, with no markup and no style of their own.
 - ESM packages for Node 20 and later, with their types.
 
-[Unreleased]: https://codeberg.org/egildo/consequitur/compare/v0.9.0...main
+[Unreleased]: https://codeberg.org/egildo/consequitur/compare/v0.9.1...main
+[0.9.1]: https://codeberg.org/egildo/consequitur/releases/tag/v0.9.1
 [0.9.0]: https://codeberg.org/egildo/consequitur/releases/tag/v0.9.0
 [0.8.0]: https://codeberg.org/egildo/consequitur/releases/tag/v0.8.0
 [0.7.0]: https://codeberg.org/egildo/consequitur/releases/tag/v0.7.0

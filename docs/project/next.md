@@ -1,6 +1,6 @@
 # What is next
 
-`leave` with a `from` is built and merged. It is [not published yet](../../CHANGELOG.md#unreleased).
+`leave` with a `from` is built and merged. It goes out with [0.9.1](../../CHANGELOG.md#091--2026-12-31), which is prepared and not published yet.
 
 1. **Release 0.9.1.** Run [the repository checks](README.md#run-the-evidence). Then follow [the release procedure](../explanation/how-it-works.md#publishing) and use this release for [the first watch by imprimatur](plan-a-real-host.md#2-it-watches). Prepare the local tag and review the build before pushing. The watch includes the release-day npm setup for `consequitur-sqlite`.
    - Tabularius was tried in a copy on 31 December 2026, against the packed code of this change. All 29 of [its history tests](https://codeberg.org/egildo/tabularius/src/branch/main/test/history_test.ts) passed, with its own rule `answered` and with `leave set=waiting from=of required=#true`.
