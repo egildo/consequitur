@@ -143,7 +143,7 @@ handles/       value, set
 ```
 consequitur-base-kit
   kit.ts           BASE_KIT
-  rules/           value, collect-writer, join, leave
+  rules/           value, collect-writer, join, leave; names.ts reads and checks the names for the last two
   laws/            keeps-set, keeps-goals, matches-target, settles
 consequitur-scenarios
   scenario.ts      the one resolver of scenarios, and saving one from a thread or replaying one

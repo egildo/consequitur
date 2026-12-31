@@ -272,6 +272,45 @@ describe('an expect', () => {
   });
 });
 
+describe('a leave', () => {
+  /** A schema whose `yes` has the binding given, as the writer writes it. */
+  const text = (binding: string) =>
+    [
+      'opening ask',
+      'authority system::host',
+      'sets waiting',
+      'records value=value_set join=joined leave=left',
+      ...['value_set', 'joined', 'left'].map((gist) => `gist ${gist} system`),
+      'gist ask user {',
+      '    join set=waiting from=people required=#true',
+      '}',
+      'gist yes user {',
+      `    ${binding}`,
+      '}',
+      '',
+    ].join('\n');
+  const writer = 'leave set=waiting';
+  const named = 'leave set=waiting from=of required=#true';
+
+  it.each<[string, string, Json]>([
+    ['of the writer', writer, { rule: 'leave', set: 'waiting' }],
+    ['of the people a key names', named, { rule: 'leave', set: 'waiting', from: 'of', required: true }],
+  ])('%s is read by the kit, and comes back from KDL and from JSON as it went', (_, binding, rule) => {
+    const { json, problems } = fromKdl(text(binding));
+    expect(problems).toEqual([]);
+    expect((json.gists as Array<Record<string, Json>>).at(-1)).toEqual({ gist: 'yes', writers: ['user'], rules: [rule] });
+    const { schema, problems: read } = readSchema(json, BASE_KIT);
+    expect(read).toEqual([]);
+    expect(fromKdl(toKdl(json))).toEqual({ json, problems: [] });
+    expect(readSchema(JSON.parse(JSON.stringify(json)), BASE_KIT)).toEqual({ schema, problems: [] });
+  });
+
+  it('has another fingerprint with a from than without', async () => {
+    const [one, other] = await Promise.all([writer, named].map((binding) => fingerprint(readSchema(fromKdl(text(binding)).json, BASE_KIT).schema)));
+    expect(one).not.toBe(other);
+  });
+});
+
 describe('what the writer refuses', () => {
   it('a value inside a value of a binding, and a list in a check\'s payload, with a RangeError', () => {
     expect(() => toKdl({ gists: [{ gist: 'a', writers: ['user'], rules: [{ rule: 'value', key: 'k', value: { deep: [1] } }] }] })).toThrow(RangeError);

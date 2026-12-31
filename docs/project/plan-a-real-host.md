@@ -1,6 +1,6 @@
 # Plan: a real host
 
-Approved on 23 December 2026. The store shipped in [0.9.0](../../CHANGELOG.md#090--2026-12-25) and `imprimatur` uses it. The next test is to [watch a real release](#2-it-watches). The candidate is the [addition to `leave`](next.md). A person still decides whether to push the tag.
+Approved on 23 December 2026. The store shipped in [0.9.0](../../CHANGELOG.md#090--2026-12-25) and `imprimatur` uses it. The next test is to [watch a real release](#2-it-watches). That release is [0.9.1](next.md). A person still decides whether to push the tag.
 
 The tests pass and a person says go. A tag reaches the forge and a workflow publishes seven packages to npm. If the go was said in a conversation, what ties it to the build that was tested? If the work stops between the tag and npm, how does the next person know where to resume?
 

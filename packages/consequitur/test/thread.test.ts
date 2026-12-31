@@ -1099,13 +1099,26 @@ describe('readGists', () => {
     expect(SIBAR.gists).toEqual(gists);
   });
 
+  // without a from there is no key to require: the writer is always there
+  const badLeaves: Array<[string, unknown]> = [
+    ['a leave with required and no from', other([{ rule: 'leave', set: 'assignees', required: true }])],
+    ['a leave with required false and no from', other([{ rule: 'leave', set: 'assignees', required: false }])],
+    ['a leave whose from is not a string', other([{ rule: 'leave', set: 'assignees', from: ['x'] }])],
+    ['a leave whose from is undefined', other([{ rule: 'leave', set: 'assignees', from: undefined }])],
+    ['a leave whose required is not a boolean', other([{ rule: 'leave', set: 'assignees', from: 'x', required: 'yes' }])],
+    ['a leave with a from and a key it does not have', other([{ rule: 'leave', set: 'assignees', from: 'x', form: 'x' }])],
+    ['a leave whose set is not a string', other([{ rule: 'leave', set: 1, from: 'x' }])],
+  ];
+
   const bad: Array<[string, unknown]> = [
+    ...badLeaves,
     ['a rule word that does not exist', other([{ rule: 'compare' }])],
-    ['a binding with a key it does not have', other([{ rule: 'leave', set: 'assignees', from: 'x' }])],
+    ['a binding with a key it does not have', other([{ rule: 'leave', set: 'assignees', form: 'x' }])],
     ['a binding without a key it needs', other([{ rule: 'join' }])],
     ['a binding that is not an object', other(['join'])],
     ['a join that names a set the schema does not declare', other([{ rule: 'join', set: 'owners', from: 'x' }])],
     ['a leave that names a set the schema does not declare', other([{ rule: 'leave', set: 'owners' }])],
+    ['a leave with a from that names a set the schema does not declare', other([{ rule: 'leave', set: 'owners', from: 'x' }])],
     ['a join whose set is not a string', other([{ rule: 'join', set: 1, from: 'x' }])],
     ['a value binding with both from and value', other([{ rule: 'value', key: 'k', from: 'v', value: 1 }])],
     ['a value binding with neither', other([{ rule: 'value', key: 'k' }])],
@@ -1158,6 +1171,16 @@ describe('readGists', () => {
     expect(gists).toEqual([good]);
   });
 
+  it.each(badLeaves)('%s: the problem names leave', (_, element) => {
+    expect(readOf([element]).problems[0]).toContain('does not have exactly the keys and types of a leave binding.');
+  });
+
+  it('a leave of an undeclared set names leave and the set, with a from or without', () => {
+    for (const binding of [{ rule: 'leave', set: 'owners' }, { rule: 'leave', set: 'owners', from: 'x' }]) {
+      expect(readOf([other([binding])]).problems[0]).toContain('the leave binding names the set "owners", which the schema does not declare.');
+    }
+  });
+
   it('names the gist the problem is about', () => {
     expect(readOf([good, other([{ rule: 'compare' }])]).problems[0]).toContain('other');
   });
@@ -1191,6 +1214,8 @@ describe('readGists', () => {
       { rule: 'value', key: 'g', value: 1, where: { kind: 'x' } },
       { rule: 'join', set: 'assignees', from: 'who', required: true },
       { rule: 'leave', set: 'assignees' },
+      { rule: 'leave', set: 'assignees', from: 'who' },
+      { rule: 'leave', set: 'assignees', from: 'who', required: true },
       { rule: 'goal' },
     ]);
     expect(readOf([ok])).toEqual({ gists: [ok], problems: [] });

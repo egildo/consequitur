@@ -167,6 +167,7 @@ A binding names its rule and the payload keys it reads. Each kind reads its bind
 | `{ rule: 'collect-writer', key }` | `collect-writer` | The writer's id is in the list under `key`. |
 | `{ rule: 'join', set, from, required? }` | `join` | The names under `from`, a name or a list of names, are in the set. |
 | `{ rule: 'leave', set }` | `leave` | The writer's id is not expected in the set. |
+| `{ rule: 'leave', set, from, required? }` | `leave` | The names under `from`, a name or a list of names, are not expected in the set. |
 | `{ rule: 'revoke', from, gists }` | mechanic | The line whose id is under `from` is out of force. |
 | `{ rule: 'goal' }` | mechanic | The line is a goal. |
 
@@ -188,9 +189,16 @@ A collected list, here and under `value`, is written whole into the thread at ea
 
 ### `join` and `leave`
 
-Both name a set the head declares. `join` expects each name under `from` in the set, and remembers the first line that asked. Its draft must hold a string or a list of strings under `from`, a `$value` reference counting as a name; `required: true` refuses a draft that lacks it. A stored payload that holds a number or a mixed list states nothing. `leave` takes the writer's id out of what the thread expects of the set, until a later line asks for it again.
+Both name a set the head declares. `join` expects each name under `from` in the set, and remembers the first line that asked. `leave` takes names out of what the thread expects of the set, until a later line asks for them again. Its binding has two forms:
 
-A line whose hole is filled acts at its own place in the thread. Somebody who left after that line and before the fill is not assigned by it.
+- **Without `from`, the line's writer leaves**, whatever the payload holds. This form reads no payload key, so `required` on it is a problem, true or false.
+- **With `from`, the names under that key leave.** The writer stays unless named, even when the line names nobody. A name given twice, or one that is not in the set, changes nothing more.
+
+The key `from` is read alike in both rules. A draft must hold a string or a flat list of strings under it. A `$value` [reference](conditions.md#references) nobody has stated yet counts as a name, alone or in the list; one already stated is judged by its value. Anything else is refused as `invalid-payload`. A draft may lack the key, unless the binding says `required: true`. A stored payload that holds a number or a mixed list states nothing.
+
+With `from`, a line can record what somebody else answered. The gist's `writers` and `when` say who may write it. The line shows who recorded the answer. It does not prove who gave it.
+
+A line whose hole is filled acts at its own place in the thread. Somebody who left after that line and before the fill is not assigned by it, and somebody who joined in between is not taken out by it.
 
 ### `revoke`
 

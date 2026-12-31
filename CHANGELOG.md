@@ -17,6 +17,10 @@ The promise is broken once, by 0.9.0, while [nobody but the author has threads](
 
 ## [Unreleased]
 
+### Added
+
+- **`leave` takes an optional `from`**, the key `join` reads its names from, and with it an optional `required`. The names under that payload key leave the set, and the writer stays unless named, so one person can record [what another answered](https://codeberg.org/egildo/consequitur/issues/9). A schema without it reads as before and keeps its fingerprint. See [`join` and `leave`](docs/reference/schema.md#join-and-leave).
+
 ## [0.9.0] — 2026-12-25
 
 References are read one way, admission refuses what nobody could have meant, a post settles to its end, and a store for Node comes as a module. Ids and fingerprints do not change. The reading of a few threads does: see [Upgrading from 0.8.0](#upgrading-from-080).

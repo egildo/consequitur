@@ -1,11 +1,8 @@
 // The `join` rule: the names under a payload key (a name, or a list of names)
 // are expected in a set. Whoever asked first keeps the line that asked.
 
-import { isValueReference, type SetAcc, type Json, type RuleBinding, type RuleKind, has, keysAre, optionalFlag } from 'consequitur';
-
-// a reference no line states yet is a name to come: it is not checked
-const isName = (value: Json): boolean => typeof value === 'string' || isValueReference(value);
-const namesMembers = (value: Json): boolean => isName(value) || (Array.isArray(value) && value.every(isName));
+import { type SetAcc, type RuleBinding, type RuleKind, keysAre, optionalFlag } from 'consequitur';
+import { namesOf, namesProblem } from './names.ts';
 
 export const joinRule: RuleKind = {
   rule: 'join',
@@ -19,19 +16,13 @@ export const joinRule: RuleKind = {
     return binding as RuleBinding;
   },
 
-  admit(binding, payload) {
-    const from = binding.from as string;
-    if (!has(payload, from)) return binding.required ? `The key "${from}" is required` : undefined;
-    return namesMembers(payload[from]) ? undefined : `The key "${from}" must hold a string or a list of strings`;
-  },
+  admit: (binding, payload) => namesProblem(binding, payload),
 
   expect(binding, line, acc) {
     const sets = acc('set') as SetAcc | undefined;
     if (!sets) return;
-    const asked = has(line.payload, binding.from as string) ? line.payload[binding.from as string] : undefined;
-    const names = typeof asked === 'string' ? [asked] : Array.isArray(asked) && asked.every((u) => typeof u === 'string') ? (asked as string[]) : [];
     const set = sets.get(binding.set as string) ?? new Map<string, string>();
     sets.set(binding.set as string, set);
-    for (const name of names) if (!set.has(name)) set.set(name, line.id);
+    for (const name of namesOf(binding, line.payload)) if (!set.has(name)) set.set(name, line.id);
   },
 };
