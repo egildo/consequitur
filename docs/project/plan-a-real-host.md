@@ -1,10 +1,10 @@
 # Plan: a real host
 
-Status: approved on 23 December 2026. Step 1 is built and the tool for step 2 is ready: it waits for a real release to watch. It takes up «A real host», which the assessment after 0.6 listed as evidence still missing.
+Approved on 23 December 2026. The store shipped in [0.9.0](../../CHANGELOG.md#090--2026-12-25) and `imprimatur` uses it. The next test is to [watch a real release](#2-it-watches). The candidate is the [addition to `leave`](next.md). A person still decides whether to push the tag.
 
-The tests pass and a person says go. A tag is pushed and a workflow publishes the packages to npm, three when the plan began and seven since 0.9.0. The go is said in a conversation. Nothing ties it to the build that was tested. If the work stops between the tag and npm, whoever comes next must work out what happened.
+The tests pass and a person says go. A tag reaches the forge and a workflow publishes seven packages to npm. If the go was said in a conversation, what ties it to the build that was tested? If the work stops between the tag and npm, how does the next person know where to resume?
 
-consequitur has a [case for exactly this](../../cases/release-2/schema.kdl). When the plan began, the example hosts kept their threads in memory and played against a pretend registry. **This plan puts the releases of our own packages on real threads: a real database, a process that can really die, and the real npm.**
+[The release case](../../cases/release-2/schema.kdl) began with in-memory hosts and a pretend registry. This plan takes it through a real database, a process that can die and the real npm.
 
 ## Which host
 
@@ -27,7 +27,8 @@ A small command-line tool in a repository of its own. It installs `consequitur` 
 | `open` | Starts the thread of a repository and names its approvers | `user::…` |
 | `build` | Runs the repository's own checks on a tag and packs it. Records the tag, the commit and a hash for each package | `system::git`, `system::mac` |
 | `approve` | Shows what the approval sets off, then records it if the thread has not moved | `user::…` |
-| `work` | Reads what is owed, asks npm, acts and records the answer | `system::tabularium` |
+| `withdraw` | Takes back a pending approval with a reason, after checking whether publication may be under way | `user::…` |
+| `work` | Checks the tag, npm and the workflow. Shows the push to a person or records the answer | `system::tabularium` |
 | `status` | Says what is published, what is owed and what a person must look at. Writes nothing | |
 
 - **One thread for each repository**, across its releases. Packages that share a version share the thread, and `built` holds one hash for each.
@@ -38,26 +39,26 @@ A small command-line tool in a repository of its own. It installs `consequitur` 
 
 - **One SQLite file**, through the `node:sqlite` module that comes with Node, so there is no dependency to add. The lines, the handles and the answer to the request go in one transaction, written only if the last line is still the one the post read.
 - **Reviews are in the file too**, so an approval can be shown by one process and confirmed by another.
-- **A second copy elsewhere.** The lines and the [seal](../reference/glossary.md) go to a private git repository after every line written, and it is pushed after each release. The seal is what shows that the file was cut or rolled back, so a thread is checked before it is copied: otherwise a file rolled back would overwrite the only evidence of it.
-- **What reads a thread:** the version of `consequitur` and the schema's fingerprint, [kept with it](../how-to/be-the-authority.md#what-to-keep-so-that-an-old-thread-can-be-read).
+- **A second copy elsewhere.** The host verifies before writing and updates the [second copy](../reference/sqlite.md#the-second-copy) after each committed batch. If the folder is a git repository, the host commits the change. A person pushes it to a private remote kept apart from the tool's source.
+- **What reads a thread.** The copy holds the schema, its fingerprint and the core and base kit versions for each run of lines. Keep the corresponding code [with the history](../how-to/be-the-authority.md#what-to-keep-so-that-an-old-thread-can-be-read).
 
 ### What npm can answer
 
-The [example worker](../../packages/consequitur/examples/release-worker.ts) knows four answers. The real world adds a fifth, because publishing takes minutes and moves the packages one at a time.
+The [example worker](../../packages/consequitur/examples/release-worker.ts) assumes an immediate answer. npm can show some packages while the rest are still on their way. These are the decisions during the watch.
 
 | npm says | The tag on the forge | The worker |
 |---|---|---|
-| None of them is there | Not pushed | Pushes the tag: this is the work |
+| None of them is there | Absent | Checks the local tag against the approved commit and shows the push to a person |
 | Not all of them are there | Pushed, a run is going | Records nothing and looks again later |
-| Not all of them are there | Pushed, every run has failed | Records `publish_failed`. Running the workflow again is safe, since it publishes only what is missing |
-| Not all of them are there | Pushed, a run has succeeded | Records nothing and looks again later: npm takes minutes to show what it accepted |
-| All there, as approved | Pushed | Records `published` |
+| Not all of them are there | Pushed, every run has failed | Asks npm again. If packages are still missing, records one `publish_failed` for this approval. A rerun publishes only what is missing |
+| Not all of them are there | Pushed, a run has succeeded | Waits for npm to show what it accepted |
+| All there, as approved | On the approved commit | Records `published` |
 | Something else under that version | Any | Records nothing and tells a person |
 | No answer | Any | Records nothing and looks again later |
 
-**Compare the unpacked archive, not the file npm serves.** The same tag packed on a Mac and on the workflow's Linux gives the same archive, byte for byte, in two different compressions. npm's own `shasum` covers the compressed file, so it would call every release somebody else's.
+**Compare the unpacked archive.** In the trials below, the Mac and the workflow on Linux gave the same archive in two different compressions. npm's `shasum` covers the compressed file.
 
-**A tag on the forge must point at the commit that was built.** The worker checks before it pushes and before it records.
+**A tag on the forge must point at the commit that was built.** Stop on a different commit, or if npm already has packages but the tag is absent. A missing workflow run, a timeout and an incomplete publication each need another look.
 
 ## In what order
 
@@ -73,11 +74,25 @@ The SQLite host and nothing else, with the [twelve checks](../how-to/commit-a-re
 
 ### 2. It watches
 
-The next release of consequitur goes out exactly as today, and `imprimatur` records it. It pushes nothing, so it cannot do harm.
+The tool watches from the first local build. Starting it after publication would lose the very decision we want to witness.
 
-- [ ] The thread says what npm says, with no line written by hand.
-- [ ] `work` is killed after npm has the packages and before it records them. The next run records them once.
-- [ ] What the thread could not say, or said awkwardly, is written down.
+1. Keep a recoverable copy of the tool in its own repository on Codeberg. Open the repository in `imprimatur` with `--github egildo/consequitur` so it can check workflow runs. Arrange a private destination for the second copy.
+2. Follow [the release procedure](../explanation/how-it-works.md#publishing) up to the local tag. With the tag still local, run `build`, then `approve`. Check the commit and all seven archive hashes. Confirm the review shown for that build. If the thread moves, ask for a new review.
+3. **On release day, before pushing**, give `consequitur-sqlite` its npm trusted publisher. Use GitHub Actions, repository `egildo/consequitur`, workflow `publish.yml` and allow `npm publish`. This is the package's second release. A new publisher can lapse if unused for two days.
+4. Run `work`. If the local tag still names the approved commit and the checks agree, a person can push the branch and tag as in the release procedure. The [workflow](../../.github/workflows/publish.yml) publishes. Run `work` again, then `status`.
+
+Record the following evidence before giving the tool any further responsibility.
+
+- [ ] The thread agrees with npm on all seven packages. The worker wrote the publication once. No line was supplied by hand to complete the history.
+- [ ] Stop the worker after npm has the packages and before it records the answer. Restart it and check that another run adds nothing.
+- [ ] On a clean machine, verify the independently kept copy against its seal and read the same approval, build and outstanding work. Account separately for the [reviews and request answers](../reference/sqlite.md#the-second-copy) that only the database holds. There is no restore command.
+- [ ] Write down what the thread could not say or said awkwardly.
+
+### Before the worker can push
+
+Decide [which approval a failure answers](../../cases/README.md#the-release). Approve a build, record a failure, rebuild the same tag and approve it again. The old failure still lets another tag be approved immediately. A worker about to push must know which build is authorised.
+
+Try keeping publication unique per tag, tying approval to the exact build and giving each approval a fresh `attempt`. Require the same attempt on failure and publication. Test a late answer for the first build and a withdrawal that restores an earlier approval. Show the build now in force in both cases. This can be tried in the host's schema with ordinary rules.
 
 ### 3. It acts
 
@@ -93,16 +108,13 @@ This is the evidence no test gives, so it needs releases and not code.
 
 - [ ] Three real releases across two repositories, at least one of which failed or was interrupted.
 - [ ] A newer `consequitur` reads the threads an older one wrote, with the same ids and the same reading.
-- [ ] The threads are restored on an empty machine from the second copy, and they verify.
+- [ ] On an empty machine, restore the threads from the second copies and verify them. Test recovery of pending reviews and request answers separately from a database backup.
 
 **When to stop.** If after three releases the thread has told us nothing that npm and git did not, say so here and go back to the drill. That is a result too: it says which kind of work the library is not for.
 
 ## What comes back to the library
 
-The store has come back as a package, [`consequitur-sqlite`](../reference/sqlite.md): most of it had nothing to do with releases, and almost any host on Node needs it. `imprimatur` keeps its threads with it. What the host finds goes to [the next work](next.md), and each fix takes its version number from [what it changes](../../CHANGELOG.md#what-a-version-number-says). Two more things are expected:
-
-- A passage in [the authority's guide](../how-to/be-the-authority.md) on keeping a thread in a database, taken from code that runs.
-- Either proof that version 2 of the release case is enough, or the smallest example of what it cannot say.
+[The SQLite store](../reference/sqlite.md) came from the host. [The authority's guide](../how-to/be-the-authority.md#before-you-begin) now names the calls a host still has to make. The next evidence is whether the release case needs withdrawal and separate approval attempts in practice. Bring the smallest failing history back to [what is next](next.md) before proposing a change to the library.
 
 ## Decided
 

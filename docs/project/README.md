@@ -2,9 +2,9 @@
 
 For whoever works on consequitur. Whoever uses it needs the other four shelves.
 
-- [What is next](next.md), in order.
+- [What is next](next.md) starts with a proposal for 0.9.1. Tabularius needs to record a reply written down by somebody else.
 - [Known faults](known-faults.md): what the reviews found and nobody has fixed.
-- [A real host](plan-a-real-host.md): the plan in progress. The next evidence is a real release watched by `imprimatur`.
+- [A real host](plan-a-real-host.md) follows the first release watched by `imprimatur`, from the local tag to an independent reading of the second copy.
 - [What a post costs](cost.md) compares the 0.4 development build with 0.3.2 on editorial histories up to 10,000 lines.
 - [How it got here](history.md): the plans, specs and reviews that are done, each linked at the commit that last held it.
 
