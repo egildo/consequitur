@@ -1,6 +1,6 @@
 # Plan: a real host
 
-Approved on 23 December 2026. The store shipped in [0.9.0](../../CHANGELOG.md#090--2026-12-25) and `imprimatur` uses it. The next test is to [watch a real release](#2-it-watches). That release is [0.9.1](next.md). A person still decides whether to push the tag.
+Approved on 23 December 2026. The store shipped in [0.9.0](../../CHANGELOG.md#090--2026-12-25) and `imprimatur` uses it. It watched its first real release, [0.9.1](../../CHANGELOG.md#091--2026-12-31), on 1 January 2027. Some of [the evidence](#2-it-watches) is still to gather. A person still decides whether to push the tag.
 
 The tests pass and a person says go. A tag reaches the forge and a workflow publishes seven packages to npm. If the go was said in a conversation, what ties it to the build that was tested? If the work stops between the tag and npm, how does the next person know where to resume?
 
@@ -83,7 +83,7 @@ The tool watches from the first local build. Starting it after publication would
 
 Record the following evidence before giving the tool any further responsibility.
 
-- [ ] The thread agrees with npm on all seven packages. The worker wrote the publication once. No line was supplied by hand to complete the history.
+- [x] The thread agrees with npm on all seven packages. The worker wrote the publication once. No line was supplied by hand to complete the history.
 - [ ] Stop the worker after npm has the packages and before it records the answer. Restart it and check that another run adds nothing.
 - [ ] On a clean machine, verify the independently kept copy against its seal and read the same approval, build and outstanding work. Account separately for the [reviews and request answers](../reference/sqlite.md#the-second-copy) that only the database holds. There is no restore command.
 - [ ] Write down what the thread could not say or said awkwardly.
